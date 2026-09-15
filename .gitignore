@@ -1,0 +1,10 @@
+data/audio/
+data/transcripts/
+data/subset/
+data/smoke/
+data/keyfacts_silver/
+runs/
+logs/
+reports/
+__pycache__/
+*.pyc
