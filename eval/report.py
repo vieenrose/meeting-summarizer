@@ -26,6 +26,8 @@ def summarize_run(path: str, transcripts: str) -> dict:
     notes = run["notes"]
     rejected = [r for e in run["log"] for r in e.get("rejected", [])]
     invented = [r for r in rejected if r.startswith("invented timestamp")]
+    out_of_window = [r for r in rejected if r.startswith("out-of-window timestamp")]
+    template_copied = [r for r in rejected if "帶有前因後果" in r or "完整句子筆記" in r]
     retries = [e.get("retry") for e in run["log"] if e.get("retry")]
     summary = run.get("summary", [])
     thirds = set()
@@ -47,7 +49,9 @@ def summarize_run(path: str, transcripts: str) -> dict:
         "tagged": sum(1 for n in notes if n.get("tag")),
         "lookbacks": run.get("lookbacks", 0),
         "invented_citations": len(invented),
-        "other_rejected": len(rejected) - len(invented),
+        "out_of_window_citations": len(out_of_window),
+        "template_copied": len(template_copied),
+        "other_rejected": len(rejected) - len(invented) - len(out_of_window),
         "retries": len(retries),
         "points": len(summary),
         "summary_chars": chars,
@@ -73,7 +77,8 @@ def main() -> None:
             continue
         agg = {"run": run_dir, "n": len(rows)}
         for key in ("windows", "notes", "notes_per_window", "empty_windows", "corrections", "tagged",
-                    "lookbacks", "invented_citations", "other_rejected", "retries", "points",
+                    "lookbacks", "invented_citations", "out_of_window_citations", "template_copied",
+                    "other_rejected", "retries", "points",
                     "summary_chars", "valid_point_citations", "thirds_covered", "elapsed_s"):
             values = [r[key] for r in rows if r[key] is not None]
             agg[key] = round(stats.mean(values), 2) if values else None
@@ -85,7 +90,8 @@ def main() -> None:
               f"empty windows {agg['empty_windows']} (all-covered {agg['zero_empty_share']:.0%})")
         print(f"   corrections {agg['corrections']}, tagged {agg['tagged']}, lookbacks {agg['lookbacks']}, "
               f"retries {agg['retries']}")
-        print(f"   invented citations {agg['invented_citations']}, other rejected lines {agg['other_rejected']}")
+        print(f"   invented citations {agg['invented_citations']}, out-of-window {agg['out_of_window_citations']}, "
+              f"template copied {agg['template_copied']}, other rejected {agg['other_rejected']}")
         print(f"   summary {agg['points']} points / {agg['summary_chars']} chars, "
               f"valid citations {agg['valid_point_citations']}, all thirds {agg['all_thirds_share']:.0%}")
         if agg["elapsed_s"]:

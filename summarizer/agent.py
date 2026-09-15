@@ -28,10 +28,10 @@ SYSTEM_PROMPT = """你是會議閱讀助理。你會依序看到一場會議逐�
 每行逐字稿格式：[時間] 講者: 內容
 注意：講者標籤（S1、S2）由語音辨識自動判斷，常把不同的人標成同一位，不可據此判斷是誰發言。請從發言內容找出身分（例如「主席」「某某委員」「某部長」「某局長」）；無法確定時寫「發言者」，不要猜測。
 
-針對目前片段，輸出以下格式（使用繁體中文）：
-NOTE:
-- [時間] 身分或姓名: 帶有前因後果的完整句子筆記
-（可在句首加標籤：(DECISION) 決議、(ACTION) 待辦與負責人、(NUMBER) 數字金額日期、(OPEN-ISSUE) 未解決問題）
+針對目前片段，以繁體中文輸出：第一行寫 NOTE:，接著每則筆記自成一行，以「- 」開頭，
+先照抄一個本片段真實存在的時間並用方括號包住，再寫發言者身分與冒號，最後寫出完整的一句話。
+句子要寫出實際內容（誰主張什麼、通過或否決、金額與日期），不要照抄本說明的字句。
+若該則筆記屬於決議、待辦、數字或未決爭點，可在時間之前加上 (DECISION)、(ACTION)、(NUMBER) 或 (OPEN-ISSUE)。
 
 規則：
 1. 每則筆記開頭的 [時間] 必須完全照抄本片段中真實存在的一行時間，不可自行編造。
@@ -183,7 +183,7 @@ class ReadingAgent:
                     continue
                 break
 
-            added = self._accept(turn, k, visible, notes)
+            added = self._accept(turn, k, visible, notes, lines)
             if added == 0 and not allow_nothing_new:
                 # Last resort: re-ask WITHOUT the prior notes. The notes are what suppressed the
                 # answer, so removing them recovers the window instead of dropping it.
@@ -194,7 +194,7 @@ class ReadingAgent:
                 turn = parse_turn(reply)
                 log.append({"window": k, "messages": bare, "reply": reply,
                             "rejected": turn.rejected, "retry": "no-notes-fallback"})
-                added = self._accept(turn, k, visible, notes)
+                added = self._accept(turn, k, visible, notes, lines)
             if added == 0 and turn.nothing_new is None:
                 # Neither notes nor an explicit NOTHING-NEW: re-prompt once with the rules.
                 messages += [{"role": "assistant", "content": reply},
@@ -203,7 +203,7 @@ class ReadingAgent:
                 turn = parse_turn(reply)
                 log.append({"window": k, "messages": list(messages), "reply": reply,
                             "rejected": turn.rejected, "retry": "format"})
-                added = self._accept(turn, k, visible, notes)
+                added = self._accept(turn, k, visible, notes, lines)
 
             if added == 0:
                 nothing_streak += 1
@@ -265,12 +265,18 @@ class ReadingAgent:
                 used += cost
         return picked
 
-    def _accept(self, turn: ParsedTurn, k: int, visible: List[Line], notes: List[Note]) -> int:
+    def _accept(self, turn: ParsedTurn, k: int, visible: List[Line], notes: List[Note],
+                all_lines: Optional[List[Line]] = None) -> int:
         added = 0
         for tag, ts, text in turn.notes[:4]:
             if resolve_citation(ts, visible) is None:
-                turn.rejected.append(f"invented timestamp [{ts}] {text}")
-                continue
+                if all_lines is not None and resolve_citation(ts, all_lines) is not None:
+                    # Real line, earlier window: the anchor still resolves, so keep the note and
+                    # count it rather than discarding content.
+                    turn.rejected.append(f"out-of-window timestamp [{ts}] {text}")
+                else:
+                    turn.rejected.append(f"invented timestamp [{ts}] {text}")
+                    continue
             notes.append(Note(id=len(notes) + 1, window=k, ts=format_ts(parse_line(f"[{ts}] x").start_s),
                               text=text, tag=tag))
             added += 1

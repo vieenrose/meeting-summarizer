@@ -22,12 +22,14 @@ class MapReduceBaseline(ReadingAgent):
         log: List[Dict] = []
         for k, window in enumerate(windows, 1):
             block = "\n".join(l.render() for l in window)
-            user = f"WINDOW {k}/{len(windows)}\n\nNOTES\n（本片段獨立處理，不提供先前筆記）\n\nTRANSCRIPT\n{block}"
+            user = self._window_prompt(k, len(windows), [], block,
+                                       allow_nothing_new=sum(len(l.text) for l in window)
+                                       < self.cfg.nothing_new_min_chars, with_notes=False)
             messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
             reply = self.chat(messages)
             turn = parse_turn(reply)
             turn.lookback, turn.corrections = None, []
-            self._accept(turn, k, list(window), notes)
+            self._accept(turn, k, list(window), notes, lines)
             log.append({"window": k, "messages": messages, "reply": reply, "rejected": turn.rejected})
         summary, summary_log = self._write(lines, notes, len(windows))
         log.extend(summary_log)
