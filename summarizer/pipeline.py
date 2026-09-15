@@ -21,6 +21,8 @@ Shape:
 """
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Tuple
@@ -126,8 +128,23 @@ class ChatClient:
             "chat_template_kwargs": {"enable_thinking": False},
         }).encode()
         req = urllib.request.Request(self.url, data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=600) as resp:
-            return json.load(resp)["choices"][0]["message"]["content"] or ""
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=600) as resp:
+                    return json.load(resp)["choices"][0]["message"]["content"] or ""
+            except urllib.error.HTTPError as e:
+                # A 400 is usually one oversized prompt, not a broken server: losing the whole
+                # session to it would silently shrink the evaluation.
+                detail = e.read()[:300].decode("utf-8", "replace")
+                if attempt == 2 or e.code != 400:
+                    print(f"  chat call failed ({e.code}): {detail}", flush=True)
+                    return ""
+            except (urllib.error.URLError, TimeoutError) as e:
+                if attempt == 2:
+                    print(f"  chat call failed ({type(e).__name__})", flush=True)
+                    return ""
+                time.sleep(2 * (attempt + 1))
+        return ""
 
 
 @dataclass

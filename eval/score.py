@@ -54,15 +54,22 @@ def judge_word(chat: ChatClient, prompt: str, allowed: tuple) -> str:
 # neighbourhood of transcript, so an uncapped context overflowed the window and every request came
 # back HTTP 400. Cap the cited moments and the total characters instead of failing.
 MAX_CITES_PER_POINT = 6
-MAX_CONTEXT_CHARS = 6000
+MAX_CONTEXT_CHARS = 9000
 
 
-def context_for(point: str, lines, radius: int = 4) -> str:
+def context_for(point: str, lines, before: int = 3, after: int = 14) -> str:
+    """Asymmetric window: a citation marks where a topic starts, and its outcome comes later.
+
+    A symmetric +-4 lines produced a false inversion: the point correctly said a tied motion passed
+    on the chair's vote, but the window centred on the motion's start contained only the *previous*
+    motion's rejection, and the judge called the point contradicted. Reaching further forward than
+    back matches how the transcript actually unfolds.
+    """
     picks = set()
     for c in re.findall(r"\[(\d{1,2}(?::\d{2}){1,2})\]", point)[:MAX_CITES_PER_POINT]:
         idx = resolve_citation(c, lines)
         if idx is not None:
-            picks.update(range(max(0, idx - radius), min(len(lines), idx + radius + 1)))
+            picks.update(range(max(0, idx - before), min(len(lines), idx + after + 1)))
     out, used = [], 0
     for i in sorted(picks):
         rendered = lines[i].render()

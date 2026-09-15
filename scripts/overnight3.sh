@@ -22,7 +22,7 @@ stop_servers() {
   until gpus_free; do sleep 10; done
 }
 
-find_gguf() { find "$HUB" -name "$1" -type f 2>/dev/null | head -1; }
+find_gguf() { find -L "$HUB" -name "$1" -type f 2>/dev/null | head -1; }
 
 serve_gguf() {  # serve_gguf <gguf> <log> [extra args...]
   local model=$1 log=$2; shift 2

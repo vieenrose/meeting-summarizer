@@ -15,14 +15,14 @@ OUT=reports/cpu_probe.txt
 : > $OUT
 say() { echo "$*" | tee -a $OUT; }
 
-find_gguf() { find "$HUB" -name "$1" -type f 2>/dev/null | head -1; }
+find_gguf() { find -L "$HUB" -name "$1" -type f 2>/dev/null | head -1; }
 
 for spec in "MiniCPM5-2B-Q4_K_M.gguf MiniCPM5-2B-Q4_K_M" \
             "gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf Gemma-4-E2B-QAT-Q2_K_XL"; do
   set -- $spec
   file=$(find_gguf "$1"); name=$2
   if [ -z "$file" ]; then say "$name: MISSING"; continue; fi
-  say "=== $name  ($(du -h "$file" | cut -f1) on disk)"
+  say "=== $name  ($(du -hL "$file" | cut -f1) on disk)"
 
   # Peak RSS at the context the phone will actually use, with a prompt that fills a window.
   python3 - "$file" "$name" <<'PY' | tee -a $OUT
@@ -30,7 +30,7 @@ import json, resource, subprocess, sys, time, os
 gguf, name = sys.argv[1], sys.argv[2]
 prompt = ("[0:00] S1: 今天審查能源管理法部分條文修正草案。" * 120)
 cmd = ["/home/luigi/llama.cpp/build/bin/llama-cli", "-m", gguf, "-c", "8192", "-n", "64",
-       "-t", "4", "-ngl", "0", "--no-warmup", "-no-cnv", "-p", prompt]
+       "-t", "4", "-ngl", "0", "--no-warmup", "-st", "-p", prompt]
 t0 = time.time()
 proc = subprocess.run(cmd, capture_output=True, text=True)
 elapsed = time.time() - t0
