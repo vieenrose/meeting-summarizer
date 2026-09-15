@@ -82,5 +82,46 @@ class AgentTest(unittest.TestCase):
         self.assertFalse(any("DONE" in m["content"] for c in chat.calls for m in c))
 
 
+
+class NothingNewSuppressionTest(unittest.TestCase):
+    """A window with real speech must never be lost to NOTHING-NEW (measured teacher failure)."""
+
+    def test_long_window_falls_back_to_notes_without_prior_notes(self):
+        long_text = "委員質詢預算刪減一億元，主席裁示照案通過。" * 12
+
+        class Chat:
+            def __init__(self):
+                self.prompts = []
+
+            def __call__(self, messages):
+                self.prompts.append(messages[-1]["content"])
+                if messages[-1]["content"].startswith("以下是整場會議"):
+                    return "1. 預算案通過 [0:00]"
+                if "NOTES" not in messages[-1]["content"]:      # notes-free fallback
+                    return "NOTE:\n- [0:00] 主席: 預算刪減一億元照案通過"
+                return "NOTHING-NEW: 與先前筆記重複"
+
+        chat = Chat()
+        agent = ReadingAgent(chat, count, AgentConfig(window_tokens=10_000))
+        result = agent.run(f"[0:00] S1: {long_text}")
+        self.assertEqual(result["windows_without_notes"], [])
+        self.assertEqual(len(result["notes"]), 1)
+        self.assertTrue(any(l.get("retry") == "no-notes-fallback" for l in result["log"]))
+        # The window with speech must be told not to use the exit.
+        self.assertTrue(any("不得輸出 NOTHING-NEW" in p for p in chat.prompts))
+
+    def test_quiet_window_may_still_say_nothing_new(self):
+        class Chat:
+            def __call__(self, messages):
+                if messages[-1]["content"].startswith("以下是整場會議"):
+                    return "1. 無內容 [0:00]"
+                return "NOTHING-NEW: 只有靜音"
+
+        agent = ReadingAgent(Chat(), count, AgentConfig(window_tokens=10_000))
+        result = agent.run("[0:00] S1: 好")
+        self.assertEqual(result["notes"], [])
+        self.assertFalse(any(l.get("retry") == "no-notes-fallback" for l in result["log"]))
+
+
 if __name__ == "__main__":
     unittest.main()

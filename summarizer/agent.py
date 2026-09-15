@@ -156,7 +156,9 @@ class ReadingAgent:
 
         for k, window in enumerate(windows, 1):
             transcript_block = "\n".join(l.render() for l in window)
-            user = self._window_prompt(k, len(windows), notes, transcript_block)
+            speech_chars = sum(len(l.text) for l in window)
+            allow_nothing_new = speech_chars < self.cfg.nothing_new_min_chars
+            user = self._window_prompt(k, len(windows), notes, transcript_block, allow_nothing_new)
             messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
             window_lookbacks = 0
             visible = list(window)
@@ -182,20 +184,21 @@ class ReadingAgent:
                 break
 
             added = self._accept(turn, k, visible, notes)
-            speech_chars = sum(len(l.text) for l in window)
-            if added == 0 and turn.nothing_new is not None and speech_chars >= self.cfg.nothing_new_min_chars:
-                # A long window declared empty is the early-exit failure in another form: look again once.
-                messages += [{"role": "assistant", "content": reply},
-                             {"role": "user", "content": f"本片段有約 {speech_chars} 字的發言。請重新檢查是否有新的提案、條文、主張、質詢或答覆，並寫下筆記；若確實只有程序或重複內容，再輸出 NOTHING-NEW 並具體說明。"}]
-                reply = self.chat(messages)
+            if added == 0 and not allow_nothing_new:
+                # Last resort: re-ask WITHOUT the prior notes. The notes are what suppressed the
+                # answer, so removing them recovers the window instead of dropping it.
+                bare = [{"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "user", "content": self._window_prompt(
+                            k, len(windows), notes, transcript_block, False, with_notes=False)}]
+                reply = self.chat(bare)
                 turn = parse_turn(reply)
-                log.append({"window": k, "messages": list(messages), "reply": reply,
-                            "rejected": turn.rejected, "retry": "nothing-new-long-window"})
+                log.append({"window": k, "messages": bare, "reply": reply,
+                            "rejected": turn.rejected, "retry": "no-notes-fallback"})
                 added = self._accept(turn, k, visible, notes)
             if added == 0 and turn.nothing_new is None:
                 # Neither notes nor an explicit NOTHING-NEW: re-prompt once with the rules.
                 messages += [{"role": "assistant", "content": reply},
-                             {"role": "user", "content": "格式不符或時間不存在。請依規則重新輸出本片段的 NOTE 或 NOTHING-NEW。"}]
+                             {"role": "user", "content": "格式不符或時間不存在。請依規則重新輸出本片段的 NOTE（時間必須照抄逐字稿中的一行）。"}]
                 reply = self.chat(messages)
                 turn = parse_turn(reply)
                 log.append({"window": k, "messages": list(messages), "reply": reply,
@@ -232,9 +235,22 @@ class ReadingAgent:
             "log": log,
         }
 
-    def _window_prompt(self, k: int, total: int, notes: List[Note], block: str) -> str:
+    def _window_prompt(self, k: int, total: int, notes: List[Note], block: str,
+                       allow_nothing_new: bool, with_notes: bool = True) -> str:
+        """A window with real speech is never offered the NOTHING-NEW exit.
+
+        Measured on the 35B teacher: given prior notes, it answers NOTHING-NEW while *describing*
+        the votes, numbers and decisions it just read, and that window is then lost. Carrying notes
+        forward suppresses output, so the escape hatch is withdrawn whenever there is speech to note.
+        """
         notes_block = "\n".join(n.render() for n in notes) or "（尚無筆記）"
-        return f"WINDOW {k}/{total}\n\nNOTES\n{notes_block}\n\nTRANSCRIPT\n{block}"
+        head = f"WINDOW {k}/{total}\n\n"
+        if with_notes:
+            head += f"NOTES\n{notes_block}\n\n"
+        rule = ("" if allow_nothing_new else
+                "本片段有實質發言，必須寫下 NOTE，不得輸出 NOTHING-NEW。"
+                "即使主題與先前筆記相關，仍要記下本片段新增的細節（誰說了什麼、數字、表決結果、決議）。\n\n")
+        return head + rule + f"TRANSCRIPT\n{block}"
 
     def _lookback(self, lines: List[Line], rng: Tuple[str, str]) -> List[Line]:
         start = parse_line(f"[{rng[0]}] x").start_s
