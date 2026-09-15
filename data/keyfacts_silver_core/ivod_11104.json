@@ -1,0 +1,43 @@
+{
+ "session": "ivod_11104",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "DECISION",
+   "fact": "立法院程式委員會第九屆第四會期第十二次會議議事錄宣讀完畢。",
+   "ts": "1:57:35"
+  },
+  {
+   "id": 2,
+   "type": "ACTION",
+   "fact": "宣讀案畢，議程草案宣讀完畢。",
+   "ts": "1:58:12"
+  },
+  {
+   "id": 3,
+   "type": "DECISION",
+   "fact": "立法院第九屆第四會期第十三次會議議事日程草案宣讀完畢。",
+   "ts": "1:58:28"
+  },
+  {
+   "id": 4,
+   "type": "DECISION",
+   "fact": "討論事項：第一案，議會透過；第二案，一八零七年度中央政府總預算案審查總報告案；三、四、六案，院會透過；第七案，國家住宅及都市更新中心設定條例草案；八至十一院會透過。",
+   "ts": "2:02:22"
+  },
+  {
+   "id": 5,
+   "type": "DECISION",
+   "fact": "討論事項：社會團體法草案；內政委員會報告審查，專專法的一百零七年度預算書及相關資料案宣讀完畢。",
+   "ts": "2:02:45"
+  },
+  {
+   "id": 6,
+   "type": "DECISION",
+   "fact": "民主進步黨立法院黨團針對第九屆第四會期第十三次會議討論事項，擬請列按順序如下表宣讀完畢。",
+   "ts": "2:04:44"
+  }
+ ]
+}

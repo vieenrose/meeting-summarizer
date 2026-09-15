@@ -37,7 +37,6 @@ serve_gguf() {  # serve_gguf <gguf> <log> [extra args...]
   say "llama-server ready ($log)"
 }
 
-while pgrep -f "[o]vernight2.sh" >/dev/null; do sleep 60; done
 while pgrep -f "[h]f download" >/dev/null; do sleep 30; done
 say "=== H: student bake-off on deployment quantizations (llama.cpp)"
 
@@ -49,7 +48,7 @@ say "H: gemma=${GEMMA:-MISSING} minicpm=${MINICPM:-MISSING}"
 run_student() {  # run_student <tag> <hf tokenizer id>
   local tag=$1 tokenizer=$2
   python3 eval/run_teacher.py --base-url http://127.0.0.1:8000/v1 --model "$tag" \
-    --tokenizer "$tokenizer" --transcripts data/subset --window-tokens 4000 --mode agent \
+    --tokenizer "$tokenizer" --transcripts data/subset --window-tokens 4000 \
     --out "runs/gguf_$tag" --parallel 2 >> "logs/gguf_${tag}.log" 2>&1 || say "H: $tag FAILED"
 }
 
@@ -64,6 +63,6 @@ if [ -n "$GEMMA" ]; then
 fi
 stop_servers
 
-python3 eval/report.py runs/gguf_*/agent/w4000 runs/teacher/agent/w4000 \
+python3 eval/report.py runs/gguf_*/w4000 runs/final2/mapreduce/w4000 \
   --out reports/gguf_bakeoff.json 2>&1 | tee -a "$STATUS"
 say "=== overnight pass 3 finished"

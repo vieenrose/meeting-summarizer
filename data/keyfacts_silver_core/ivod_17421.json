@@ -1,0 +1,79 @@
+{
+ "session": "ivod_17421",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "DECISION",
+   "fact": "阿慶突然秘書報告出席人數。",
+   "ts": "23:36"
+  },
+  {
+   "id": 2,
+   "type": "DECISION",
+   "fact": "報告委員會出席委員與主法定人數。",
+   "ts": "23:54"
+  },
+  {
+   "id": 3,
+   "type": "DECISION",
+   "fact": "確認上次會議議程，決定確定討論警院案等四案決議。",
+   "ts": "24:14"
+  },
+  {
+   "id": 4,
+   "type": "DECISION",
+   "fact": "議程確認。",
+   "ts": "24:50"
+  },
+  {
+   "id": 5,
+   "type": "ACTION",
+   "fact": "行政機關需明定本次修法施行日期由行政組織決定，給行政機關準備選務的空間，讓大法官有準備修憲的餘裕。",
+   "ts": "1:01:12"
+  },
+  {
+   "id": 6,
+   "type": "ACTION",
+   "fact": "中選會針對王美會委員的詢問回應。",
+   "ts": "1:05:01"
+  },
+  {
+   "id": 7,
+   "type": "ACTION",
+   "fact": "立法院的修憲委員會與李博毅同步討論修法。",
+   "ts": "1:06:23"
+  },
+  {
+   "id": 8,
+   "type": "ACTION",
+   "fact": "內政部跟中選會需提前做好選務準備，因首投組約40萬人。",
+   "ts": "1:10:15"
+  },
+  {
+   "id": 9,
+   "type": "DECISION",
+   "fact": "建請本院修憲委員會啟動修憲工程，同步展開十八歲公民權相關修憲工作。",
+   "ts": "1:51:36"
+  },
+  {
+   "id": 10,
+   "type": "DECISION",
+   "fact": "透過中華民國自由第10條，民法，年滿18歲，有選舉權。",
+   "ts": "1:53:48"
+  },
+  {
+   "id": 11,
+   "type": "DECISION",
+   "fact": "透過中華民國自由第10條，民法，與選舉公告，如年滿18歲者，得傾向之。",
+   "ts": "1:54:12"
+  },
+  {
+   "id": 12,
+   "type": "DECISION",
+   "fact": "委員會共識修正透過，本法中央民國，全年全月全日休假日，以及第11條及第23條條文，事情日期由行政院定之。",
+   "ts": "1:59:52"
+  }
+ ]
+}
