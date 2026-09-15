@@ -33,14 +33,14 @@ say "I: teacher ready"
 for mode in agent mapreduce; do
   python3 eval/run_teacher.py --base-url http://127.0.0.1:8000/v1 --model Qwen/Qwen3.6-35B-A3B \
     --tokenizer Qwen/Qwen3.6-35B-A3B-FP8 --transcripts data/transcripts \
-    --window-tokens 4000 --mode $mode --out runs/final --parallel 8 \
+    --window-tokens 4000 --mode $mode --out runs/final2 --parallel 8 \
     >> logs/final_runs.log 2>&1 || say "I: $mode FAILED"
   say "I: $mode done"
 done
 stop_servers
 
 say "=== J: protocol metrics, all runs"
-python3 eval/report.py runs/final/agent/w4000 runs/final/mapreduce/w4000 \
+python3 eval/report.py runs/final2/agent/w4000 runs/final2/mapreduce/w4000 \
   runs/teacher/agent/w4000 runs/teacher/mapreduce/w4000 runs/teacher_v2/agent/w4000 \
   --out reports/final_comparison.json 2>&1 | tee -a "$STATUS"
 say "=== overnight pass 4 finished"

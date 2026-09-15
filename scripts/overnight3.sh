@@ -38,7 +38,7 @@ serve_gguf() {  # serve_gguf <gguf> <log> [extra args...]
 }
 
 while pgrep -f "[o]vernight2.sh" >/dev/null; do sleep 60; done
-while pgrep -f "[h]f download (unsloth/gemma-4-E2B|openbmb/MiniCPM5-2B-GGUF)" >/dev/null; do sleep 30; done
+while pgrep -f "[h]f download" >/dev/null; do sleep 30; done
 say "=== H: student bake-off on deployment quantizations (llama.cpp)"
 
 GEMMA=$(find_gguf "gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf")

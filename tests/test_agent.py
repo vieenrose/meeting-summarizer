@@ -125,3 +125,35 @@ class NothingNewSuppressionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TolerantParserTest(unittest.TestCase):
+    """The strict parser rejected 153 valid notes per session; every real shape must parse."""
+
+    def test_note_line_shapes(self):
+        for line in ["- [5:00] S1: 第三條保留",
+                     "NOTE: [5:00] S1: 第三條保留",
+                     "NOTE：[5:00] S1: 第三條保留",
+                     "1. [5:00] S1: 第三條保留",
+                     "[5:00] S1: 第三條保留",
+                     "- (DECISION) [5:00] S1: 第三條保留",
+                     "- （DECISION）［5:00］S1: 第三條保留"]:
+            turn = parse_turn(line)
+            self.assertEqual(len(turn.notes), 1, line)
+            self.assertEqual(turn.notes[0][1], "5:00", line)
+            self.assertEqual(turn.rejected, [], line)
+
+    def test_actions_win_over_note_pattern(self):
+        turn = parse_turn("NOTHING-NEW：只有點名\nLOOKBACK: ［0:00］-［5:00］\nCORRECT note 2：更正內容")
+        self.assertEqual(turn.nothing_new, "只有點名")
+        self.assertEqual(turn.lookback, ("0:00", "5:00"))
+        self.assertEqual(turn.corrections, [(2, "更正內容")])
+        self.assertEqual(turn.notes, [])
+
+    def test_format_description_is_not_a_note(self):
+        agent = ReadingAgent(lambda m: "", count, AgentConfig())
+        notes = []
+        turn = parse_turn("- [0:00] 身分或姓名: 帶有前因後果的完整句子筆記")
+        added = agent._accept(turn, 1, [Line(0, "S1", "x")], notes)
+        self.assertEqual(added, 0)
+        self.assertTrue(any("copied the format" in r for r in turn.rejected))

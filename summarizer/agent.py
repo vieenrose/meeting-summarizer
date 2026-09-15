@@ -42,10 +42,17 @@ SYSTEM_PROMPT = """你是會議閱讀助理。你會依序看到一場會議逐�
 5. 若本片段內容推翻或修正了先前筆記，輸出：CORRECT note 編號: 修正後內容（不要改寫舊筆記）
 只輸出上述格式，不要輸出其他文字。"""
 
-_NOTE_RE = re.compile(r"^-\s*(?:\((DECISION|ACTION|NUMBER|OPEN-ISSUE)\)\s*)?\[(\d{1,2}(?::\d{2}){1,2})\]\s*(.+)$")
-_NOTHING_RE = re.compile(r"^NOTHING-NEW:\s*(.*)$")
-_LOOKBACK_RE = re.compile(r"^LOOKBACK:\s*\[(\d{1,2}(?::\d{2}){1,2})\]\s*-\s*\[(\d{1,2}(?::\d{2}){1,2})\]\s*$")
-_CORRECT_RE = re.compile(r"^CORRECT note\s*(\d+)\s*:\s*(.+)$")
+# Tolerant by design. Teachers and students alike write the note line several ways -- "- [t] x",
+# "NOTE: [t] x", "1. [t] x", or a bare "[t] x" -- and a parser that accepts only one of them
+# silently deletes good content: the strict version rejected 153 valid notes per session while the
+# model was reading the meeting correctly. Accept any leading marker, require only the timestamp.
+_NOTE_RE = re.compile(
+    r"^(?:NOTE\s*[:：]|[-*\u2022]|\d+[.、)])?\s*"
+    r"(?:[\(（](DECISION|ACTION|NUMBER|OPEN-ISSUE)[\)）]\s*)?"
+    r"[\[［](\d{1,2}(?::\d{2}){1,2})[\]］]\s*(.+)$")
+_NOTHING_RE = re.compile(r"^NOTHING-NEW\s*[:：]\s*(.*)$")
+_LOOKBACK_RE = re.compile(r"^LOOKBACK\s*[:：]\s*[\[［](\d{1,2}(?::\d{2}){1,2})[\]］]\s*[-~]\s*[\[［](\d{1,2}(?::\d{2}){1,2})[\]］]\s*$")
+_CORRECT_RE = re.compile(r"^CORRECT\s+note\s*(\d+)\s*[:：]\s*(.+)$")
 
 
 @dataclass
@@ -82,14 +89,14 @@ def parse_turn(text: str) -> ParsedTurn:
         line = raw.strip()
         if not line or line == "NOTE:" or line.startswith("<think>") or line.startswith("</think>"):
             continue
-        if m := _NOTE_RE.match(line):
-            out.notes.append((m.group(1), m.group(2), m.group(3).strip()))
-        elif m := _NOTHING_RE.match(line):
+        if m := _NOTHING_RE.match(line):
             out.nothing_new = m.group(1).strip()
         elif m := _LOOKBACK_RE.match(line):
             out.lookback = (m.group(1), m.group(2))
         elif m := _CORRECT_RE.match(line):
             out.corrections.append((int(m.group(1)), m.group(2).strip()))
+        elif m := _NOTE_RE.match(line):
+            out.notes.append((m.group(1), m.group(2), m.group(3).strip()))
         else:
             out.rejected.append(line)
     return out
@@ -269,6 +276,9 @@ class ReadingAgent:
                 all_lines: Optional[List[Line]] = None) -> int:
         added = 0
         for tag, ts, text in turn.notes[:4]:
+            if any(marker in text for marker in ("帶有前因後果", "完整句子筆記", "身分或姓名")):
+                turn.rejected.append(f"copied the format description [{ts}] {text}")
+                continue
             if resolve_citation(ts, visible) is None:
                 if all_lines is not None and resolve_citation(ts, all_lines) is not None:
                     # Real line, earlier window: the anchor still resolves, so keep the note and
