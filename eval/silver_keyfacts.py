@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from summarizer.agent import ChatClient  # noqa: E402
+from summarizer.pipeline import ChatClient  # noqa: E402
 from summarizer.ingest import parse_line  # noqa: E402
 
 PROMPT = """以下是一場立法院委員會會議逐字稿的一部分（語音辨識結果，可能有錯字）。

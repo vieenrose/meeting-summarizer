@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from summarizer.agent import ChatClient  # noqa: E402
+from summarizer.pipeline import ChatClient  # noqa: E402
 from summarizer.ingest import parse_line, resolve_citation  # noqa: E402
 
 COVER_PROMPT = """會議摘要：
@@ -39,20 +39,39 @@ FAITH_PROMPT = """逐字稿片段（語音辨識結果，可能有錯字）：
 
 
 def judge_word(chat: ChatClient, prompt: str, allowed: tuple) -> str:
-    reply = chat([{"role": "user", "content": prompt}]).upper()
+    try:
+        reply = chat([{"role": "user", "content": prompt}]).upper()
+    except Exception as e:  # noqa: BLE001 - a judge hiccup should cost one label, not the run
+        print(f"  judge call failed ({type(e).__name__}); counting as UNPARSED", flush=True)
+        return "UNPARSED"
     for word in allowed:
         if word in reply:
             return word
     return "UNPARSED"
 
 
+# The judge is served at 16k context. A summary point can cite many moments, and each pulls in a
+# neighbourhood of transcript, so an uncapped context overflowed the window and every request came
+# back HTTP 400. Cap the cited moments and the total characters instead of failing.
+MAX_CITES_PER_POINT = 6
+MAX_CONTEXT_CHARS = 6000
+
+
 def context_for(point: str, lines, radius: int = 4) -> str:
     picks = set()
-    for c in re.findall(r"\[(\d{1,2}(?::\d{2}){1,2})\]", point):
+    for c in re.findall(r"\[(\d{1,2}(?::\d{2}){1,2})\]", point)[:MAX_CITES_PER_POINT]:
         idx = resolve_citation(c, lines)
         if idx is not None:
             picks.update(range(max(0, idx - radius), min(len(lines), idx + radius + 1)))
-    return "\n".join(lines[i].render() for i in sorted(picks)) or "（沒有有效出處）"
+    out, used = [], 0
+    for i in sorted(picks):
+        rendered = lines[i].render()
+        if used + len(rendered) > MAX_CONTEXT_CHARS:
+            out.append("…")
+            break
+        out.append(rendered)
+        used += len(rendered)
+    return "\n".join(out) or "（沒有有效出處）"
 
 
 def main() -> None:

@@ -1,8 +1,8 @@
 """Protocol metrics for a set of runs: the numbers that say whether the agent read the meeting.
 
-These are mechanical (no judge): notes per window, windows left without notes, invented citations
-rejected, lookbacks used, summary length and how the citations spread across the meeting. Quality
-scoring lives in eval/score.py.
+These are mechanical (no judge): notes per window, windows left without notes, how citations were
+classified, summary length and how the citations spread across the meeting. Quality scoring lives
+in eval/score.py.
 """
 import argparse
 import glob
@@ -45,9 +45,7 @@ def summarize_run(path: str, transcripts: str) -> dict:
         "notes": len(notes),
         "notes_per_window": len(notes) / max(1, run["windows"]),
         "empty_windows": len(run["windows_without_notes"]),
-        "corrections": sum(1 for n in notes if n.get("corrects")),
         "tagged": sum(1 for n in notes if n.get("tag")),
-        "lookbacks": run.get("lookbacks", 0),
         "invented_citations": len(invented),
         "out_of_window_citations": len(out_of_window),
         "template_copied": len(template_copied),
@@ -76,8 +74,8 @@ def main() -> None:
             print(f"{run_dir}: no runs")
             continue
         agg = {"run": run_dir, "n": len(rows)}
-        for key in ("windows", "notes", "notes_per_window", "empty_windows", "corrections", "tagged",
-                    "lookbacks", "invented_citations", "out_of_window_citations", "template_copied",
+        for key in ("windows", "notes", "notes_per_window", "empty_windows", "tagged",
+                    "invented_citations", "out_of_window_citations", "template_copied",
                     "other_rejected", "retries", "points",
                     "summary_chars", "valid_point_citations", "thirds_covered", "elapsed_s"):
             values = [r[key] for r in rows if r[key] is not None]
@@ -88,8 +86,7 @@ def main() -> None:
         print(f"\n== {run_dir}  n={len(rows)}")
         print(f"   windows {agg['windows']}, notes {agg['notes']} ({agg['notes_per_window']}/window), "
               f"empty windows {agg['empty_windows']} (all-covered {agg['zero_empty_share']:.0%})")
-        print(f"   corrections {agg['corrections']}, tagged {agg['tagged']}, lookbacks {agg['lookbacks']}, "
-              f"retries {agg['retries']}")
+        print(f"   tagged {agg['tagged']}, retries {agg['retries']}")
         print(f"   invented citations {agg['invented_citations']}, out-of-window {agg['out_of_window_citations']}, "
               f"template copied {agg['template_copied']}, other rejected {agg['other_rejected']}")
         print(f"   summary {agg['points']} points / {agg['summary_chars']} chars, "
