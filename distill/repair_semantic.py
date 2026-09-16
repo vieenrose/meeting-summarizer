@@ -403,6 +403,30 @@ ROUND8 = {
 ROUNDS[8] = ROUND8
 
 
+# Round 9: round 6's finding. Same class as round 8's year error, one step subtler -- here the
+# note hedged its guess ("應為...語音辨識誤") and the hedge was lost on the way to the summary,
+# so an ambiguous reading arrived as confident fact. Where the transcript cannot settle a
+# detail, the repair drops the detail instead of choosing between two unsupported readings.
+ROUND9 = {
+    "ivod_16376": [
+        ("1:22:14", "UNSUPPORTED INFERENCE",
+         "第十二次會議紀錄（2020年5月13日，應為2024年5月13日，語音辨識誤）",
+         "第十二次會議紀錄（逐字稿日期辨識不清，同時出現「2020年5月13日」與「10月10日星期二」兩種讀法）",
+         "1:22:14 一行內同時有「2020 年 5 月 13 日」與「10 月 10 日星期二」，並非單一可修的誤讀；"
+         "筆記只改年份卻保留 5月13日，等於在兩個都無依據的讀法中挑一個。參考逐字稿讀為「12月10日星期二」，"
+         "同場 1:23:31 另一場會議為 113年12月20日，均不支援五月。",
+         "note"),
+        (1, "UNSUPPORTED INFERENCE",
+         "第十二次會議紀錄（2024年5月13日），地點華茂201會議室",
+         "第十二次會議紀錄（逐字稿日期辨識不清），地點華茂201會議室",
+         "筆記原有的「應為…語音辨識誤」在寫進摘要時被拿掉，一個存疑的讀法變成了確定的日期。",
+         "summary"),
+    ],
+}
+
+ROUNDS[9] = ROUND9
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
