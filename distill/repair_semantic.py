@@ -172,6 +172,101 @@ NOTES = {
 ROUNDS[3] = NOTES
 
 
+# Round 4: findings from the third review, which was the first to read the notes themselves.
+# Surface "note-ts" corrects a note's own timestamp: a note IS its citation, so a note filed
+# under the wrong minute mis-cites every summary written from it.
+ROUND4 = {
+    "ivod_14064": [(
+        "1:48:46", "MISATTRIBUTION",
+        "柯建銘總召（國民黨團）: 發表修憲立場演說，批評民進黨退席是「暴力表決」，指責對方「一派胡言」稱修憲是惡習",
+        "柯建銘總召（民主進步黨黨團）: 發表修憲立場演說，回應外界對該黨退席的批評，駁斥「暴力表決」與修憲是惡習的說法為「一派胡言」",
+        "1:35:18 該發言者自述「代表民主進步黨黨團」，1:50:41 主席稱其為柯總召；他是在反駁對自己黨團退席的指控，不是批評民進黨。",
+        "note",
+    )],
+    "ivod_17211": [
+        (
+            "28:33", "MISATTRIBUTION",
+            "國防部勤次（朱惠民）因參加專業會議請假",
+            "國防部勤次因參加專業會議請假",
+            "28:33 只以職稱「勤次」稱呼請假者，未具名；朱惠民少將是代理出席者，不是請假者。",
+            "note",
+        ),
+        (
+            4, "MISATTRIBUTION",
+            "國防部勤次朱惠民因參加專業會議請假，准假；今日由助理次長朱惠民少將代理出席",
+            "國防部勤次因參加專業會議請假，准假；今日由助理次長朱惠民少將代理出席",
+            "同一人不會既請假又代理自己出席；逐字稿未具名請假者。",
+            "summary",
+        ),
+        (
+            None, "MISATTRIBUTION",
+            "國防部勤次朱惠民因參加專業會議請",
+            "國防部勤次因參加專業會議請",
+            "散文沿用同一錯誤。",
+            "prose",
+        ),
+    ],
+    "ivod_16376": [(
+        4, "CITATION DRIFT",
+        "[1:29:48][1:33:37]", "[1:29:48][1:31:16][1:32:41]",
+        "1:33:37 是另一案 9:8:1 的表決；民進黨提案兩次 8:9:1 的表決在 1:31:16 與 1:32:41。",
+        "summary",
+    )],
+    "ivod_16479": [(
+        "39:42", "CITATION DRIFT", "39:42", "34:28",
+        "該筆記的內容（歲入1,380.2萬元、執行率88.26%）在 34:28-35:47 宣讀；39:42 是後面談報告備查的另一句。",
+        "note-ts",
+    )],
+    "ivod_17478": [(
+        None, "MISATTRIBUTION",
+        "第3案農業管理部分308、317、325均改為主決議，凍結5000萬元[1:07:39]",
+        "第3案農業管理部分308、317、325均改為主決議[1:07:39]",
+        "散文重新合併了筆記與編號摘要已修正的兩件事；凍結5000萬屬農業管理，已列於本段末的協商結論。",
+        "prose",
+    )],
+    "ivod_17490": [(
+        None, "NUMBER ERROR",
+        "第40至45案以第45案為主案減列650萬元",
+        "第41至45案以第45案為主案減列650萬元",
+        "1:10:53 明言「這是41，42到45」；編號摘要第4點已寫第41至45案，散文與之矛盾。",
+        "prose",
+    )],
+    "ivod_17449": [
+        (
+            2, "MISATTRIBUTION",
+            "第45、48、53案凍結300萬，3個月內書面報告後動支",
+            "第48案凍結300萬，3個月內書面報告後動支",
+            "56:30 顯示 300萬 與文字修正屬第48案；第53案為凍結14%，第45案改書面，本點稍後也自相矛盾地分別記載了這兩項。",
+            "summary",
+        ),
+        (
+            None, "MISATTRIBUTION",
+            "第45、48、53案凍結300萬，3個月內書面報告[57:20]",
+            "第48案凍結300萬，3個月內書面報告[57:20]",
+            "散文沿用同一錯誤分組。",
+            "prose",
+        ),
+    ],
+    "ivod_17541": [
+        (
+            "1:00:37", "MISATTRIBUTION",
+            "第23案（鐵道局工程影響行車安全案）決議凍結預算1000萬",
+            "鐵道局工程影響行車安全案決議凍結預算1000萬",
+            "1:00:37 未說出案號；第23案是 1:00:54 另一位委員提出的高雄捷運延伸案。",
+            "note",
+        ),
+        (
+            2, "MISATTRIBUTION",
+            "第23案凍結1000萬", "鐵道局行車安全案凍結1000萬",
+            "同上：該筆凍結在逐字稿中沒有案號。",
+            "summary",
+        ),
+    ],
+}
+
+ROUNDS[4] = ROUND4
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
@@ -187,12 +282,12 @@ def main():
         for item in items:
             point_no, kind, old, new, why = item[:5]
             surface = item[5] if len(item) > 5 else "summary"
-            if surface == "note":
+            if surface in ("note", "note-ts"):
                 target = next((n for n in doc["notes"] if n["ts"] == point_no), None)
                 if target is None:
                     print("SKIP %s note %s: no note at that timestamp" % (sid, point_no))
                     continue
-                point = target["text"]
+                point = target["ts"] if surface == "note-ts" else target["text"]
             elif surface == "prose":
                 point = doc["prose"]
             else:
@@ -204,7 +299,9 @@ def main():
             print("%s %s %s [%s]\n  - %s\n  + %s" % (sid, surface, point_no, kind, point, fixed))
             if args.dry_run:
                 continue
-            if surface == "note":
+            if surface == "note-ts":
+                target["ts"] = fixed
+            elif surface == "note":
                 target["text"] = fixed
             elif surface == "prose":
                 doc["prose"] = fixed
