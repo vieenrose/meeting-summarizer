@@ -44,3 +44,32 @@ def make_reward(gold_dir, transcripts):
         return scores
 
     return summary_reward
+
+
+def build_notes(rows_path, split_path):
+    """One prompt per training-session window, with the teacher's notes for that window."""
+    heldout = set(json.load(open(split_path))["heldout"])
+    out = []
+    for line in open(rows_path, encoding="utf-8"):
+        r = json.loads(line)
+        if r["kind"] != "notes" or r["session"] in heldout:
+            continue
+        out.append({"prompt": r["messages"][:-1], "gold_notes": r["messages"][-1]["content"],
+                    "window_prompt": r["messages"][1]["content"]})
+    return out
+
+
+def make_notes_reward():
+    from distill.rewards import score_notes
+
+    def notes_reward(completions, gold_notes, window_prompt, **_):
+        scores = []
+        for comp, gold, prompt in zip(completions, gold_notes, window_prompt):
+            text = comp[0]["content"] if isinstance(comp, list) else comp
+            value, detail = score_notes(text, prompt, gold, detail=True)
+            scores.append(float(value))
+            if os.environ.get("REWARD_DEBUG"):
+                print("REWARD_DEBUG notes", round(value, 3), detail.get("reason"), repr(text[:120]), flush=True)
+        return scores
+
+    return notes_reward

@@ -68,10 +68,11 @@ def patch_trl_vllm(model_id):
 
 
 def main():
-    from distill.grpo_common import build, make_reward
+    from distill.grpo_common import build, build_notes, make_notes_reward, make_reward
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", default=None, help="SFT LoRA to start from")
+    ap.add_argument("--task", choices=["synth", "notes"], default="synth")
+    ap.add_argument("--adapter", default=None, help="LoRA to start from")
     ap.add_argument("--out", default="runs/grpo/g4it-vllm")
     ap.add_argument("--rows", default="data/train/gold_rows.jsonl")
     ap.add_argument("--split", default="data/split.json")
@@ -88,8 +89,13 @@ def main():
     patch_trl_vllm(BASE)
     from trl import GRPOConfig, GRPOTrainer
 
-    data = build(args.rows, args.split, args.gold, args.transcripts)
-    print(f"{len(data)} synthesis prompts from training sessions", flush=True)
+    if args.task == "synth":
+        data = build(args.rows, args.split, args.gold, args.transcripts)
+        reward = make_reward(args.gold, args.transcripts)
+    else:
+        data = build_notes(args.rows, args.split)
+        reward = make_notes_reward()
+    print(f"{len(data)} {args.task} prompts from training sessions", flush=True)
 
     tok = AutoTokenizer.from_pretrained(BASE)
     tok.eos_token = "<turn|>"          # Gemma ends a turn with <turn|>; see trl-gemma4 pitfalls
@@ -120,7 +126,7 @@ def main():
         per_device_train_batch_size=2,
         gradient_accumulation_steps=args.num_generations * args.prompts_per_step // 2,
         num_generations=args.num_generations,
-        max_completion_length=800,
+        max_completion_length=800 if args.task == "synth" else 1024,
         temperature=0.9,
         top_p=0.95,
         beta=0.0,
@@ -136,12 +142,12 @@ def main():
         vllm_max_model_length=8192,
         logging_steps=1,
         save_strategy="steps",
-        save_steps=20,
+        save_steps=20 if args.task == "synth" else 25,
         save_total_limit=6,
         report_to="none",
     )
     trainer = GRPOTrainer(model=model, args=cfg, processing_class=tok,
-                          reward_funcs=[make_reward(args.gold, args.transcripts)],
+                          reward_funcs=[reward],
                           train_dataset=Dataset.from_list(data), peft_config=peft_config)
     trainer.train()
     trainer.save_model(os.path.join(args.out, "final"))

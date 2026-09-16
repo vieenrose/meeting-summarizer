@@ -86,3 +86,50 @@ def score_summary(text, lines, gold_summary, detail=False):
 
     score = sum(WEIGHTS[k] * parts[k] for k in WEIGHTS)
     return (score, parts) if detail else score
+
+
+# ---------------------------------------------------------------------------------------------
+# Notes step
+# ---------------------------------------------------------------------------------------------
+
+NOTE_WEIGHTS = {"structure": 0.15, "citations": 0.2, "recall": 0.45, "grounding": 0.2}
+
+
+def window_lines(prompt_text):
+    """The window's transcript lines, taken from the notes prompt itself."""
+    from summarizer.ingest import parse_line
+    body = prompt_text.split("TRANSCRIPT", 1)[-1]
+    return [parse_line(l) for l in body.splitlines() if re.match(r"^\s*\[\d", l)]
+
+
+def score_notes(text, prompt_text, gold_notes, detail=False):
+    """Reward for one window's notes.
+
+    Same shape as the summary reward, scoped to the window: citations must fall inside the window
+    the student was shown, and grounding is checked against that window's text. Recall is against
+    the teacher's notes for the same window, so a student that notes the procedural chatter and
+    misses the vote scores low even when every note it writes is true.
+    """
+    from summarizer.pipeline import _FORMAT_ECHOES, parse_turn
+    turn = parse_turn(text)
+    parts = dict.fromkeys(NOTE_WEIGHTS, 0.0)
+    reason = None
+    if not turn.notes:
+        reason = "no notes"
+    elif any(m in text for m in _FORMAT_ECHOES) or any(m in text for m in PROMPT_ECHO):
+        reason = "copied the prompt"
+    if reason:
+        return (0.0, {"reason": reason, **parts}) if detail else 0.0
+
+    lines = window_lines(prompt_text)
+    notes = turn.notes
+    parts["structure"] = (1.0 if 1 <= len(notes) <= 6 else 0.5) * (1.0 if not turn.rejected else 0.7)
+    parts["citations"] = sum(1 for _, ts, _ in notes if resolve_citation(ts, lines) is not None) / len(notes)
+    gold = _facts(gold_notes)
+    body = _norm(text)
+    parts["recall"] = sum(1 for f in gold if f in body) / len(gold) if gold else 1.0
+    hay = _norm(" ".join(l.text for l in lines))
+    own = _facts(text)
+    parts["grounding"] = sum(1 for f in own if f in hay) / len(own) if own else 1.0
+    score = sum(NOTE_WEIGHTS[k] * parts[k] for k in NOTE_WEIGHTS)
+    return (score, parts) if detail else score
