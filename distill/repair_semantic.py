@@ -82,6 +82,20 @@ ROUND1 = {
 # Round 2: the same review re-run over the repaired corpus, now covering the prose note too.
 # Entries carry a surface: "summary" (default, by point number) or "prose" (point is None).
 ROUND2 = {
+    "ivod_16479": [(
+        None, "CITATION DRIFT",
+        "執行率僅35.47% [39:42][36:22]",
+        "執行率僅35.47% [38:22][38:43]",
+        "散文沿用了第一輪已在編號摘要修正掉的錯誤出處；35.47% 與會館整修的說明在 38:22-38:43。",
+        "prose",
+    )],
+    "ivod_14064": [(
+        None, "MISATTRIBUTION",
+        "洪昇漢委員指出臺灣是亞洲唯一未落實十八歲公民權的民主國家[47:08]",
+        "有委員指出臺灣在亞洲國家中是少數未落實十八歲公民權者[1:07:22]",
+        "47:08 是另一位委員說明第23案與第50案，未提此事；「亞洲唯一」的說法出自 1:07:22 的另一位發言者，逐字稿的發言者標籤不可靠，故不指名。",
+        "prose",
+    )],
     "ivod_17380": [(
         6, "CITATION DRIFT", "[1:18:01]", "[2:13:33]",
         "1:18:01 是「暫時保留、撤回」的臨時處置；送出委員會協商的裁示在 2:13:33，教師自己的筆記也標為 DECISION。",
