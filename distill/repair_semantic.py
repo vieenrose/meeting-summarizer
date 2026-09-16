@@ -427,6 +427,26 @@ ROUND9 = {
 ROUNDS[9] = ROUND9
 
 
+# Round 10: round 6's second batch. One repair, one finding overturned on checking.
+ROUND10 = {
+    "ivod_17478": [
+        (2, "UNSUPPORTED INFERENCE",
+         "楊委員提案252萬由凍結改為主決議",
+         "有委員提案252萬由凍結改為主決議",
+         "筆記把發言者記為「楊委員（推測）」並標明是推測，逐字稿只標 S3，沒有任何線索指向楊委員；"
+         "推測在寫進摘要時失去了但書，變成確定的歸屬。",
+         "summary"),
+        (None, "UNSUPPORTED INFERENCE",
+         "楊委員提案將252萬由凍結改為主決議",
+         "有委員提案將252萬由凍結改為主決議",
+         "同上，散文也沿用了未標示的推測。",
+         "prose"),
+    ],
+}
+
+ROUNDS[10] = ROUND10
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
