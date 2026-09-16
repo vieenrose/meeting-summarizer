@@ -91,8 +91,8 @@ so the same teacher was replayed on exactly those lines and the summary rewritte
 alone: its first third holds six Han characters across eleven lines, with a single English sentence
 repeated 294 times.</p>
 <p>Passing those checks says a summary is well-formed, not that it is true. So every session was then
-read against its transcript, line by line, over nine rounds of review — 89 defects found and
-repaired. The counts by kind are below, and each session page lists its own.</p>
+read against its transcript, line by line, over twelve rounds of review — 132 defects found and
+repaired, until a full round came back clean. The counts by kind are below, and each session page lists its own.</p>
 <p>No summary prose was written by hand. Every repair reuses the teacher's own wording or the
 transcript's, and every repaired session records what changed and why.</p>
 
@@ -140,9 +140,12 @@ bounds how precise any summary can be.</li>
 the teacher is told to identify speakers from content, not from the tag.</li>
 <li>Coverage against a human key-fact list is not yet measured. That list does not exist, and it is
 the gate that decides whether these summaries are good, as opposed to merely well-formed.</li>
-<li>Nine rounds of review reached diminishing returns, not certainty. Round 8 found a defect class
-that the seven rounds before it had passed over entirely, so the honest claim is that the known
-failure modes have been swept, not that none remain.</li>
+<li>Twelve rounds of review ended when a full pass over all 39 sessions found nothing new. That
+is the stopping rule, not a proof: round 8 found a defect class the seven rounds before it had
+passed over entirely, so the honest claim is that the known failure modes have been swept, not that
+none remain. Name substitutions, the most frequent class, are now also checked mechanically by
+<code>eval/check_near_miss_names.py</code>, which recovers 25 of the leaks the rounds found by hand
+and reports none left.</li>
 <li>Five sessions from 2017–18 predate the Legislative Yuan's published transcripts, so their
 repairs rest on internal evidence alone and could not be cross-checked against a second ASR.</li>
 </ul>
