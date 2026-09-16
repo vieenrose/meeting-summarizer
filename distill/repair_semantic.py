@@ -134,11 +134,50 @@ ROUND2 = {
 ROUNDS = {1: ROUND1, 2: ROUND2}
 
 
+# Notes are the source every summary is rendered from, and they are also the per-window
+# training rows. A defect left here survives regeneration and ships in the training data,
+# so it is repaired at this level too. Keyed by note timestamp rather than index, because
+# indices shift. Surface "note".
+NOTES = {
+    "ivod_17652": [(
+        "57:55", "REVERSAL",
+        "第七條部分，按行政院版本通過（加速折舊條文已移至初審條例處理",
+        "第六條之一按行政院版本通過，接著進入第七條討論（加速折舊條文已移至初審條例處理",
+        "57:55 通過的是第六條之一，第七條才剛開始討論；其結果在 1:00:21 為維持原規，同場 1:33:57 的協商結論也記為「第七條不徵定」。",
+        "note",
+    )],
+    "ivod_17698": [(
+        "32:36", "NUMBER ERROR",
+        "第五條、第十一條、第十三條、第十五條、第十六條均不予修正",
+        "第五條、第十一條、第十三條、第十條、第十六條均不予修正",
+        "第十五條已在同一則筆記中記為修正通過，不可能同時不予修正；34:19 的清單為第十及第十六條。",
+        "note",
+    )],
+    "ivod_17478": [(
+        "1:07:39", "MISATTRIBUTION",
+        "308、317、325均改為主決議，凍結5000萬元，要求",
+        "308、317、325均改為主決議；農業管理凍結5000萬元，要求",
+        "逐字稿在同一句裡先宣布三案改為主決議，再轉到農業管理才講凍結5000萬，兩者不屬同一案。",
+        "note",
+    )],
+    "ivod_17541": [(
+        "42:43", "NUMBER ERROR",
+        "因電力排程造成15萬列車延誤5至10分鐘之事",
+        "因電力異常造成4班列車延誤約5分鐘之事",
+        "「15萬」是 42:43 的語音辨識錯誤，44:46-45:07 說明實際為4班列車延誤5分鐘。",
+        "note",
+    )],
+}
+
+ROUNDS[3] = NOTES
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--round", type=int, default=2, choices=sorted(ROUNDS))
+    ap.add_argument("--round", type=int, default=2,
+                    help="1 and 2 are review rounds; 3 repairs the notes those rounds implicated")
     args = ap.parse_args()
 
     for sid, items in sorted(ROUNDS[args.round].items()):
@@ -148,7 +187,16 @@ def main():
         for item in items:
             point_no, kind, old, new, why = item[:5]
             surface = item[5] if len(item) > 5 else "summary"
-            point = doc["prose"] if surface == "prose" else doc["summary"][point_no - 1]
+            if surface == "note":
+                target = next((n for n in doc["notes"] if n["ts"] == point_no), None)
+                if target is None:
+                    print("SKIP %s note %s: no note at that timestamp" % (sid, point_no))
+                    continue
+                point = target["text"]
+            elif surface == "prose":
+                point = doc["prose"]
+            else:
+                point = doc["summary"][point_no - 1]
             if old is not None and old not in point:
                 print("SKIP %s %s %s: fragment not found" % (sid, surface, point_no))
                 continue
@@ -156,7 +204,9 @@ def main():
             print("%s %s %s [%s]\n  - %s\n  + %s" % (sid, surface, point_no, kind, point, fixed))
             if args.dry_run:
                 continue
-            if surface == "prose":
+            if surface == "note":
+                target["text"] = fixed
+            elif surface == "prose":
                 doc["prose"] = fixed
             else:
                 doc["summary"][point_no - 1] = fixed
