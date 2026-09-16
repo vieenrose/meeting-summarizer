@@ -1,0 +1,88 @@
+"""Programmatic reward for the summary (synthesis) step.
+
+GRPO needs a score for every sampled summary. Everything this project already checks by rule is a
+usable signal, so the reward is assembled from those checks rather than from a judge model:
+
+  structure    numbered points, 1-8 of them, each <= 130 characters, total inside the band.
+  citations    share of points carrying at least one timestamp that exists in the transcript.
+  coverage     share of the meeting's thirds (those with real speech) that the citations reach.
+  recall       share of the gold summary's figures and names the sample reproduces.
+  grounding    share of the sample's own figures and names that occur in the transcript --
+               the derivability rule the gold corpus was repaired against, applied to the student.
+
+Two failures seen in the first SFT run are hard zeros rather than small penalties, because a
+gradient that merely discourages them was not enough to stop them: copying the prompt's own
+formatting rules back as the summary, and a single run-on point holding the whole meeting.
+
+Recall carries the most weight. Without it the easiest route to a high score is a short, safe,
+well-cited summary that says nothing -- structure and citations are cheap, content is not.
+"""
+import re
+
+from summarizer.ingest import resolve_citation
+from summarizer.pipeline import uncoverable_thirds
+
+CITE = re.compile(r"[\[［](\d{1,2}(?::\d{2}){1,2})[\]］]")
+POINT = re.compile(r"^\s*\d+[.、]")
+FIGURE = re.compile(r"\d[\d.]*(?:億|萬|千|%|人|案|條)")
+NAME = re.compile(r"[一-鿿]{2,3}(?=委員|部長|次長|署長|主席|召委|院長)")
+# Fragments of the synthesis prompt's instructions. A summary containing them has copied the rules.
+PROMPT_ECHO = ("每點 60 到 100 字", "不含時間標記", "每點一行", "句尾附上出處時間", "時間必須來自筆記",
+               "會議前、中、後三段都要有內容", "只輸出編號清單", "優先寫決議")
+
+WEIGHTS = {"structure": 0.15, "citations": 0.2, "coverage": 0.15, "recall": 0.35, "grounding": 0.15}
+
+
+def _norm(text):
+    return re.sub(r"[\s,，]", "", text)
+
+
+def _facts(text):
+    t = _norm(text)
+    return set(FIGURE.findall(t)) | set(NAME.findall(t))
+
+
+def body_len(point):
+    return len(re.sub(r"[\[［][^\]］]*[\]］]|\s", "", point))
+
+
+def score_summary(text, lines, gold_summary, detail=False):
+    points = [p.strip() for p in text.splitlines() if POINT.match(p)]
+    parts = dict.fromkeys(WEIGHTS, 0.0)
+    reason = None
+    if not points:
+        reason = "no numbered points"
+    elif any(marker in text for marker in PROMPT_ECHO):
+        reason = "copied the prompt's rules"
+    elif max(body_len(p) for p in points) > 260:
+        reason = "run-on point"
+    if reason:
+        return (0.0, {"reason": reason, **parts}) if detail else 0.0
+
+    total = sum(body_len(p) for p in points)
+    ok_len = sum(1 for p in points if body_len(p) <= 130) / len(points)
+    ok_count = 1.0 if 3 <= len(points) <= 8 else 0.5
+    ok_total = 1.0 if 150 <= total <= 620 else max(0.0, 1 - abs(total - 385) / 700)
+    parts["structure"] = (ok_len + ok_count + ok_total) / 3
+
+    n = max(1, len(lines))
+    covered, cited = set(), 0
+    for p in points:
+        idx = [i for i in (resolve_citation(c, lines) for c in CITE.findall(p)) if i is not None]
+        if idx:
+            cited += 1
+            covered.update(min(2, 3 * i // n) for i in idx)
+    parts["citations"] = cited / len(points)
+    needed = {0, 1, 2} - uncoverable_thirds(lines)
+    parts["coverage"] = len(covered & needed) / len(needed) if needed else 1.0
+
+    gold = _facts("\n".join(gold_summary))
+    body = _norm(text)
+    parts["recall"] = sum(1 for f in gold if f in body) / len(gold) if gold else 1.0
+
+    hay = _norm(" ".join(l.text for l in lines))
+    own = _facts(text)
+    parts["grounding"] = sum(1 for f in own if f in hay) / len(own) if own else 1.0
+
+    score = sum(WEIGHTS[k] * parts[k] for k in WEIGHTS)
+    return (score, parts) if detail else score
