@@ -21,9 +21,10 @@ def load_key() -> str:
 
 class ZenChat:
     def __init__(self, model: str, max_tokens: int = 900, temperature: float = 0.0,
-                 timeout: int = 600, retries: int = 3):
+                 timeout: int = 600, retries: int = 3, max_tokens_ceiling: int = 16000):
         self.model, self.max_tokens, self.temperature = model, max_tokens, temperature
         self.timeout, self.retries = timeout, retries
+        self.max_tokens_ceiling = max_tokens_ceiling
         self._key = load_key()
         self.session_id = f"eval-{os.getpid()}-{int(time.time())}"
         self.last_error = None
@@ -65,6 +66,19 @@ class ZenChat:
                 {"Authorization": f"Bearer {self._key}"})
 
     @staticmethod
+    def _truncated(data: dict) -> bool:
+        """True when the model hit its output cap, in any of the three dialects."""
+        for c in data.get("choices") or []:
+            if c.get("finish_reason") == "length":
+                return True
+        if data.get("stop_reason") == "max_tokens":
+            return True
+        for c in data.get("candidates") or []:
+            if c.get("finishReason") in ("MAX_TOKENS", "LENGTH"):
+                return True
+        return data.get("status") == "incomplete"
+
+    @staticmethod
     def _extract(data: dict) -> str:
         if "choices" in data:                                   # OpenAI chat
             return (data["choices"][0].get("message", {}) or {}).get("content") or ""
@@ -85,7 +99,7 @@ class ZenChat:
     def __call__(self, messages: List[Dict[str, str]]) -> str:
         url, payload, auth = self._request(messages)
         body = json.dumps(payload).encode()
-        for attempt in range(self.retries):
+        for attempt in range(self.retries + 2):
             req = urllib.request.Request(
                 url, data=body,
                 headers={"Content-Type": "application/json",
@@ -99,8 +113,18 @@ class ZenChat:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     data = json.load(resp)
                 text = self._extract(data)
-                if not text:
-                    self.last_error = f"no text in reply: {str(data)[:200]}"
+                if text:
+                    return text
+                # A reasoning model can spend its whole budget thinking and return an empty
+                # answer with finish_reason "length". Measured on minimax-m3: a longer notes
+                # digest pushed it over 4000 tokens and the session lost its summary entirely.
+                # Retry once with more room rather than recording an empty summary.
+                if self._truncated(data) and self.max_tokens < self.max_tokens_ceiling:
+                    self.max_tokens = min(self.max_tokens * 2, self.max_tokens_ceiling)
+                    self.last_error = f"empty reply, retrying with max_tokens={self.max_tokens}"
+                    body = json.dumps(self._request(messages)[1]).encode()
+                    continue
+                self.last_error = f"no text in reply: {str(data)[:200]}"
                 return text
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300].decode("utf-8", "replace")
