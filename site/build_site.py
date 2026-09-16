@@ -62,6 +62,9 @@ a:hover { text-decoration:underline; }
 .notes div { break-inside:avoid; margin:0 0 7px; }
 .tag { font-size:11px; color:var(--warn); }
 details { margin:18px 0; }
+.prose { background:#fff; border:1px solid var(--line); border-radius:6px; padding:4px 18px; line-height:1.9; }
+.prose p { margin:14px 0; }
+.note { color:#8a6d3b; font-size:13px; border-top:1px dashed var(--line); padding-top:8px; }
 summary { cursor:pointer; color:var(--accent); font-size:14px; }
 pre { white-space:pre-wrap; font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
       background:var(--card); border:1px solid var(--line); padding:14px; border-radius:6px;
@@ -95,6 +98,13 @@ def page(title, body, nav_here=None):
             f"<header><h1>{esc(title)}</h1><nav class='sub'>{nav}</nav></header><main>{body}</main>")
 
 
+def fmt_repair(r):
+    """Repairs are recorded two ways: early ones as a sentence, semantic-review ones as a record."""
+    if isinstance(r, str):
+        return r
+    return "第 %s 點（%s）：%s" % (r.get("point"), r.get("kind", ""), r.get("why", ""))
+
+
 def render_session(session, run, lines, manifest, problems, rows_for):
     by_ts = {}
     for i, l in enumerate(lines):
@@ -110,7 +120,7 @@ def render_session(session, run, lines, manifest, problems, rows_for):
                f"<a href='{esc(m.get('ivod_url', '#'))}'>IVOD source</a></p>")
 
     if run.get("repairs"):
-        items = "".join(f"<li>{esc(r)}</li>" for r in run["repairs"])
+        items = "".join(f"<li>{esc(fmt_repair(r))}</li>" for r in run["repairs"])
         out.append(f"<div class='banner repair'><b>Repaired after generation.</b> Every change "
                    f"below reuses the teacher's own wording; no summary prose was written by hand."
                    f"<ul>{items}</ul></div>")
@@ -123,7 +133,15 @@ def render_session(session, run, lines, manifest, problems, rows_for):
     if problems:
         out.append(f"<div class='banner'><b>Validation failed:</b> {esc('; '.join(problems))}</div>")
 
-    out.append("<h2>Summary, with the lines each point cites</h2>")
+    if run.get("prose"):
+        paras = "".join(f"<p>{esc(x)}</p>" for x in run["prose"].split("\n\n") if x.strip())
+        flag = ""
+        if run.get("prose_problems"):
+            flag = (f"<div class='note'>Does not meet the length rule: "
+                    f"{esc('; '.join(run['prose_problems']))}</div>")
+        out.append(f"<h2>Meeting note</h2><div class='prose'>{paras}{flag}</div>")
+
+    out.append("<h2>The same meeting as checkable points</h2>")
     for point in run["summary"]:
         ev = []
         for c in TS_RE.findall(point):
