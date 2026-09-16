@@ -9,7 +9,7 @@ ROOT=/home/luigi/meeting-summarizer; cd $ROOT
 PY=~/vllm019/bin/python
 REPORT=reports/grpo_checkpoints.txt
 while pgrep -f "[g]rpo_night_vllm.sh" >/dev/null; do sleep 120; done
-START=$(python3 scripts/pick_best.py $REPORT runs/grpo/g4it-vllm)
+START=$(python3 scripts/pick_best.py $REPORT runs/grpo/g4it-vllm 2>>$REPORT)
 [ -n "$START" ] || START=runs/sft/g4it-s5/final
 echo "$(date '+%F %T') notes GRPO from $START" | tee -a $REPORT
 RUN=runs/grpo/g4it-notes

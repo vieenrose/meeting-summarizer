@@ -31,18 +31,26 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 BASE = "google/gemma-4-E2B-it"
 
 
-def gemma4_overrides(model_id):
-    snap = glob.glob(os.path.expanduser(
-        f"~/.cache/huggingface/hub/models--{model_id.replace('/', '--')}/snapshots/*/config.json"))[0]
-    raw = json.load(open(snap))["text_config"]
+class Gemma4Overrides:
+    """hf_overrides callable restoring the scalar text_config values transformers 5.17 hides.
 
-    def fix(cfg):
+    A module-level class rather than a closure: when CUDA is already initialised in the calling
+    process (e.g. after merging an adapter), vLLM starts its engine by spawning, which pickles
+    hf_overrides, and a local function cannot be pickled.
+    """
+
+    def __init__(self, model_id):
+        snap = glob.glob(os.path.expanduser(
+            f"~/.cache/huggingface/hub/models--{model_id.replace('/', '--')}/snapshots/*/config.json"))[0]
+        self.raw = json.load(open(snap))["text_config"]
+
+    def __call__(self, cfg):
         text = getattr(cfg, "text_config", None)
         for c in (cfg, text):
             if c is not None:
                 c.allow_global_per_layer_attribute_access = True
         if text is not None:
-            for k, v in raw.items():
+            for k, v in self.raw.items():
                 if isinstance(v, (int, float, str, bool)) or v is None:
                     try:
                         setattr(text, k, v)
@@ -50,7 +58,9 @@ def gemma4_overrides(model_id):
                         pass
         return cfg
 
-    return fix
+
+def gemma4_overrides(model_id):
+    return Gemma4Overrides(model_id)
 
 
 def patch_trl_vllm(model_id):
