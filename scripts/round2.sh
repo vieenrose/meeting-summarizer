@@ -11,7 +11,7 @@ for model in $CANDIDATES; do
   (
     timeout 5400 python3 eval/run_teacher.py --backend zen --model "$model" \
       --tokenizer Qwen/Qwen3.6-35B-A3B-FP8 --window-tokens 4000 --out "runs/round2/${model}" \
-      --parallel 5 --max-output-tokens 4000 --only $SESSIONS >> "logs/round2_${model}.log" 2>&1
+      --parallel 5 --max-output-tokens 24000 --only $SESSIONS >> "logs/round2_${model}.log" 2>&1
     echo "done $model"
   ) &
 done

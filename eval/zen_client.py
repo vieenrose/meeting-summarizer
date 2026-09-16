@@ -21,10 +21,12 @@ def load_key() -> str:
 
 class ZenChat:
     def __init__(self, model: str, max_tokens: int = 900, temperature: float = 0.0,
-                 timeout: int = 600, retries: int = 3, max_tokens_ceiling: int = 16000):
+                 timeout: int = 600, retries: int = 3, max_tokens_ceiling: int = 32000,
+                 no_thinking: bool = False):
         self.model, self.max_tokens, self.temperature = model, max_tokens, temperature
         self.timeout, self.retries = timeout, retries
         self.max_tokens_ceiling = max_tokens_ceiling
+        self.no_thinking = no_thinking   # opt-in escape hatch, never the default
         self._key = load_key()
         self.session_id = f"eval-{os.getpid()}-{int(time.time())}"
         self.last_error = None
@@ -60,10 +62,15 @@ class ZenChat:
                     {"model": self.model, "input": "\n\n".join(parts),
                      "max_output_tokens": self.max_tokens},
                     {"Authorization": f"Bearer {self._key}"})
-        return (f"{BASE_URL}/chat/completions",
-                {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
-                 "temperature": self.temperature},
-                {"Authorization": f"Bearer {self._key}"})
+        # Thinking stays ON. Empty replies were a budget problem, not a runaway loop: the same
+        # prompt used 2.3k-7k reasoning tokens across five runs, so a 4k cap clipped 3 of 5 while
+        # 24k answered 5 of 5. Disabling thinking would have traded quality for a symptom.
+        body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
+                "temperature": self.temperature}
+        if self.no_thinking:
+            body["thinking"] = {"type": "disabled"}
+            body["chat_template_kwargs"] = {"enable_thinking": False}
+        return f"{BASE_URL}/chat/completions", body, {"Authorization": f"Bearer {self._key}"}
 
     @staticmethod
     def _truncated(data: dict) -> bool:
@@ -115,16 +122,19 @@ class ZenChat:
                 text = self._extract(data)
                 if text:
                     return text
-                # A reasoning model can spend its whole budget thinking and return an empty
-                # answer with finish_reason "length". Measured on minimax-m3: a longer notes
-                # digest pushed it over 4000 tokens and the session lost its summary entirely.
-                # Retry once with more room rather than recording an empty summary.
+                # Reasoning length varies run to run, so a cap that usually suffices will still
+                # clip some calls and return nothing. Grow the budget rather than lose the session.
                 if self._truncated(data) and self.max_tokens < self.max_tokens_ceiling:
                     self.max_tokens = min(self.max_tokens * 2, self.max_tokens_ceiling)
                     self.last_error = f"empty reply, retrying with max_tokens={self.max_tokens}"
                     body = json.dumps(self._request(messages)[1]).encode()
                     continue
-                self.last_error = f"no text in reply: {str(data)[:200]}"
+                reasoning = ((data.get("choices") or [{}])[0].get("message") or {}).get("reasoning_content")
+                if reasoning:
+                    self.last_error = (f"model returned only reasoning ({len(reasoning)} chars) "
+                                       f"and no answer")
+                else:
+                    self.last_error = f"no text in reply: {str(data)[:200]}"
                 return text
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300].decode("utf-8", "replace")

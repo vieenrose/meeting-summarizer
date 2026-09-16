@@ -29,11 +29,11 @@ for model in $CANDIDATES; do
     if [ "$mode" = "singlepass" ]; then
       timeout 2400 python3 eval/run_singlepass.py --backend zen --model "$model" \
         --tokenizer Qwen/Qwen3.6-35B-A3B-FP8 --out "$outdir" --parallel 2 \
-        --max-output-tokens 4000 --only $SESSIONS >> "logs/bakeoff_${model}_${mode}.log" 2>&1
+        --max-output-tokens 24000 --only $SESSIONS >> "logs/bakeoff_${model}_${mode}.log" 2>&1
     else
       timeout 2400 python3 eval/run_teacher.py --backend zen --model "$model" \
         --tokenizer Qwen/Qwen3.6-35B-A3B-FP8 --window-tokens 4000 --out "runs/bakeoff/${model}" \
-        --parallel 2 --max-output-tokens 4000 --only $SESSIONS >> "logs/bakeoff_${model}_${mode}.log" 2>&1
+        --parallel 2 --max-output-tokens 24000 --only $SESSIONS >> "logs/bakeoff_${model}_${mode}.log" 2>&1
       outdir="runs/bakeoff/${model}/w4000"
     fi
     n=$(ls "$outdir"/*.json 2>/dev/null | grep -vc score || true)
