@@ -16,6 +16,7 @@ Each row records its session, window and the teacher, so any row can be traced b
 import argparse
 import glob
 import json
+import re
 import os
 import sys
 from collections import Counter
@@ -24,6 +25,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from eval.validate_teacher import check  # noqa: E402
 from summarizer.ingest import parse_line  # noqa: E402
+
+
+HEADER = "以下是整場會議依序寫下的筆記：\n\n"
+NOTES_BLOCK = re.compile(re.escape(HEADER) + r".*?\n\n(?=請寫出)", re.S)
 
 
 def rows_from_run(run: dict, session: str, teacher: str) -> list:
@@ -50,8 +55,19 @@ def rows_from_run(run: dict, session: str, teacher: str) -> list:
 
     write = [e for e in run["log"] if e.get("step") == "write" and not e.get("problems")]
     if write and run.get("summary"):
+        # The synthesis prompt embeds the notes as they were when the teacher wrote the summary.
+        # Notes repaired since then (a garbled name the teacher had "corrected", a wrong pairing)
+        # would survive in that frozen copy, giving a row whose input still carries the defect its
+        # target no longer has. Rebuild the notes block from the current notes instead.
+        messages = [dict(m) for m in write[-1]["messages"]]
+        current = "\n".join(
+            f"note {n['id']}: " + (f"({n['tag']}) " if n.get("tag") else "") + f"[{n['ts']}] {n['text']}"
+            for n in run["notes"])
+        for m in messages:
+            if m["role"] == "user" and NOTES_BLOCK.search(m["content"]):
+                m["content"] = NOTES_BLOCK.sub(lambda _: HEADER + current + "\n\n", m["content"], count=1)
         rows.append({"kind": "synthesis", "session": session, "window": None, "teacher": teacher,
-                     "messages": list(write[-1]["messages"])
+                     "messages": messages
                                  + [{"role": "assistant", "content": "\n".join(run["summary"])}]})
     return rows
 
