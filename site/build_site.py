@@ -102,7 +102,10 @@ def fmt_repair(r):
     """Repairs are recorded two ways: early ones as a sentence, semantic-review ones as a record."""
     if isinstance(r, str):
         return r
-    return "第 %s 點（%s）：%s" % (r.get("point"), r.get("kind", ""), r.get("why", ""))
+    where = "第 %s 點" % r.get("point") if r.get("point") else {
+        "prose": "紀要", "note": "筆記", "note-ts": "筆記時間", "derivability": "全篇"
+    }.get(r.get("surface") or r.get("stage"), "全篇")
+    return "%s（%s）：%s" % (where, r.get("kind", ""), r.get("why", ""))
 
 
 def render_session(session, run, lines, manifest, problems, rows_for):
@@ -121,8 +124,16 @@ def render_session(session, run, lines, manifest, problems, rows_for):
 
     if run.get("repairs"):
         items = "".join(f"<li>{esc(fmt_repair(r))}</li>" for r in run["repairs"])
-        out.append(f"<div class='banner repair'><b>Repaired after generation.</b> Every change "
-                   f"below reuses the teacher's own wording; no summary prose was written by hand."
+        leaks = sum(1 for r in run["repairs"]
+                    if not isinstance(r, str) and r.get("kind") == "REFERENCE LEAK")
+        note = ("Each reuses the teacher's own wording or the transcript's; no summary prose was "
+                "written by hand.")
+        if leaks:
+            note += (f" {leaks} of them replaced a correctly-spelled name or figure with the "
+                     f"transcript's own garbled version, so that the summary stays derivable from "
+                     f"what the model can actually read.")
+        out.append(f"<div class='banner repair'><b>{len(run['repairs'])} correction"
+                   f"{'s' if len(run['repairs']) > 1 else ''} after generation.</b> {note}"
                    f"<ul>{items}</ul></div>")
     exempt = uncoverable_thirds(lines)
     if exempt:
@@ -202,13 +213,53 @@ intelligible speech is exempt, because ASR failure is not summary failure and de
 noise only invites invention.</p>
 
 <h2>What was repaired, and what was not</h2>
-<p>Six sessions initially failed. Over-long points were split at the teacher's own semicolons with
-citations dealt out in order. One uncovered third was filled from a note the teacher had already
-written but the synthesis had not selected. Two were genuine gaps in the notes, so the same teacher
-was replayed on exactly those lines and the summary rewritten. One was left alone: its first third
-holds six Han characters across eleven lines, with a single English sentence repeated 294 times.</p>
-<p>No summary prose was written by hand. Every repair reuses the teacher's own wording, and every
-repaired session records what changed.</p>
+<p>Six sessions initially failed the structural checks. Over-long points were split at the teacher's
+own semicolons with citations dealt out in order. One uncovered third was filled from a note the
+teacher had already written but the synthesis had not selected. Two were genuine gaps in the notes,
+so the same teacher was replayed on exactly those lines and the summary rewritten. One was left
+alone: its first third holds six Han characters across eleven lines, with a single English sentence
+repeated 294 times.</p>
+<p>Passing those checks says a summary is well-formed, not that it is true. So every session was then
+read against its transcript, line by line, over nine rounds of review — 89 defects found and
+repaired. The counts by kind are below, and each session page lists its own.</p>
+<p>No summary prose was written by hand. Every repair reuses the teacher's own wording or the
+transcript's, and every repaired session records what changed and why.</p>
+
+<h2>What the review found</h2>
+<p>The mechanical checks cannot see a point that is fluent, correctly cited and wrong. These are the
+classes that turned up when people read the summaries against the source:</p>
+<ul>
+<li><b>Wrong pairing (17 misattributions, 1 fabrication).</b> In a budget meeting dozens of numbered
+cases each get their own 減列 or 凍結 outcome, and the synthesis pairs a case with a neighbour's
+result. Every component is real; only the pairing is wrong, which is why no format check catches it.</li>
+<li><b>Proposal reported as outcome (17 number errors).</b> A figure read out when a case was
+<i>proposed</i>, presented as what was <i>adopted</i> — 2億9476萬1千元 where the committee resolved on
+改凍結100萬元.</li>
+<li><b>Citation drift (16).</b> A timestamp that exists but points somewhere else: the right fact
+sourced to a line about a different agency, or to the moment an article was deferred for printing
+rather than where it passed.</li>
+<li><b>Reference leaks (14).</b> The teacher recognising a garbled name and writing the real one —
+馬文軍 as 馬文君, 行業監督院 as 監察院, 489億 as 48.9億. Every one is true of the world, which is
+why eight rounds of review approved them. See below.</li>
+<li><b>Reversals (6).</b> An outcome inverted: an article recorded as passing per the Executive Yuan
+version when the transcript says 維持原規, or a party leader placed in the opposing caucus and made
+to attack his own side.</li>
+<li><b>Unsupported inference (6).</b> A note correcting the transcript rather than reporting it — an
+inferred fiscal year that contradicted the rest of its own session, a room number split into a floor
+and a room. Twice a note marked its guess 推測 or 應為 and the summary dropped the hedge, so an
+ambiguous reading arrived as fact.</li>
+</ul>
+
+<h2>Why the summaries keep the transcript's mistakes</h2>
+<p>A summary here may not contain a fact that is absent from its transcript, even when the fact is
+correct. The student reads the noisy ASR and nothing else, so a training row that maps 馬文軍 to
+馬文君 teaches it to supply a name it cannot see — to guess a plausible public figure whenever the
+audio is unclear. That is the hallucination this project exists to prevent, taught deliberately.</p>
+<p>So where the transcript says 中小兵 and the member is really 邱志偉, the summary says 中小兵. A
+second, cleaner transcript of the same audio (the Legislative Yuan's own whisperx output) is used to
+decide which reading of a garbled line is right, and never to add anything our transcript lost.
+<code>eval/check_derivable.py</code> enforces this mechanically: it reports any name, organisation or
+figure in the gold that never occurs in the session's transcript. That count is now zero.</p>
 
 <h2>Known limits</h2>
 <ul>
@@ -218,6 +269,11 @@ bounds how precise any summary can be.</li>
 the teacher is told to identify speakers from content, not from the tag.</li>
 <li>Coverage against a human key-fact list is not yet measured. That list does not exist, and it is
 the gate that decides whether these summaries are good, as opposed to merely well-formed.</li>
+<li>Nine rounds of review reached diminishing returns, not certainty. Round 8 found a defect class
+that the seven rounds before it had passed over entirely, so the honest claim is that the known
+failure modes have been swept, not that none remain.</li>
+<li>Five sessions from 2017–18 predate the Legislative Yuan's published transcripts, so their
+repairs rest on internal evidence alone and could not be cross-checked against a second ASR.</li>
 </ul>
 """
 
@@ -268,21 +324,28 @@ def main() -> None:
 
     passed = sum(1 for r in rows if not r["problems"])
     chars = sorted(r["chars"] for r in rows)
+    repaired = sum(1 for r in rows if r["repairs"])
     stats = [
         (len(rows), "sessions"),
         (f"{passed}/{len(rows)}", "pass validation"),
         (sum(r['minutes'] for r in rows) // 60, "hours of meeting"),
         (sum(r["notes"] for r in rows), "notes"),
         (sum(r["rows"] for r in rows), "training rows"),
-        (chars[len(chars) // 2] if chars else 0, "median summary chars"),
+        (sum(r["repairs"] for r in rows), "defects found and fixed"),
+        (f"{repaired}/{len(rows)}", "sessions corrected"),
     ]
     head = ["<div class='stats'>"]
     for v, label in stats:
         head.append(f"<div class='stat'><b>{esc(v)}</b><span>{esc(label)}</span></div>")
     head.append("</div>")
     head.append(f"<p class='meta'>Teacher <b>{esc(args.teacher)}</b>, map-reduce over 4k-token "
-                f"windows. Click a session to check every summary point against the transcript "
-                f"lines it cites. <a href='method.html'>How this was made</a>.</p>")
+                f"windows. Click a session to read its meeting note and check every summary point "
+                f"against the transcript lines it cites. "
+                f"<a href='method.html'>How this was made, and what the review found</a>.</p>")
+    head.append("<p class='meta'>Every summary passes the format checks, so the numbers above say "
+                "little on their own. What the sessions were then read for, and what that turned "
+                "up, is on the <a href='method.html'>method page</a> — including why a summary "
+                "keeps the transcript's wrong names instead of correcting them.</p>")
 
     body = head + ["<table><tr><th>session</th><th>committee</th><th class='n'>min</th>"
                    "<th class='n'>lines</th><th class='n'>win</th><th class='n'>notes</th>"
