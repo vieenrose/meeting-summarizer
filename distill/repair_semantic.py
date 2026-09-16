@@ -496,6 +496,38 @@ ROUND11 = {
 ROUNDS[11] = ROUND11
 
 
+# Round 12: the audit of round 11 found one of my own repairs incomplete. I had added 34:28 to
+# cover the 88.26% clause, but 34:28 is the report's opening sentence; the figure is at 35:47.
+# Citing the neighbourhood of a fact is not citing the fact.
+ROUND12 = {
+    "ivod_16479": [(
+        2, "CITATION DRIFT", "[34:28][38:22][38:43]", "[35:47][38:22][38:43]",
+        "34:28 是報告開場白，88.26% 在 35:47（「累計實支數32億3702萬5000元，執行率88.26%」）。"
+        "上一輪補的出處只是挨著事實，不是事實本身。",
+        "summary",
+    )],
+}
+
+ROUNDS[12] = ROUND12
+
+
+# Round 13: round 8's remaining two, which are ordinary defects rather than derivability leaks.
+ROUND13 = {
+    "ivod_17452": [
+        ("1:21:44", "MISATTRIBUTION", "\u5f35\u59d4\u54e1", "\u6c6a\u59d4\u54e1",
+         "40人4400萬的質疑出自 S4，主席後來述明為「汪委員特別講到」；"
+         "張委員只說「我跟汪委員的看法都是一致的」。", "note"),
+    ],
+    "ivod_17627": [
+        (4, "NUMBER ERROR", "毛髮可追溯數月", "毛髮可追溯數年",
+         "50:18 逐字稿為「檢驗出的時間可以長達數年」，筆記也寫數年，"
+         "只有編號摘要寫成數月。", "summary"),
+    ],
+}
+
+ROUNDS[13] = ROUND13
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
