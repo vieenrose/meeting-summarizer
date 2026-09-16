@@ -283,6 +283,34 @@ ROUND5 = {
 ROUNDS[5] = ROUND5
 
 
+# Round 6: round 4's findings, plus a convention this project had been applying two ways.
+#
+# A note summarises a speaker's whole turn, so it is filed at the turn's start even when a
+# figure inside it is spoken a minute later. A summary point or a prose sentence makes ONE
+# claim, so it cites the line carrying that claim. Earlier rounds repaired some summaries to
+# the precise line while leaving the parallel prose on the turn start; that inconsistency is
+# resolved here in favour of precision for the derived surfaces, and turn-start for notes.
+ROUND6 = {
+    "ivod_14064": [(
+        "1:38:39", "REVERSAL",
+        "批評國民黨今日未出席，質疑國民黨「一黨修憲」，三黨中僅國民黨缺席",
+        "指出國民黨今日未出席，其餘三黨均到場參與修憲",
+        "第一輪已據此修正摘要與散文，但來源筆記未改，仍留著逐字稿自相矛盾處（「國民黨一黨來黨修憲」與「三黨都來了」）中不可靠的那一半。",
+        "note",
+    )],
+    "ivod_17242": [(
+        None, "CITATION DRIFT",
+        "累計授信166萬美元、保證149萬美元[45:27][1:17:27]",
+        "累計授信166萬美元、保證149萬美元[46:56][1:17:27]",
+        "金額在 46:56 說出。筆記依發言輪起點編號無妨，但摘要與散文的單一主張應引用承載該主張的那一行；"
+        "本案的編號摘要已於第一輪如此修正，散文一併對齊。",
+        "prose",
+    )],
+}
+
+ROUNDS[6] = ROUND6
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
