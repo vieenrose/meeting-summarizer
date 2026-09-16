@@ -21,9 +21,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GOLD = os.path.join(HERE, "..", "runs", "gold", "w4000")
 
-# session -> point number (1-based) -> (kind, old fragment, new fragment, why)
+# Round 1: findings against the numbered points, before the prose note existed.
+# session -> list of (point number (1-based), kind, old fragment, new fragment, why)
 # An `old` of None replaces the whole point body.
-REPAIRS = {
+ROUND1 = {
     "ivod_16479": [(
         2, "CITATION DRIFT",
         "[39:42][36:22]", "[38:22][38:43]",
@@ -78,28 +79,76 @@ REPAIRS = {
 }
 
 
+# Round 2: the same review re-run over the repaired corpus, now covering the prose note too.
+# Entries carry a surface: "summary" (default, by point number) or "prose" (point is None).
+ROUND2 = {
+    "ivod_17380": [(
+        6, "CITATION DRIFT", "[1:18:01]", "[2:13:33]",
+        "1:18:01 是「暫時保留、撤回」的臨時處置；送出委員會協商的裁示在 2:13:33，教師自己的筆記也標為 DECISION。",
+        "summary",
+    )],
+    "ivod_17449": [(
+        4, "CITATION DRIFT", "[1:22:34][1:40:19]", "[1:22:34][1:26:29][1:40:19]",
+        "本點含三個子句，出處卻集中在句尾兩處，第3案「改書面、凍結10%」的出處 1:26:29 未被引用。",
+        "summary",
+    )],
+    "ivod_17652": [
+        (
+            4, "REVERSAL",
+            "第六條、第六條之一、第七條、第九條均按行政院版本通過；第三條之一、第五條維持現行條文不修正",
+            "第六條、第六條之一、第九條均按行政院版本通過；第三條之一、第五條、第七條維持現行條文不修正",
+            "1:00:16-1:00:22 就第七條「建議不要修正」「維持原規」，未依行政院版通過。",
+            "summary",
+        ),
+        (
+            None, "REVERSAL",
+            "第六條、第六條之一、第七條、第九條均依行政院版本通過[55:29][56:36][57:55][1:01:59]；第五條、第三條之一維持現行條文不予修正[55:14][54:04]",
+            "第六條、第六條之一、第九條均依行政院版本通過[55:29][56:36][1:01:59]；第五條、第三條之一、第七條維持現行條文不予修正[55:14][54:04][1:00:21]",
+            "散文段落重複了同一個錯誤：第七條在 1:00:21 維持原規定，不在通過之列。",
+            "prose",
+        ),
+    ],
+    "ivod_17698": [(
+        3, "NUMBER ERROR",
+        "第五、十一、十三、十五、十六條不予修正",
+        "第五、十一、十三、十、十六條不予修正",
+        "第十五條已在 32:36 修正通過，不可能同時列為不予修正；34:19 的不修正清單為第十及第十六條。",
+        "summary",
+    )],
+}
+
+ROUNDS = {1: ROUND1, 2: ROUND2}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--round", type=int, default=2, choices=sorted(ROUNDS))
     args = ap.parse_args()
 
-    for sid, items in sorted(REPAIRS.items()):
+    for sid, items in sorted(ROUNDS[args.round].items()):
         path = os.path.join(args.gold, sid + ".json")
         doc = json.load(open(path, encoding="utf-8"))
         log = doc.setdefault("repairs", [])
-        for point_no, kind, old, new, why in items:
-            point = doc["summary"][point_no - 1]
+        for item in items:
+            point_no, kind, old, new, why = item[:5]
+            surface = item[5] if len(item) > 5 else "summary"
+            point = doc["prose"] if surface == "prose" else doc["summary"][point_no - 1]
             if old is not None and old not in point:
-                print("SKIP %s point %d: fragment not found" % (sid, point_no))
+                print("SKIP %s %s %s: fragment not found" % (sid, surface, point_no))
                 continue
             fixed = new if old is None else point.replace(old, new)
-            print("%s point %d [%s]\n  - %s\n  + %s" % (sid, point_no, kind, point, fixed))
+            print("%s %s %s [%s]\n  - %s\n  + %s" % (sid, surface, point_no, kind, point, fixed))
             if args.dry_run:
                 continue
-            doc["summary"][point_no - 1] = fixed
+            if surface == "prose":
+                doc["prose"] = fixed
+            else:
+                doc["summary"][point_no - 1] = fixed
             log.append({
-                "stage": "semantic-review",
+                "stage": "semantic-review-r%d" % args.round,
+                "surface": surface,
                 "point": point_no,
                 "kind": kind,
                 "before": point,
