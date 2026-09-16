@@ -85,6 +85,17 @@ def score_summary(text, lines, gold_summary, detail=False):
     parts["grounding"] = sum(1 for f in own if f in hay) / len(own) if own else 1.0
 
     score = sum(WEIGHTS[k] * parts[k] for k in WEIGHTS)
+    # Length as a gate, not a weighted part. The first overnight run showed why: with length only
+    # a slice of `structure`, GRPO learned that longer points recall more of the gold's facts, and
+    # by step 460 held-out summaries broke the validator's per-point and total limits 3-4x as
+    # often while mean reward barely moved. The validator treats either overrun as a failure, so
+    # the reward now halves for each.
+    if any(body_len(p) > 130 for p in points):
+        score *= 0.5
+        parts["over_long_point"] = True
+    if total > 620:
+        score *= 0.5
+        parts["over_total"] = True
     return (score, parts) if detail else score
 
 

@@ -7,20 +7,22 @@
 set -uo pipefail
 ROOT=/home/luigi/meeting-summarizer; cd $ROOT
 PY=~/vllm019/bin/python
-REPORT=reports/grpo_checkpoints.txt
+TAG=${TAG:-run1}
+REPORT=reports/grpo_checkpoints_$TAG.txt
 while pgrep -f "[g]rpo_night_vllm.sh" >/dev/null; do sleep 120; done
-START=$(python3 scripts/pick_best.py $REPORT runs/grpo/g4it-vllm 2>>$REPORT)
+sleep 5
+START=$(python3 scripts/pick_best.py $REPORT runs/grpo/g4it-vllm-$TAG 2>>$REPORT)
 [ -n "$START" ] || START=runs/sft/g4it-s5/final
 echo "$(date '+%F %T') notes GRPO from $START" | tee -a $REPORT
-RUN=runs/grpo/g4it-notes
+RUN=runs/grpo/g4it-notes-$TAG
 CUDA_VISIBLE_DEVICES=0 PYTORCH_ALLOC_CONF=expandable_segments:True \
   $PY -m accelerate.commands.launch --num_processes 1 --mixed_precision bf16 \
   distill/grpo_vllm.py --task notes --adapter "$START" --out $RUN --epochs 3 \
-  > logs/grpo_notes_vllm.log 2>&1 &
+  > logs/grpo_notes_vllm_$TAG.log 2>&1 &
 TRAIN=$!
 
 evaluate() {
-  local adapter=$1 label=notes-$2 out=runs/student/grpo-notes-$2
+  local adapter=$1 label=notes-$2 out=runs/student/grpo-$TAG-notes-$2
   [ -f "$out/.done" ] && return
   CUDA_VISIBLE_DEVICES=1 timeout 1800 $PY eval/run_student_vllm.py --adapter "$adapter" --out "$out" \
     > logs/eval_grpo_$label.log 2>&1 && touch "$out/.done"

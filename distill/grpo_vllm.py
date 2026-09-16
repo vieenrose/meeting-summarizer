@@ -153,7 +153,7 @@ def main():
         logging_steps=1,
         save_strategy="steps",
         save_steps=20 if args.task == "synth" else 25,
-        save_total_limit=6,
+        save_total_limit=None,          # checkpoints are scored after the fact; never delete them
         report_to="none",
     )
     trainer = GRPOTrainer(model=model, args=cfg, processing_class=tok,

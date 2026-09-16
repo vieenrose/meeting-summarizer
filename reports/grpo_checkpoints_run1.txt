@@ -1,0 +1,36 @@
+2026-09-16 17:09:42 GRPO from runs/sft/g4it-s5/final
+it-sft-s5 (start)            pass 4/7  reward 0.523  zeros 2  notes-recall 46%  empty 0
+17:21 checkpoint-20                pass 0/0  reward 0.000  zeros 0  notes-recall 0%  empty 0
+17:24 checkpoint-20                pass 5/7  reward 0.731  zeros 0  notes-recall 42%  empty 0
+17:33 checkpoint-40                pass 2/7  reward 0.692  zeros 0  notes-recall 42%  empty 0
+17:43 checkpoint-60                pass 4/7  reward 0.697  zeros 0  notes-recall 44%  empty 0
+17:53 checkpoint-80                pass 1/7  reward 0.581  zeros 1  notes-recall 44%  empty 0
+18:02 checkpoint-100               pass 4/7  reward 0.696  zeros 0  notes-recall 42%  empty 0
+18:12 checkpoint-120               pass 3/7  reward 0.714  zeros 0  notes-recall 41%  empty 0
+18:23 checkpoint-140               pass 3/7  reward 0.497  zeros 2  notes-recall 44%  empty 0
+18:32 checkpoint-160               pass 3/7  reward 0.520  zeros 2  notes-recall 42%  empty 0
+18:42 checkpoint-180               pass 5/7  reward 0.701  zeros 0  notes-recall 41%  empty 0
+18:52 checkpoint-200               pass 4/7  reward 0.683  zeros 0  notes-recall 42%  empty 0
+19:02 checkpoint-220               pass 3/7  reward 0.576  zeros 1  notes-recall 41%  empty 0
+19:11 checkpoint-240               pass 4/7  reward 0.601  zeros 1  notes-recall 46%  empty 0
+19:21 checkpoint-260               pass 3/7  reward 0.699  zeros 0  notes-recall 44%  empty 0
+19:31 checkpoint-280               pass 4/7  reward 0.704  zeros 0  notes-recall 46%  empty 0
+19:41 checkpoint-300               pass 4/7  reward 0.657  zeros 0  notes-recall 44%  empty 0
+19:51 checkpoint-320               pass 3/7  reward 0.677  zeros 0  notes-recall 38%  empty 0
+20:01 checkpoint-340               pass 2/7  reward 0.676  zeros 0  notes-recall 40%  empty 0
+20:11 checkpoint-360               pass 3/7  reward 0.562  zeros 1  notes-recall 41%  empty 0
+20:22 checkpoint-380               pass 3/7  reward 0.715  zeros 0  notes-recall 42%  empty 0
+20:32 checkpoint-400               pass 3/7  reward 0.699  zeros 0  notes-recall 41%  empty 0
+20:42 checkpoint-420               pass 1/7  reward 0.701  zeros 0  notes-recall 47%  empty 0
+20:52 checkpoint-440               pass 2/7  reward 0.686  zeros 0  notes-recall 42%  empty 0
+21:02 checkpoint-460               pass 0/7  reward 0.680  zeros 0  notes-recall 45%  empty 0
+21:11 checkpoint-480               pass 1/7  reward 0.699  zeros 0  notes-recall 44%  empty 0
+21:22 checkpoint-500               pass 0/7  reward 0.480  zeros 2  notes-recall 43%  empty 0
+21:31 checkpoint-520               pass 2/7  reward 0.635  zeros 0  notes-recall 43%  empty 0
+21:40 checkpoint-540               pass 2/7  reward 0.601  zeros 1  notes-recall 45%  empty 0
+21:50 checkpoint-560               pass 1/7  reward 0.562  zeros 1  notes-recall 43%  empty 0
+21:53 final                        pass 2/7  reward 0.611  zeros 1  notes-recall 46%  empty 0
+2026-09-16 21:53:09 GRPO and evaluation finished
+picked checkpoint-280 (guarded): reward 0.704 pass 4 zeros 0 recall 46%
+2026-09-16 21:53:13 notes GRPO from runs/grpo/g4it-vllm/checkpoint-280
+2026-09-16 21:54:13 notes GRPO and evaluation finished
