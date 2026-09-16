@@ -99,6 +99,25 @@ def parse_turn(text: str) -> ParsedTurn:
     return out
 
 
+def uncoverable_thirds(lines: List[Line], min_han: int = 50) -> set:
+    """Thirds that contain no speech worth summarising, and so cannot be required.
+
+    ASR failure is not summary failure. One session in this corpus opens with 11 lines holding six
+    Han characters between them and "You can't do that" repeated 294 times; demanding that a
+    summary cite that stretch would only invite something invented to satisfy the check.
+    """
+    n = len(lines)
+    if n < 3:
+        return set()
+    out = set()
+    for t in (0, 1, 2):
+        seg = lines[t * n // 3:(t + 1) * n // 3]
+        han = sum(len(re.findall(r"[\u4e00-\u9fff]", l.text)) for l in seg)
+        if han < min_han:
+            out.add(t)
+    return out
+
+
 def make_windows(lines: List[Line], budget_tokens: int,
                  count_tokens: Callable[[str], int]) -> List[List[Line]]:
     """Greedy in-order packing on line boundaries; a single over-long line gets its own window."""
@@ -156,6 +175,8 @@ class PipelineConfig:
     nothing_new_min_chars: int = 200   # a window with more speech than this must produce notes
     max_notes_per_window: int = 6   # 4 truncated a window before its concluding line
     summary_points: int = 6
+    max_point_chars: int = 130      # one 335-character point took a summary to 971
+    max_summary_chars: int = 620
 
 
 class NotesPipeline:
@@ -239,8 +260,8 @@ class NotesPipeline:
         # Asking for more points than the notes support invites invention.
         n_points = max(1, min(self.cfg.summary_points, (len(notes) + 1) // 2 + 1))
         prompt = (f"以下是整場會議依序寫下的筆記：\n\n{notes_block}\n\n"
-                  f"請寫出 {n_points} 點繁體中文會議摘要（總長不超過 550 字，只寫筆記中有的內容，"
-                  f"不要推測立場或動機）：\n"
+                  f"請寫出 {n_points} 點繁體中文會議摘要（只寫筆記中有的內容，不要推測立場或動機）：\n"
+                  f"0. 每點 60 到 100 字（不含時間標記），不要把多個議題塞進同一點；寧可寫得精簡，也不要超長。\n"
                   f"1. 每點一行，以「1.」「2.」編號開頭，句尾附上出處時間，格式 [時間]，時間必須來自筆記。\n"
                   f"2. 優先寫決議、待辦與負責人、關鍵數字、爭議與未決事項，保留誰主張什麼。\n"
                   f"3. 會議前、中、後三段都要有內容。\n只輸出編號清單。")
@@ -266,7 +287,13 @@ class NotesPipeline:
         if not points:
             return ["沒有編號清單"]
         problems, covered, n = [], set(), max(1, len(lines))
+        total = len(re.sub(r"[\[［][^\]］]*[\]］]|\s", "", "".join(points)))
+        if total > self.cfg.max_summary_chars:
+            problems.append(f"總長 {total} 字，超過 {self.cfg.max_summary_chars} 字，請刪減最長的幾點")
         for i, point in enumerate(points, 1):
+            body_len = len(re.sub(r"[\[［][^\]］]*[\]］]|\s", "", point))
+            if body_len > self.cfg.max_point_chars:
+                problems.append(f"第 {i} 點 {body_len} 字，過長，請拆開或精簡")
             indices = [idx for idx in
                        (resolve_citation(c, lines)
                         for c in re.findall(r"[\[［](\d{1,2}(?::\d{2}){1,2})[\]］]", point))
@@ -275,7 +302,7 @@ class NotesPipeline:
                 problems.append(f"第 {i} 點沒有有效的出處時間")
             for idx in indices:
                 covered.add(min(2, 3 * idx // n))
-        missing = {0, 1, 2} - covered
+        missing = {0, 1, 2} - covered - uncoverable_thirds(lines)
         if missing:
             names = {0: "前段", 1: "中段", 2: "後段"}
             problems.append("缺少會議" + "、".join(names[m] for m in sorted(missing)) + "的內容")

@@ -26,7 +26,7 @@ from collections import Counter
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from summarizer.ingest import parse_line  # noqa: E402
-from summarizer.pipeline import NotesPipeline, PipelineConfig  # noqa: E402
+from summarizer.pipeline import NotesPipeline, PipelineConfig, uncoverable_thirds  # noqa: E402
 
 
 def expected_scale(lines: list) -> tuple:
@@ -62,6 +62,9 @@ def check(run: dict, lines: list, min_chars: int, max_chars: int, min_points: in
     dupes = [b for b, n in Counter(bodies).items() if n > 1 and b]
     if dupes:
         problems.append(f"{len(dupes)} repeated point(s)")
+    if uncoverable_thirds(lines):
+        # A third with no intelligible speech cannot be cited, so its absence is not a defect.
+        problems = [p for p in problems if "缺少會議" not in p]
     if run.get("windows_without_notes"):
         problems.append(f"{len(run['windows_without_notes'])} window(s) with no notes")
     return problems
@@ -88,10 +91,18 @@ def main() -> None:
         run = json.load(open(path, encoding="utf-8"))
         lines = [parse_line(l) for l in open(tpath, encoding="utf-8").read().splitlines() if l.strip()]
         problems = check(run, lines, args.min_chars, args.max_chars, args.min_points)
-        (failed if problems else passed).append({"id": stem, "path": path, "problems": problems})
+        exempt = uncoverable_thirds(lines)
+        entry = {"id": stem, "path": path, "problems": problems}
+        if exempt:
+            names = {0: "前段", 1: "中段", 2: "後段"}
+            entry["exempt_thirds"] = [names[t] for t in sorted(exempt)]
+        (failed if problems else passed).append(entry)
 
     total = len(passed) + len(failed)
     print(f"{args.run_dir}: {len(passed)}/{total} pass ({len(passed)/max(1,total):.0%})")
+    for e in passed:
+        if e.get("exempt_thirds"):
+            print(f"   {e['id']}: {'、'.join(e['exempt_thirds'])} exempt, no intelligible speech")
     reasons = Counter(p.split(" ")[0] if p[0].isdigit() else p[:12] for f in failed for p in f["problems"])
     for reason, n in reasons.most_common(6):
         print(f"   {n:3d}  {reason}…")
