@@ -40,6 +40,14 @@ def normalise(s):
     return re.sub(r"[\s,\uff0c]+", "", s)
 
 
+# A summary may abbreviate a body the transcript names in full; that stays derivable.
+ABBREV = {"\u885b\u798f\u90e8": "\u885b\u751f\u798f\u5229\u90e8",
+          "\u570b\u79d1\u6703": "\u570b\u5bb6\u79d1\u5b78\u53ca\u6280\u8853\u59d4\u54e1",
+          "\u91d1\u7ba1\u6703": "\u91d1\u878d\u76e3\u7763\u7ba1\u7406\u59d4\u54e1\u6703",
+          "\u50d1\u59d4\u6703": "\u50d1\u52d9\u59d4\u54e1\u6703",
+          "\u4e2d\u9078\u6703": "\u4e2d\u592e\u9078\u8209\u59d4\u54e1\u6703"}
+
+
 def transcript_text(path):
     return normalise(open(path, encoding="utf-8").read())
 
@@ -73,7 +81,8 @@ def main():
                 seen.add(tok)
                 hits.append((tok, where, "name" if NAME.fullmatch(tok) or not any(c.isdigit() for c in tok) else "figure"))
             for org in ORGS:
-                if org in body and org not in hay and org not in seen:
+                if org in body and org not in hay and ABBREV.get(org, org) not in hay \
+                        and org not in seen:
                     seen.add(org)
                     hits.append((org, where, "org"))
         if hits:
