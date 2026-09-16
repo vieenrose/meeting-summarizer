@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from summarizer.pipeline import NotesPipeline, PipelineConfig  # noqa: E402
 
-BASE = "google/gemma-4-E2B-it-qat-q4_0-unquantized"
+BASE = "google/gemma-4-E2B-it"
 
 
 class HFChat:

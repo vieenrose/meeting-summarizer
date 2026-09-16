@@ -22,7 +22,10 @@ from peft import LoraConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from trl import SFTConfig, SFTTrainer
 
-BASE = "google/gemma-4-E2B-it-qat-q4_0-unquantized"
+# The official full-precision release. The QAT checkpoint omits k_proj/v_proj/k_norm for the 20
+# KV-shared layers, and vLLM's Gemma 4 loader requires them, which rules out fast vLLM rollouts
+# for GRPO. Quantization happens after fine-tuning instead.
+BASE = "google/gemma-4-E2B-it"
 class CompletionLogitsTrainer(SFTTrainer):
     """Compute the LM head only where there is loss.
 
@@ -71,6 +74,7 @@ def load(rows_path, split_path, synth_repeat=1):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default=BASE)
     ap.add_argument("--rows", default="data/train/gold_rows.jsonl")
     ap.add_argument("--split", default="data/split.json")
     ap.add_argument("--out", default="runs/sft/gemma4-e2b-lora")
@@ -86,8 +90,8 @@ def main():
     print(f"train rows {len(train)} ({len({x['session'] for x in train})} sessions), "
           f"eval rows {len(evald)} ({len({x['session'] for x in evald})} sessions)")
 
-    tok = AutoTokenizer.from_pretrained(BASE)
-    model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16, attn_implementation="sdpa")
+    tok = AutoTokenizer.from_pretrained(args.base)
+    model = AutoModelForCausalLM.from_pretrained(args.base, dtype=torch.bfloat16, attn_implementation="sdpa")
 
     cfg = SFTConfig(
         output_dir=args.out,

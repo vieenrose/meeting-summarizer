@@ -40,46 +40,9 @@ from trl import GRPOConfig, GRPOTrainer  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from distill.rewards import score_summary  # noqa: E402
-from summarizer.ingest import parse_line  # noqa: E402
+from distill.grpo_common import build, make_reward  # noqa: E402
 
 BASE = "google/gemma-4-E2B-it-qat-q4_0-unquantized"
-
-
-def build(rows_path, split_path, gold_dir, transcripts):
-    heldout = set(json.load(open(split_path))["heldout"])
-    out = []
-    for line in open(rows_path, encoding="utf-8"):
-        r = json.loads(line)
-        if r["kind"] != "synthesis" or r["session"] in heldout:
-            continue
-        out.append({"prompt": r["messages"][:-1], "session": r["session"]})
-    return out
-
-
-def make_reward(gold_dir, transcripts):
-    cache = {}
-
-    def load(sid):
-        if sid not in cache:
-            lines = [parse_line(l) for l in open(os.path.join(transcripts, sid + ".txt"),
-                                                  encoding="utf-8").read().splitlines() if l.strip()]
-            gold = json.load(open(os.path.join(gold_dir, sid + ".json"), encoding="utf-8"))["summary"]
-            cache[sid] = (lines, gold)
-        return cache[sid]
-
-    def summary_reward(completions, session, **_):
-        scores = []
-        for comp, sid in zip(completions, session):
-            text = comp[0]["content"] if isinstance(comp, list) else comp
-            lines, gold = load(sid)
-            value, detail = score_summary(text, lines, gold, detail=True)
-            scores.append(float(value))
-            if os.environ.get("REWARD_DEBUG"):
-                print("REWARD_DEBUG", sid, round(value, 3), detail.get("reason"), repr(text[:160]), flush=True)
-        return scores
-
-    return summary_reward
 
 
 def main():
