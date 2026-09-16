@@ -19,13 +19,16 @@ from summarizer.pipeline import ChatClient, NotesPipeline, PipelineConfig  # noq
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", required=True)
+    ap.add_argument("--base-url", default="")
     ap.add_argument("--model", required=True)
     ap.add_argument("--tokenizer", default=None, help="HF id for token counting (default: --model)")
     ap.add_argument("--transcripts", default="data/transcripts")
     ap.add_argument("--window-tokens", type=int, nargs="+", default=[4000])
     ap.add_argument("--out", default="runs/teacher")
     ap.add_argument("--parallel", type=int, default=8)
+    ap.add_argument("--backend", choices=["vllm", "zen"], default="vllm")
+    ap.add_argument("--max-output-tokens", type=int, default=900)
+    ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
 
     from transformers import AutoTokenizer
@@ -35,7 +38,13 @@ def main() -> None:
         return len(tok.encode(text, add_special_tokens=False))
 
     files = sorted(glob.glob(os.path.join(args.transcripts, "*.txt")))
-    chat = ChatClient(args.base_url, args.model)
+    if args.only:
+        files = [f for f in files if os.path.basename(f)[:-4] in set(args.only)]
+    if args.backend == "zen":
+        from eval.zen_client import ZenChat
+        chat = ZenChat(args.model, max_tokens=args.max_output_tokens, timeout=900)
+    else:
+        chat = ChatClient(args.base_url, args.model, max_tokens=args.max_output_tokens)
 
     for window in args.window_tokens:
         out_dir = os.path.join(args.out, f"w{window}")

@@ -38,14 +38,17 @@ SYSTEM_PROMPT = """你是會議閱讀助理。你會依序看到一場會議逐�
 注意：講者標籤（S1、S2）由語音辨識自動判斷，常把不同的人標成同一位，不可據此判斷是誰發言。
 請從發言內容找出身分（例如「主席」「某某委員」「某部長」），無法確定時寫「發言者」，不要猜測。
 
-針對目前片段，以繁體中文輸出 1 到 4 則筆記，每則自成一行，格式為：
+針對目前片段，以繁體中文輸出 1 到 6 則筆記，每則自成一行，格式為：
 - [時間] 發言者身分: 內容
 
 規則：
 1. 每則筆記開頭的時間必須完全照抄本片段中真實存在的一行時間，不可自行編造。
-2. 內容要寫出實際發生的事（誰主張什麼、是否通過或否決、金額、日期、條號），保留前因後果，不要只寫主題。
-3. 屬於決議、待辦、數字或未決爭點時，可在時間前加上 (DECISION)、(ACTION)、(NUMBER) 或 (OPEN-ISSUE)。
-4. 辨識錯字請依上下文判斷；無法判斷就照原文並註明。
+2. 先寫最重要的，不要依照發言順序填滿：決議與結果（通過、否決、保留、撤回、審查完畢、交付協商）
+   優先於提案內容，提案內容優先於一般討論，一般討論優先於程序與寒暄。
+   本片段若出現任何結論或裁示，必須記下，即使它出現在片段的最後一行。
+3. 內容要寫出實際發生的事（誰主張什麼、是否通過或否決、金額、日期、條號），保留前因後果，不要只寫主題。
+4. 屬於決議、待辦、數字或未決爭點時，可在時間前加上 (DECISION)、(ACTION)、(NUMBER) 或 (OPEN-ISSUE)。
+5. 辨識錯字請依上下文判斷；無法判斷就照原文並註明。
 只輸出筆記，不要輸出其他說明文字。"""
 
 # Tolerant by design. Models write the note line several ways -- "- [t] x", "NOTE: [t] x",
@@ -151,7 +154,7 @@ class ChatClient:
 class PipelineConfig:
     window_tokens: int = 4000
     nothing_new_min_chars: int = 200   # a window with more speech than this must produce notes
-    max_notes_per_window: int = 4
+    max_notes_per_window: int = 6   # 4 truncated a window before its concluding line
     summary_points: int = 6
 
 

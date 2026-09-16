@@ -36,7 +36,7 @@ PROMPT = """以下是一場會議的完整逐字稿（語音辨識結果，可�
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-url", required=True)
+    ap.add_argument("--base-url", default="")
     ap.add_argument("--model", required=True)
     ap.add_argument("--tokenizer", default=None)
     ap.add_argument("--transcripts", default="data/transcripts")
@@ -44,12 +44,21 @@ def main() -> None:
     ap.add_argument("--max-input-tokens", type=int, default=62000)
     ap.add_argument("--points", type=int, default=6)
     ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--backend", choices=["vllm", "zen"], default="vllm")
+    ap.add_argument("--only", nargs="*", default=None, help="session ids to run")
+    ap.add_argument("--max-output-tokens", type=int, default=900,
+                    help="reasoning models need room to think before answering: 900 truncated "
+                         "nemotron-3-ultra mid-thought and it never reached the summary")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(args.tokenizer or args.model)
-    chat = ChatClient(args.base_url, args.model, max_tokens=900)
+    if args.backend == "zen":
+        from eval.zen_client import ZenChat
+        chat = ZenChat(args.model, max_tokens=args.max_output_tokens, timeout=900)
+    else:
+        chat = ChatClient(args.base_url, args.model, max_tokens=args.max_output_tokens)
     # Reuse the pipeline's own summary checker so both arms are held to the same standard.
     checker = NotesPipeline(chat, lambda t: len(tok.encode(t, add_special_tokens=False)),
                             PipelineConfig(summary_points=args.points))
@@ -70,7 +79,8 @@ def main() -> None:
         log, best = [], ([], ["沒有編號清單"])
         for _ in range(2):
             reply = chat(messages)
-            points = [p.strip() for p in reply.splitlines() if re.match(r"^\s*\d+[.、]", p)]
+            points = [p.strip() for p in reply.splitlines()
+                      if re.match(r"^\s*\d+[.、]", p) and re.search(r"[\u4e00-\u9fff]", p)]
             problems = checker._check_summary(points, lines)
             log.append({"step": "singlepass", "reply": reply, "problems": problems})
             if points and (not best[0] or len(problems) <= len(best[1])):
@@ -88,7 +98,10 @@ def main() -> None:
                 f"{result['elapsed_s']:.0f}s, problems={best[1]}")
 
     with ThreadPoolExecutor(max_workers=args.parallel) as pool:
-        for line in pool.map(one, sorted(glob.glob(os.path.join(args.transcripts, "*.txt")))):
+        files = sorted(glob.glob(os.path.join(args.transcripts, "*.txt")))
+        if args.only:
+            files = [f for f in files if os.path.basename(f)[:-4] in set(args.only)]
+        for line in pool.map(one, files):
             print(line, flush=True)
 
 
