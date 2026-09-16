@@ -267,6 +267,22 @@ ROUND4 = {
 ROUNDS[4] = ROUND4
 
 
+# Round 5: the low-confidence flags from round 3, adjudicated one at a time.
+ROUND5 = {
+    "ivod_13781": [(
+        "54:26", "NUMBER ERROR",
+        "預計分五年辦理，今年編列第1年經費110億元",
+        "預計分五年辦理，今年編列第1年經費",
+        "55:08 的「110億元」大於立法院全年總經費（約36.7億），不可能為真，應是「110年度」的辨識錯誤；"
+        "與其複述一個不可能的數字，不如只記可查證的部分。第二筆低信心標記（1:21:24 的1.3億）未修改，"
+        "因為那是委員本人在質詢中提出的說法，筆記如實轉述並無錯誤。",
+        "note",
+    )],
+}
+
+ROUNDS[5] = ROUND5
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=GOLD)
