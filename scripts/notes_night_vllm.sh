@@ -9,8 +9,13 @@ ROOT=/home/luigi/meeting-summarizer; cd $ROOT
 PY=~/vllm019/bin/python
 TAG=${TAG:-run1}
 REPORT=reports/grpo_checkpoints_$TAG.txt
-while pgrep -f "[g]rpo_night_vllm.sh" >/dev/null; do sleep 120; done
-sleep 5
+PIDFILE=runs/grpo/.summary-$TAG.pid
+summary_running() {
+  grep -q "GRPO and evaluation finished" "$REPORT" 2>/dev/null && return 1
+  [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
+}
+until [ -f "$PIDFILE" ] || grep -q "GRPO and evaluation finished" "$REPORT" 2>/dev/null; do sleep 10; done
+while summary_running; do sleep 60; done
 START=$(python3 scripts/pick_best.py $REPORT runs/grpo/g4it-vllm-$TAG 2>>$REPORT)
 [ -n "$START" ] || START=runs/sft/g4it-s5/final
 echo "$(date '+%F %T') notes GRPO from $START" | tee -a $REPORT

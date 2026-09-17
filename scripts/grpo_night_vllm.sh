@@ -12,7 +12,11 @@ TAG=${TAG:-run1}
 STEPS=${STEPS:--1}
 RUN=runs/grpo/g4it-vllm-$TAG
 REPORT=reports/grpo_checkpoints_$TAG.txt
-mkdir -p reports logs
+mkdir -p reports logs runs/grpo
+# The notes stage waits on this PID and on the "finished" line below. It used to match process
+# command lines for this script's name, and a leftover launcher shell whose command line merely
+# contained the name kept it waiting for three hours with both GPUs idle.
+echo $$ > runs/grpo/.summary-$TAG.pid
 echo "$(date '+%F %T') GRPO from runs/sft/g4it-s5/final" | tee -a $REPORT
 $PY eval/score_run.py "it-sft-s5 (start)=runs/student/g4it-sft-s5" | tee -a $REPORT
 
