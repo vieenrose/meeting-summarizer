@@ -11,6 +11,14 @@ import urllib.request
 from typing import Dict, List
 
 BASE_URL = os.environ.get("ZEN_BASE_URL", "https://opencode.ai/zen/v1")
+# OpenCode Go: same key, separate model list. Muse Spark is served only here, and only through the
+# Responses API -- chat/completions and messages both return a bare "Internal server error".
+GO_BASE_URL = os.environ.get("ZEN_GO_BASE_URL", "https://opencode.ai/zen/go/v1")
+GO_RESPONSES_MODELS = ("muse-spark-",)
+# OpenRouter: model ids carry a provider prefix ("stealth/union-alpha"). Separate key file.
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_KEY_PATH = os.path.expanduser("~/.secrets/openrouter_key")
+OPENROUTER_PREFIXES = ("stealth/",)
 KEY_PATH = os.path.expanduser("~/.secrets/opencode_zen_key")
 
 
@@ -27,7 +35,11 @@ class ZenChat:
         self.timeout, self.retries = timeout, retries
         self.max_tokens_ceiling = max_tokens_ceiling
         self.no_thinking = no_thinking   # opt-in escape hatch, never the default
-        self._key = load_key()
+        if self.model.startswith(OPENROUTER_PREFIXES):
+            with open(OPENROUTER_KEY_PATH, encoding="utf-8") as f:
+                self._key = f.read().strip()
+        else:
+            self._key = load_key()
         self.session_id = f"eval-{os.getpid()}-{int(time.time())}"
         self.last_error = None
 
@@ -56,6 +68,19 @@ class ZenChat:
                 body["systemInstruction"] = {"parts": [{"text": system}]}
             return (f"{BASE_URL}/models/{self.model}:generateContent", body,
                     {"x-goog-api-key": self._key})
+        if self.model.startswith(OPENROUTER_PREFIXES):
+            body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
+                    "temperature": self.temperature}
+            return (f"{OPENROUTER_BASE_URL}/chat/completions", body,
+                    {"Authorization": f"Bearer {self._key}", "X-Title": "meeting-summarizer"})
+        if self.model.startswith(GO_RESPONSES_MODELS):
+            system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+            body = {"model": self.model, "max_output_tokens": self.max_tokens,
+                    "input": [{"role": m["role"], "content": m["content"]}
+                              for m in messages if m["role"] != "system"]}
+            if system:
+                body["instructions"] = system
+            return f"{GO_BASE_URL}/responses", body, {"Authorization": f"Bearer {self._key}"}
         if self.model.startswith("gpt"):
             parts = [f"{m['role']}: {m['content']}" for m in messages]
             return (f"{BASE_URL}/responses",

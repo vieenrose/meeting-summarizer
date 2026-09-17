@@ -92,6 +92,11 @@ def body_len(p):
 def page(title, body, nav_here=None):
     links = [("index.html", "sessions"), ("method.html", "how this was made")]
     nav = " ".join(f"<a href='{h}'>{'· ' if h == nav_here else ''}{t}</a>" for h, t in links)
+    # The training monitor is a separate live server on port 8322. Point at it with whatever host
+    # this page was reached by, so the link works by tailnet name or by IP alike.
+    nav += (" <a id='monitor-link' href='#'>training monitor ↗</a>"
+            "<script>document.getElementById('monitor-link').href="
+            "location.protocol+'//'+location.hostname+':8322/';</script>")
     return (f"<!doctype html><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>{esc(title)}</title><style>{CSS}</style>"
