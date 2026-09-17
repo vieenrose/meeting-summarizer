@@ -29,6 +29,7 @@ def main() -> None:
     ap.add_argument("--backend", choices=["vllm", "zen"], default="vllm")
     ap.add_argument("--max-output-tokens", type=int, default=900)
     ap.add_argument("--only", nargs="*", default=None)
+    ap.add_argument("--prompt-version", choices=["v1", "v2"], default="v1")
     args = ap.parse_args()
 
     from transformers import AutoTokenizer
@@ -49,7 +50,7 @@ def main() -> None:
     for window in args.window_tokens:
         out_dir = os.path.join(args.out, f"w{window}")
         os.makedirs(out_dir, exist_ok=True)
-        pipeline = NotesPipeline(chat, count_tokens, PipelineConfig(window_tokens=window))
+        pipeline = NotesPipeline(chat, count_tokens, PipelineConfig(window_tokens=window, prompt_version=args.prompt_version))
 
         def one(path: str) -> str:
             stem = os.path.splitext(os.path.basename(path))[0]

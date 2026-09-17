@@ -51,6 +51,30 @@ SYSTEM_PROMPT = """你是會議閱讀助理。你會依序看到一場會議逐�
 5. 辨識錯字請依上下文判斷；無法判斷就照原文並註明。
 只輸出筆記，不要輸出其他說明文字。"""
 
+# v2 teacher prompt: the same task, with a rule added for each defect class that cost repairs in v1.
+# v1 is kept verbatim above so the v1 corpus stays reproducible; PipelineConfig.prompt_version picks.
+#
+#   rule 5 (reversed)  v1 told the teacher to fix recognition errors from context. That produced the
+#                      largest v1 defect class: the teacher recognised a garbled legislator or agency
+#                      and wrote the real one (馬文軍 -> 馬文君, 行業監督院 -> 監察院). The student reads
+#                      the garbled transcript, so a corrected name is a target it can never produce.
+#   rule 6             outcomes attached to the wrong case in dense budget readings.
+#   rule 7             a proposal figure reported as the adopted result.
+#   rule 8             a guess stated as fact once the note reached the summary.
+SYSTEM_PROMPT_V2 = SYSTEM_PROMPT.replace(
+    "5. 辨識錯字請依上下文判斷；無法判斷就照原文並註明。",
+    "5. 人名、黨團、機關名稱、案號、條號、金額、日期一律照抄逐字稿的寫法，即使明顯是語音辨識錯字也不要改成你認為正確的寫法"
+    "（例如逐字稿寫「馬文軍」就寫馬文軍，不要改成真實人物的名字）。逐字稿沒有說出的名字不要自己補上；不確定是誰時寫「發言者」或「某委員」。\n"
+    "6. 記錄決議或結果時，要寫出逐字稿同一段落中說出的案號或條號（例如「第27案」「第七條」），並且只寫該案自己的結果，"
+    "不可把前後其他案的金額或結果接到這一案。提案人姓名以逐字稿中緊接在該案之後的名字為準。\n"
+    "7. 金額要分清楚是「提案」「協商中」還是「決議」：提案宣讀時的數字寫「提案…」，最後通過的寫「決議…」；"
+    "若協商過程中數字有更改，以最後定案的數字為決議，並可註明原提案數字。\n"
+    "8. 內容不清楚或是推測時，保留「疑似」「可能」等字眼，不可寫成確定的事實。")
+
+SYNTHESIS_RULES_V2 = ("4. 人名、機關、案號、金額照抄筆記的寫法，不要改成你認為正確的寫法。\n"
+                      "5. 筆記中註明「疑似」「可能」「推測」的內容，摘要中也要保留這些字眼。\n"
+                      "6. 金額要寫決議通過的數字，不要把提案數字寫成結果；每個結果都要對應到正確的案號。\n")
+
 # Tolerant by design. Models write the note line several ways -- "- [t] x", "NOTE: [t] x",
 # "1. [t] x", or a bare "[t] x" -- and a parser that accepts only one shape silently deletes good
 # content: a strict version rejected 153 valid notes per session while the model was reading the
@@ -177,6 +201,7 @@ class PipelineConfig:
     summary_points: int = 6
     max_point_chars: int = 130      # one 335-character point took a summary to 971
     max_summary_chars: int = 620
+    prompt_version: str = "v1"      # "v2": the corpus-v2 teacher prompt, see SYSTEM_PROMPT_V2
 
 
 class NotesPipeline:
@@ -194,7 +219,8 @@ class NotesPipeline:
             block = "\n".join(l.render() for l in window)
             speech_chars = sum(len(l.text) for l in window)
             allow_nothing_new = speech_chars < self.cfg.nothing_new_min_chars
-            messages = [{"role": "system", "content": SYSTEM_PROMPT},
+            system = SYSTEM_PROMPT_V2 if self.cfg.prompt_version == "v2" else SYSTEM_PROMPT
+            messages = [{"role": "system", "content": system},
                         {"role": "user", "content": self._window_prompt(k, len(windows), block,
                                                                         allow_nothing_new)}]
             reply = self.chat(messages)
@@ -264,7 +290,9 @@ class NotesPipeline:
                   f"0. 每點 60 到 100 字（不含時間標記），不要把多個議題塞進同一點；寧可寫得精簡，也不要超長。\n"
                   f"1. 每點一行，以「1.」「2.」編號開頭，句尾附上出處時間，格式 [時間]，時間必須來自筆記。\n"
                   f"2. 優先寫決議、待辦與負責人、關鍵數字、爭議與未決事項，保留誰主張什麼。\n"
-                  f"3. 會議前、中、後三段都要有內容。\n只輸出編號清單。")
+                  f"3. 會議前、中、後三段都要有內容。\n"
+                  + (SYNTHESIS_RULES_V2 if self.cfg.prompt_version == "v2" else "")
+                  + "只輸出編號清單。")
         messages = [{"role": "user", "content": prompt}]
         log: List[Dict] = []
         best: Tuple[List[str], List[str]] = ([], ["沒有編號清單"])
