@@ -1,0 +1,167 @@
+[
+ {
+  "model": "stealth/union-alpha",
+  "answered": "3/3",
+  "score": 0.819109907120743,
+  "secs": 91.05518754323323,
+  "tok_s": 8.924990311845884,
+  "reasoning": 0.0,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "inclusionai/ling-3.0-flash-vl:free",
+  "answered": "3/3",
+  "score": 0.7631422825540474,
+  "secs": 13.636457840601603,
+  "tok_s": 126.05912914435868,
+  "reasoning": 987.0,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "answered": "3/3",
+  "score": 0.7576470588235295,
+  "secs": 51.82744916280111,
+  "tok_s": 49.864181530821426,
+  "reasoning": 1599.0,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "z-ai/glm-5.2:free",
+  "answered": "3/3",
+  "score": 0.7524626517273575,
+  "secs": 27.55917453765869,
+  "tok_s": 56.44823158766603,
+  "reasoning": 838.6666666666666,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "answered": "2/3",
+  "score": 0.71875,
+  "secs": 160.85503673553467,
+  "tok_s": 31.674482213303662,
+  "reasoning": 3965.5,
+  "simplified": 0,
+  "empty": 0,
+  "errors": [
+   "{'message': 'Upstream error from Nvidia: ResourceExhausted: Worker local total request limit reached (16/16)', 'code': 5"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3-super-120b-a12b:free",
+  "answered": "3/3",
+  "score": 0.6752941176470588,
+  "secs": 26.948297182718914,
+  "tok_s": 100.62478709807209,
+  "reasoning": 1956.6666666666667,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "dots-studio/dots-3-note-preview:free",
+  "answered": "2/3",
+  "score": 0.6301470588235294,
+  "secs": 43.281416177749634,
+  "tok_s": 91.08990296918203,
+  "reasoning": 3919.5,
+  "simplified": 7,
+  "empty": 0,
+  "errors": [
+   "HTTP 400 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\\\"code\\\\\":400,\\\\\"msg\\\\\":\\\\\"bad request\\\\\",\\\\\"requ'"
+  ]
+ },
+ {
+  "model": "nex-agi/nex-n2.5-mini:free",
+  "answered": "3/3",
+  "score": 0.4702777777777778,
+  "secs": 30.80713192621867,
+  "tok_s": 166.30348276507615,
+  "reasoning": 4608.666666666667,
+  "simplified": 0,
+  "empty": 1,
+  "errors": []
+ },
+ {
+  "model": "nex-agi/nex-n2.5-pro:free",
+  "answered": "3/3",
+  "score": 0.18148148148148147,
+  "secs": 359.6872040430705,
+  "tok_s": 21.095180983302612,
+  "reasoning": 7757.666666666667,
+  "simplified": 0,
+  "empty": 2,
+  "errors": []
+ },
+ {
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "answered": "0/3",
+  "errors": [
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporaril'",
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporaril'"
+  ]
+ },
+ {
+  "model": "google/gemma-4-31b-it:free",
+  "answered": "0/3",
+  "errors": [
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily ra'",
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily ra'"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "answered": "3/3",
+  "score": 0.0,
+  "secs": 368.66759101549786,
+  "tok_s": 21.699764760889167,
+  "reasoning": 6046.666666666667,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "poolside/laguna-s-2.1:free",
+  "answered": "0/3",
+  "errors": [
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"poolside/laguna-s-2.1:free is temporarily ra'",
+   "HTTP 429 b'{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"poolside/laguna-s-2.1:free is temporarily ra'"
+  ]
+ },
+ {
+  "model": "poolside/laguna-xs-2.1:free",
+  "answered": "3/3",
+  "score": 0.0,
+  "secs": 16.123964071273804,
+  "tok_s": 68.69691980026599,
+  "reasoning": 0.0,
+  "simplified": 0,
+  "empty": 0,
+  "errors": []
+ },
+ {
+  "model": "thinkingmachines/inkling:free",
+  "answered": "0/3",
+  "errors": [
+   "HTTP 403 b'{\"error\":{\"message\":\"thinkingmachines/inkling:free is only available on agentic harnesses. Try plugging it into a coding'",
+   "HTTP 403 b'{\"error\":{\"message\":\"thinkingmachines/inkling:free is only available on agentic harnesses. Try plugging it into a coding'"
+  ]
+ },
+ {
+  "model": "thinkingmachines/inkling-small:free",
+  "answered": "0/3",
+  "errors": [
+   "HTTP 403 b'{\"error\":{\"message\":\"thinkingmachines/inkling-small:free is only available on agentic harnesses. Try plugging it into a '",
+   "HTTP 403 b'{\"error\":{\"message\":\"thinkingmachines/inkling-small:free is only available on agentic harnesses. Try plugging it into a '"
+  ]
+ }
+]

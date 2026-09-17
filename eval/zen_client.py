@@ -15,6 +15,10 @@ BASE_URL = os.environ.get("ZEN_BASE_URL", "https://opencode.ai/zen/v1")
 # Responses API -- chat/completions and messages both return a bare "Internal server error".
 GO_BASE_URL = os.environ.get("ZEN_GO_BASE_URL", "https://opencode.ai/zen/go/v1")
 GO_RESPONSES_MODELS = ("muse-spark-",)
+# Go models on the Anthropic protocol (per opencode.ai/docs/go endpoints). Written "go:<model>"
+# so the same model id can still be reached through zen when that is wanted. Go authenticates with
+# x-api-key (a Bearer header is rejected as a missing key) and routes on x-opencode-session.
+GO_MESSAGES_PREFIX = "go:"
 # OpenRouter: model ids carry a provider prefix ("stealth/union-alpha"). Separate key file.
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_KEY_PATH = os.path.expanduser("~/.secrets/openrouter_key")
@@ -68,6 +72,15 @@ class ZenChat:
                 body["systemInstruction"] = {"parts": [{"text": system}]}
             return (f"{BASE_URL}/models/{self.model}:generateContent", body,
                     {"x-goog-api-key": self._key})
+        if self.model.startswith(GO_MESSAGES_PREFIX):
+            system = " ".join(m["content"] for m in messages if m["role"] == "system")
+            body = {"model": self.model[len(GO_MESSAGES_PREFIX):], "max_tokens": self.max_tokens,
+                    "messages": [m for m in messages if m["role"] != "system"]}
+            if system:
+                body["system"] = system
+            return (f"{GO_BASE_URL}/messages", body,
+                    {"x-api-key": self._key, "anthropic-version": "2023-06-01",
+                     "x-opencode-session": self.session_id})
         if self.model.startswith(OPENROUTER_PREFIXES):
             body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens,
                     "temperature": self.temperature}
