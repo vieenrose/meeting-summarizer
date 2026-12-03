@@ -2,7 +2,54 @@
 
 在手機上即時產生長會議的可靠摘要：會議進行中由裝置端 ASR 轉寫，小模型逐段讀取，會後輸出分段摘要。目標是 1.5–3 小時、以台灣華語為主並夾雜英文的會議。摘要裡每一句都標註它所依據的逐字稿時間。
 
-**狀態（2026-12-01）：`D2_S12` `.tflite` 已通過第 1–4、6–7 共 6/7 項開發集標準——官方 `agy` Hydrogen 矛盾每千字較 mobile-v2 少 `26 %`（`P = 1.000`）、無依據率無顯著差異，且已通過 Samsung Galaxy A53 實機記憶體（3.407 GB ≤ 3.5 GB）與即時速度門檻；現正把開發集 `d3` 覆蓋率從 `0.6916` 推過 `0.70` 後再測凍結集。** 最新的可部署單檔 `.tflite`（`D2_S12`：以貪心 LOO 敏感度排序 `S12` 將 12 層 `down_proj` 保留為 INT8，其餘 30 層採 GPTQ INT4，模型檔 `2.661 GB`）已完成 3 個開發集共 54 段（43 場會議、3,016 句、0 未解析）的完整 CPU LiteRT 與官方 `agy` Hydrogen 評審：實際 `.tflite` 每千字矛盾 **`4.63 / 2.89 / 3.16`**（較 mobile-v2 少 **`26 %`**，`set-avg -1.31 [-1.91, -0.72]`，`P = 1.000`；逐句 `-1.33` pt，`P = 0.977`）、無依據 **`0.00 / 0.34 / 0.25 %`**（`+0.074` pt `[-0.083, +0.215]`，NS）、可讀性 `crit2 52 / 54 = 96.3 %`、覆蓋率 `d3` 三集平均 **`0.692`（`0.6916`）**（較 `C1` 的 `0.544` 提升 `+0.148`、較 `D2_L0126` `.tflite` 的 `0.643` 提升 `+0.049`、距 `0.70` 僅差 `0.008`）、32k 穩態 RSS `3,411,524 kB`（`3.493 GB ≤ 3.5 GB`）、teacher-forced KL `0.0282`（`< 0.0335` 門檻）。在 Samsung Galaxy A53（`SM_A5360`、`arm64-v8a` NEON `mfa5`）實機量測通過第 3 項記憶體（32k 峰值 `VmHWM` **`3,326,720 kB` = `3.407 GB`** ≤ 3.5 GB）與第 6 項即時速度（32k 預填 **`14.8 tok/s`**、解碼 **`1.69 tok/s`**，較舊版 app 基準分別快 `+19.4 %` 與 `+27.1 %`）；`data/v6test/` 凍結測試仍完全未動；目前發佈版本仍為 mobile-v2（見 [docs/mobile-v2.md](docs/mobile-v2.md)）。11/28 上午以前之紀錄見 [docs/v6-progress-2026-11-28.md](docs/v6-progress-2026-11-28.md)，v5 凍結結果見 [docs/v5-results.md](docs/v5-results.md)。
+**狀態（2026-12-03）：`v6` 過渡發佈版（`NVIDIA-Nemotron-3.5-Bolt-E4B` @ `32k`，LiteRT `mfa::Engine`）正同步推進 Goal 1–3，Goal 4（`Track B --no-gain v2`）實戰語者分離資料集已封存至 Google Drive，並已確立下一代統一三模式 **`v8` 路線圖（`Master Plan v1.4`）**。**
+
+- **Goal 1 基準里程碑（2026-12-01）：** 最新的可部署單檔 `.tflite`（`D2_S12`：以貪心 LOO 敏感度排序 `S12` 將 12 層 `down_proj` 保留為 INT8，其餘 30 層採 GPTQ INT4，模型檔 `2.661 GB`）已通過第 1–4、6–7 共 6/7 項開發集標準，完成 3 個開發集共 54 段（43 場會議、3,016 句、0 未解析）的完整 CPU LiteRT 與官方 `agy` Hydrogen 評審：實際 `.tflite` 每千字矛盾 **`4.63 / 2.89 / 3.16`**（較 mobile-v2 少 **`26 %`**，`set-avg -1.31 [-1.91, -0.72]`，`P = 1.000`；逐句 `-1.33` pt，`P = 0.977`）、無依據 **`0.00 / 0.34 / 0.25 %`**（`+0.074` pt `[-0.083, +0.215]`，NS）、可讀性 `crit2 52 / 54 = 96.3 %`、覆蓋率 `d3` 三集平均 **`0.692`（`0.6916`）**（較 `C1` 的 `0.544` 提升 `+0.148`、較 `D2_L0126` `.tflite` 的 `0.643` 提升 `+0.049`、距 `0.70` 僅差 `0.008`）、32k 穩態 RSS `3,411,524 kB`（`3.493 GB ≤ 3.5 GB`）、teacher-forced KL `0.0282`（`< 0.0335` 門檻）。在 Samsung Galaxy A53（`SM_A5360`、`arm64-v8a` NEON `mfa5`）實機量測通過第 3 項記憶體（32k 峰值 `VmHWM` **`3,326,720 kB` = `3.407 GB`** ≤ 3.5 GB）與第 6 項即時速度（32k 預填 **`14.8 tok/s`**、解碼 **`1.69 tok/s`**，較舊版 app 基準分別快 `+19.4 %` 與 `+27.1 %`）；`data/v6test/` 凍結測試仍完全未動；目前正式發佈版本仍為 mobile-v2（見 [docs/mobile-v2.md](docs/mobile-v2.md)）。11/28 上午以前之紀錄見 [docs/v6-progress-2026-11-28.md](docs/v6-progress-2026-11-28.md)，v5 凍結結果見 [docs/v5-results.md](docs/v5-results.md)。
+
+## 專案狀態與路線圖（2026-12-03）
+
+### `v6` 過渡發佈版（`NVIDIA-Nemotron-3.5-Bolt-E4B` @ `32k`，LiteRT `mfa::Engine`）
+
+`v6` 作為通往下一代 `v8` 的過渡發佈版（Transitional Release），聚焦三項並行工程目標：
+
+| 目標 | 定位與規格 | 關鍵門檻／技術路線 |
+|---|---|---|
+| **Goal 1** | **`~5 bpw` `D2_S12`（主力驗證軌道）** | **K8 驗證門檻**：覆蓋率 `cov >= 0.70`、對照 `mobile-v2` 之無依據（unsupported）與矛盾（contradiction）率檢核，以及於 `libLiteRt.so` + per-token INT8 KV cache + `mfa::Engine` 上達成 `RSS <= 3.418 GB`。 |
+| **Goal 2** | **`<= 2.50 bpw`（超精簡 LiteRT 量化）** | 目標產出 **`~1.98 GB`** 級別超精簡 LiteRT 模型，採用 **`qdu8_f32_qc2w + HR + OCTAV + RCO`** 量化方案，為中低記憶體手機保留充足 ASR／系統餘裕。 |
+| **Goal 3** | **`<= 1,000c`（長度縮減摘要軌道）** | 專屬長度縮減摘要軌道（Length-reduction summarization track），在維持關鍵事實涵蓋與忠實度的前提下將摘要篇幅收斂至 `<= 1,000` 字以內，銜接 `v8` 短摘要產品體驗。 |
+
+### Goal 4 資料擴充（`Track B --no-gain v2`）
+
+- **貼近實務之 Prime-Minutes ASR 語者分離（diarization）資料集擴充：** 已完成處理並封存於 Google Drive，作為後續長會議訓練與評估的實戰語料基礎。
+- **規模與驗證指標：** 保留 **`51/54`** 場會議、切分為 **`73`** 段 `n32k` 片段；其中 **`41.2%`** 會議長度 **`>= 160m`**，且 **`10/10`** 筆 `--no-gain` 重試全數通過驗證。
+
+### 下一代摘要器 `v8` 路線圖（`Master Plan v1.4`）
+
+`v8` 以單一 `.litertlm` 封裝的 **`NVIDIA-Nemotron-3.5-Bolt-E4B`（`32k` 原生上下文 + 超過 `32k` 啟用滾動 `L_0 -> L_1 -> L_2` Frozen Context Ledger）** 搭配 LiteRT **`libLiteRt.so` + `mfa::Engine`**，於同一套模型權重內無縫服務三種產品模式，並確保彼此零格式串味（zero format bleed）：
+
+```mermaid
+flowchart LR
+    TX["會議逐字稿 / 歷史片段"] --> CTX["Bolt-E4B 單一 .litertlm<br/>32k + 滾動 L_0 → L_1 → L_2 Frozen Context Ledger<br/>(libLiteRt.so + mfa::Engine)"]
+    CTX -->|"≤ 32k 先跑 TITLE<br/>suffix-scoped hot-KV rewind (kv_pos → N)"| M2["TITLE<br/>單行純文字標題<br/>0 kB 額外 KV RAM (&lt; 5 s)"]
+    M2 -->|"同 KV 續寫摘要"| M1["SUMMARY_BRIEF_500<br/>≤ 500c Executive Brief<br/>≤ 6 個 [mm:ss] Audio-Map"]
+    CTX -->|"跨會議檢索"| M3["RAG_QA<br/>Query-Sandwich + Reverse-U<br/>短別名引用 + 校準拒答"]
+```
+
+#### 三大產品模式（單一 `.litertlm`，無格式串味）
+
+| 模式 | 輸出與格式規格 | 推論與上下文設計 |
+|---|---|---|
+| **1. `SUMMARY_BRIEF_500`** | 專用 **`<= 500c`** 精簡重點摘要（Executive Brief）+ **`<= 6`** 個 `[mm:ss]` 精準音訊定位書籤（surgical Audio-Map bookmarks）；`1-2` 個 `##` 標題，精練敘事密度 **`30-37 c/sent`**。 | 原生 `32k` 單次摘要；超過 `32k` 會議以滾動 `L_0 -> L_1 -> L_2` Frozen Context Ledger 承接全文脈絡。 |
+| **2. `TITLE`** | 整場逐字稿單行純文字標題（**`<= 20`** CJK 字 / **`<= 10`** EN 詞，**`0`** 個 `##` 或 `[mm:ss]`）。 | **`<= 32k` 時優先執行：** 透過**後綴限定熱 KV 回捲（suffix-scoped hot-KV rewind，`kv_pos -> N`）** 在預填完逐字稿後先輸出標題再回捲續寫摘要，額外 KV RAM 為 **`0 kB`**（耗時 **`< 5 s`**）；超過 `32k` 時改以去格式化摘要（summary-stripped）生成。 |
+| **3. `RAG_QA`** | 會議資料集問答（Meeting-dataset RAG），採簡短引用別名 **`[M1 \| YYYY-MM-DD \| mm:ss]`** 與**校準拒答（calibrated abstention）**。 | 採用 **Query-Sandwich**（於檢索片段前後皆置入查詢，以克服 `layers 0..23` 因果 KV-sharing 盲點）與 **Reverse-U 片段排序** `[R1, R3, ..., R4, R2]`（`K <= 8`、`<= 14k` tokens）。 |
+
+#### 模式限定 C++ 取樣器／KV 強化與 Fast-Track 訓練管線
+
+- **模式限定 C++ 取樣器與 KV 強化（Mode-scoped C++ sampler/KV hardening）：**
+  - `[446, 488]` 句點—EOS logit 斜坡（period-EOS logit ramp）與 `<= 6`-stamp 有限狀態機（FSM）**嚴格僅於 `SUMMARY_BRIEF_500` 模式啟用**，避免干擾 `TITLE` 與 `RAG_QA`；
+  - 將 `[` 與 `|` 納入 `DRY` 序列斷點（`DRY` sequence-breakers），確保 `[mm:ss]` 書籤與 `[M1 | YYYY-MM-DD | mm:ss]` 引用別名不被重複懲罰破壞。
+- **Fast-Track 訓練與量化管線：**
+  - `1.5`-epoch `lr=8e-6` `32k` SFT → **`Context-DPO`** → Multi-Task Homogeneous **`Dr. GRPO` + `SLERP`** → **LiteRT QAT-KD**（`D2_S12` `~5 bpw` 主力版與 `<= 2.50 bpw` 精簡版，並以 **`QC8W`** 保護 global donor `k_proj/v_proj` 權重）。
 
 ## 目標（11/28 更新）
 
