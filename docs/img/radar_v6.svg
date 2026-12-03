@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T22:35:33.997716</dc:date>
+    <dc:date>2026-12-03T23:49:43.092955</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -75,24 +75,24 @@ L 295.2 453.75
 L 136.067832 361.875 
 L 136.067832 178.125 
 z
-" clip-path="url(#p9b1ad99e7c)" style="fill: #8a8f98; opacity: 0.15; stroke: #8a8f98; stroke-linejoin: miter"/>
+" clip-path="url(#p812fada1ee)" style="fill: #8a8f98; opacity: 0.15; stroke: #8a8f98; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 295.2 86.25 
 L 445.920896 182.98125 
-L 404.65574 333.194301 
+L 405.192058 333.503944 
 L 295.2 355.868644 
 L 136.853993 361.42111 
-L 207.968081 219.636628 
+L 172.440899 199.125 
 z
-" clip-path="url(#p9b1ad99e7c)" style="fill: #2f6fdb; opacity: 0.15; stroke: #2f6fdb; stroke-linejoin: miter"/>
+" clip-path="url(#p812fada1ee)" style="fill: #2f6fdb; opacity: 0.15; stroke: #2f6fdb; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <path d="M 295.2 270 
 L 295.2 81 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_1">
       <!-- crit 1 · contradictions / 1000 chars -->
@@ -581,7 +581,7 @@ z
      <g id="line2d_2">
       <path d="M 295.2 270 
 L 458.878801 175.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_2">
       <!-- crit 2 · readability % ≤ 2000 chars -->
@@ -837,7 +837,7 @@ z
      <g id="line2d_3">
       <path d="M 295.2 270 
 L 458.878801 364.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_3">
       <!-- crit 3 · peak RAM GB @4k -->
@@ -1084,12 +1084,12 @@ z
        <use xlink:href="#DejaVuSans-17" transform="translate(1159.59375 0)"/>
        <use xlink:href="#DejaVuSans-4e" transform="translate(1223.21875 0)"/>
       </g>
-      <!-- 2.65 / 3.39 -->
+      <!-- 2.66 / 3.39 -->
       <g transform="translate(459.145213 386.489121) scale(0.09 -0.09)">
        <use xlink:href="#DejaVuSans-15"/>
        <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-19" transform="translate(95.40625 0)"/>
-       <use xlink:href="#DejaVuSans-18" transform="translate(159.03125 0)"/>
+       <use xlink:href="#DejaVuSans-19" transform="translate(159.03125 0)"/>
        <use xlink:href="#DejaVuSans-3" transform="translate(222.65625 0)"/>
        <use xlink:href="#DejaVuSans-12" transform="translate(254.4375 0)"/>
        <use xlink:href="#DejaVuSans-3" transform="translate(288.125 0)"/>
@@ -1104,7 +1104,7 @@ z
      <g id="line2d_4">
       <path d="M 295.2 270 
 L 295.2 459 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_4">
       <!-- crit 4 · unsupported sentences % -->
@@ -1200,7 +1200,7 @@ z
      <g id="line2d_5">
       <path d="M 295.2 270 
 L 131.521199 364.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_5">
       <!-- crit 5 · coverage d3 -->
@@ -1294,7 +1294,7 @@ z
      <g id="line2d_6">
       <path d="M 295.2 270 
 L 131.521199 175.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_6">
       <!-- crit 6 · prefill tok/s @4k -->
@@ -1356,10 +1356,10 @@ z
        <use xlink:href="#DejaVuSans-17" transform="translate(1043.9375 0)"/>
        <use xlink:href="#DejaVuSans-4e" transform="translate(1107.5625 0)"/>
       </g>
-      <!-- 43 / 29.4 -->
+      <!-- 35 / 29.4 -->
       <g transform="translate(86.717443 168.989121) scale(0.09 -0.09)">
-       <use xlink:href="#DejaVuSans-17"/>
-       <use xlink:href="#DejaVuSans-16" transform="translate(63.625 0)"/>
+       <use xlink:href="#DejaVuSans-16"/>
+       <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
        <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
        <use xlink:href="#DejaVuSans-12" transform="translate(159.03125 0)"/>
        <use xlink:href="#DejaVuSans-3" transform="translate(192.71875 0)"/>
@@ -1391,7 +1391,7 @@ C 268.95 266.552882 269.629007 263.139282 270.948162 259.95456
 C 272.267317 256.769838 274.200966 253.875928 276.638447 251.438447 
 C 279.075928 249.000966 281.969838 247.067317 285.15456 245.748162 
 C 288.339282 244.429007 291.752882 243.75 295.2 243.75 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_7">
       <!-- 0.4 -->
@@ -1421,7 +1421,7 @@ C 242.7 263.105763 244.058014 256.278564 246.696325 249.90912
 C 249.334635 243.539675 253.201932 237.751856 258.076894 232.876894 
 C 262.951856 228.001932 268.739675 224.134635 275.10912 221.496325 
 C 281.478564 218.858014 288.305763 217.5 295.2 217.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_8">
       <!-- 0.5 -->
@@ -1451,7 +1451,7 @@ C 216.45 259.658645 218.487021 249.417846 222.444487 239.86368
 C 226.401952 230.309513 232.202899 221.627783 239.515341 214.315341 
 C 246.827783 207.002899 255.509513 201.201952 265.06368 197.244487 
 C 274.617846 193.287021 284.858645 191.25 295.2 191.25 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_9">
       <!-- 0.6 -->
@@ -1481,7 +1481,7 @@ C 190.2 256.211526 192.916029 242.557128 198.192649 229.81824
 C 203.46927 217.079351 211.203865 205.503711 220.953788 195.753788 
 C 230.703711 186.003865 242.279351 178.26927 255.01824 172.992649 
 C 267.757128 167.716029 281.411526 165 295.2 165 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_10">
       <!-- 0.7 -->
@@ -1511,7 +1511,7 @@ C 163.95 252.764408 167.345036 235.69641 173.940811 219.7728
 C 180.536587 203.849189 190.204831 189.379639 202.392235 177.192235 
 C 214.579639 165.004831 229.049189 155.336587 244.9728 148.740811 
 C 260.89641 142.145036 277.964408 138.75 295.2 138.75 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_11">
       <!-- 0.8 -->
@@ -1541,7 +1541,7 @@ C 137.7 249.31729 141.774043 228.835692 149.688974 209.727359
 C 157.603904 190.619026 169.205797 173.255567 183.830682 158.630682 
 C 198.455567 144.005797 215.819026 132.403904 234.927359 124.488974 
 C 254.035692 116.574043 274.51729 112.5 295.2 112.5 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_12">
       <!-- 0.9 -->
@@ -1571,7 +1571,7 @@ C 111.45 245.870171 116.20305 221.974974 125.437136 199.681919
 C 134.671222 177.388864 148.206763 157.131495 165.269129 140.069129 
 C 182.331495 123.006763 202.588864 109.471222 224.881919 100.237136 
 C 247.174974 91.00305 271.070171 86.25 295.2 86.25 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #b0b0b0; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="text_13">
       <!-- best -->
@@ -1592,17 +1592,17 @@ L 295.2 453.75
 L 136.067832 361.875 
 L 136.067832 178.125 
 L 295.2 157.123206 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #8a8f98; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #8a8f98; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_15">
     <path d="M 295.2 86.25 
 L 445.920896 182.98125 
-L 404.65574 333.194301 
+L 405.192058 333.503944 
 L 295.2 355.868644 
 L 136.853993 361.42111 
-L 207.968081 219.636628 
+L 172.440899 199.125 
 L 295.2 86.25 
-" clip-path="url(#p9b1ad99e7c)" style="fill: none; stroke: #2f6fdb; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p812fada1ee)" style="fill: none; stroke: #2f6fdb; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 295.2 81 
@@ -2074,7 +2074,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p9b1ad99e7c">
+  <clipPath id="p812fada1ee">
    <path d="M 484.2 270 
 C 484.2 245.180747 479.311148 220.602831 469.813232 197.672831 
 C 460.315315 174.742832 446.393043 153.90668 428.843182 136.356818 

@@ -7,9 +7,9 @@ One axis = the quantitative metric of one evaluation criterion (README table),
   crit 5 d3 coverage                   (higher = better, plotted x/best)
   crit 2 readability: % units <= 2000 chars w/o [time], no runaway (higher = better;
          mobile-v2 app prose 43/43 meetings, v6 52/54 parts)
-  crit 3 peak RAM GB @4k (lower = better; mobile-v2 Reno7 2.65, v6 A53 VmHWM 3.391)
-  crit 6 prefill tok/s @4k (higher = better; mobile-v2 Reno7 43, v6 A53 29.4)
-Criteria 3 and 6 come from different phones (Reno7 vs A53): indicative only.
+  crit 3 peak RAM GB @4k (lower = better; A53 VmHWM: mobile-v2 2.658, v6 3.391)
+  crit 6 prefill tok/s @4k (higher = better; A53, 4 threads: mobile-v2 35.0, v6 29.4)
+Criteria 3 and 6: same phone (Galaxy A53); mobile-v2 on mfa_engine, v6 on mfa5.
 Criterion 7 (architecture) is not quantitative and is omitted.
 
 Usage: python3 scripts/readme_radar.py docs/img/radar_v6.svg
@@ -25,10 +25,10 @@ import matplotlib.pyplot as plt
 CRIT = [
     ("crit 1 · contradictions / 1000 chars", False, (6.35, 4.69, 3.59), (4.63, 2.89, 3.16)),
     ("crit 2 · readability % ≤ 2000 chars", True, (100.0,), (96.3,)),
-    ("crit 3 · peak RAM GB @4k", False, (2.65,), (3.391,)),
+    ("crit 3 · peak RAM GB @4k", False, (2.658,), (3.391,)),
     ("crit 4 · unsupported sentences %", False, (0.0, 0.37, 0.0), (0.0, 0.34, 0.25)),
     ("crit 5 · coverage d3", True, (0.692, 0.744, 0.646), (0.6742, 0.6780, 0.7226)),
-    ("crit 6 · prefill tok/s @4k", True, (43.0,), (29.4,)),
+    ("crit 6 · prefill tok/s @4k", True, (35.0,), (29.4,)),
 ]
 NAMES = ("e4b mobile ft v2 (mobile-v2, Prime Minutes)", "v6 Goal 1 D2_S12 .tflite")
 COLORS = ("#8a8f98", "#2f6fdb")

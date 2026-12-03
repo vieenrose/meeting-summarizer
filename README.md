@@ -21,7 +21,7 @@
 
 ![mobile-v2 與 v6 `D2_S12` `.tflite` 雷達圖](docs/img/radar_v6.svg)
 
-*雷達圖 1：mobile-v2 對 `D2_S12`，6 軸對應 6 項量化標準（標準 7 架構非數值，不列入），外圈較佳，最佳值為 1。標準 1、4、5 為三個開發集平均（同一評審）；標準 2 為不超過 2,000 字的比例（mobile-v2 以整場計 43/43，`D2_S12` 以段計 52/54）；標準 3、6 為 4k 上下文的峰值記憶體與預填速度，mobile-v2 量於 OPPO Reno7、`D2_S12` 量於 Galaxy A53，手機不同，僅供參考。標準 4 的差異不顯著。可用 `python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現。*
+*雷達圖 1：mobile-v2 對 `D2_S12`，6 軸對應 6 項量化標準（標準 7 架構非數值，不列入），外圈較佳，最佳值為 1。標準 1、4、5 為三個開發集平均（同一評審）；標準 2 為不超過 2,000 字的比例（mobile-v2 以整場計 43/43，`D2_S12` 以段計 52/54）；標準 3、6 為 4k 上下文的峰值記憶體與預填速度，兩者皆量於同一支 Galaxy A53（4 執行緒）；32k 時 mobile-v2 為 2.94 GB、預填 12.1 tok/s，`D2_S12` 為 3.41 GB、14.8 tok/s。標準 4 的差異不顯著。可用 `python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現。*
 
 *雷達圖 2（e2b mobile ft 對 Goal 2）：評估中，尚未產生。*
 
