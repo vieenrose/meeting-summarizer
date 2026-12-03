@@ -71,7 +71,9 @@ flowchart LR
 
 ![mobile-v2 與 v6 `D2_S12` `.tflite` 雷達圖](docs/img/radar_v6.svg)
 
-*雷達圖（`python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現）：比較 Prime Minutes 最新發佈版 mobile-v2 與 `v6` `D2_S12` `.tflite`。每一軸對應下表一項評估標準的量化指標（三集平均，官方 `agy` Hydrogen、同一開發集）：標準 1 每千字矛盾、標準 4 無依據句比例（兩者越低越好，以 最佳/值 繪製）、標準 5 `d3` 覆蓋率（以 值/最佳 繪製）；外圈較佳，最佳者為 1，標籤為原始值（mobile-v2 / v6）。標準 4 差異不顯著（`+0.074` pt，NS）。標準 2、3、6 缺少 mobile-v2 同規程量測（mobile-v2 為 Reno7 4k），標準 7 非量化，故不列入；Arm B 待同評審重判後加入。*
+*雷達圖 1（`python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現）：比較 Prime Minutes 最新發佈的 E4B 檢查點 e4b mobile ft v2（mobile-v2）與 Goal 1 交付物 `v6` `D2_S12` `.tflite`。每一軸對應下表一項評估標準的量化指標（三集平均，官方 `agy` Hydrogen、同一開發集）：標準 1 每千字矛盾、標準 4 無依據句比例（兩者越低越好，以 最佳/值 繪製）、標準 5 `d3` 覆蓋率（以 值/最佳 繪製）；外圈較佳，最佳者為 1，標籤為原始值（mobile-v2 / v6）。標準 4 差異不顯著（`+0.074` pt，NS）。標準 2、3、6 缺少 mobile-v2 同規程量測（mobile-v2 為 Reno7 4k），標準 7 非量化，故不列入；Arm B 待同評審重判後加入。*
+
+*雷達圖 2（e2b mobile ft vs Goal 2 `≤ 2.50 bpw`）：尚未產生。最新發佈的 e2b mobile ft 檢查點尚無與 Goal 2 同規程（v5 三開發集、`d3`、官方 `agy` Hydrogen）的量測；Goal 2 目前最佳候選為 Phase 2 R1（`d3` 2 種子 `0.5964`，尚無 Hydrogen 矛盾／無依據），Phase 4 FP32-CPU QAT 仍在進行。補齊 e2b 同規程評估後再以腳本產生。*
 
 數字依序是財經節目（msdev，10 段）／立法院質詢（q12，24 段）／多人會議（ali20，20 段）。Hydrogen 差異以會議為單位重抽樣（bootstrap），三個開發集等權平均，括號內為 95 % 區間。**下列數據嚴格區分實際 `.tflite` 實測與僅供參考的 GGUF proxy，不以 proxy 混充 `.tflite`。**
 

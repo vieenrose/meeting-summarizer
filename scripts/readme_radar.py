@@ -1,4 +1,4 @@
-"""README radar: mobile-v2 (latest Prime Minutes release) vs v6 D2_S12 .tflite.
+"""README radar 1: e4b mobile ft v2 (mobile-v2, latest E4B in Prime Minutes) vs v6 Goal 1 D2_S12 .tflite.
 
 One axis = the quantitative metric of one evaluation criterion (README table),
 3-set mean (msdev, q12, ali20), official agy Hydrogen, same dev sets:
@@ -24,7 +24,7 @@ CRIT = [
     ("crit 4 · unsupported sentences %", False, (0.0, 0.37, 0.0), (0.0, 0.34, 0.25)),
     ("crit 5 · coverage d3", True, (0.692, 0.744, 0.646), (0.6742, 0.6780, 0.7226)),
 ]
-NAMES = ("mobile-v2 (Prime Minutes)", "v6 D2_S12 .tflite")
+NAMES = ("e4b mobile ft v2 (mobile-v2, Prime Minutes)", "v6 Goal 1 D2_S12 .tflite")
 COLORS = ("#8a8f98", "#2f6fdb")
 
 labels, rows = [], ([], [])
