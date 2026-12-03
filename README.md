@@ -2,7 +2,7 @@
 
 在手機上即時產生長會議的可靠摘要：會議進行中由裝置端 ASR 轉寫，小模型逐段讀取，會後輸出分段摘要。目標是 1.5–3 小時、以台灣華語為主並夾雜英文的會議。摘要裡每一句都標註它所依據的逐字稿時間。
 
-**狀態（2026-12-03）：`v6` 過渡發佈版（`NVIDIA-Nemotron-3.5-Bolt-E4B` @ `32k`，LiteRT `mfa::Engine`）正同步推進 Goal 1–3，Goal 4（`Track B --no-gain v2`）實戰語者分離資料集已封存至 Google Drive，並已確立下一代統一三模式 **`v8` 路線圖（`Master Plan v1.4`）**。**
+**狀態（2026-12-03）：`v6` 過渡發佈版（`NVIDIA-Nemotron-3.5-Bolt-E4B` @ `32k`，LiteRT `mfa::Engine`）聚焦 Goal 1–2；Goal 3（長度縮減）與 Goal 4（資料擴充，`Track B --no-gain v2` 資料集已封存至 Google Drive）已移出 `v6` 計畫，併入 `v8` 目標；並已確立下一代統一三模式 **`v8` 路線圖（`Master Plan v1.4`）**。**
 
 - **Goal 1 基準里程碑（2026-12-01）：** 最新的可部署單檔 `.tflite`（`D2_S12`：以貪心 LOO 敏感度排序 `S12` 將 12 層 `down_proj` 保留為 INT8，其餘 30 層採 GPTQ INT4，模型檔 `2.661 GB`）已通過第 1–4、6–7 共 6/7 項開發集標準，完成 3 個開發集共 54 段（43 場會議、3,016 句、0 未解析）的完整 CPU LiteRT 與官方 `agy` Hydrogen 評審：實際 `.tflite` 每千字矛盾 **`4.63 / 2.89 / 3.16`**（較 mobile-v2 少 **`26 %`**，`set-avg -1.31 [-1.91, -0.72]`，`P = 1.000`；逐句 `-1.33` pt，`P = 0.977`）、無依據 **`0.00 / 0.34 / 0.25 %`**（`+0.074` pt `[-0.083, +0.215]`，NS）、可讀性 `crit2 52 / 54 = 96.3 %`、覆蓋率 `d3` 三集平均 **`0.692`（`0.6916`）**（較 `C1` 的 `0.544` 提升 `+0.148`、較 `D2_L0126` `.tflite` 的 `0.643` 提升 `+0.049`、距 `0.70` 僅差 `0.008`）、32k 穩態 RSS `3,411,524 kB`（`3.493 GB ≤ 3.5 GB`）、teacher-forced KL `0.0282`（`< 0.0335` 門檻）。在 Samsung Galaxy A53（`SM_A5360`、`arm64-v8a` NEON `mfa5`）實機量測通過第 3 項記憶體（32k 峰值 `VmHWM` **`3,326,720 kB` = `3.407 GB`** ≤ 3.5 GB）與第 6 項即時速度（32k 預填 **`14.8 tok/s`**、解碼 **`1.69 tok/s`**，較舊版 app 基準分別快 `+19.4 %` 與 `+27.1 %`）；`data/v6test/` 凍結測試仍完全未動；目前正式發佈版本仍為 mobile-v2（見 [docs/mobile-v2.md](docs/mobile-v2.md)）。11/28 上午以前之紀錄見 [docs/v6-progress-2026-11-28.md](docs/v6-progress-2026-11-28.md)，v5 凍結結果見 [docs/v5-results.md](docs/v5-results.md)。
 
@@ -10,15 +10,15 @@
 
 ### `v6` 過渡發佈版（`NVIDIA-Nemotron-3.5-Bolt-E4B` @ `32k`，LiteRT `mfa::Engine`）
 
-`v6` 作為通往下一代 `v8` 的過渡發佈版（Transitional Release），聚焦三項並行工程目標：
+`v6` 作為通往下一代 `v8` 的過渡發佈版（Transitional Release），聚焦兩項工程目標（Goal 1、Goal 2）。原 Goal 3 與 Goal 4 已移出 `v6`，併入 `v8` 目標（見下方 `v8` 路線圖），不再於 `v6` 計畫內推進：
 
 | 目標 | 定位與規格 | 關鍵門檻／技術路線 |
 |---|---|---|
 | **Goal 1** | **`~5 bpw` `D2_S12`（主力驗證軌道）** | **K8 驗證門檻**：覆蓋率 `cov >= 0.70`、對照 `mobile-v2` 之無依據（unsupported）與矛盾（contradiction）率檢核，以及於 `libLiteRt.so` + per-token INT8 KV cache + `mfa::Engine` 上達成 `RSS <= 3.418 GB`。 |
 | **Goal 2** | **`<= 2.50 bpw`（超精簡 LiteRT 量化）** | 目標產出 **`~1.98 GB`** 級別超精簡 LiteRT 模型，採用 **`qdu8_f32_qc2w + HR + OCTAV + RCO`** 量化方案，為中低記憶體手機保留充足 ASR／系統餘裕。 |
-| **Goal 3** | **`<= 1,000c`（長度縮減摘要軌道）** | 專屬長度縮減摘要軌道（Length-reduction summarization track），在維持關鍵事實涵蓋與忠實度的前提下將摘要篇幅收斂至 `<= 1,000` 字以內，銜接 `v8` 短摘要產品體驗。 |
+| ~~Goal 3~~ → **`v8`** | **`<= 1,000c`（長度縮減摘要軌道；已併入 `v8`）** | 專屬長度縮減摘要軌道（Length-reduction summarization track），在維持關鍵事實涵蓋與忠實度的前提下將摘要篇幅收斂至 `<= 1,000` 字以內，銜接 `v8` 短摘要產品體驗。 |
 
-### Goal 4 資料擴充（`Track B --no-gain v2`）
+### Goal 4 資料擴充（`Track B --no-gain v2`；已移出 `v6`，併入 `v8`）
 
 - **貼近實務之 Prime-Minutes ASR 語者分離（diarization）資料集擴充：** 已完成處理並封存於 Google Drive，作為後續長會議訓練與評估的實戰語料基礎。
 - **規模與驗證指標：** 保留 **`51/54`** 場會議、切分為 **`73`** 段 `n32k` 片段；其中 **`41.2%`** 會議長度 **`>= 160m`**，且 **`10/10`** 筆 `--no-gain` 重試全數通過驗證。
@@ -71,7 +71,7 @@ flowchart LR
 
 ![mobile-v2 與 v6 `D2_S12` `.tflite` 雷達圖](docs/img/radar_v6.svg)
 
-*雷達圖（`python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現）：外圈較佳，各軸以兩模型中較佳者為 1；標籤為原始值（mobile-v2 / v6）。只放兩者在同一評審（官方 `agy` Hydrogen）與同一開發集下量測的指標：`d3` 覆蓋率、每千字矛盾（反向）。無依據率差異不顯著（見下表）；記憶體與速度因量測裝置不同（mobile-v2：Reno7 4k；v6：A53 32k）未列入；Arm B 待同評審重判後加入。*
+*雷達圖（`python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現）：比較 Prime Minutes 最新發佈版 mobile-v2 與 `v6` `D2_S12` `.tflite`。每一軸對應下表一項評估標準的量化指標（三集平均，官方 `agy` Hydrogen、同一開發集）：標準 1 每千字矛盾、標準 4 無依據句比例（兩者越低越好，以 最佳/值 繪製）、標準 5 `d3` 覆蓋率（以 值/最佳 繪製）；外圈較佳，最佳者為 1，標籤為原始值（mobile-v2 / v6）。標準 4 差異不顯著（`+0.074` pt，NS）。標準 2、3、6 缺少 mobile-v2 同規程量測（mobile-v2 為 Reno7 4k），標準 7 非量化，故不列入；Arm B 待同評審重判後加入。*
 
 數字依序是財經節目（msdev，10 段）／立法院質詢（q12，24 段）／多人會議（ali20，20 段）。Hydrogen 差異以會議為單位重抽樣（bootstrap），三個開發集等權平均，括號內為 95 % 區間。**下列數據嚴格區分實際 `.tflite` 實測與僅供參考的 GGUF proxy，不以 proxy 混充 `.tflite`。**
 
