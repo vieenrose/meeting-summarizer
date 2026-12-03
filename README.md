@@ -51,6 +51,12 @@ flowchart LR
 - **Fast-Track 訓練與量化管線：**
   - `1.5`-epoch `lr=8e-6` `32k` SFT → **`Context-DPO`** → Multi-Task Homogeneous **`Dr. GRPO` + `SLERP`** → **LiteRT QAT-KD**（`D2_S12` `~5 bpw` 主力版與 `<= 2.50 bpw` 精簡版，並以 **`QC8W`** 保護 global donor `k_proj/v_proj` 權重）。
 
+## 進行中（12/04）
+
+- **目標 1 候選 Arm B（`D2_S12_g1f1sp_ragrl_ws_v2vocab`，尚未發佈）：** `.tflite` CPU LiteRT 54 段 `d3 = 0.6891`（僅 s1）、`crit2 51/54 = 94.4 %`（未達 95 %）、`crit7 54/54`、32k RSS `3,413,640 kB`、標題 `7/7`、AskEngine RAG B-20 `13/14`。Gemini Web Hydrogen 下與 `D2_S12` 同評審比較：逐句矛盾 `-0.53` pt（NS）。**待辦：** mobile-v2 以同一 Web 評審重判後再比較、補 s2/s3 LT 種子、修正 `crit2`；完成前不標為發佈版本。
+- **目標 2（`≤ 2.50 bpw`）：** Phase 2 R1 為 `2.4970 bpw`（`.tflite` `1.650 GB`、32k RSS `2,056,792 kB`、標題 `7/7`、RAG B-20 `13/14`），2 種子 `d3 = 0.5964`（ali20 s2 `0.7090` 勝 mobile-v2，msdev/q12 落後、棄答率 `0.387`）。Phase 3 已完成（32k RSS `2,057,184 kB`、`d3 = 0.5461`）；Phase 4 FP32-CPU QAT 進行中，目標勝過 mobile-v2 `0.694`。
+- **v8 新一代摘要器：** 單一 `Bolt-E4B` 三模式（`SUMMARY_BRIEF_500` ≤ 500 字摘要、`TITLE` ≤ 20 字、`RAG_QA` 引用 `[M# | YYYY-MM-DD | mm:ss]`），32k 視窗 + `mfa::Engine` 後綴熱 KV 回捲，凍結測試 `data/v8test/`。Day 3b 格式鎖定已完成（`ckpt_ep2`：N=16 出口評估 BRIEF `87.5 %`、TITLE `100 %`；先前的 RAG_QA `0.5149` 來自評估中自動生成問題的錯誤，不採計）；Day 3c → Day 4 LiteRT 匯出進行中。
+
 ## 目標（11/28 更新）
 
 以 `.litertlm` 發佈、在手機 CPU 上執行的 Bolt 4GB（v5 架構、每段 32k），在下列七項同時勝過 mobile-v2。全部在 `.litertlm` 檔上量測，不以 GGUF 代替；量化上限是平均每個權重 5 bits（不含 embedding）。
@@ -62,6 +68,10 @@ flowchart LR
 ## 目前狀態
 
 夜間先以 Round F + GRPO 產出 `GX`（GGUF 0.684），再以 Best-of-8 平衡贏家（105 筆）做 On-Policy RFT 得到 **`D2`**，並透過 `sens_down` 貪心敏感度前 12 層 **`S12`（`{5,8,10,15,16,17,18,20,21,22,26,29}` 保留 INT8，其餘 30 層 `mlp.down_proj` 為 GPTQ INT4）** 轉為 `model_split_lm_D2_S12.tflite`（`2.661 GB`）。在 AI Workstation 主機 CPU 上以 `eval/lt_server.py` + `mfa5`（split-cache、`MFA_PREFILL=512`、`MFA_NO_REUSE=1`、DRY 取樣與 `merge6`）完成 3 開發集 54 段實測（0 錯誤、0 題未解析）。
+
+![mobile-v2 與 v6 `D2_S12` `.tflite` 雷達圖](docs/img/radar_v6.svg)
+
+*雷達圖（`python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現）：外圈較佳，各軸以兩模型中較佳者為 1；標籤為原始值（mobile-v2 / v6）。只放兩者在同一評審（官方 `agy` Hydrogen）與同一開發集下量測的指標：`d3` 覆蓋率、每千字矛盾（反向）。無依據率差異不顯著（見下表）；記憶體與速度因量測裝置不同（mobile-v2：Reno7 4k；v6：A53 32k）未列入；Arm B 待同評審重判後加入。*
 
 數字依序是財經節目（msdev，10 段）／立法院質詢（q12，24 段）／多人會議（ali20，20 段）。Hydrogen 差異以會議為單位重抽樣（bootstrap），三個開發集等權平均，括號內為 95 % 區間。**下列數據嚴格區分實際 `.tflite` 實測與僅供參考的 GGUF proxy，不以 proxy 混充 `.tflite`。**
 
