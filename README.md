@@ -21,7 +21,7 @@
 
 ![四個模型的雷達圖](docs/img/radar_v6.svg)
 
-*雷達圖（2026-12-04）：mobile-v2、Gemma 4 E4B mobile 原版、Bolt 4GB 基礎版與 `Prime6-3.5GB`（Goal 1）；`Prime6-2GB`（Goal 2）定案後加入。四個模型由同一評審（Gemini 4 Hydrogen，經 Gemini 網頁版）在同樣 43 場開發集會議上判定。每軸越高越好，以四者最佳為 1；軸標依圖例順序列出原始值（三個開發集平均）。標準 1 為每個矛盾句對應的字數（1000 ÷ 每千字矛盾數）；標準 2 為摘要不超過「2,000 字 × 32k 段數」的會議比例；標準 3 為 4k 上下文峰值記憶體距 3.5 GB 上限的餘裕；標準 4 為有依據句比例；標準 5 為 d3 覆蓋率；標準 6 為 4k 預填速度。標準 3、6 量於 Galaxy A53（4 執行緒）；E4B 原版與 mobile-v2 格式相同，沿用 mobile-v2 的數值。每千字矛盾數（msdev / q12 / ali20）：mobile-v2 4.62 / 3.55 / 2.23、E4B 原版 4.07 / 2.91 / 2.76、Bolt 4GB 5.63 / 2.79 / 2.18、`Prime6-3.5GB` 3.51 / 2.12 / 2.44。可用 `python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現。*
+*雷達圖（2026-12-04）：mobile-v2、Gemma 4 E4B mobile 原版、Bolt 4GB 基礎版與 `Prime6-3.5GB`（Goal 1）；`Prime6-2GB`（Goal 2）定案後加入。四個模型由同一評審（Gemini 4 Hydrogen，經 Gemini 網頁版）在同樣 43 場開發集會議上判定。每軸採**軸內尺度**：四者中最差者在內圈、最佳者在外圈，越外越好；差距小的標準 1（每千字矛盾數）與標準 4（無依據句 %）採對數尺度。軸標下方依 mobile-v2 / E4B 原版 / Bolt 4GB / `Prime6-3.5GB` 列出原始值（三個開發集平均）。標準 2 為摘要不超過「2,000 字 × 32k 段數」的會議比例；標準 3 為 4k 上下文峰值記憶體；標準 5 為 d3 覆蓋率；標準 6 為 4k 預填速度。標準 3、6 量於 Galaxy A53（4 執行緒）；E4B 原版與 mobile-v2 格式相同，沿用 mobile-v2 的數值。每千字矛盾數（msdev / q12 / ali20）：mobile-v2 4.62 / 3.55 / 2.23、E4B 原版 4.07 / 2.91 / 2.76、Bolt 4GB 5.63 / 2.79 / 2.18、`Prime6-3.5GB` 3.51 / 2.12 / 2.44。軸內尺度會放大小差距，判讀請以原始值為準。可用 `python3 scripts/readme_radar.py docs/img/radar_v6.svg` 重現。*
 
 
 數字依序為 msdev（財經節目，10 段）／q12（立法院，24 段）／ali20（多人會議，20 段）。全部是實際 `.tflite` 在 CPU LiteRT 上的實測，不用 GGUF 代替。
