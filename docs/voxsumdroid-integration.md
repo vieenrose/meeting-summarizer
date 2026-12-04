@@ -308,3 +308,40 @@ static let e4b = make("E4B", "Luigi/gemma-4-E4B-meeting-agent-zh-LiteRT", "389bc
 ```
 
 The E2B repo was renamed from `Luigi/gemma-4-E2B-meeting-agent-zh-GGUF`; old URLs redirect. The new revision makes the store re-download every file once, including the unchanged embedders; keep the old files when their sha256 matches to avoid it.
+
+## 12. Prime6-3.5GB in Prime Minutes (one-pass summariser) — gap analysis
+
+Status: 2026-12-04, analysis only; nothing is implemented in the app yet. Read against `PrimeMinutes` branch `android` @ `3e81b7e`.
+
+### 12.1 What Prime6 needs at inference (as evaluated)
+
+| Item | Value |
+|---|---|
+| Graph | `model_split_lm_D2_S12.tflite` (split-cache export, 2.661 GB; 12 `down_proj` int8, 30 GPTQ int4) |
+| Context | one pass per part of ≤ 32k tokens, cut at speaker changes |
+| Prompt | v5 RD prompt with plan line (`--prose-rd --rd-plan`), 3–6 `##` topics, `[mm:ss]` per sentence |
+| Logits | final softcap `30·tanh(x/30)` — **not in the export** |
+| Sampler | T 0.2, DRY multiplier 0.8 / base 1.75 / allowed length 2 / last 512, repeat penalty 1.05 / last 256 |
+| Min length | EOS (`<turn|>` 106, `<eos>` 1) banned until min(1500 chars, 7 % of part chars); cut self-notes after EOS ban (meta guard) |
+| Post | `merge6` (merge adjacent shortest topics when > 6, sentences untouched), lists stripped |
+| Title | one call over the summary (`distill/v5_title.py`) |
+| Tokenizer | Bolt/Gemma-4 HF `tokenizer.json` |
+
+### 12.2 Blockers in the app, by layer
+
+1. **Graph format (engine).** `mfa::Engine` loads only the Gemma-4 mobile layout: separate `embedder` / `per_layer_embedder` tflites, `prefill_decode_fused.tflite` with signatures `prefill_128` / `decode`, the `voxsum.i8_attention` fused op and the 32003 ctx magic. Prime6 exists today only as a split-cache graph run by our host `mfa5`. → Export Prime6 in the mobile layout (`rewrite_mobile_attention.py`) and re-check KL, or port the `mfa5` loader (#93). The per-tensor int8 KV of the mobile layout is the loss source described in §11.
+2. **Softcap.** Bake `30·tanh(x/30)` into the exported graph (engine uses `logits` as is).
+3. **Sampler.** `Impl::sample` has top-k / top-p / temperature only. Add token history + repeat penalty + DRY + logit bias (for the min-length EOS ban) in C++, JNI, `MfaSession`, and `SamplerProfile` in the card.
+4. **Tokenizer.** App expects SentencePiece `.spiece`; ship Bolt's `.spiece` (check ids match `tokenizer.json`, BOS 2, stops 1/50/106).
+5. **Registry.** `LlmRegistry.mobile()` hard-codes `maxCtx 4096`, a 1,686-byte prompt and section file names → a `prime6()` builder with `maxCtx 32768`. Add to the Settings picker (hard-coded two ids) and the iOS `ModelStore.swift`.
+6. **Model card.** `ModelCard` requires `reader` / `budget` / segment sections of the note protocol → add `mode: "one_pass"` with optional sections; adapt `ModelCardTest`.
+7. **One-pass lane.** New lane beside `ReaderLane`, chosen in `ReaderWorker.readOnce` / `finishLane`: split rendered lines (`[m:ss] S1: text`) into 32k parts → per part `reset` + prompt + generate with min-length rule → `ReaderProtocol.repairTimestamps` against line times → `merge6` + list strip → title over summaries → `SummaryResult.minutes`. Notes / actions / Ask "notes" provenance are empty in this mode.
+8. **Live mode.** Prefill the current part during the meeting (`append` with `maxNew = 0` already exists) and generate at part boundaries or Stop; without it a 32k prefill takes ~37 min on the A53 (14.8 tok/s).
+9. **Memory.** 32k cost (int8 KV, T×C mask, rows×C attention scratch, per-step full-C mask reset) must be measured on the A53 in the mobile layout; host RSS of the split graph is 3.39–3.41 GB. Ask, bench and `Backend.kt` also allocate at `spec.maxCtx` → cap them at 4k for Prime6. Re-validate `LIVE_READER_MIN_RAM` (4 GiB in code, 7 GiB in the app's CLAUDE.md) and `E4B_MIN_RAM` (7 GiB).
+
+### 12.3 Order of work
+
+1. Mobile-layout export of Prime6 + softcap baked + `.spiece`; KL vs split graph on host.
+2. Sampler extension (repeat, DRY, logit bias) in the engine; parity test against `eval/lt_server.py` on fixed prompts.
+3. A53 run at 32k: RAM, tok/s, then the 7-criterion gate on the phone outputs.
+4. App: registry + card `one_pass` + lane + Settings/iOS entries + tests (`docs/model-acceptance-checklist.md`).
