@@ -79,6 +79,11 @@ C++ 守衛按模式隔離：`[446, 488]` 句號 EOS 加成＋≤6 時間戳狀�
 - **Prime6-2GB** 未做 Hydrogen 評審（Gemini 額度）與 A53 RAM／預填量測，故 crit 1/3/4/6 為 **未測**，雷達圖僅畫已測軸（crit 2、crit 5）。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；腳本 `scripts/radar2*.py`。
 
+### v6 for Prime Minutes — 發佈連結
+
+- [Prime6-3.5GB（HF，`33c5483`）](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)、[Prime6-2GB（HF，`c740721`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)、[mfa 引擎（HF，`0218b13`；Android arm64-v8a，iOS 步驟見卡片）](https://huggingface.co/Luigi/Prime6-mfa-engine)。
+- 檔案大小與 SHA-256：[reports/v6_release_manifest.md](reports/v6_release_manifest.md)；App 整合：[docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§11–§13）。
+
 ## 連結
 
 - 主計畫：`v8_Master_Plan_v1.4_FastTrack_Bolt4GB_MultiFunc_2026-12-03.md`（scratch 存檔）。
