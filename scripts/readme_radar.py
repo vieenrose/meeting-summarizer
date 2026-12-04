@@ -19,6 +19,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["font.family"] = ["DejaVu Sans", "Droid Sans Fallback"]
 
 # Every metric is oriented so that higher = better; axis value = x / best (best = 1).
 # crit 1: chars per contradiction = 1000 / (contradictions per 1000 chars)
@@ -38,14 +39,14 @@ PRE = (35.0, 35.0, 36.3, 29.4)
 # inner ring (0.25), best at the outer ring (1.0); log axes spread small relative gaps.
 mean = lambda v: sum(v) / len(v)
 AX = [
-    ("crit 1 · chars per contradiction", [1000 / mean(c) for c in C1K], True, True),
-    ("crit 2 · % summaries ≤ 2000 chars/part", [mean(c) for c in CR2], True, False),
-    ("crit 3 · RAM headroom GB\n(3.5 GB cap, @4k, A53)", [CAP - r for r in RAM], True, False),
-    ("crit 4 · supported sentences %", [100 - mean(u) for u in UNS], True, False),
-    ("crit 5 · coverage d3", [mean(c) for c in COV], True, False),
-    ("crit 6 · prefill tok/s @4k (A53)", list(PRE), True, False),
+    ("標準 1 · 每次矛盾的字數", [1000 / mean(c) for c in C1K], True, True),
+    ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [mean(c) for c in CR2], True, False),
+    ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，4k，A53）", [CAP - r for r in RAM], True, False),
+    ("標準 4 · 有依據句 %", [100 - mean(u) for u in UNS], True, False),
+    ("標準 5 · 覆蓋率 d3", [mean(c) for c in COV], True, False),
+    ("標準 6 · 預填速度 tok/s（4k，A53）", list(PRE), True, False),
 ]
-NAMES = ("mobile-v2 (e4b mobile ft v2)", "Gemma 4 E4B mobile (stock)", "Bolt 4GB (base)", "Prime6-3.5GB (Goal 1)")
+NAMES = ("mobile-v2（e4b mobile ft v2）", "Gemma 4 E4B mobile（原版）", "Bolt 4GB（基礎版）", "Prime6-3.5GB（Goal 1）")
 COLORS = ("#8a8f98", "#d98a2f", "#3fa27a", "#2f6fdb")
 LO = 0.25
 
@@ -57,7 +58,7 @@ def scale(v, hib, lg):
 
 labels, rows = [], tuple([] for _ in NAMES)
 for lab, v, hib, lg in AX:
-    tag = ("log, " if lg else "") + ("higher = better" if hib else "lower = better")
+    tag = ("對數，" if lg else "") + ("越高越好" if hib else "越低越好")
     fmt = lambda x: f"{x:.2f}" if 90 <= x <= 100 else (f"{x:.0f}" if x >= 20 else f"{x:.2f}")
     labels.append(f"{lab} ({tag})\n" + " / ".join(fmt(x) for x in v))
     for i, r in enumerate(scale(v, hib, lg)):
@@ -78,10 +79,10 @@ ax.set_xticklabels(labels, fontsize=9)
 ax.tick_params(axis="x", pad=30)
 ax.set_ylim(0, 1.05)
 ax.set_yticks([LO, 1.0])
-ax.set_yticklabels(["worst", "best"], fontsize=7, color="#888")
+ax.set_yticklabels(["最差", "最佳"], fontsize=7, color="#888")
 ax.grid(color="#ccc", lw=0.6)
 ax.spines["polar"].set_visible(False)
-ax.set_title("Prime6-3.5GB vs baselines — outer = better on every axis\n(axis-local scale: worst→best; log scale on crit 1; 3-set mean, Gemini Hydrogen judge, 43 meetings)\nvalues under each axis: mobile-v2 / E4B stock / Bolt 4GB / Prime6-3.5GB",
+ax.set_title("Prime6-3.5GB 與基準模型比較：每軸皆越外越好\n（軸內尺度：最差→最佳；標準 1 為對數尺度；三個開發集平均，Gemini Hydrogen 評審，43 場會議）\n軸標下方數值依序為：mobile-v2 / E4B 原版 / Bolt 4GB / Prime6-3.5GB",
              fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False, fontsize=9)
 fig.subplots_adjust(top=0.80, bottom=0.17, left=0.14, right=0.86)
