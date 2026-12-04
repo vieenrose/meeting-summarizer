@@ -309,39 +309,105 @@ static let e4b = make("E4B", "Luigi/gemma-4-E4B-meeting-agent-zh-LiteRT", "389bc
 
 The E2B repo was renamed from `Luigi/gemma-4-E2B-meeting-agent-zh-GGUF`; old URLs redirect. The new revision makes the store re-download every file once, including the unchanged embedders; keep the old files when their sha256 matches to avoid it.
 
-## 12. Prime6-3.5GB in Prime Minutes (one-pass summariser) — gap analysis
+## 11. Planned engine change: per-token int8 KV cache (Bolt summariser)
 
-Status: 2026-12-04, analysis only; nothing is implemented in the app yet. Read against `PrimeMinutes` branch `android` @ `3e81b7e`.
+Status: requested, 2026-11-19; to be implemented in the Prime Minutes engine (`app/src/main/cpp/mfa`). Required before the Bolt 4GB one-pass summariser ships on the mobile grid. mobile-v2 is unaffected.
 
-### 12.1 What Prime6 needs at inference (as evaluated)
+**Why.** Today `voxsum.i8_attention` reads K and V as int8 with **one scale and zero point per tensor** (`meta_f = [beta, k_scale, k_zero, v_scale, v_zero]`), fixed in the graph. On Bolt this is the largest quantisation loss we measured: KL to the float model 0.395, against 0.167 with a float KV. With **one scale per token and per KV head** the int8 cache is lossless (KL 0.168). Judged summaries agree: the arm with the per-tensor int8 KV contradicts the transcript 4.6 points more than Q4_K_M; the per-token variant removes most of that gap.
 
-| Item | Value |
-|---|---|
-| Graph | `model_split_lm_D2_S12.tflite` (split-cache export, 2.661 GB; 12 `down_proj` int8, 30 GPTQ int4) |
-| Context | one pass per part of ≤ 32k tokens, cut at speaker changes |
-| Prompt | v5 RD prompt with plan line (`--prose-rd --rd-plan`), 3–6 `##` topics, `[mm:ss]` per sentence |
-| Logits | final softcap `30·tanh(x/30)` — **not in the export** |
-| Sampler | T 0.2, DRY multiplier 0.8 / base 1.75 / allowed length 2 / last 512, repeat penalty 1.05 / last 256 |
-| Min length | EOS (`<turn|>` 106, `<eos>` 1) banned until min(1500 chars, 7 % of part chars); cut self-notes after EOS ban (meta guard) |
-| Post | `merge6` (merge adjacent shortest topics when > 6, sentences untouched), lists stripped |
-| Title | one call over the summary (`distill/v5_title.py`) |
-| Tokenizer | Bolt/Gemma-4 HF `tokenizer.json` |
+**What to change.**
 
-### 12.2 Blockers in the app, by layer
+1. **Cache writes.** Where the graph quantizes the new K/V rows into `kv_cache_k_*` / `kv_cache_v_*` with the constant scale, compute per row instead: for each KV head h and position t, `s = max|x[h,t,:]| / 127` (floor 1e-12), `q = clamp(round(x / s), -128, 127)`, symmetric, no zero point. In practice a small custom op (or an extension of `rewrite_mobile_attention.py`) that writes the int8 rows and their scales in place, next to the existing cache update.
+2. **Scale buffers.** Two float32 buffers per cache-owning layer, `k_scale (1,KV,C)` and `v_scale (1,KV,C)`, handled like the caches: inputs and outputs of both signatures, one buffer each, in place, and the cache length C patched from the magic 32003 like the caches. Zero them at session reset.
+3. **Attention.** In `i8_attn.cc`, replace the per-tensor dequantisation by the per-column scale: `score[t] = beta · k_scale[h,t] · dot(q, K_int8[h,t,:])` and `ctx = Σ_t p[t] · v_scale[h,t] · V_int8[h,:,t]` (V stays transposed). The scale factors out of the dot product, so the inner loops are unchanged; the cost is one multiply per live column.
+4. **Compatibility.** Keep the per-tensor path for mobile-v2 graphs: select the mode by the presence of the scale inputs (or a flag in `meta_i`).
 
-1. **Graph format (engine).** `mfa::Engine` loads only the Gemma-4 mobile layout: separate `embedder` / `per_layer_embedder` tflites, `prefill_decode_fused.tflite` with signatures `prefill_128` / `decode`, the `voxsum.i8_attention` fused op and the 32003 ctx magic. Prime6 exists today only as a split-cache graph run by our host `mfa5`. → Export Prime6 in the mobile layout (`rewrite_mobile_attention.py`) and re-check KL, or port the `mfa5` loader (#93). The per-tensor int8 KV of the mobile layout is the loss source described in §11.
-2. **Softcap.** Bake `30·tanh(x/30)` into the exported graph (engine uses `logits` as is).
-3. **Sampler.** `Impl::sample` has top-k / top-p / temperature only. Add token history + repeat penalty + DRY + logit bias (for the min-length EOS ban) in C++, JNI, `MfaSession`, and `SamplerProfile` in the card.
-4. **Tokenizer.** App expects SentencePiece `.spiece`; ship Bolt's `.spiece` (check ids match `tokenizer.json`, BOS 2, stops 1/50/106).
-5. **Registry.** `LlmRegistry.mobile()` hard-codes `maxCtx 4096`, a 1,686-byte prompt and section file names → a `prime6()` builder with `maxCtx 32768`. Add to the Settings picker (hard-coded two ids) and the iOS `ModelStore.swift`.
-6. **Model card.** `ModelCard` requires `reader` / `budget` / segment sections of the note protocol → add `mode: "one_pass"` with optional sections; adapt `ModelCardTest`.
-7. **One-pass lane.** New lane beside `ReaderLane`, chosen in `ReaderWorker.readOnce` / `finishLane`: split rendered lines (`[m:ss] S1: text`) into 32k parts → per part `reset` + prompt + generate with min-length rule → `ReaderProtocol.repairTimestamps` against line times → `merge6` + list strip → title over summaries → `SummaryResult.minutes`. Notes / actions / Ask "notes" provenance are empty in this mode.
-8. **Live mode.** Prefill the current part during the meeting (`append` with `maxNew = 0` already exists) and generate at part boundaries or Stop; without it a 32k prefill takes ~37 min on the A53 (14.8 tok/s).
-9. **Memory.** 32k cost (int8 KV, T×C mask, rows×C attention scratch, per-step full-C mask reset) must be measured on the A53 in the mobile layout; host RSS of the split graph is 3.39–3.41 GB. Ask, bench and `Backend.kt` also allocate at `spec.maxCtx` → cap them at 4k for Prime6. Re-validate `LIVE_READER_MIN_RAM` (4 GiB in code, 7 GiB in the app's CLAUDE.md) and `E4B_MIN_RAM` (7 GiB).
+**Cost (Bolt: 42 layers, 24 own a cache, 2 KV heads, head_dim 256).** Scales add 16 bytes per position per layer, 1.6 % of the int8 cache: about 12.6 MB at 32k. No measurable speed cost expected.
 
-### 12.3 Order of work
+**Validation we will provide.** A reference dump (same prompts, greedy tokens, per-layer K/V scales) from our simulator `eval/sim_int8_server.py --kv-tok`, so the engine's output can be checked token by token on the A53 at 32k, along with RAM and tok/s against the 2.83 GB / 12.4 / 1.33 tok/s baseline.
 
-1. Mobile-layout export of Prime6 + softcap baked + `.spiece`; KL vs split graph on host.
-2. Sampler extension (repeat, DRY, logit bias) in the engine; parity test against `eval/lt_server.py` on fixed prompts.
-3. A53 run at 32k: RAM, tok/s, then the 7-criterion gate on the phone outputs.
-4. App: registry + card `one_pass` + lane + Settings/iOS entries + tests (`docs/model-acceptance-checklist.md`).
+## 12. Prime6-3.5GB in Prime Minutes — answers to the app team (2026-12-04)
+
+Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `distill/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
+
+### Q1. Artifacts
+
+No HF repo yet: Prime6 is not published. Files are handed over directly; pin by SHA-256.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `model_split_lm_D2_S12.tflite` (main graph) | 2 661 100 416 | `8f3576ea4683a767769feb666bef322e1754b13b2a2ac2dec2f2b07e4f186b51` |
+| `model_split_lm_D2_S12.ids` (reduced vocab) | 126 944 | `44e862a85803c46681396f9646f4aa0a6a6602347eb178f5407522a429ac281e` |
+| `embedder_quantized.tflite` | 348 137 600 | `ea2311b93a48e405e1fc1f130bfb48f86cc86af11816339da7e7d0271dc33f64` |
+| `per_layer_embedder_quantized.tflite` | 1 421 880 640 | `22d61d92b9f8dd2e7a2340130bdf06390bc6d477d79205b284fa1d4cee521ccd` |
+| `auxiliary.tflite` (rope, mask) | 2 792 660 | `a38e79f2ccf8ce4bea6488192e83ac51ef03f3b30c7d7d8b3ad1346bb26f20c2` |
+| `tokenizer.json` | 32 169 626 | `cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f` |
+| `chat_template.jinja` | 20 161 | `35b7d0641b6fb4ee41c3bc623e85bdb7d583c40f6ae9f24514ae58a9d57119f3` |
+
+Layout: one flat folder. `.ids` format: int32 V, then the V kept token ids (31 735 of 262 144); the engine scatters the graph logits to these ids and sets every other id to −inf. Do **not** ship our `split8lm_D2_S12.wcache`: it is the XNNPACK weight cache (2.64 GB), built per device on first load.
+
+### Q2. Tokenizer
+
+The `.spiece` is byte-identical to Gemma-4's (SHA-256 `e594c8a9…`). BOS = 2. Stop ids used in evaluation: **1 (`<eos>`) and 106 (`<turn|>`) only**; 50 is `<|tool_response>` and never appears in this task (keeping it as a stop is harmless). No other special tokens are used.
+
+### Q3. Main graph contract
+
+- Embedders are separate tflites (signatures `decode_*`, `prefill_*_{128,512,1024}`), as before.
+- Main graph signatures: `prefill_128`, `prefill_512`, `prefill_1024`, `decode`. 104 inputs = embeddings, per-layer embeddings, 4 RoPE tensors (from `aux` `prefill_rope_N` / `decode_rope`, input `input_pos`), `mask_global`, `mask_local` (from `aux` `prefill_mask_N` / `decode_mask`), then for each of the 24 cache-owning layers `kv_cache_k_L`, `kv_cache_v_L`, `kv_scale_k_L`, `kv_scale_v_L`. Bind by **name**, not by position.
+- Shapes: K cache (1, KV, C, d) int8; V cache (1, KV, d, C) int8 (transposed); scales (1, KV, C) f32. KV = 2, d = 256.
+- Outputs: prefill 48 `kv_slice_{k,v}_L` (float), decode the same 48 + `logits`. The graph does **not** write the cache: the engine quantises each new row per token and per head, `s = max|x|/127` (floor 1e-12), `q = round(x/s)` clamped to ±127, and stores q and s at the position. `aux` `cache_update` is not used.
+- The 32003 magic is still there; replace it by C = 32768.
+- Prefill feeds all prompt tokens except the last; the last one is the first `decode` step.
+- Softcap is **not** baked in: apply `30·tanh(x/30)` to logits in the engine.
+- Evaluation setting: prefill chunk 512, 5 threads.
+
+### Q4. SWA layers
+
+Ring buffer of C_swa = 512 slots; position p is written at slot p mod 512, and `mask_local` covers the last 512 positions. Global layers keep a full C-length cache.
+
+### Q5. Prompt
+
+Built by `onepass_summary.py --prose-rd --rd-plan --max-tokens 3000 --temperature 0.7 --seed 1` with:
+
+```
+RD_SENT_CHARS=36 RD_LO_FLOOR=8 RD_MEET_TOPICS=3,6 RD_LEN_A=2000 RD_LEN_B=0 RD_PART_FLOOR=300
+RD_LEN_CAP=2000 RD_SFT_NL=1 RD_MIN_CHARS=1500 RD_NOEX=1 RD_MIN_FRAC=0.07 RD_MIN_META=1
+```
+
+- Text: `PROMPT_PROSE_RD` in `distill/onepass_summary.py`, without the lists line (`RD_SFT_NL`) and without the example (`RD_NOEX`), with 「全文約 2000 字」. `RD_PLAN_LINE` is inserted just before 「逐字稿：」; the transcript comes last, after 「逐字稿：\n」, one line per turn: `[m:ss] S1: text`.
+- One user message through the chat template, `enable_thinking=false`.
+- Parts: ≤ 32k tokens, cut at a speaker change (`distill/v5_parts.py`). Max output 3000 tokens per part.
+- The model first writes the plan line `# 計畫：A；B；…`. `split_plan` removes it from the minutes (it is kept apart and used only for the min-length rule and the title).
+
+### Q6. Title
+
+`distill/v5_title.py`, `PROMPT` in the file. Input: the plan of the summary as `- 標題：首句` lines (決定/待辦 sections ignored). Grammar `root ::= [^\n#\[\]「」"]{4,36}`, `max_tokens 64`, `temperature 0`. One call per meeting.
+
+### Q7. Sampler (`eval/lt_server.py`, `chain`)
+
+Order: `logit_bias` (False ⇒ −inf) → repeat penalty → DRY → top-k 40 → top-p 0.95 → min-p 0.05 → temperature **0.7** → sample (seed 1).
+
+- History = last 1024 prompt tokens + all generated tokens: penalties **do** see the end of the prompt.
+- Repeat penalty 1.05 over the set of tokens in `hist[-256:]`: positive logits divided, negative multiplied.
+- DRY: multiplier 0.8, base 1.75, allowed length 2, last 512. Sequence breakers = every token whose text contains `\n`, `:`, `"` or `*`.
+
+### Q8. Minimum length and meta guard
+
+`minc = min(1500, 0.07 × transcript chars)`; `nch` = output chars without anchors `\s*\[[\d:, ]+\]` and without the plan line. If generation stops with `nch < minc`, up to 3 rounds of:
+
+1. continue (`prompt = template + output so far`) with `logit_bias [[106,false],[1,false]]`, `n_predict = max(48, 1.1·(minc − nch))`; once the number of `##` sections reaches the number of plan items (`；` + 1, or 6 without plan), also ban 1408 (`##`) and 11722 (`▁##`);
+2. continue without ban, 300 tokens.
+
+Meta guard on the appended text: regex `備註|字數|句數|符合要求|依要求|根據要求|格式與內容|已嚴格遵守|時間錨點均|\*\*[（(]|^\s*[（(]|^\s*\[[\d:–\-, ]+\][；。]?\s*$` (multiline). On a match: cut at the last `\n` before the match (nothing kept if there is none), drop trailing markdown separators, and stop.
+
+### Q9. merge6
+
+Per part, while it has more than 6 `## ` sections: merge the adjacent pair with the smallest combined length (chars, whitespace excluded); title `A；B`; paragraphs kept in order, no sentence changed. Then parts are joined with `\n\n` (`v5_budget_merge merge`) and lists stripped. Lengths are always in **characters**, anchors excluded; ≤ 2000 per part.
+
+### Q10. Ask
+
+Keep the Gemma E2B/E4B card for Ask. Prime6 was neither trained nor evaluated on RAG.
+
+### RAM
+
+Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 720 kB at 32k (prefill 14.8 tok/s, decode 1.69 tok/s), 3 311 544 kB at 4k. The **mobile layout** (`prefill_decode_fused` + `voxsum.i8_attention`) is not viable for Prime6: KL 3.53 vs the split graph. The app must load the split graph (port of `mfa5`, #93). Reader ≈ 3.3 GB, plus live ASR; the 7 GiB gate can come down accordingly once measured with ASR.
