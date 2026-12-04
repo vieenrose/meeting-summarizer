@@ -1,0 +1,4065 @@
+{
+ "candidate": "runs/student/boltBaseQ4ML07Gm6NL-n32k-ali20-s1",
+ "judge": "gemini-4-hydrogen-medium",
+ "rows": [
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "公司規劃了半年度的出遊活動以慰勞員工 [0:08]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4在提到「咱們公司這半年度啊有一個出行的策劃」，S3在與也補充是為了「犒勞犒勞一下大家」、「感謝各位員工的辛勤付出」，與句意相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "為確保員工滿意，S3 提議預算最少一百萬起 [0:45]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S3在確實說「我提議最少一百萬起」，但他的理由是「這一年來，給公司弄了這麼多的利益」，「要做到人人滿意」則是S2在說的，句中將兩者合併略為失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S1 建議預算越多越好，不應過於摳門 [0:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在明確表示「當然越多越好啦，真的別那麼摳門兒啊公司啊」，完全符合。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "最終，S4 暫定預算為一百萬 [3:09]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4在拍板「這個預算那咱們就先暫定這個一百萬好吧」，完全符合。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "鑑於疫情，S3 建議國內旅遊而非遠地 [1:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3在說「鑑於現在這個疫情，咱就別去遠地兒了……咱就在國內溜達溜達吧」，完全符合。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S1 推薦古北水鎮，提到其住宿一晚若選擇較好者約在一千多將近兩千元 [1:47] [2:08]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在推薦古北水鎮，並在提到「住宿要好的話，它一晚上一千多將近兩千的」，也重申「住宿條件最好的是一晚上將近就兩千塊錢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S2 建議國內比國外更合適 [1:47]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S2在說「國內國外我都不建議，我國內」，但在又改口「咱國內國外都去溜達溜達也行」，並未明確主張「國內比國外更合適」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "古北水鎮主打夜景，白天景色類似南方水鄉 [6:30] [7:57]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在說「白天的那個景兒就跟南方的那個水鄉是一樣的」（），且「主打是晚上的燈光」，也提到「主打就是南方水鄉」，符合句意。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S1 表示古北水鎮值得一看，是北方的一個小南方 [6:53] [7:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在直接說「真是值得一去……這個就是北方的一個小南方」，也再次強調古北水鎮「白天看景晚上看燈」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "考慮到全員參與，S1 建議選擇民宿以降低標準，而非五星級酒店 [5:51] [6:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在-表示若全員參與，「還是得住民宿，就得降低標準」，補充這樣「價格就下來了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S4 提出可考慮蓬萊作為第二站，但 S1 提醒若去蓬萊坐大巴約七個小時路程，建議搭飛機 [13:35] [14:01]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "S4確實在提議去蓬萊，S1在提醒坐大巴要七小時，但提議「坐飛機」的是S4（），S1在反而反對搭飛機（「一般是沒有坐飛機的……那是不合算的」），與句意相反。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S1 指出若前往烏鎮，高鐵費對五百員工而言，一百萬預算是不夠的 [11:04] [11:16]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "S1在與只說去烏鎮一百萬不夠、還得追加，但「五百員工」與「高鐵費」是S3在說的（「咱們公司最少得有五百員工，你算算這個，光是高鐵費就得多少錢」），此處張冠李戴。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "因此，S4 建議先暫定古北水鎮 [11:53]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4在表示「這個古北水鎮啊，咱們先去」，後續也在等處提到先暫定古北水鎮。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "最終決定先暫定古北水鎮為首選 [13:05]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "雖有S3說古北水鎮「已經內定了」，但會議後段眾人改變主意，最終在由S4拍板「那就先暫定烏鎮好吧」，並非「最終決定」古北水鎮。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S4 認為古北水鎮不宜停留四天，因其主要為看風景的地方，兩天已足夠遊玩透徹 [24:17] [24:19]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": false,
+   "why": "S4確實在說古北水鎮「玩個四天有點長，因為它是一個看風景的地方」，但「兩天也就玩兒透了」是S2在說的，且是S3的發言，時間標記未指向S4原話。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S3 建議第一站去古北水鎮一兩天，再到鄰近地點共四天 [24:19] [24:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3在建議「第一站去古北水鎮，然後就玩個一兩天，然後咱們再去一個……比較近的一點兒一個地方」，且在說明「一共四天」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S4 提議由王總負責旅遊相關事宜，包含食宿、導遊和攻略制定 [28:42] [29:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "提議由王總負責的是S3（、「我提議王總」）與S2（），並非S4提議；S4是在詢問誰當策劃人後表示同意並交辦食宿與旅遊安排（）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "S1 將負責策劃文案並彙報給總經理 [29:22] [33:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在表示「我當那策劃，等我策劃好了以後，我把文案遞交給啊」，並在說「完了以後我向總經理彙報」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "關於集合時間，S3 初步建議早上八點四十在公司樓下 [18:31]，但 S4 最終建議早上六點出發以避開交通壅塞 [19:08] [20:10]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S3在建議早上八點四十在公司樓下集合，S4在確實說過「六點來鍾出發」，但後來調整為六點集合（）、七點出發（），且「不堵車」是S1與S2在-、-提出的理由。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "方案將由 S1 完成後呈報總經理批覆並發至郵箱 [34:36] [35:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1在明確說「我做完策劃，總經理批覆完以後，都發到各位郵箱上」，也再次確認。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "※註：關於家屬同行，S3 提出部門出資支持，但預算有限，且限制每人僅可帶一位家屬，需特殊申請 [32:36] [32:19]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S3確實在提部門出資、提「只能帶一位」，但「預算有限」是S1在說的，「特殊申請」是S2在建議的，且S4在結論為「到時候再議」，尚未確定限制。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0008_M0060",
+   "sentence": "此決議需最終由領導拍板 [23:21] [25:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3在明確表示「咱們說的再熱鬧，最後拍板兒還得是領導」，S4在也說「到時候後來就再定」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "員工的午餐方式包含自備飯、公司食堂及點外賣 [0:19] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:19] S2與S4提到午餐及點外賣，[0:23] S1提到自己帶飯，[0:31]、[0:46] S3歸納包含自己帶飯與公司提供食堂。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "公司食堂提供配餐，若有飯補則需花錢購買 [0:46] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:46] S3指出公司提供食堂不會免費、得花錢買，[1:02] S3也說「如果公司給咱們飯補了，公司是哎讓咱們花錢買了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "對於人少時，可採微波爐自帶飯的方式，但人多時則不適用 [2:53] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:53] S1明確表示「人少了，比如說三個五個就弄個買個微波爐，自己帶點兒飯可以，但是那個人多了肯定就不行了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "員工提出應改善食堂的衛生環境，例如避免蟑螂和小蟲子 [3:08] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:08] S2提出改善衛生環境，[3:12] S3接續表示「像有蟑螂那飯裡有小蟲子那不行，衛生是最重要的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "建議向領導申請裝修食堂店面 [3:20] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:20] S3詢問食堂店面是否裝修，[3:31] S3提議「我們要向領導申請一下兒，批款」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "此外，目前食堂缺乏刷卡機子，可向領導申請刷卡機子以規範用餐 [4:11] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[4:11] S3提到食堂沒有刷卡機子，可向領導申請一個讓所有人來刷卡，但逐字稿並未提及「以規範用餐」的目的。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "建議公司提供早餐，因早晨通勤時間有限 [4:59] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:53] S1說明早晨家遠、需兩小時通勤來不及吃飯，[4:59] S3總結「讓公司提供早餐，對啊，早上太忙了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "應設立茶點桌，並可設定每人一份茶點，如麵包和牛奶 [5:08] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:08] S4舉例放麵包牛奶的地方，[5:17] S3稱要跟領導提設定茶點桌子，[5:23]、[5:52] S1提議早晨一人一份。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "餐後應提供水果和酸奶作為營養補充 [11:13] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:09] S2提議餐後給水果和酸奶補充維生素，[11:13]、[12:19] S3與[31:13] S2均確認應設定水果與酸奶補充營養。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "應讓公司設立餐補制度，無論是免費餐或設定標準餐補（如一天五十或三十）皆可 [1:21] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:21] S2提到一天五十或三十的標準，[6:38]、[6:52] S3表示必須設立餐補，「要不然他們給我們免費，要不然設定餐補」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "外勤人員常年不在單位時，應申請表單向領導申請每日餐補 [8:17] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:17] S3指出常年不在單位的外勤人員享受不到午餐，「申請一個表單，填寫申請……向領導申請，每天多少餐補」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "最終達成共識應結合有補貼與免費餐兩者 [8:06] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[8:06] S3僅是在討論中提議「又有補貼，又有免費餐，這樣才最好」，並非「最終達成共識」；會議最後[31:22]確認執行的只有洗碗機、浪費監督與採購安全三點。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "決議應透過所有員工填寫問卷彙總口味偏好，由總務科/後勤部撰寫表格向領導申請批款 [9:32] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:32]、[9:56] S3提出所有員工填寫問卷彙總口味要求，[10:12]-[10:17] S2、S4、S3討論由總務科/後勤寫表格向領導申請蓋章批款。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "執行方案包括設置自動化洗碗機並由人工稽核確保衛生安全 [23:59] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:09] S3提到自動化洗碗機，[23:59] S3與[24:12] S1均指出自動洗完還得人工稽核檢查以確保乾淨安全。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "確認三項重點為：設置洗碗機 [30:29]、建立不能浪費的監督機制 [30:34]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:29]與[30:34] S3確認方案包含「一定要設定洗碗機」及「不能浪費機制，一定要有人監督機制」，並在[31:22]總結執行這三點。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0092",
+   "sentence": "及有人專門監督食品採購安全 [30:42] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:42] S1提出「要有一個人專門監督這個採購的這個食品的安全」，[31:00] S3確認「這是第三個問題」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "公司為員工準備了為期一個月，三十天的超長假作為福利 [0:38]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提到「這個假期就是為期一個月，三十天，對是一個超長長假，是公司的給大家的一個福利」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "此假期是來之不易的 [0:47]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「嗯來之不易啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "大家可以自由討論各自的假期安排 [0:26]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「大家可以盡暢所欲言，談一談大家假期的安排」， 亦說「大家都可以談談大家的安排」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "有人提出想去泰國，因為泰國被認為是好玩且輕鬆自在的地方，泰國有曼谷，還有大象和泰拳等特色 [5:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示泰國「好玩兒…比較輕鬆自在」， 提到「曼谷」，、 及 提到「大象」與「泰拳」等泰國特色。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "另有提議想去洛杉磯，嚮往好萊塢及其代表性的城市文化 [4:50]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提議想去「洛杉磯」， 提及「代表性的一個城市…那邊兒的人文和這個文化」， S1 與 S4 皆提到「好萊塢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "有講者表示想去日本，因日本保存了中國唐朝時期的一些文化 [5:45]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2（彤彤）說「日本他們把咱們中國唐朝時期的一些文化儲存的比我們中國人自己儲存的還好」，因此想去看看。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "老劉有出國旅遊的打算，計畫帶著老人孩子出去 [1:15]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 問老劉後， S4 回應「出國旅遊嗯有這方面兒打算是吧，帶著老人孩子一塊兒出去」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "討論中建議自駕遊比報團更自由 [3:30]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 回應自駕遊與報團比較時表示「還是自駕遊好一點…比較自由一點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "對於出國旅行，公司將報銷機票 [4:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 表示「大家可以去一些國外…公司到時候給你們報銷機票」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "出發前應準備好一些東西，提醒老劉不要忘記落東西 [2:45]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「出發前要準備好…一些東西…不要忘了老劉我記得你老愛忘…老忘落東西」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "若去國外，應提前準備攻略，例如住在哪裡 [12:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提醒出去玩要「做好攻略，比如住在哪兒啊」，並在 補充「尤其你去國外語言不通…就先準備好」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "老劉家鄉（陝西）的名勝古蹟包括神州塔、衡水的老白乾兒白酒和衡水湖 [3:55]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S4（老劉）確實提到神州塔、衡水老白乾兒與衡水湖，但老劉老家是河北（–），陝西是彤彤（S2）的家鄉（–），張冠李戴。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "有人對西安的兵馬俑表示一直想去 [4:08]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「西安倒是我一直挺想去的兵馬俑」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "泰國的美食有咖哩飯和榴槤 [6:56]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "– 討論泰國美食時 S1 提到「咖哩飯」、S4 與 S1 提到「榴槤」，但– S2 與 S3 隨即質疑「咖哩不是印度的嗎／好像是印度的」，紀要略去此質疑。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "新疆的美食如烤羊肉串（需胖十斤以上準備）[7:54]。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": true,
+   "why": " S1 確實說去新疆要「做好要胖十斤以上的準備」，但整份逐字稿中未曾提及「烤羊肉串」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "日本人喜歡將普通事物做得奇特，例如小巧精緻的方正方形西瓜 [9:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "、 S2 說日本人喜歡把普通吃的弄得很奇怪， S2 提到「小精緻，迷你的東西…種出一個方正方形的西瓜」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "講者提出不一定非要出國玩，在家休息或學習新技能也是不錯的選擇 [2:56]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S2 原話是「也可以不出去玩，你就在家，休息一下呀，看看書或者報個什麼班，學習一個新的技能」，指不限國內外的「出去玩」，改寫為「出國玩」略有失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "許多人認為先探索自己家周邊更重要，因為很多人連自家周邊都沒遊過 [16:04]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S1 僅表達自己「想周邊遊」並認為「很多人可能都是連自己家周邊兒都不遊」，並未說「許多人認為先探索自己家周邊更重要」，語氣略強。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "新疆面積相當於中國多少個省份，可以遊很久，南疆和北疆相差很遠 [16:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「光一個新疆就可以夠你遊很久了，一個新疆抵上中國多少個省份那個面積」， S4 說「南疆和北疆都相相差很遠」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "北戴河屬於渤海，夏季（八月份前後）最適合避暑 [18:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 說北戴河「屬於渤海…八月份前後去比較合適」， 說「夏季最適合去那兒避暑」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "對於旅行預算，建議儘量節約，若全家出遊本著約三萬塊錢 [26:27]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 說預算「儘量節約一點」， 補充「全家出遊的話也本著也就三萬塊錢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "公司將提供來回交通費報銷，但自定行程的費用無法報銷 [29:35]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提及可報銷「來回的交通費」，「各想玩兒什麼，那這個應該就沒法報銷了」， 重申會提供「來回的差旅費之類的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "旅遊時應考慮老人和孩子，不能只顧自己 [15:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 說「出去的同時吧考慮一下孩子呀老人，咱們不能自己出去呀」， 亦說「也不能光考慮我自己」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "游泳時必須做好安全措施，避免過於自信 [20:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提醒「游泳的時候一定要把安全措施做好，因為那些出事故的…都是特別自信的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "整體而言，這次的帶薪長假是犒勞上個月辛苦付出的超大福利 [4:36]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說是「超大的福利」， 確認是「帶薪放假」， 說明是「為了要犒勞大家上個月的辛苦付出」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0014_M0093",
+   "sentence": "大家需注意安全，避免前往偏僻危險的路線 [28:35]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提醒注意安全、避免「偏僻的路線」，– S3 亦強調保證生命安全與「偏僻的地方不行」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "活動時間需根據領導的空檔來確定 [0:38]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「你這個時間呢，你得歘著領導啥，領導有時間，別領導沒時間」； S4 亦附議依領導與大家有空時間定。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "建議晚上舉行 [1:10]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「晚上唄是不是啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "應先聯繫領導確認時間後再定案，不可先定時間再找領導 [1:11]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「咱們不能說已經算好時間了，再找領導，所以提前要根據領導和大家都有空的時間來定」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "暫定週末為時間基礎 [2:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「我們最終的時間，是要根據領導再來敲定，咱們暫定在這週末。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "應將時間敲定，例如十一月十八號下午五點開始 [2:08]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「你這個時間必須要敲死，假如說假如說，十一月十八號兒，對吧，咱就十一月十八號兒，下午五點開始。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "最終目標是元旦之前完成 [22:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「也最好是時間，呃元旦之前元旦之前。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "初步建議時間為七點到十點，即三個小時 [14:13]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「從晚上七點到晚上十點，暫定為三個小時。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "最理想的時間是七點到十點 [26:37]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1：「七點到十點」， S3：「正式就是說七點到十點啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "開場節目應考慮人性化，建議八點半左右開始 [28:07]",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S4 說壓軸節目安排在「一個半小時到兩個小時的這個時段」， S1 據此說「七點到十點，八點半左右吧」，指的並非開場節目（正式七點開始）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "節目形式不限於單一類型，應包含歌舞、語言類等多樣化內容 [1:03]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 問歌舞或語言類， S1：「應該都是都有，不能是單一的一種」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "節目應豐富，但不應像春節聯歡晚會那般複雜 [4:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「節目吧他豐富肯定是得豐富，但那你就是說，你不能說做得像春節聯歡晚會兒是吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "建議以大眾娛樂為主，如音樂歌曲和舞蹈 [15:30]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「對以大眾娛樂為主，還是。」 S2：「對歌曲舞蹈那種。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "語言類節目可包含脫口秀、小品、相聲或詩朗誦 [1:26]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提脫口秀， S3 提相聲小品， S2 提詩朗誦， S4 將朗誦、小品、相聲歸為語言類。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "方言版的詩朗誦是值得考慮的選項，因公司員工來自各地 [7:12]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1：「方言版的詩朗誦，對，可以呀」， S4：「咱們公司就天南海北的人都有」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "小品內容應正能量，最好是「笑完哭，哭完再笑」的層次 [10:17]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「需要正能量的多一點兒」， S3：「笑完了，笑完哭，哭完在笑，笑完再哭」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "所有節目需緊扣企業文化，不能跑題，例如將業務內容講成搬磚等不貼切的內容 [25:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「不能太跑題了，還得圍繞著咱們公司來」， S1：「緊扣企業文化」， S3 舉例做計算機程式卻講「我明天搬塊磚去」不貼切。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "專業節目如變臉（川劇）存在於公司內，應安排上 [28:42]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 提公司有小姑娘學川劇變臉， S4：「有專業的，就是最好的，咱們就，一定，得把專業節目安排上。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "動員工作由王哥負責統計各部門報名時間 [5:23]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S4 將「動員工作」交給王哥、S1 說「你就去統計去吧」（指統計報名節目與人員），並未指派王哥統計「各部門報名時間」（ S2 僅建議各部門自統計報名時間）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "參與應基於自願，不強制 [5:06]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S2 確實建議「儘量是主動參加啊，不不要強制」，但 S3 反對表示「有些兒時候你不強制他不行」，並非一致結論。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "需先讓各部門人員報名擅長節目，例如唱歌、跳舞、脫口秀 [4:36]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「讓咱們各個部門兒呃人員先報一下自己表演的節目兒，擅長什麼」， S3 列出唱歌、跳舞、脫口秀等。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "節目報名後需先定比例，但後期仍可依實際參與情況調整 [4:57]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S1 原話為「前期那個定這個比例，但是後期的時候真的去問他們誰能，那就說也不一定是完全符合」，句中寫成「節目報名後需先定比例」略微顛倒先後。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "建議先簡單進行彩排，但必須先確定節目內容才能彩排 [9:55]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「建議咱們先簡單做一下彩排之類的」， S3：「你不能說先彩排，你首先節目你得定下來之後在彩排」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "應鼓勵員工發揮特長，不限於專業級別，如只是想熱鬧即可 [17:26]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「不用專業，就是越娛樂又搞笑...發揮自己的特長」， S1：「上去一熱鬧就好了。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "為吸引員工參與，建議設定獎項等級，區分一等獎和參與獎 [12:05]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 提用獎項設定吸引員工，、 S3 提參與獎與一等獎， S2：「獎項兒設一個等級」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "語言類和歌舞類節目應各有獎項，避免僅有單一參與獎 [11:49]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「語言類就是語言類的...歌舞類就是歌舞類的」， S1：「讓每個節目都能拿到一個獎...比一個參與獎好聽多了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "參與者可獲得參與禮物，並應考慮獎金政策 [11:54]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「也有參與禮物兒」， S4：「前幾名呢，可能財務那邊兒還有獎金」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "關於抽調員工的工時，應給予獎勵政策，如參與五十到一百元 [10:53]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提抽下來演節目按上班計薪、S2 附議「有點兒獎勵政策」， S2：「可以一個人兒參與五十到一百都可以。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "所有獎金細節需與財務確認，涉及向上匯報 [10:57]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3：「具體多少錢，這個到時候還得跟財務打個招呼...你得涉及到往上報」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "節目的內容需符合政治方向，以正能量為主，突出公司形象 [7:58]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1：「還是要符合這種政治的，這種方向」，– S3：「還是以正能量為主...突出咱公司這個形象」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "應提前詢問領導是否願意上台講話或表演節目 [8:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「問領導時間的時候，就順便問一下領導有沒有想上臺講講話，或者是來表演個節目的。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "領導應以講話形式為主，不建議他們表演如男扮女裝等不合形象的節目 [9:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "– S3：「領導吧，他可以講講話...他要維持自己一個形象...別領導整男扮女裝戴個假頭套子那個感覺就不好了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "應邀請相關領導進行年度總結等講話 [8:57]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「做一下年度總結什麼的。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "活動應邀請經常合作的公司及重要客戶，透過節目形式加深合作聯誼 [15:56]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提邀請經常合作的公司， S2：「重要客戶兒長年合作客戶兒，對，通過這個節目兒形式也做一次聯誼，加深一下合作」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "公關部應負責溝通外部合作客戶 [16:14]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1：「這些，那其實這個需要公關部去溝通。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "舞臺搭建和物料採購由負責人準備，去年舞臺和椅子可沿用，但紅地毯需更新 [17:57]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "– S4 提去年舞臺還可以用、紅地毯要換新的， 提椅子現成，– S4 負責物料採購與舞臺搭建。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "場地檢查需包含乾冰機等設備確認 [18:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1：「場地，我們得檢查一下啊...能不能用乾冰機什麼的」， S3：「必須得檢查一下」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "音響功放等大件設備不適用於老舊公司設施，建議租用，可控制在一千一裡 [19:49]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "– S4 與 S3 談及公司音響老舊不行需租用，S4：「這些音響功放這些啊...應該價格能控制在一千一里」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "舞臺佈置（氣球、綵帶）應於當天提前兩到三個小時完成，而非過早 [21:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 說不能提前太多否則氣球癟、綵帶掉， S2：「就當天一當天前提前兩三個小時兒就行。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "晚宴統一安排為商務工作餐，避免提供盒飯 [16:57]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提晚飯統一安排， S3：「別讓人家吃盒飯了」， S1：「商務工作餐，這樣可以」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "需由後勤部門把關物料和場地 [18:39]",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S2 原話為「物料兒這方面兒儘量跟後勤部門兒對接一下」， 則說安全方面由後勤部把關，物料與場地實由 S4（劉總）負責，說成後勤部門「把關」語氣略強。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "籌備工作需由四位會議參與者共同把關，最終決定事項需四人敲定 [23:52]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「還是要咱們四個人都敲定，但是把關之後，最終確定的是咱們四個人一起的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "物料採購和舞臺搭建由負責人執行，領導聯繫由王哥負責 [23:38]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "– S4 負責物料採購與舞臺搭建，領導聯絡交給王哥，– 兩人確認。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "歌舞節目把關由妍姐負責，語言類節目把關也由妍姐負責 [23:44]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S4 說歌舞類由妍姐把關，但– 語言類是交給 S2（阿郎/阿狼）把關（ 亦確認「分別由這個妍姐，還有阿狼來把關」），並非妍姐。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "整體流程需儘快以檔案形式落實 [29:57]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2：「儘量把整個流程以檔案形式落實到地面兒上」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "預計參與人數約一百五十名，如超過二百名則需額外準備椅子 [30:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「大概有這麼個，一百五十來名」， S4：「超過二百個的話，咱們這些，這個椅子什麼的，可能還要另行準備」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0183",
+   "sentence": "活動結束後需注意北京垃圾分類規定，並保證流程安全有序進行 [31:20]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4：「都結束之後，現在北京垃圾分類還是挺嚴的...一定要做好這個」， S2：「儘量保證整整個流程是安全有序進行」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "傳統實體店面存在品類單一的問題 [0:41] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S3 明確表示「不能說是品類單一」，且 提到「由於品類多，產品質量現在參差不齊」，與「品類單一」矛盾。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "此外，產品品質因品類多而參差不齊，且價格相較於其他地區略高 [0:51] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 原話為「我感覺這個價格兒啊照別的地兒略高一些，而且現在產品的產品的質量，它由於品類多，產品質量現在參差不齊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "經營中也存在鋪張浪費比較嚴重的情況 [1:43] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提到「除了一些必要的開支之外哦，咱們一些鋪張浪費也是比較嚴重」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "營業額呈現下降趨勢，上個月、大上個月均呈下降趨勢 [2:07] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提到「現在就是咱們營營業額兒你看上個月，你看看這個月還有大上個月都呈下降趨勢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "實體店面面臨網路購物的衝擊，導致部分客戶轉移至網路 [1:34] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示「我們其實是被網路就是分了一部分客戶」，且 S3 亦稱「網路這一塊啊對咱們這個實體店現在衝擊是太大了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "然而，實體店擁有多年累積的粘性客戶群，包括家人和鄰居等不易外拓的群體 [3:54] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S4 提到「這些年有一些這個粘性客戶」， 接著說「他們的家人吶鄰居啊，可能往出拓，不容易」，原意為不易向外拓展至其家人與鄰居，而非粘性客戶群本身包含這些群體。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "實體店的最大優勢在於人與人的交流和情感維繫，特別是針對年長者和女性客戶 [11:10] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "- S2 僅提議注重地理位置優勢並主打「人與人交流」、「情感的維繫」，並未稱其為「最大優勢」；- S3 提及「大爺大媽」與「女性」則是針對口碑擴散速度的目標客群。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "臨近小區是主要購買群體，遠程購買者不會太多 [12:51] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 表示「其實主要購買的還是臨近的這幾個小區應該不會有特別遠的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "應將線上與線下結合發展 [1:43] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提出「咱現在也可以線上和線下一體結合呀」， S4 亦表示「現在要考慮線上線下相結合了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "建議先建立公眾號或小程式，而非直接開發 APP，以節省初期成本 [5:32] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提到「你要說開發APP啊這個就是財務方面可能需要的比較多一些，但是短期咱們至少要弄一個公眾號或者小程式」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "應利用微信和支付寶等第三方平台開發小程式 [15:27] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提到「咱們還是藉助其他平臺微信支付寶現在很多很多這種平臺，咱們可以直接在微信裡開發小程式之類的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "應強調核心仍是實體店，線上僅為輔助 [3:26] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示「我們肯定主要的核心還是我們的實體店對，網上只不過是幫助我們而已」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "不應僅依賴降價，可透過提供可變現的福利政策，例如一塊錢積一分，積百分給一塊錢 [4:35] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與 S1 提出「不用通過降價格」，可用「福利的一些政策」將積分變現，並舉例「一塊錢積一分兒，那麼他積了一百分就給他一塊錢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "鼓勵老客戶協助推廣，可設定如關注即積分翻倍的優惠 [5:53] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提議「讓他關注我，你可以讓他積分兒翻倍呀」，且- 及 S4 均提到讓老客戶協助向親友推廣。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "增加體驗感是重要優勢，建議在電器方面多注重體驗，而消耗品則需限制體驗數量 [21:22] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 指出注重商品體驗「這就是咱們的優勢」，- S4 表示「消耗品啊，咱們就是要進行限制」、「電器呀什麼的可以多體驗一下」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "考慮設立體驗區，可利用倉庫空間調整貨架進行展示 [25:44] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與 S3 提議將現有倉庫裡的貨重新擺放以騰出一塊空間作為體驗店／體驗區展示可體驗的產品。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "配送服務初期應謹慎評估成本，必須確保成本與收入成正比 [8:11] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提出「一定要算一下搞這一個方式成本和咱們收入是不是成正比」， S3 亦提醒「還是要…謹慎一點兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "配送方案可採取兩套：根據調研結果對配送公司進行競價，或利用原有營業員在臨近範圍內配送 [10:24] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S4 提出兩套方案：用配送公司的話根據調研結果競價，近距離則由原有營業員配送（若單量增加再考慮僱人）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "配送門檻可設定購買幾百塊或幾千塊以上才免費配送，並可收取配送費 [9:15] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與 S4 提到遠距離可適當收配送費但仍有購買價格門檻， S3 舉例「買了幾千塊錢的東西以上了咱們可以送啊，就是哪怕幾百塊也也都可以」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "進貨時應從直接廠家進貨而非中間商以降低成本，但需注意食品類等不可退換的貨物 [12:59] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S1 確實提到直接從廠家進貨成本較低；但- S3 明確指出「有些東西現在食品類的可以退（如麵包）」，不可退的是飲料、洗髮水、牙膏、香皂等，與「食品類等不可退換」矛盾。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "前期不宜擴建店鋪，可利用現有庫房進行改造，避免過大投資 [26:03] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 建議先在原店基礎上「不用…再往出擴店鋪」， S3 附和「再擴店鋪你這個成本投資太大啦」，並於、 提議利用現有庫房改造。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0184",
+   "sentence": "提升營收目標應著重於質的提高，而非單純的數量增長 [28:35] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S4 原意是評估投入成本後營業額能否「有一個質的提高」（即大幅提升），抑或「提高不是特別多」，並非主張「著重於質的提高，而非單純的數量增長」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應按照北京市規定的方式放好垃圾桶並提供提示，初期可由專人指導業主 [0:44] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 在 明確表示「按照這個，咱們國家就是北京市這種規定的，咱們就是放好這個垃圾桶，然後提示，我覺得那兒應該就是有一個專人在那兒指導兒也可以就是說這，因為畢竟剛開始」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "建議除了處罰高額國家罰款外 [1:34]，應設定激勵措施如獎勵 [1:51] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 在 提到「沒有按這種規定的放……這個國家罰款真的是非常高的」，隨後 S3 在 提出「除了這個懲罰措施呢，我們還應該設定一個」，S4 在 接話「激勵措施是吧」，S2 在 建議「獎勵一下」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應在業主群發布彩頁進行宣傳 [2:46] ，同時貫徹國家政策，利於物業主和廣大業主 [4:10] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S4 確實說「貫徹國家的政策……對咱們這個物業主和廣大業主也好很大的好處」；但宣傳方式上，S1 在 問「做點兒彩頁嗎」，並在 區分「群裡發發這些東西」與「做個彩頁……給他（不看手機的老人）送送彩頁」，S4 在 說「在業主群裡釋出一下」，紀要將兩者合併為「在業主群發布彩頁」略有失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "小區應適當增加綠化面積 [9:07] ，建議種植易於維護的草坪、花兒或冬青等常青樹 [9:20] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 在 說「需要適當增加綠化的面積」，S2 在 提議「還是草坪，啊，也比較好維護一些」，同時間 S1 也提到「草兒花兒之類的綠植啊冬青啊什麼的」，且 S4 在 稱冬青為常青樹。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "推薦種植月季、牡丹或丁香等大眾化且好活的植物 [10:29] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 在 建議「種一些月季牡丹嗯，比較大眾化的植物」，S2 在 附議「月季，嗯，好活」，S4 在 提議「種那個丁香好不」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "冬季可種植常青樹如冬青或小松樹，因其不怕冷且易於維護 [11:00] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 在 說「冬天我覺得常青樹就是冬青兒了」，並在 說「冬青不怕冷」；S1 在 提議「小松樹」，S3 與 S4 在- 肯定「小松樹也可以」、「還挺好活的」、「比較耐寒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "此外，建議為種植的花草樹木設置護欄，以保護及美觀 [12:24] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 在 提議「需要有一些護欄」，S4 在 說明護欄可「保護……防止有人破壞」，S3 與 S4 在- 補充「還有一個美觀的這種作用」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "對於牆面亂塗鴉的問題，應定期維護 [13:34] ，可透過請專業粉刷匠將塗鴉區域重新粉刷煥然一新 [14:36] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 在 說「咱們也得經常的維護一下」，S3 在 提議「專門請一些呃粉刷匠去粉刷一下」，S4 在 附和「可以粉刷粉刷……然後煥然一新一下兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "需在業主群通知家長，教育孩子停止亂塗鴉 [13:51] ，並建議製作條幅公示呼籲 [14:19] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 在 與 S4 在 提到「在群裡……通知一下家長」，S3 在 說「去給教育一下他孩子」，並於 建議「做個條幅啊公示一下讓大家都能看得到」，S2 在 說「呼籲一下吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應讓家長加強批評管理教育 [16:50] ，若後續再破壞則應設定罰款制度 [17:16] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 在 說「讓家長加強這個批評管理教育」，S3 在 提出「粉刷完了之後……如果誰再塗抹亂畫的話，嗯這樣的話要需要罰款」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應制定寵物管理制度，特別針對大型寵物可能傷人及寵物糞便處理 [18:21] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 在 指出「大型寵物啊，它就可能想傷人」，S3 在- 提出需要出一個「寵物的管理制度」，隨後 S4 與 S3 在- 討論「寵物糞便……怎麼處理」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "建議在小區路燈下方公共設施安裝黑色寵物袋供業主自取 [19:14] ，關鍵在於確保業主將糞便帶到定點處理 [20:11] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 在 建議在「路燈的下面……放一些黑色的垃圾袋兒，就是寵物袋兒」，並於 提到放在「公共設施」位置；S4 在 說「關鍵是讓他把這個糞便怎麼處理……帶到一個定點的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "管理重點應放在思想引導和宣傳，而非僅依賴強制性懲罰 [23:35] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 在 提到「從思想上就得引導」， 說「提高意識」，S3、S4 與 S2 在- 強調「靠業主自覺」、「加強宣傳力度」，S4 在 也認為糞便沒必要罰款、重點在宣傳引導。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "必須嚴肅處理寵物傷人問題，因物業公司有連帶責任 [21:19] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 在 明確說對大型寵物傷人「我們肯定是有連帶責任的啊，那你管理不到位」，S4 在 總結大型寵物傷人問題「一定要嚴肅處理」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應加強車位管控以解決臨時及亂停車問題 [24:19] ，可推動大門設置欄杆並收費以規範管理 [25:23] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 在 說「要加強一下車位的管控」，S4 在 指出「有的是臨時停車，有的是亂停車」，並於 提議大門設欄杆計時收費，S3 在 贊同「設欄杆不錯啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "建議由專人收集資料並撰寫報告上報領導審批 [25:47] ，收費標準可由領導決定 [28:00] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 與 S1 在 提到「收集一下資料／資訊」並「寫一個那個報告……報給上面領導」，S2 在 說「還得要咱們上邊兒領導要求審批一下」，S1 在 說「關於錢的……讓領導定」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "外賣和共享單車一律不得進入小區 [28:30] ，可在門口張貼告示並設立專門的取餐臺子供業主下樓取件 [29:08] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " 確實討論外賣與共享單車不得進入，- 也確實提議張貼告示與「專門開闢一個臺子」放外賣；但隨後 S4 在 指出偷拿與拿錯外賣的問題，S3 與 S4 在- 轉而認為「送到人比較好」，紀要未提及後續傾向改為當面交接。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "應透過微信群等方式加大宣傳力度，貫徹國家政策以提高業主素質和自覺 [30:25] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 在- 總結「加強宣傳力度啊，首先咱們這個微信群裡邊兒……貫徹一下國家的政策……提高大家的素質，靠自覺」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "除環境維護外，還應增加健身器材設施，如籃球場、足球場或乒乓球桌等豐富業餘生活 [16:02] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 在 提到「健身器材這一塊兒」，S3 在 舉例「籃球場，呃足球場」，S2 與 S3 在- 補充「乒乓球桌」，S1 在 提到「豐富一下業餘生活」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "整體治理應著重於事前預防和習慣養成，而非僅是事後補救 [6:19] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "針對 S4 在 提出效果不好再裝攝像頭，S3 在 反駁「你這是事後治理是吧，屬於亡羊補牢的這種，但是我覺得呢應該在事前治理」，且全場多次強調讓業主「養成習慣」（如、）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0191",
+   "sentence": "所有決策，如收費標準和管理制度，最終需上報領導拍板定案 [28:05] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "S4 在 說「得上報到領導那兒，讓領導拍板兒」僅針對需投資設備與收費的「大門設欄杆停車收費方案」（見-）；會議中如綠植種類（、「敲定／定下來」）、找粉刷匠（、 直接交由 S3 負責）等皆由與會者自行決定，說「所有決策……和管理制度，最終需上報領導拍板定案」屬於過度誇大。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "財務部和法務部預計需要七到八個實習生 [30:45] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3確認「這邊是財務和法務這樣，大概有到七到八個人是吧？」， S2回答「對，對，七到八個了，嗯。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "銷售部門需求約十個，包含兩個收銀員和地推人員 [30:47] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "數字張冠李戴；- S3與S1確認銷售部門為「兩個收銀、地推宣傳之類的大概十個、加一個銷售工程師」，總計「十三個人」，而非總需求約十個。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "工程動力部需要兩個製冷專業、兩個電工（高低壓配電）、一個壓力容器工程師以及一個水雜工 [0:50] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": false,
+   "why": "數字與職缺性質矛盾且時間標記不完整；- S4僅提兩個製冷、兩個高低壓配電電工與一個壓力容器工程師，並未提水雜工； S4更新電工為「三個高低壓」，且於說明水雜工「不用招實習」，係找全職。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "IT/研發部門預計需要十個人以上 [30:57] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3說「我這邊是it這邊大概，呃，就是研發這邊大概是十個人以上吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "實習期標準為三個月及以上 [4:59] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3確認「三個月及以上是吧？三個月及以上，行。」（亦重申「都是三個月及以上吧」）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "篩選簡歷時，應設定硬性條件，先看學校和專業背景 [9:12] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S2提議「首先可能得篩一下他的學校和專業吧」， S3同意「設定一些硬性條件，這樣我們可以好篩一點。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "建議優先考慮本專業且學校相對優秀的本科生 [11:26] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S2說「至少是本科生」， S2說「如果是本專業的，然後，呃，學校相對優秀的，咱們肯定會擇優錄取。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "銷售部門特別需要女性的收銀員，但地推人員建議男性 [4:03] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "與講者隨即更正的結論相矛盾； S1說「只要女的收銀員，地推要男的，呃，不是就宣傳男女都要。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "工程動力部的實習生經驗應豐富，而非僅看學歷 [12:23] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S4表示製冷與電工「雖然要求學歷不是很高，但是他他，他的這個經驗應該要豐富一些。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "銷售部門的實習生按天支付工資，建議每日一百五十到二百 [8:28] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "主詞張冠李戴；提出「一天一百五十到二百」的是S2（財務與法務部門，見-），並非銷售部門（S1）；S1在是附和S3的「每日大概二百多一點」與S2的按日計價方式。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "工程動力部的實習생按月支付，但建議先給予百分之八十的工資 [7:59] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿- S4說工程動力部實習生「按月來，但是雖他是實習生嘛，我覺得還是按百分之八十先給他一個收入的一個計算。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "公司提供宿舍，本地學生不提供宿舍，外地學生可提供宿舍 [9:31] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S1提及有空餘宿舍可留給外地同學， S3提議「本地的不提供宿舍，但是外地的提供宿舍」，眾人於表示同意。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "不選擇住宿舍的外地學生可獲得每個月五百塊錢的房補 [10:01] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S2提議給不願住宿舍者房補， S4說「房補每個月我看給他們每人五百塊錢的標準」， S3總結不願住宿舍就給房補。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "實習生有機會獲得後續轉正資格 [27:02] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S2說「如果他們就是來我們這兒實習，可能也會獲得後續的轉正這樣的資格」， S3確認「這我們是有轉正的對。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "應由人事部先篩選簡歷，再交由各部門負責人進行審閱 [6:38] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3說「先hr先篩一遍，我們人事先篩一遍，然後再給他們各個部門再看一下吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "先由兩名負責人協調時間，進行簡短談話了解穩定意願 [26:32] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3提及要問實習生穩定意願，- S2與S1確認由兩人負責面試與協調時間，「每個簡短的談話，談個十分鐘，然後瞭解一下」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "應在近兩週到一個月之內完成擬定資訊並釋出 [14:30] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3說「兩週到一個月吧」， S2接著說「咱們就儘快擬定這個，資訊然後釋出出去。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "線上招募平台包括智聯招聘和牛客等 [14:46] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3提到「對智聯招聘呀牛客這樣的可以你投」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R0020_M0193",
+   "sentence": "線下應透過學校雙雙員委及高職院校進行宣講會和雙選 [15:07] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3說「學校的一些雙雙員委」（忠於ASR字面）、 S4說「高職院校也可以」，- S3討論開「宣講會」與「雙選」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "公司半年度出遊的預算是十萬 [0:13]，共有一百號員工 [0:13]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:02] S1 提及「公司半年度出遊的計劃」，[0:13] 明確說明「我們公司的預算是十萬，然後有一百號員工」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 提出建議是部分出遊，針對優秀員工安排旅遊方案 [0:24]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:24] S2 表示「我建議還是部分出遊」，並於 [0:29]-[0:34] 說明評選優秀員工後給予旅遊方案。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 反駁必須是優秀員工，指出若平攤到一百號人，每人約一千塊錢 [0:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:41] S1 反駁「沒有說過，必須就是是優秀員工啊。我一百號人如果平攤下來，每個人有一千塊錢左右」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 建議一百人使用十萬塊錢，人均為一千元，適合周邊兩天遊 [1:34]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:34]-[1:37] S2 表示「一百個人的話就十萬塊錢，人均就是一千」，且「我們周邊遊差不多就是玩個兩天時間」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "該費用包含景點、住宿和車旅費 [1:43]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[1:43]-[1:51] S2 原話為涵蓋「景點的住宿啊、還有就是車旅費、門票」，紀要寫成「景點、住宿和車旅費」，漏掉了「門票」並拆解了「景點的住宿」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 詢問安全性，S2 建議購買保險 [2:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:57] S1 詢問「一百號人的就是安全性，怎麼保證呢？」，[2:01] S2 回應「這個可以買一個保險啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 提議可一起去，但 S1 建議分批次前往以確保安全 [2:18]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:18] S1 問分批或直接去，[2:24] S2 說「可以一起去」，[2:26]-[2:36] S1 質疑安全責任並表示「我的建議還是分批去」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 推薦普格縣溫泉及彩虹瀑布 [2:57]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:54]-[2:59] S2 介紹比較火的旅遊熱線是「普格縣的一個溫泉。那邊有那種彩虹瀑布」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 提及九寨溝包團價格為七百九十八元，為三天兩夜且含三星酒店 [8:29] [8:34] [8:53]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:29] S1 提到「九寨溝的包團的七百九十八」，[8:40] 稱「做的三星酒店」，[8:53]-[8:54] 確認為「三天兩夜」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "該包團不強制消費 [9:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:44] S1 說明「這個包團的七百九十八，有個比較好，就是不會強制消費」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "若以一百人計算，包團總費用約八萬塊錢 [10:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:13]-[10:17] S2 計算「七百九十八就算八百嘛。一百個人的話，就是八萬塊錢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 建議額外撥付一萬塊錢作為獎勵 [21:13]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[21:13]-[21:20] S1 表示「我再給你們一萬塊錢...相當於給你們的一個獎勵嘛」，[23:07]-[23:15] 亦稱作為給員工的獎勵與福利。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "此包團需確認是否包含篝火晚會或烤全羊等活動 [22:45]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "[11:55]-[12:07] S2 估計 798 不含篝火晚會與烤全羊，S1 要 S2 去了解到底包括哪些東西；但引用的 [22:45] 僅是 S2 說明篝火晚會與烤全羊按人頭算。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 提出峨眉山的方案，可安排兩天時間，包括金頂日出 [13:05] [13:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[13:05]-[13:11] S2 說明峨眉山「兩天時間也來得及」，頭天住一晚，第二天早上去看「峨眉山金頂的日出」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 建議自由行並包兩輛大巴車，人均至少五六百元 [13:37]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[13:17] S2 原說「有跟團也可以自由行」，是在 [13:21] S1 表示不用跟團後，S2 才於 [13:25]-[13:37] 說「那就需要，單獨去包兩輛那個大巴車...人均下來至少還是要五六百」，並非 S2 主動建議自由行。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "若按人均六百元計算，加上公司內部六十塊錢的個人安全險（一百人共六千塊錢），總成本需納入考量 [14:10] [14:23]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[13:52]-[14:28] S1 提到人均六百元及公司內部「六十塊錢的...個人安全險」，並指出「一百號人也有六千塊錢的，這個就有個成本」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 決定由明日早上九點開會時，讓員工針對西昌、九寨溝、峨眉山進行投票 [15:05] [18:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:05] S1 說「明天早上，就是九點鐘開會...開一個大會」，[18:11] 決定「明天開會的時候，讓他們投個票，看一下是那個西昌九寨溝、峨眉山」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 提出峨眉山可作為備選，但宜賓蜀南竹海因車程約十多小時不建議 [16:01] [16:13]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "張冠李戴：[15:20] S1 提出峨眉山可做備選，但說蜀南竹海「開十多個小時」([16:01]) 與「不建議去那邊」([16:13]) 的均是 S2，S1 還曾反駁聽說只要七小時 ([16:07])。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S1 要求 S2 準備 PPT 內容豐富，並在明天大會上宣導福利待遇 [31:10] [31:39]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:54]-[31:23] S1 要求 S2 做 PPT 且「內容一定要豐富」，[31:39] 要求「讓他們感恩公司，公司對他們的福利待遇是非常好的」，並於 [32:50] 提到在明天大會上宣導。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "會議定於五月中旬的十五號或十八號擇一進行 [33:03] [33:10]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "張冠李戴：[7:31] 與 [33:03]-[33:10] 定在五月中旬十五號或十八號的是「公司出遊」的時間，而非「會議」時間（會議在明天早上九點 [15:05]）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1954",
+   "sentence": "S2 將先確認可參加人數，再聯絡大巴車並向 S1 確認內部租車價格（三十九人約五千五百塊錢，四十九人約六千塊錢）[7:54] [5:03]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[7:44]-[7:48] S2 只說先確認能去的人、再聯絡大巴車砍價，並未說要「向 S1 確認內部租車價格」；[5:03] 與 [7:54] 的價格是 S1 主動告知的朋友內部價。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "本次相親大會的宗旨是擴大交友範圍 [0:38]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提到「擴大，這個交友範圍。我們就想舉辦這一場。相親大會，就是我們，這次大會的宗旨」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "此舉是為了解決公司業績在疫情期間相較前年下滑了起碼百分之二十一 [0:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 表示「疫情開始期間呢，我們公司呢，業績就是開始下滑。跟前年比起來業績下滑了，起碼百分之二十一」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "活動的主要目的是增加會員數量以達到領導的要求 [14:37]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提到「會員哈這個數量我覺得，還遠遠沒達到領導的要求」、「這次這個活動的主要是，就是增加會員的數量嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "會議討論了在人民公園舉辦大型相親活動的可能性 [1:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提議「人民公園，不是。那個相親角咧，在我們成都還是比較出名的嘛」、「在人民公園舉辦一個大型的相親，活動呢」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "雖然有關於相親角被取締的說法 [1:47]，但雙方決定人民公園該區域已成立多年，一致通過在人民公園舉辦活動 [3:26]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 問「前幾天相親角被那個取締了嗎」，後於- S2 表示「已經成立了很多年了，這個是沒有異議，這個我們就通過吧，一致通過」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "此外，考慮到人民公園有大型廣場，可容納幾百人進行活動 [3:38]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提到人民公園「有一個大型的那個廣場」、「可以容納，幾百人應該是沒有多大問題的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "建議製作海報以配合活動宗旨 [3:53]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S1 同意海報「還是有必要」，但- 原話是海報「設計比較大。為了時尚。呃，為宗旨吧」，而非配合活動宗旨。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "海報設計應以橫面佔到人民公園廣場至少二分之一左右的環形廣告 [4:13]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 表示海報「至少那個橫面要佔到。呃，二分之一左右那那種，那種環形的那種廣告」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "最終達成共識將採用中式紅作為背景色，並設計成男女穿著中式紅的形象 [7:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 堅持加入「紅色的那個背景」、「中國紅」，S1 回應「把那個，男女的穿著設計成中式紅，你看行不行啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "設計公司需設計圖案後儘快產出海報 [7:50]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 說「找個這個設計公司去設計一下這個圖案。設計之後就儘快把這個。海報先。整出來」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "原主持人趙老師具備專業和詼諧風格 [9:13]，但為提升活力，建議在趙老師指導下尋找一個更年輕活力的主持人 [10:55]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 稱趙老師「風格還是比較詼諧」， S2 認同其「比較專業」， 與- S2 提議「在趙老師底下，再找一個比較年輕，活力一點的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "最終建議由趙老師協助物色其手下弟子或學生作為搭配的主持人 [10:51]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 建議「喊他幫我們物色一個。他手下的弟子，或者是什麼學生之類的」， S1 同意。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "活動預計邀請七百人左右，取五百至六百人和一千人之間的中間數 [19:37]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提五百到六百，S2 認為一千人多一些，表示「我們就取取箇中間數。就七百人左右」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "建議邀請社群領導、書記和副書記，以及計劃生育方面的相關人員出席活動 [13:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 提議「把那些社群，連著這個書記和那個副書記請來」、「把那個搞宣傳那個計劃生育那塊的那個...一起請來就行啦」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "為表支持，公司可提供午餐並封紅包 [14:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 提到「把中午飯吃了」，S1 問「封個紅包嗎」，S2 回應「啊，封個紅包吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "對於費用問題，建議公司支付三分之一，會員支付其餘部分，即每人八十到一百元 [23:39]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 提議「我們公司出個，三分之一嘛，完了其他的費用。呃，就是我們會員出嘛」， S2 定案「那就定八十到一百吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "活動建議從上午十點半準時開始，工作人員約八點半到達佈置會場 [20:47]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S1 說的是「上午十點多鐘，就十點半呀十點鐘準時開始嘛」（ S2 也提「十點鐘開始」），紀要將時間單一化為十點半； 工作人員八點半左右去佈置則相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "活動環節包含情歌對唱（卡拉OK）和三步四步舞曲等，並設置茶鋪供交流 [24:02, 30:15]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "- 有提到情歌對唱（卡拉OK）與三步四步舞曲，但 S1 說的是「旁邊不是有茶鋪嗎？要不然我們租茶鋪老闆的房子」，並非自行「設置茶鋪」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "報名需實名制，要求提供真實有效證件 [26:50]，並需介紹自身情況及伴侶要求以便匹配 [27:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- 雙方同意「全部實名制」、「真實的身份證。啊，有效證件」，- S1 提出報名時介紹自身情況與伴侶要求並「幫他們匹配」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "此外，建議準備傘或小扇子作為有公司 Logo 的小禮品以達到廣告效應 [28:47]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- 與 S1、S2 討論發放傘或小扇子等印有「我們公司logo」的小禮品以「達到廣告效應」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "雙方定於後天再拍板詳細計劃並報給領導 [31:48]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 說「爭取後天我們就再啊拍版」，並請 S2「做一個詳細的計劃。報給領導」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "*註：逐字稿中關於外資調升台積電目標價至 3500 元 [0:20]",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "整份逐字稿中完全沒有「外資調升台積電目標價至 3500 元」的內容， 處為 S1 談論公司業績因疫情開始下滑。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1956",
+   "sentence": "的資訊未在討論內容中出現，故未納入摘要。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "此句為承接第 22 句的紀要編註說明，整份逐字稿中並無相關內容或討論依據。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "公司預算為十萬 [0:13]，S1 提出應討論是針對全部員工還是優秀員工 [0:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:13] S1 提到「預算在十萬」，[0:28-0:30] S1 詢問「組織全部員工去，還是。針對一些優秀的員工」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S2 建議優秀員工去旅遊，但指出不優秀員工可能感到不舒服 [0:36]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:36-0:40] S2 表示「優秀員工去吧。但是。不優秀的員工，心裡邊肯定也會不舒服吧」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S1 討論到若針對所有員工則可能消費低層次，如坐普通大巴或火車 [0:55]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:50-1:00] S1 提到「如果是針對所有員工去的話。我們可能就是消費。低層次一些。比如說就坐一些普通的大巴車。或者火車」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "最終達成共識是新進優秀員工（約十人）去近郊縣玩，而老員工和優秀員工（二十六人）出省旅遊 [18:19]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": false,
+   "why": "雖在 [18:19]、[19:58] 曾討論老員工出省玩，但最終在 [27:54] S1 改為「也別出省了，就在九寨溝玩三天」，[29:33] 總結亦為去九寨溝，並非最終共識；且 [18:19] 僅提及十人去郊縣。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S1 提出安徽黃山 [2:08]，S2 認為避暑適合東北地區 [2:23]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[2:08] S1 確實提出「安徽黃山怎麼樣？」；但東北是 [2:18] S1 先提「除非去那個，東北那一帶」，[2:23] S2 才附和「去東北也挺好的」，紀要將提議歸為 S2 認為有輕微失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S1 提議九寨溝 [8:00]，S2 反駁不如古北水鎮 [8:14]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:00] S1 提議「願不願意去九寨溝」，[8:08-8:14] S2 回應「去九寨溝還不如去那個。古北水鎮呢」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S1 也提出雲南麗江 [10:20]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:20] S1 提出「那個雲南麗江怎麼樣嘛？」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "和上海/青島 [12:04]，S2 建議先統計人數決定地點 [10:31]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:04] S1 提出「上海」，[12:08-12:12] S2 提「青島啊？」且 S1 認同；[10:31-10:41] S2 建議「選出幾個地方……統計一下人數……然後就決定去哪裡嘛」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "最終方案是讓新進員工選擇天台山 [29:23]，老員工選擇九寨溝 [29:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:17-29:23] S1 總結「新進的員工我們就去那個。天台山嘛」，[29:33]「另外的二十六個人去九寨溝」（前文 [28:01] 等處亦稱這二十六人為老員工），與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "總共三十六人（新進十人、老員工二十六人）的十萬預算非常緊張 [18:12]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[17:36-18:09] 統計新進優秀員工十人及先前優秀員工與老員工共三十六人，[18:12] S2 表示「這樣十萬塊錢的預算，就很緊張了吧？」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "S1 建議新進員工去附近的郊縣玩一天一日遊，人均一二十塊錢就夠了 [27:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[27:42-27:44] S1 說「新員工就去最普通的。郊縣玩一玩，玩個一天一日遊就回來了，這樣人均一二十塊錢就夠了」，忠於 ASR 原文。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "老員工則可出省去九寨溝玩三天 [28:04]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[27:53-27:54] S1 明確表示「老員工。為了合，合理分配也別出省了，就在九寨溝玩三天」，紀要寫「出省」與逐字稿相反。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "對於出省的二十六人，應選擇晚上最便宜的飛機票並住普通民宿或兩個人住一個房間以節省費用 [22:15, 22:32]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[22:15-22:41] S1 說的是「他們如果要出省的話」，屬假設條件，且最終在 [27:54] 與 [29:40] 決定不出省、不搭飛機改坐大巴；紀要寫成確定的「對於出省的二十六人」與結論矛盾。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "新進員工的旅遊地點為天台山，行程採跟團方式 [29:29]，而老員工將去九寨溝，同樣選擇跟團大巴車 [29:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:29] S1 說「去天台山玩，然後也是跟團」，[29:33-29:40] 說「另外的二十六個人去九寨溝，也是選擇跟團……基本都是選擇的大巴車」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M1987",
+   "sentence": "雙方同意旅遊時間落實到本月底 [29:48]，其中去天台山的人需於本月底三十號一大早出發 [29:58]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:48-30:04] S1 說「時間就落實到這月底吧……去天台山玩的人。這月底三十號一大早出發」，S2 回應「也可以」，與紀要相符。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "公司因應政府號召及員工安全考量，決定召開會議討論員工接種新冠疫苗事宜 [0:14]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 表示「為了響應一個政府號召，也是為了我們公司員工的一個自身的安全」[0:08]，「今天召開一下會議……安排員工去接種我們新冠疫苗……進行一個討論吧」[0:14-0:21]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "建議在就近的社群醫院接種，而非三甲醫院以節省時間並方便操作 [0:51]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 表示去三甲醫院排隊「耗的時間比較長」「發覺不太方便」，建議「在這個就近的這個社群，社群醫院去進行一個接種」[0:42-0:51]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "目前公司約有五六十號在公司內辦公，另有三十人左右在外出差 [1:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 表示「對外出差的話我們員工的話……大概有三十人左右」，「在公司的話……還有五六十號人」[1:13-1:22]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "接種將分批次進行，初步建議安排在每週五的下午 [1:53]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 建議「分一個批次」[1:47]，因社群醫院週六不辦公，「安排在，週五的下午」[1:53-2:00]，S1 也同意暫定週五下午 [2:41]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "對於在外出差的三十來號員工，建議根據其回程時間安排接種，避免過於分散 [4:15]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "S2 雖建議「根據他們出差回來的時間」安排接種 [4:15]，但 S1 問「這樣是不是會太分散了呢」[4:32]，S2 也承認「會分散一點」[4:41]，並非「避免過於分散」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "雖然提出一個月內完成接種，但有意見指出部分專案可能需更長時日 [5:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 提出看能不能「一個月之內」搞定出差人員接種 [4:58]，S2 回應「有的專案的話，他一個月他可能都還回不來」[5:11]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "最終建議先溝通出差人員預計返回公司時期，統計分類後盡快安排接種，目標是為大家安全著想 [5:47]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 建議對出差人員進行溝通、確定「預定的一個能夠返回公司的一個時期」，「進行一個統計和分類」後儘快接種，「為大家一個安全著想」[5:37-5:58]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "公司必須規避接種疫苗可能產生的任何醫療風險，因為公司難以承擔個人身體狀況導致的不良反應風險 [8:30]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 表示「這個風險得完全規避」[8:22]，若有人接種後出現不良反應或反應特別大，「公司這方面就是很難就去承擔的，這個風險規避一定要做到位」[8:30-8:42]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "應收集員工年齡和身體狀況，確認是否有高血壓、懷孕或哺乳期等不適合接種的情況 [7:31]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S2 已明確表示員工年齡「沒有超過五十歲的」，「就年齡方面來看的話。大家都是沒問題的」[7:16-7:27]，後續僅需統計高血壓、懷孕、哺乳期等身體狀況是否適合接種 [7:31-8:13]，無需再收集年齡。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "所有員工必須簽署自願接種的告知書或協議內容，並將資料交涉給行政部妥善儲存以避免醫療糾紛 [10:32]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 與 S2 討論讓每個人在打疫苗前簽署自願接種的告知書 [10:32-10:49]、[30:40]，並「跟行政部交涉好……儲存好，就避免之後出現什麼醫療糾紛」[10:52-11:00]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "年度體檢建議與疫苗接種同向社群醫院對接，而非三甲醫院，因為社群醫院儀器裝置符合常規，且能解決疫情期間三甲醫院人員流動性大的問題 [13:10]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 指出疫情期間三甲醫院「人員流動性比較大」，建議考慮就近的社群醫院，因「他的儀器裝置的話，也是比較合符常規的」，S2 也同意 [12:52-13:20]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "體檢時間建議比接種擴大至一個半月跨度 [31:31]，並可按部門分批排程，例如行政部先行，再依序安排財務部 [27:34]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 建議體檢時間「比接種的時間給他擴長一點吧，就一個半月」[31:31]，且先前曾舉例「比如，行政部打頭陣……後面就是財務部依次排開」[27:34-27:37]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "體檢可採自行前往（步行或騎小單車），無需包車，以節省成本 [23:36]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 表示「包車就不必了，也算節約一下成本，就是看就是自行前往，騎個小單車。或者是步行」[23:30-23:38]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "體檢報告需注意個人保密資訊，建議先徵求意見決定是統一由公司帶領拿取（並做好信封保密措施）還是讓員工自行領取 [21:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 強調體檢報告「對個人保密資訊還是，比較要考慮一點」[20:53]，若紙質報告統一由公司代領（ASR 寫作「帶領」）需「拿一個信封」做好保密措施 [21:11-21:14]，並建議「發一個意見資訊統計表」徵求大家是要自己拿還是公司代領 [21:26-21:49]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "常規體檢以外的專案，如加強血檢，應由員工自行承擔費用，但可提前調查需求量後與醫院商量 [19:14]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "「加強血檢」是 S1 討論擴大公司常規體檢專案時的舉例 [18:08-18:12]，而非「常規體檢以外的專案」；員工自費專案是指個別員工依自身狀況想加檢清單以外的項目 [18:50-19:20]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "應先發布意見調查表，讓員工決定接種和體檢的時間偏好，並考慮在小長假前安排體檢以壓縮時間 [15:27]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "關於接種時間，S2 已否決民意選擇並決定「直接就公司定的吧」，S1 也同意固定下來 [3:24-3:39]，並未讓員工決定接種時間偏好；意見調查表僅針對體檢時間與報告領取方式討論 [14:55]、[21:26]，小長假前體檢見 [15:27-16:04]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "對於出差員工，則等待其返回後再安排體檢 [17:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 表示「出差的人員的話……只有等他那個回來的時候……再調一調一下，然後讓他再去體檢」[16:48-17:01]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "體檢報告可關注社群醫院的微信公眾號，或根據需要統一由公司領取，並提醒員工準備身份證和醫保卡等資料 [24:42]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "S1 表示不清楚該社群醫院是否用公眾號領報告 [20:22]，S2 也只說「稍後可以打個電話，就問一下……他估計也都是。直接就可能，要不然就關注一下微信公眾號」[20:32-20:44]，並未確定可用微信公眾號；準備身份證與醫保卡則見於 [24:06-25:15]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4005",
+   "sentence": "整體工作目標是儘快完成，建議在打完疫苗後盡快將體檢排入日程，爭取在一一個半月內完成 [23:03]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 表示「打完疫苗以後，咱就儘快就把這個體檢就安排上日程。然後爭取在，咱在一一一個半月，之內就把他就……弄完了」[22:57-23:07]。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "推銷的成效低可歸因於話術、跟進方案或目標人群不對 [0:09] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S1 提及「出單率極低」，、 S1 問「是話術不行嗎」、「還是針對的人群」， S2 回應「跟進的就是推銷方案，沒有更好」導致業績不好。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "推銷時應避免單調，話速需調整並注入溫度，不能僅照單背誦 [0:58] [1:18] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 說「話速的話，它是要改變一下，不能一直用一個話速」； 至 S1 說「話一定要有溫度就是說不能光照單背下來就是說很冷冰冰的話」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "應將推銷視為建立友誼的過程，而不僅是完成單據 [3:30] [3:45] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「可以是現實生活中的好朋友」， 提到不能只把客戶當成「承擔了這一單之後就跟我沒有任何關係」， 說「發展成好朋友」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "公司主要推廣養老保險 [4:28] ，但養老保險適用於所有年齡層，不應僅限於老年人 [4:44] [4:54] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 回答「我們這邊給客戶推銷的是養老保險」；、、 S1 表示「不光是針對老年人哦！他還有年輕人」、「它不分年齡段了」、「二十來歲的年輕人，他也可以擁有一份養老保險」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "疾病險和意外險也應考慮，重大疾病醫療費高昂，保險能提供保障 [9:15] [10:15] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 說「疾病險的話...也是比較多的」， S1 說「醫療費確實很貴」， S2 提到保險是「對自身的保障吧」，且 S1 提及「我們公司，還有就是個意外險」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "根據資料分析，外國發達國家每人擁有五至十單保險，中國發展潛力巨大 [6:11] [6:20] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 至 S1 說「根據資料分析來看...在國外美國那些發達的國家，每個人手上至少有個五單、五至十單的保險」， 提到「在中國...保險的發展潛力還是很大的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "地推和上門推銷皆可行，但提議深入了解客戶生活細節（如接娃需求）的說法被質疑為不尊重他人隱私 [2:04] [2:16] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " 至 S2 認可「上門推銷」與「地推」； S1 提議「幫你接娃」， 提議「在他的樓底下堵他」， 至 S2 質疑不尊敬。但 至 S2 明確表示「可以瞭解顧客的生活，但不能具體化瞭解顧客的住戶地址」，紀要將質疑焦點歸為「接娃需求」有輕微失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "建議應以親切方式拉近距離，避免過快語速 [1:37] [1:49] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 至 S2 說推銷時「是比較親切的」、「在和顧客拉近距離」， S2 說「推銷的時候，可能就說的有點快吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "銷售活動不應侷限於單一區域，應多元化拓展 [32:08] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「不能侷限於一個區」，且 S1 提及「面臨多元化」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "應重視顧客回饋，並確保保額、保費符合客戶實際收入及開銷，例如月收入幾千塊錢不宜推高額保單 [17:46] [18:05] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 至 S1 說要瞭解客戶資訊並推「符合他的日常收入及開銷」的保額保費， 舉例「收入只有幾千塊錢一個月...一年需要十多萬這種，那肯定他是承受不了的」； S2 強調「一定要重視起來，這個顧客的回饋」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "推銷話術需靈活應對不同客戶，不宜死板 [31:34] [31:41] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 至 S1 說「這個不是死板的，根據客戶來說就是見人說人話見鬼說鬼話吧」， 說「適合靈活運變的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "線上線下結合推銷，建議朋友圈每日早、中、晚各發三次（或波浪式）以抓住客戶眼球 [29:11] [29:36] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S1 說「線上線下一起推」， 至 說「一天最多就是發三次，早，中，晚，或者就是說，波浪式的發朋友圈」， 說「一天發三的」， 說在「客戶的眼球底下」。紀要寫成「早、中、晚各發三次」（即每日九次），與原文「一天最多發三次」矛盾。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "*註：原文未提及外資調升台積電目標價至 3500 元 [0:20]，故摘要中未包含該資訊。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "整份逐字稿未提及「外資」、「台積電目標價」或「3500元」； 前後為 S1 討論推銷是否用心與話術（、），與該附註無關。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "*逐字稿中未明確出現「外資調升台積電 목표價至 3500元」的內容，故摘要中不引用此時間錨點。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "整份逐字稿未提及「外資調升台積電目標價至 3500元」或時間錨點規則，且句中未附逐字稿時間錨點。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "*依規定，僅在明確同意或通過時使用「決定/達成共識」，其他為提議/討論 [1:10] [1:41]。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "整份逐字稿未提及「決定/達成共識」的紀要撰寫規定； S2 說「上門推銷呀」， S2 說「在和顧客...拉近距離」，皆與該規定無關。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "*所有主詞均來自逐字稿中明確指出的講者、部門或職稱 [0:53] [1:14]",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "逐字稿未提及此紀要檢查說明，且說話者僅標示 S1、S2； S1 談「推銷方案」， S1 僅說「作為一個...推銷員」，並無部門或具體人名。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4021",
+   "sentence": "*數字、金額、日期、百分比皆已逐字照抄原文 [18:38] [30:30]",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "逐字稿未提及「逐字照抄原文」等紀要檢查說明； S2 談「工資在四五千...保險是三千」， S1 談「微信朋友圈兒的人...不低於一千多個」，皆與該後設說明無關。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "體育館被綜合評估為最可行地點，因其設施健全且場地較大 [3:10]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:10]-[3:30] S2與S3綜合比較後認為體育館最合適，「裝置設施都很健全，然後場地也比較大…最可行的一個」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "籃球場雖人流量大，但有安全問題 [1:44]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:46] S3指籃球場人流量較多，[1:44]指出「那裡有很多人打籃球，容易影響到就是招生的安全問題」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "學校食堂則可能引起秩序問題 [1:57]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:57] S3說食堂每天有很多學生老師吃飯，「容易引起秩序問題」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "除了發傳單或海報外，建議成員跳自創或得過獎的舞進行推廣 [2:36]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:22]-[2:36] S1說除了發傳單或海報以外，「可能會跳一支我們自創的或者得過獎的舞啊」來推廣",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "社團雖是街舞社團，但應接納喜歡爵士等其他舞種的成員，因為各舞種間存在關聯性 [4:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:58]-[4:09] S3與S2說雖是街舞社團但爵士舞等也是舞蹈的一種，「同樣跟街舞還是存在一定的關聯性和一定的相似性」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "建議結合爵士舞來改良街舞，以更吸引學生群體 [8:10]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:04]-[8:10] S3說「結合爵士舞來改良改進一下這樣的話，還可以更加吸引學生群體」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "未來可將不同舞種結合編排作品，展現多樣化風采 [18:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[18:40]-[19:03] S2建議編排舞蹈可將兩到三種不同舞蹈結合起來，「把這個舞種之間的這種風格跟他風采跟它展示出來…多樣化的」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "招新前建議對潛在學員進行背景調查，了解其是否接觸過街舞及水平 [9:57]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:52]-[9:58] S3建議「應該對我們的學生群體做一個背景調查。瞭解他們是否接觸過街舞，以及他們的街舞水平怎樣」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "社團正式社員目標為二十個，發展物件控制在十二個新人左右 [12:08, 12:27]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:08]-[12:11] S3與S1確認正式社員「舞者二十個」，[12:27] S1說發展物件「差不多應該是十二個新人左右」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "對於無基礎者，不應直接篩選，應先提供簡單舞蹈讓其從零開始並給予積極性 [24:35, 24:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[24:21]-[24:43] S4說沒基礎的預備人員「給他們積極性…沒有回絕他們」，S2建議從零開始教「一個簡單的一支舞」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "建議固定地點在學生活動中心，需先與相關部門協商爭取專門時間 [20:14, 20:35]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[20:14]-[20:35] S2與S3建議選擇學生活動中心，並先「跟學校的那個部門商量一下…總有一段時間是專門給我們舞蹈社去用的」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "關於活動頻率，建議每兩週開一次大會，搭配日常群組內自主練習，而非強制固定時間 [15:06, 15:31]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:06]-[15:31] S2建議每兩個週開一次大會，平時在群裡發訊息約練舞，S3補充可「自主的去安排一下時間，而不用說非得一定要那個時間才能去」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "每月應有一次大型比賽以激發社員積極性 [23:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:39]-[23:06] S2與S3建議「一個月差不多左右可以有一次大的比賽」，激發社員積極性與自信心",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "建議由經理負責拉贊助等經濟運營，應尋找懂財務管理或拉贊助的專業人員而非僅依賴跳舞的社員 [28:22, 29:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[27:49] S4說拉贊助應由經理處理，[28:22] S2建議找懂財務管理或拉贊助的專業人員，[29:02] S4說「不選那種舞蹈系的就應該選那種經濟管理系的」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "現行經理一人承包所有事務，建議分工以減輕負擔 [28:09]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[28:09] S1說「現在我們的經理是又跳舞，然後又去做經濟管理…大事小事都是她一個人承包了」，[28:19]-[28:22] S2建議分工",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "未來若社團發展良好，可細分為街舞或力量等不同系列小組進行培訓 [18:03]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[18:03] S1問需不需要分成街舞或力量等細一點的小組進行培訓，[31:26]-[31:31]亦提及發展好後可細分為其他舞蹈系列",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R1019_M4031",
+   "sentence": "**注意：** 逐字稿中未明確達成共識的提議（如「建議」、「討論」）均未標註為「決定」或「達成共識」 [31:14]。",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "此為紀要撰寫者的格式說明，[31:14]與全份逐字稿中均無此內容",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "今年的業績比往年有所欠缺 [0:14]，此原因包括疫情和服裝淡季等因素 [0:26]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3（王經理）於 [0:14] 表示「今年的業績比往年的話啊就有有所欠缺」，並於 [0:26] 說明「今年因為疫情還有那個嗯服裝淡季等原因」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "服裝行業的淡季通常在六七八這幾個月 [1:30]，因為春裝已銷盡而冬裝秋裝尚未上市 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（張經理）於 [1:30] 與 S2（代老闆）於 [1:46] 均指出服裝業淡季在六七八月；S2 於 [2:00]-[2:11] 解釋原因為「春裝已經上市已經銷得殆盡，後面的這個冬裝秋裝還沒有開始上市」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "儘管品牌受歡迎，但銷售額未能趕上旁邊的營業額 [2:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [2:17] 表示「我們品牌還是比較受歡迎的」，並於 [2:29]-[2:58] 多次提及「年銷量趕不上……旁邊的銷售額／營業額」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "為提升平時銷售，建議多做活動以吸引客流 [4:31]，可考慮滿減如滿一百減二十或送二十券 [5:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 [4:31] 建議「這平時多做做活動然後吸引吸引客流」，S2 於 [5:01] 舉例「滿一百減二十或者是送二十券」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "此外，也提出多引進一些衣服款式 [5:09]，並應在節假日（星期六星期天及節假日）將安排到位以制止人多可能產生的混亂 [5:47]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 [5:09] 提出「多引進一些衣服的款式」；S2 於 [5:47]-[6:01] 要求「每一次星期六星期天、節假日……給這個下面安排一定要安排到位……人多必然就會亂，亂掉了該怎麼樣去制止」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "針對店內疏忽大意，應加強攝像頭覆蓋死角並可多招點員工 [6:20]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": false,
+   "why": "[6:20] 僅談及人流量大時店員難免疏忽；加強攝像頭與死角在 [6:40]-[6:45]，S3 於 [6:52] 雖提議「也可以多招點員工」，但 S2 於 [6:55] 以「想降低成本」「店員都還是可以的」予以婉拒並未採納增員。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "公司業務包含批發和零售兩類 [7:18]，批發一般於早上五點左右進行 [7:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [7:18]-[7:30] 說明業務分「批發」與「零售」兩大類；S1 於 [7:42] 表示「早上批發一般是五點吧」，S3 於 [7:44] 附和。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "批發交易注重細心數件，因為多出一件即會虧損店面、人工成本以及商場的安全和檢閱費 [8:12]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [8:12]-[8:35] 強調批發數件要細心，多數一件就會虧損「店面的成本和人工的成本」以及進商場的「安全費和這個嗯檢閱費」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "零售方面，雖然有節假日人流增加，但人多易亂，曾有元旦被搶的事件 [10:13]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 於 [9:45] 提及雙休、節假日零售人多易亂，S2 於 [10:00]-[10:16] 轉述曾有店長在「元旦的那一天……錢包被別人搶了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "應服務到位，即使是試衣服不購買也要用心服務，因為做的是服務行業 [10:52]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [10:41]-[10:52] 表示顧客有時試來試去不買，「不管他買與不買，我們都要精心的去服務啊，因為我們做的是服務行業，服務行業就要服務到位」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "服務行業不應怕麻煩，應積極為顧客提供試穿等服務，避免因要求不符而讓顧客心裡不舒服 [11:54]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [11:16]-[11:45] 舉例應讓顧客試穿以免直接說對方胖導致不願再來，S3 於 [11:52] 接話「他心裡不舒服不來我們店裡」，S2 於 [11:54] 總結「服務行業就不要怕麻煩」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "批發需做好聯絡和細心給數，零售則需加強到位 [12:53]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [12:46]-[12:53] 指示「零售要多多的加強到位」、「批發的呢，就是說服務好聯絡好，電話聯絡到位」，且前文 [8:12] 已強調批發需細心數件。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "品牌亮點在於質量好，款式新穎且設計師設計的款式已提前規劃至明年 [26:31]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [26:31] 指出亮點是「質量好」，S3 於 [26:55] 補充「款式也新穎」，S2 於 [27:29] 說明「明年的衣服，今年設計師都已經在排查在設計了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "顧客口碑是最好的宣傳，品牌無需刻意辛苦宣傳 [28:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1、S3 於 [28:34]-[28:43] 表示客戶宣傳最好，S2 於 [28:44] 接續「客戶的口碑……我們這個牌子也不需要去怎麼樣辛苦的宣傳」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "建議未來可多引進更多款式以增加顧客選擇餘地 [14:31]，同時市場趨勢顯示人們追求舒適的休閒款多於時裝款 [17:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 [13:43]-[14:31] 建議多引進款式讓顧客有更多選擇餘地；S3 於 [16:57]-[17:02] 與 S1 於 [16:02]、[17:32] 指出市場調研與近年趨勢為追求舒服、穿休閒款的較多。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "應兼顧休閒和時裝，並在價格上達到實惠與高階大氣上檔次並存的平衡 [20:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [19:54]-[20:15] 總結眾人意見「又要有休閒，又要有時裝……又要有這個高階大氣上檔次的……還要實惠」，並回應「嗯可以，我們根據這個你們的反饋」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "批發可持續穩定，零售方面建議針對中下層客群進行活動（如滿減或抽獎），而真正高檔次則開放於網上 [21:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1、S3 於 [24:17]-[24:20] 表示批發目前沒問題；S3 於 [21:33]-[21:44] 個人建議零售針對中下層、真正高檔次在網上開放，並於 [25:35] 建議零售節假日可做滿減與抽小禮品活動。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2105_M3164",
+   "sentence": "所有人員應以顧客為上，始終保持笑臉以達成共同目標是口袋滿滿 [30:12]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 與 S1 於 [30:02]-[30:12] 強調「始終要保持一張笑臉」、「以顧客為上／為主」，S2 於 [30:41]-[30:55] 指出共同目標是「口袋滿滿」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "無論本科生還是研究生皆需經過結構化面試以考察綜合素質 [1:19] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 明確表示「無論是本科生還是研究生，我們都需要對他做一個考量...都得先經過一個結構化的面試」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "研究生可額外增加一個專場，例如研究生專場可提前進行招聘 [1:31] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提到「研究生的話我們可以再給他多增加一個場次，哎比如說有研究生專場可以讓他們先提前過來」， 亦稱「先過來進行招聘」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "本科生與研究生皆須接受綜合素質的考量 [1:05] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示「我覺得本科生和研究生都要去考察他們的綜合素質...肯定是要對他一個綜合素質都要有有一個考量的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "最終考核仍一視同仁，僅研究生多給予一次機會 [2:37] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「無論是本科生和研究生，只是研究生多給他一次機會，但考核的話我們還是一視同仁的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "在校期間的獎懲情況主要看獲得的獎學金級別和次數，可進行疊加計算 [2:50] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 表示「主要要看以下幾個方面，一個就是他獲得的獎學金的級別和次數，我覺得可以做一個疊加」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "此外，在校期間獲得的學科競賽情況也重要，師範生技能競賽獎項包含於學科競賽中 [3:02] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提到「還有一個就是看他在校期間獲得的學科競賽的情況」，並於 表示師範生技能競賽獎項「直接包含在學科競賽裡面」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "研究生的積分制應單獨拉出，除獎學金外還需考慮發論文或開會議等 [3:39] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示研究生「除了一個獎學金之外，他還要發的論文啊，然後就是開的會議等等，這些我們要就是把它重新單獨拉出來做一個積分，就是研究生他有一個單獨的一個積分制」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "具體獎懲將以加分制度進行初篩，且積分制需區分研究生和本科生 [4:39] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 確認「獎懲的話，就是按照那個加分制度，我們來進一步的初篩」，且- S1、S2、S3 一致同意「積分制要分開寫」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "第一步是製作微信推送讓求職者看到招募資訊並投遞簡歷至郵箱 [5:28] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提議「首先我們可以做一篇微信推送讓大家看到我們在招人」， 接著說「把簡歷投放到我們的郵箱裡面」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "簡歷投遞後，將進行初篩，初篩完畢後由人員安排地點 [6:15] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 表示「簡歷完之後就初篩嘛」， 接著說「初篩完之後我們是不是就是哦安排地點嘛，地點我也會安找相應的人員去安排地點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "流程順序為先結構化面試，再進入筆試和試講 [7:22] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提議「直接結構化吧第一步」， S3 接著確認「結構化之後，我們是不是就得確定進入後續的筆試和試講的成員」， S2 補充「先筆試再試講」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "整體流程目標是在一個星期到一個半星期內搞定 [15:29] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「反正就整個流程我們能夠在一個星期到一個半星期可以搞定」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "考官將保持全匿名制，考官僅知曉應徵者編號而非姓名 [6:50] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 強調「我們這都是全匿名式的呀」， 說明「進去抽編號，所以說不想透露姓名給一些考官」， S2 總結「考官他只知道這個人是幾號，不知道是誰」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "結構化面試可作為第一步，用於初步淘汰部分人，並可結合其他環節了解綜合素質 [7:25] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 確認「第一步先結構化是嗎？結構化需要討論淘汰到一部分人是嗎」， S1 表示應放在面談部分以了解素質。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "進入複試的比例建議為一比三，以擴大篩選範圍 [8:22] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 表示「更傾向於一比三」， S1 贊成並說明「這樣子的話，我們就是篩選的人的那種更大一點範圍更大一些」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "總成績採計方式建議結構化佔百分之二十，筆試加面試佔百分之八十，其中筆試與試講按六比四計算 [10:02] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 建議「結構化，比如說佔百分之二十，筆試加面試佔百分之八十，那百分之八十里面筆試跟面試按照咱們剛才的六比四來」（即 所定筆試 60%、試講 40%）。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "考官可從本地區資深教師中選取，無需從外地尋找以保證公平起見 [17:23] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " 是 S2 詢問是否「為了保證公平起見從外地找」， S3 回答「自己那邊夠公正，自己那些資深的教師就可以了」，拒絕外地考官是因為外地標準不同且不熟教材；紀要寫「無需從外地尋找以保證公平起見」略微扭曲了公平與外地尋找的因果關係。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "新教師應具備良好的講課能力、綜合素養及高的知識水平 [18:17] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 表示新教師「首先肯定他的講課能力要好，然後綜合素養也好，然後他對於整個知識的掌握，嗯就是知識水平的話應該要高一些」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "前沿教育理念包括大概念和核心素養，此外 STEAM 課程也是熱門方向 [19:24] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 與 S1 討論前沿理念「大概念」， S2 提出「核心素養」， S3 補充「steam課程也有的對吧」「蠻熱的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "科普文章如反哺和博物志可分享給學生參考，以貫徹科學理念 [20:13] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 推薦公眾號「反哺」和「博物志」，稱「上面一些科普的文章我覺得都可以分享給學生看一看」， 提到「把這種科學理念貫貫徹下去」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "需準備的稽核材料包括戶口本、身份證、獲獎證書及成績單等 [22:25] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S3 列舉稽核材料包括「戶口本呀，身份證啊，一些平時的獎項啊」「獲獎證書啊，能證實他的那個成績單啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "不要求寧波市戶籍，但對普通師範生建議仍要求寧波市戶籍以保障當地就業 [26:35] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 表示對優秀畢業生不要求寧波戶籍， 接著強調「但是對於普通師範的學生，我們還是要卡的死一點，還是需要一些寧波市戶籍的對，因為還得保證我們當地就業嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "應在公眾號推送中明確寫明招聘指標與原則，而非僅介紹教育局背景 [25:52] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 拒絕在通知推送中介紹教育局背景， 指示「後面差不多定一下招聘指標，再說一下招聘原則，再說下招聘物件之類的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "試講題目應採取多套臨場抽籤方式，範圍限定初一到初二，不適用初三 [16:20] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S3 與 S2 認為初三不合適，- S2 與 S1 提出多套試題臨場抽籤， S1 確定「整個範圍是初一到初二」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "筆試題應包含學科專業能力（約七十分）及教育理論（十分到十五分）兩部分 [11:24] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "「七十來分」是 S2 在教育理論佔 30 分的前提下提出的， S3 將教育理論改為「十分到十五分之間」後並未維持 70 分；且- S3 又新增「一百分裡面會有十分給他設計個教案」，並非只有「兩部分」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "試講準備時間建議為半小時 [16:55] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 改議「半個小時」，S1 與 S3 均同意「半小時差不多」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "錄取後，依排名由第一名開始選擇學校 [28:11] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S3 表示「按照排名選吧」「第一名從上面隨便挑一所嘛，然後第二名再挑嘛」， 再次確認「第一名先選」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "提前批可考慮要求三方協議，但後續統考批次再收緊此要求 [23:49] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " S3 明確表示「提前批呀...這種東西是真帶不了，我覺得到後面的同號批，這種東西可以考慮帶一下」，與紀要所寫「提前批可考慮要求三方協議」相反。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "具體推送內容模板已發送給相關人員 [25:26] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「我發了份模板給你們，你們自己在群裡看一下」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "最終流程確定為：公眾號通知 $\\to$ 線上簡歷篩選 $\\to$ 結構化確定一比三 $\\to$ 筆試 $\\to$ 試講 $\\to$ 體檢 $\\to$ 錄取名單 [30:29] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 總結流程：「首先公眾號通知，然後再是線上簡歷篩選對吧，然後再是結構化確定一比三進入複試的一個人，然後再是按照筆試試講，最後再體檢，再確定你錄取名單對吧。」",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3199",
+   "sentence": "需儘快完成，建議在一週內收集簡歷 [14:00] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 表示「當我們發出通知了以後，那一個禮拜以內我們要收集到他們的那個大概的簡歷」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝的線上宣傳主要以短影片為主 [0:30]，並邀請知名美妝博主進行直播帶貨推廣 [0:55]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示美妝宣傳「主要還是線上宣傳」、「主要就是以嗯短影片這方面進行宣傳」，並於 提到邀請「知名的美妝博主進行宣傳⋯⋯做一些直播帶貨」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "線上宣傳的渠道包括微信、微博、抖音和小紅書 [2:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2（小王）於 表示線上宣傳「現在比較知名的像微信，也有可能微博呀，抖音呀，小紅書這些為主吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "線下的店鋪建議開在商場或商業街人流量大的地方 [5:39]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於 回應美妝開店位置時表示「還是要開在那種商場裡或者是商業街，人流量比較大的地方」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝的銷售以線下為主，特別是童裝銷售較好 [3:37]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2（小王）於 表示「像我們服裝的話就可能會以線下為主嘛」，並於 補充「還是童裝賣的比較好一點嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "線下店鋪一般選擇在兒童遊樂場旁邊 [5:04]，以連結行業產業鏈接 [5:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2（小王）於 表示服裝店「一般都會選擇開在那種兒童遊樂場的旁邊啊」，S1（小朱）於 附和「最主要還是行業產產業鏈接吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝的定價線下會高階一點，例如夏裝約兩百元一套 [11:58]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2（小王）於 說明服裝線下定價「可能會顯得。比較高階一點，就是稍微貴一點點⋯⋯比如說夏裝的話就大概兩百就左右一套吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝產品線上偏向推廣爆款如口紅，而線下則需種類較多以迎合逛街需求 [6:48]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示美妝線上「主要是推廣自己的爆款產品吧⋯⋯主要以推廣口紅為主」，並於 說明「線下的話還是要種類比較多吧，因為線下他們可能是以逛街為主嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "線下服務優於線上，可提供專業化妝師進行試用和引導 [7:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 問「線下是不是相對服務比較好一點」，S1（小朱）於 回「是那肯定⋯⋯通過專業的人進行引導」，並於 提到線下試用「會找專業的化妝師對他進行一個嗯化妝」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝產品的細分以色號和包裝創新為主，口紅有固體口紅和唇釉等不同形式 [15:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "張冠李戴：– S3 與 S1（小朱）討論的是「彩妝／口紅」的細分（「以色號為主分類」、「包裝的，嗯創新」、「固體口紅和唇釉」），而非「服裝產品」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "護膚產品主要以水乳和精華為主，因注重皮膚保護，產品價格可能偏高 [10:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於 表示「護膚主要以水乳這種，然後精華然後這種為主吧」，且於 說明因保護皮膚「質量肯定要好⋯⋯產品的價格可能會偏高一點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝線上活動包含每月十八號會員日八點八折 [16:33]，且利用IP玩偶製作盲盒增加吸引力 [18:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S2（小王）確有提到「每個月的十八號⋯⋯打八點八折」作為會員日；但– 原意是買衣服送不同系列「IP的形象那種玩偶」，讓顧客有「像集齊那種盲盒一樣的，一種心理」，並非「製作盲盒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝的宣傳策略是結合時事，例如抵制新疆棉或建黨一百週年等熱度議題 [22:29]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2（小王）於– 表示服裝系列「與當前的熱度吻合嘛」，並舉例「大家都在抵制新疆棉嘛」與「建黨一百週年嘛」，強調「與事時事結合」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝的爆款判斷依銷量，並由網紅產品主導加大力度宣傳 [14:06]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示判斷爆款「還是得看銷量吧，爆款的話肯定是銷量越高產品越火爆嘛」，並針對適合大眾的產品「加大力度宣傳，然後讓它成為我們一個嗯網紅產品啊爆品」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝前期市場調查針對年輕女性，並會採訪辦公樓和大學生學校的女性客戶以了解需求 [25:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示市場調研「對那些年輕的女性就是讓他們就是更能瞭解他們的需求」，並會「去個啊一些辦公樓。去一些大學生學校，然後對就是採訪一下那些女性客戶」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝產品迭代週期約一年，新產品上架時會依當前熱度進行宣傳 [22:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 問服裝產品迭代週期「一年差不多對吧」，S2（小王）於 回「差不多。對」，並於 表示新系列宣傳「基本上都是與當前的熱度吻合嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "兩方均強調質量，美妝透過親自考察研發商確保產品健康溫和 [19:08]，而服裝淘汰不佳產品會儘快淘汰以維護店面聲譽 [26:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於 表示親自找研發商確保產品「更健康⋯⋯比較溫和」；S2（小王）於 強調質量保證，並於 表示不好產品「影響店面的品牌，還有我們的聲譽⋯⋯得儘快淘汰掉的嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝部門建議請明星代言以提升男女裝知名度，並計畫將線下佈局從兒童遊樂場擴展至更多季節性服裝 [29:34]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S2（小王）於 說的是「決定可能會請明星代言」而非「建議請」；且 S3 原話為「不僅僅侷限於兒童遊樂場⋯⋯也要更多地採取一些什麼季節性的那些嗯服裝」，紀要寫成「將線下佈局從兒童遊樂場擴展至更多季節性服裝」，語意略為混淆地點與品類。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝部門計畫後期加大宣傳力度，每週進行一輪宣傳以加深印象 [21:23]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示「後期還是要加大力度宣傳」，並提出「一個星期進行一個新的一輪宣傳，就讓他們就是會有更深的印象」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "美妝目標是基於現有基礎，投入百分之三十於宣傳和百分之二十五於包裝，並希望業績能提高到百分之二十 [28:07]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1（小朱）於– 表示以現在基礎為主，「在宣傳方面就投入百分之三十，然後在包宣傳包裝方面投入百分之二十五」，並於– 表示「在嗯現在的基礎上再提價提高到百分之二十吧⋯⋯希望的。那個銷量」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R2108_M3206",
+   "sentence": "服裝方面，若男女裝銷量不佳將進行二次市場調研 [27:30]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S2（小王）於– 表示若男女裝銷量很差，「我們可能要進行再一次的市場調研」，紀要寫成「將進行」語氣略強。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "會議討論了辦公環境的不足，包括空間壓抑、空氣不佳以及燈光過於死板 [0:43] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 S3 提到「感覺現在也太壓抑了吧」， S2 說「空氣比較差點兒吧」， S3 與 S1 也提到燈具「太死板了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "建議改善方面包含增設新風系統或空氣清淨機 [1:03] ，並調整燈光亮度使其更溫馨 [1:16] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S3 與 S2 分別提議加「新風什麼的新系統」與「或者加一個空氣清淨機」， S4 說「燈光的那個呃亮亮度得調整一下，就是溫馨一點兒吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "此外，應增加綠植以淨化空氣並提升氛圍 [2:21] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 明確表示「栽點兒綠植淨化一下兒辦公室的空氣，然後增加一下這兒的氛圍」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "應將牆面顏色從白牆改為暖色系，並可依區域設定不同顏色，例如休息區可使用粉一點的橙色 [1:54] [2:07] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提議「別再用白牆了，咱們用一些比較暖色系的牆顏色」， S4 說「可以在不同的區域設定不同的顏色嘛，比如說咱們休息區就可以弄那種粉一點兒橙的那種顏色」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "除了粉刷牆面外，建議增加裝飾畫和花草 [2:15] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提到「牆壁上也可以加點裝飾畫兒什麼的，然後加點兒花花草草啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "桌布也是改善方式之一，可選用貼桌布或油漆粉刷 [3:16] [3:25] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "忠於 ASR 原文， S3 說「牆面兒那種那個桌布，哪怕弄點兒桌布也成，桌布或者油漆粉刷」， S2 亦附和「貼桌布也是很好的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "應增加休息區，因為現有沙發過舊且空間不足，導致午餐後難受 [3:39] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提出增加休息區， S3 說明「之前的沙發也太舊，然後還搬走好多啊，現在也沒地兒待了，中午吃完飯犯困了，趴著然後挺難受了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "接待區應設定得稍微正式且嚴肅，可使用墨藍色等顏色 [8:50] [9:02] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提到「接待區就可以稍微正式一點兒……嚴肅一點兒」， S4 說「可以用一下墨藍色啊」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "建議將企業文化牆放置在入口處，以便外賓第一眼就能看到 [5:28] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 建議「一進門兒可以涉及這麼一個」， S3 提及「外賓進來過來」， S1 說「客人來，然後到這兒第一眼就能看見咱們那個哎，企業文化」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "為避免混淆，建議將員工休息區與接待休息區分開，例如設置於兩側，文化角置於中間 [6:08] 。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " S2 確實提議「員工休息區，跟接待休息區……放在兩邊的吧，文化角放在中間兒」，但逐字稿中分開放置的理由是讓兩邊都能看見文化角及避免客人看到員工躺著（），並未提及「為避免混淆」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "企業文化牆的內容可納入團建照片、比賽照片及獲得的獎項等 [4:48] [5:00] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 提議放「團建的時候拍的一些照片兒」， S3 說「比賽，還有什麼攝影什麼呢也可以放上去」， S4 補充「獲得一些獎項都可以擺到那兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "建議將文化牆設於公司入口處，可展示優秀員工照片，作為對外介紹的激勵措施 [6:47] [7:31] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與 S1 提議在一進門的牆上貼「優秀員工的照片兒」作為對外介紹（），- S1 亦提到這是「激勵措施」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "優秀員工照片建議按季度更新一次 [18:52] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S3、S1、S2 同意「按季度」，S4 也明確表示「就一個季度更新一次」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "整體改善計畫需尋求設計師協助進行整體設計，而非自行規劃 [11:45] [14:46] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": " S4 提議找設計師， S2 說「去找一個設計，然後給再整體設計一下兒，而不是說咱們去自己規劃」；但 討論的是找綠植公司，並非設計師。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "預算初步設定在十萬到二十萬左右 [12:11] [23:36] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 說「資金在十萬到二十萬左右」， S1 再次確認「預算咱們初步定的就是十萬到二十萬」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "執行工作分工包括：建築設計/施工負責裝修 [30:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 表示「我是建築，加上那些」，S1 回應「你是設計跟那個對」，S3 也提到「建築隊施工隊兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "綠植採購（租用）由 S4 負責 [14:56]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S4 建議綠植「租就行，不用採購」， S4 明確承擔「我負責這一塊兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "家電（新風系統、空氣清淨機等）由 S3 負責單獨採購 [17:31]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 提及新風系統、空氣清淨機等家電，隨後 S4 說「把剩下一些家電，他（S3）負責一下」，- S1 與 S4 也確認家電與家具分開、由 S3 單獨負責。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "文化牆資訊徵集由 S4 負責 [20:20] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": false,
+   "why": " 討論的是 S4 採購軟裝畫時先拍照發群裡讓大家看，- S4 負責徵集的是大家對顏色與裝修的意見；而- 討論文化牆資訊徵集時並未指派由 S4 負責。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "休息區應增加微波爐和冰箱等家電，以方便員工帶飯 [17:37] [19:18] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提議休息區「弄點兒微波爐冰箱，因為有人現在好像也都是帶飯自己」，- S4 與 S2 亦確認休息區增加冰箱與微波爐。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "為提升舒適度，建議使用摺疊沙發並增加遮光百葉窗，同時增加隔音效果 [10:11] [10:27] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提議找摺疊或能平躺的沙發， S3 說「隔音弄的好點兒唄」，- S4 與 S2 提議增加百葉窗遮光。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "休息區建議劃分為男/女兩區，並在室外或靠近窗戶設置獨立抽菸區，且所有休息區禁止吸菸 [10:42] [11:04] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- 討論將休息區分為男女兩區， S1 提議單設抽菸區，- S3 與 S4 強調「休息區不能抽菸」，- 建議抽菸區設在外面或靠近窗戶。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "辦公區應更新桌椅至更舒適的類型，並增加可摺疊的獨立圍擋以區隔空間 [24:44] [24:49] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- 提到把椅子調整舒服些， S1 說辦公區「桌椅呀這些肯定得換新的」，- S2 與 S4 提議增加「可摺疊」的獨立圍擋。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "此外，每個部門應增加檔案櫃以妥善儲存文件 [25:02] [25:27] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 提議弄檔案櫃放材料， S2 說「每個部門兒增加一個材料檔案櫃」，- S1 確認在每個部門增加檔案櫃。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "整體改善需考慮環保材料，避免半年後因氣味過大而難以工作 [22:04] [22:11] 。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "- S4 強調要用環保材料以免「味兒太大大家上不了班」，S1 是說不可能裝修完「再通風半年，咱們再上班兒」，並非「半年後因氣味過大而難以工作」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "最終工作將由 S3 彙總成電子表發群組供大家檢視 [17:49] [30:09] 。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S3 說「我彙總一下兒」，- S3 明確表示「我做一電子錶兒發群裡，你們也都看一下兒」， 與 也再次確認由 S3 統計做彙總表。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "*註：逐字稿中未出現關於外資調升台積電目標價至 3500 元 的內容，故未納入摘要。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "整份逐字稿皆在討論公司辦公環境改善與裝修分工，確實未出現任何關於外資調升台積電目標價至 3500 元的內容。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8007",
+   "sentence": "*註：逐字稿中無明確提到「決定」或「達成共識」，僅記錄提議或討論結果。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "整份逐字稿字面上確實未出現「決定」或「達成共識」等詞語，內容主要為與會者的討論、提議與初步分工安排。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "實體店具有直觀性，某些行業如火鍋店或理髮店是線上無法操作的 [1:10]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 提到「實體店有它自己優勢，直觀」，S3 於 舉例「開一家火鍋店」，S2 於 補充「比如說理髮店，就是這些實體行業，你線上不可能操作」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "顧客在實體店可以試穿衣裳或預定商品 [3:26] [3:34]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 說「你要買衣裳你不是還能試試嘛」，S4 於 說「我可以預定」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "此外，實體店能保證產品的正品品質，網路購物存在盜版風險 [5:03] [5:10]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 於 與 提到網路上「盜版的比較多一些」「盜版還是很多的」，S3 於 說「正品的會到實體店」，S4 於 亦表示「正品現在只能是實體店來保證」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "實體店的銷售額普遍不如淘寶上的銷售額高 [0:55]",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 指出「現在普遍的一個狀況，就是這個實體店好像總體來說，不如淘寶上的銷售額要高一些」，S1 於 附和「肯定是不如」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "且成本較高，包含房租、水電費和人工費用 [2:31] [2:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 提到「有那個房租呀，什麼水電費」，S2 於 補充「有房租水電人工的費用」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "主要的物理問題包括交通不方便和停車困難，例如平安大街的實體店因沒地方停車而銷售額不佳 [1:47] [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 舉例「平安大街這些實體店為什麼它銷售額不行...沒法兒停車啊」，S3 於 與 總結「交通不方便是吧」「停車問題路上堵到了也沒地方停」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "此外，實體店有明顯的淡季旺季現象，例如冬季人們普遍減少到店消費 [3:37] [3:55]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 說「還存在一個問題，就是淡季旺季特別明顯」，並於 及 提到「冬天肯定少嘛」「冬天可能人會少一些」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "線上購買的優勢是款式更多樣化，價格可能更優惠，且可囤貨 [7:25] [7:35] [7:48]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 於 提到網上買的優勢是「選擇的種類更多」且「價格可能會更優惠」，S4 於 說「優惠會更多一些」並於 補充「可以囤貨」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "然而，線上配送速度不穩定，雙十一期間北京收到貨可能需到六號才收到 [9:16] [9:28]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S1 於 說的是「遇到雙十一...一號買的東西六號才收到，送到北京六號才收到」，S4 於 說「有可能會到十幾號」；紀要漏掉了「一號買的」這個前提條件，使「六號才收到」的時間起點不明。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "顧客選擇實體店的原因包含需要確認質量（如新華字典）和對正品的保證 [4:53] [5:08]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 舉例去新華書店買《新華字典》是「因為我得保證它的質量」，S1 與 S2 於 討論「他是正版嗎」「得買真的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "為提高營業額，實體店應汲取線上優勢，使其種類更豐富並提供更多優惠花樣 [31:12] [31:27]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 與 總結「提高實體店營業額，汲取線上的一些優勢...種類要更豐富一點，我們的優惠政策要搞得更多一點，花樣繁多一點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "服務方面，應避免導購員「看人下菜碟」或強制推銷，應聘請有經驗且有素質的導購員 [10:44] [15:11]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 於 批評導購「看人下菜碟」，S4 於 提到「強制推銷」，S3 於 與 S4 於 分別提出「聘請一些比較有經驗的導購員」「有專業的，當然也要有素質的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "在服務層面，應追求人性化，例如提供不被打擾的選項，而非一味強行推銷 [17:08] [17:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 建議借鑑海底撈「如果不想被打擾的話，我們是不是也可以提供一個這樣的牌子」，S1 於 總結為「服務總結一下一句話就是人性化」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "實體店可透過提供產品體驗（如試吃、虛擬鏡子）來吸引客流，這對提高銷售額很重要 [24:43] [24:51]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1 於 提議「做一個虛擬鏡子」，S3 於 說「這對於提高銷售額也很重要...吃的我們可以讓顧客嘗一下」，並於 說試吃平台「也可以吸引顧客」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "線上線下相結合可實現線上訂購後到實體店取貨，或利用微信小程式線上訂購後至店內取件 [20:58] [21:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S4 於 提到淘寶購買「可以去實體店取」，S3 於 與 舉例「在微信小程式上下單...去到店裡面去取，這也是線上線下的一個結合」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "對於餐飲類，可結合同城快遞配送，如火鍋食材配送到顧客家並由配送員回收 [26:35] [26:52]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "S2 於 提到配送「電磁爐鍋蔥花兒香菜」， 說「食材全給你配送過去，什麼時候你說吃完了，快遞員取回來送回店家」， 亦提到同城快遞；紀要漏掉電磁爐與鍋具等器具，寫成回收「火鍋食材」，語意略有失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "提升實體店營業額需改善線下不足（如服務態度），同時發揮線下優勢（如正品保證和售後完善）[31:33] [31:35]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 表示「服務要做的更好一點，我們還要把我們線下本身的優勢要給他繼續發揮出來，比如說我們要做到正品，我們要售後要做到完善一點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "產品質量是店鋪生存的根本，產品第一，服務第二 [30:20] [30:27]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3 於 說「產品第一服務第二」，S1 於 說「質量是店裡面活下去的根本」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8005_M8008",
+   "sentence": "最終目標是將到店消費的顧客轉化為回頭客，因為獲取回頭客比獲取新客容易得多 [31:48] [31:58]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 強調「最最重要...去你店裡消費的顧客，你得把他變成回頭客」，S1 於 補充「獲取一個新客要比獲取一個回頭客要難得多得多」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "物業人員安排值班可能不足，因為目前值班多為居民自願志願者 [0:41]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:41]-[0:51] 係指值班人員安排較少，且目前值班「都是居民自願的自發的這種志願者。他也不是說咱們物業啊社群啊派的那些人」，並非物業人員安排值班不足。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "建議物業可派人輪流值班以引導居民傾倒垃圾 [1:16]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:16] S3 提議「物業能派人在那兒。有人輪流值班」，[1:28] S2 說「派人在就是儘量引導居民...去傾倒垃圾」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "應統一告知居民垃圾分類標準，而非僅要求個人全職看守門口 [1:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:04] S1 說「居委會什麼的或者物業，都給大家統一說一下，就是什麼放在什麼裡邊兒。那不可能每個人...全職就幹你這門口看這垃圾對吧？」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "此外，廚餘垃圾的氣味和細菌衛生問題嚴重，應調整垃圾清倒時間至八點以後再加一次 [2:14, 2:55]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:14] S3 說「有一些細菌啊，衛生還有氣味兒的問題，這個很嚴重」，[2:55]-[3:01] S2 提「把這個點兒挪到八點以後」、S3 說「八點以後再加一次是吧」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "綠地植被覆蓋率反應不夠，但有居民在旁種菜 [3:07, 3:17]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [3:07] S3 說「植被好像覆蓋率大家反應不太夠」，[3:17] S4 說「不太夠但是有的居民都在這旁邊兒種菜呀」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "綠地內寵物犬貓拉撒和踩踏導致植草皮脫落是主要問題 [3:42, 3:50]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [3:42] S2 說「主要就是綠地裡的...寵物犬，寵物貓狗它在裡頭拉撒」，[3:50] 說「多一半兒踩踏引起的植草皮的脫落呀」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "建議合理引導而非強制刨除居民種植的作物，以避免矛盾 [4:19]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:19] S2 說「儘量避免這個矛盾吧，還是想採取其它引導方式更好一點兒，別強制性的去刨這個就容易引起其它矛盾」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "可劃定集中化小區域供居民種植，或發放種子、肥料進行參與 [4:46, 5:30]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:46]-[5:05] S2 提「劃定一個區域...一個集中化的那麼一個小區域」，[4:34] 及 [5:30] S4 提發放種子與「發點兒肥料啊什麼的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "除了地面種植外，可利用牆上掛繩瓶等方式進行無土栽培或擺放花盆 [5:57, 6:12]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:57] 係指「牆上掛個繩兒...拴個瓶兒啊，瓶兒裡在擱上土啊」，[6:12] 提擺放花盆，而「無土栽培」係於 [5:37] 另行提及，並非用掛繩瓶進行無土栽培。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "所有外牆面植栽需先找有關部門評估，並由專業人員設計以確保安全 [7:26]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:26] S3 說「如果要弄的話，咱們一定要先找有關部門評估，然後找專業的人來設計才行。要不然，這個安全問題確實是一個很大的隱患」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "屋頂花園可行，但需評估承重，並考慮護欄等安全設施，同時需徵得頂層居民同意防漏水糾紛 [7:37, 8:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:37] S2 提「屋頂花園也可以...評估一下兒看屋頂是承重多少」，[8:05] 提「徵得那個頂層居民...萬一有漏水...引起糾紛」，[8:14] S3 提「護欄啊安全設施」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "應設立一側牆面專供居民塗鴉，此舉比強制制止更為導引 [10:03]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:03]-[10:15] S1 說「大可以留出來一面兒牆，就是專供他們塗鴉用...比你強制的制止他要好多了」，S2 附議「疏不如導...去給他引導」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "此指定區域的設置需提上日程，並與居委會或業主委員會商量騰出地方 [10:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:28] S2 說「這個得提上日程...跟居委會商量一下兒或者跟...業主委員會開個商量一下兒，騰出指定一塊兒地方兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "可利用塗鴉辦理親子活動或塗鴉大賽，將其打造成小區獨特風景線 [10:42, 10:58]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:42]-[10:45] S4 與 S2 提議做親子活動、塗鴉大賽，[10:58] S1 說「打造成一個這個小區專門的一個獨特的一個風景線」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "此外，需及時清理居民在小區外牆和樓道內貼的小廣告 [11:31, 12:08]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:31]-[12:08] 討論及時清理外牆與樓道內小廣告，但 [12:29] S2 明確表示「小區居民自個兒貼這個可能性太低了」，並非居民所貼。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "小區車輛橫七豎八阻礙交通，即使有停車場仍存在問題 [26:03, 26:15]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [26:03]-[26:15] S3 說「咱們雖然有停車場，但是小區裡的車也是橫七豎八的非常阻礙交通了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "建議規劃規範停車位，並在停車位上寫上車牌號讓居民認領自己的位置 [26:53, 27:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [26:53]-[27:02] S1 說「給你畫好停車位嘛...上面會寫上你的車車牌號，就是認領這個地兒就是你的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "若違規停車，可請交警介入罰款，因為罰款金額可能高於停車費，能達到治根效果 [26:34, 29:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [26:34] S2 提「把交警或有處罰權力的人請進來...可以罰錢的」，[29:02]-[29:07] 提「罰他一回比停車費貴他就長記性了」，S3 稱「可以治根兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "物業有權處罰如車輛損壞綠地等，但須先規範停車位和監控密度 [28:06, 28:36]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:06] 係指物業有權就壓壞綠地要求賠錢，[28:36]-[28:42] 另提規範停車位與提高監控密度，並非將其作為處罰損壞綠地之前提條件。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "提高監控密度是解決此類問題的途徑 [28:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:42] S2 說「還得監控以及還是回到之前那個事兒監控密度嘛，提高監控密度」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "應嚴格規定不允許共享單車進入小區 [17:15, 17:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:15] S2 說「給你死規定就不讓進」，[17:28] S1 說「共享單車是不能進小區」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "雖然不讓進可能被居民認為不方便，但門口停放也會造成擁堵和混亂 [17:45, 17:57]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:45] S3 說「不讓進也是有一個問題，大家會覺得不方便」，[17:55]-[17:57] S4 說「停的車多了，門口兒它也亂」，S1 回應「對確實亂」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "建議先清空小區內現有的共享單車，再由物業協調相關機構處理 [18:43, 19:12]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [18:43] S2 提「先把社群內現有的這些清出去然後你再說不讓進」，[18:51] 提聯絡美團等機構處理，[19:12] S4 提讓物業保安弄出去再由管車負責的清理走。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "可規劃小區出入口邊固定區域供其停放，並增加保安巡點意 [19:31, 19:34]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:31] S2 提「在小區的幾個出入口兒邊兒上畫個地兒...放這腳踏車兒」，[19:34] S4 說「咱門口兒的保安也都多注點意唄」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "外賣配送（電單車或摩托車）橫衝直撞影響小區環境，且部分車輛缺乏安全裝置如後視鏡 [20:35, 20:54]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:35] S3 說電單車或摩托車「橫衝直撞的...非常影響咱們小區的環境」，[20:54] S4 說「送快遞那種車，它兩邊兒連個後視鏡都沒有」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "禁止進小區的爭議點在於老人和孩子不便拿取餐點 [21:15, 21:24]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:15]-[21:24] 係指老人自己做飯不方便叫外賣，或「家裡孩子給訂的外賣」，並非「老人和孩子不便拿取餐點」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "建議可要求外賣公司為進入小區的人員辦理證件或門卡，並依監控記錄違反規定時拒絕進入 [22:33, 22:50]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:56] 提「違反我規定了我可以拒絕你進入」，[22:33] S2 提「給他們辦個證兒嘛按證兒處理」，[22:50] S4 說「辦進門證兒。辦門卡」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "然而，外賣員接單非固定，難以辦理證件，故建議引導外賣員送至門口，或由社群內人員協助遞送 [23:05, 23:14]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:50] S1 指出「外賣員接單不是固定的人」，[23:05]-[23:14] S2 建議引導送到門口，並由「社群內的定崗人去幹那個事兒」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8006_M8012",
+   "sentence": "最終解決方式是提高監控密度，以便事後追責，因預防困難 [24:37, 25:48]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [24:37] 及 [25:48] S2 說「提高監控密度...解決事後處理，你之前預防不了」，[24:44] S3 說「這隻能是事後追責了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "活動建議定於六月十七八號或二十四二十五號 [3:30]，雙方討論後決定以六月二十四號下午舉行 [6:54]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提議「十七八號或者二四二五號比較合適」， S1 定在下午， S1 最終確認「我們就定在二十四號的下午」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "此時間點考量到學生在學校且不與週末衝突 [6:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 確認「都是工作日」， S1 表示「都是上課日的話，它都能確保學生都是在學校的」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "雙方討論了階梯教室、多媒體教室或階梯教室等室內選項 [11:41]，但考慮到活動需要動態性，提出尋找視野更寬闊的室外區域如足球場或籃球場 [12:46]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 提出「多媒體教室，或或者是……階梯教室」，- S1 因階梯教室太死板而提議在「視野更寬闊的那種區域，比如說像足球場呀，籃球場」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "最終達成共識，預設地點為體育館內的室內足球場，因其有空調且適合活動 [13:44] [14:19]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 提出「室內的體育場，就體育館那邊」，- S1 提到「室內的足足球場……裡邊兒有空調的」，- 雙方達成預設並定案。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "原先硬性要求每個班出五到十個人 [7:25]，為縮小範圍並追求「小而精」的會議 [7:55]，建議針對投過申請資格的學生進行篩選 [8:44]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": " 原先「硬性要求每個班都要出五到十個人」， S1 想做「小而精」的會議；但 意思是「只要是申請過這個資格的」都要來參加，並非對投過資格的學生再「進行篩選」，用詞略有失真。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "強制要求參加評選上的學生 [9:25]，但對於未評選上但自願參加的學生可選擇自願 [10:27]，並針對大一學生實施強制性要求 [10:30]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": " 確實要求評選上的學生強制參加，但 S1 否決了未評選上者自願的提議（- 改為投過就須硬性參加）；- S2 說的是「沒有申請過獎學金」的學生可自願，且- 的大一部分是接續「自願」討論並縮小為每班三到五位，並非對大一實施強制性要求。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "初步估計總人數（含工作人員）約小一百人 [11:27]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 估算「這次會議的話，我們的總人數，加上工作人員。應該有小一百號人左右」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "活動流程建議包含六個環節：以卡點影片介紹往屆回顧 [26:07]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 提及文件寫「一二三四五六」， 與 均規劃以「燃點影片」（卡點影片）回顧往屆。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "請院長發言，文稿可由文學系同學撰寫並加入反差萌元素 [30:10] [21:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 安排「請院長上來發言……讓他說那個可愛的文稿，形成一個反差萌」，- 提議「找文學系那邊哪個同學幫我們寫」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "獲得獎學金的同學發表感想 [30:28]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 規劃第四點「讓獲得獎學金的同學上來。就是發表自己的這個感想」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "未獲獎但參加的競爭者分享經驗 [30:34]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 規劃第五點「讓那種沒有獲得，但是來參過賽的那種選手……分享自己的經驗」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "志願者分享收穫並設置投票箱供下一屆參考 [30:50]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 規劃第六點讓「志願者……來說一下。就是覺得他們收穫了什麼」，並提議「搞一個投票箱」供下一屆做得更好。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "最後為安全出場及收拾殘局 [31:33]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 說明最後是「安全的出場……把垃圾收拾好，馬紮帶好。個人的財物保管好」，「收拾殘局」屬合理概括。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "活動應兼顧嚴謹的評選性質與娛樂性，避免過度娛樂化 [20:12] [20:26]，建議流程精簡，不宜過於繁瑣 [17:47]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與 S2 強調「不要過多的娛樂化」， 補充「還是要稍微的嚴謹一點點」， S1 建議「流程的話，精簡一點吧，就不要那麼繁瑣了」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "所有參與者需帶馬紮，可圍成圈或矩陣坐 [29:05] [26:33]，最重要的是必須上交手機，並由同學看管，確保會議期間遵守紀律 [29:08] [27:53]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " 與- 確認要「帶馬紮，然後座位可以圍成圈兒，可以是矩陣」，「最重要就是說要上交手機。然後找一個同學專門去看管」， S2 亦同意會議期間不能拿出手機。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "建議尋找播音主持系的老師作為主持人，但考慮到學生磨練需求，提出由學生擔任主持人 [15:26] [15:39]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S2 提議「找播音主持系的老師會比較合適一點」，- S1 主張「找學生吧……學生的話，對他們來說是一個磨練嘛」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "宣傳方式建議在告白牆發布公告，並舉辦競選主持人的小比賽 [16:21] [16:40]，文案由 S2 負責撰寫 [17:06]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": " S1 提議「去告白牆那邊，發一個公告」， 提到「在告白牆上搞一個……小比賽」，- S1 請 S2 寫文案且 S2 答應。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "活動後將於兩到三天內將剪輯影片放到校園滾動上播放 [33:17]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "- S1 原話是「這個活動結束的兩到三天。之後我們會把這個剪輯的影片放到那個校園滾動上播放」，紀要寫成「兩到三天內」略有時間範圍差異。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "攝影工作可委託社團攝影系進行 [32:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 原話「找那個社團的攝影系可以……攝影那個社團就可以」，忠於逐字稿內容。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "後期剪輯全權交給 S2 聯繫朋友 [33:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 表示「後期剪輯……那就全權交給你，你去聯絡你的朋友」，S2 答應「可以可以」。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "關於影片投放到校園的要求，需要提前向學校申請，並詢問時長限制 [33:34] [33:51]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S2 確認「需要申請的。就是要提前提前申請一下」，- S1 請 S2 去問學校對「時長」的要求，S2 同意先去問。",
+   "q38": null
+  },
+  {
+   "id": "alimeeting_R8009_M8025",
+   "sentence": "所有方案需整理文件後，請院長和學生會審閱以確保執行可行性 [32:03] [32:15]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "- S1 表示文件整理後「要給院長再看一下，給學生會那邊看一下」，確認是否「執行起來沒有辦法落地」，S2 同意無法執行再商量。",
+   "q38": null
+  }
+ ]
+}

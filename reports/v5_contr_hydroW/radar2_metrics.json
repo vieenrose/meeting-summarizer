@@ -1,0 +1,215 @@
+{
+ "replies": 251,
+ "unparsed_replies": [],
+ "replies_per_arm": {
+  "Bolt 4GB": 45,
+  "Prime6-3.5GB": 61,
+  "e4b mobile ft v2": 67,
+  "e4b mobile": 78
+ },
+ "arms": {
+  "e4b mobile ft v2": {
+   "sets": {
+    "msdev": {
+     "units": 798,
+     "chars": 24149,
+     "contradicted": 94,
+     "unsupported": 0,
+     "unparsed": 0,
+     "contr_per_1000_chars": 3.892500724667688,
+     "chars_per_contr": 256.90425531914894,
+     "contr_rate_pct": 11.779448621553884,
+     "unsup_pct": 0.0
+    },
+    "q12": {
+     "units": 1635,
+     "chars": 57328,
+     "contradicted": 169,
+     "unsupported": 6,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.94794864638571,
+     "chars_per_contr": 339.2189349112426,
+     "contr_rate_pct": 10.336391437308869,
+     "unsup_pct": 0.3669724770642202
+    },
+    "ali20": {
+     "units": 1139,
+     "chars": 30666,
+     "contradicted": 57,
+     "unsupported": 0,
+     "unparsed": 0,
+     "contr_per_1000_chars": 1.858736059479554,
+     "chars_per_contr": 538.0,
+     "contr_rate_pct": 5.004389815627744,
+     "unsup_pct": 0.0
+    }
+   },
+   "contr_per_1000_chars_mean3": 2.899728476844317,
+   "chars_per_contr_mean3": 344.8598749798355,
+   "contr_rate_pct_mean3": 9.040076624830165,
+   "unsup_pct_mean3": 0.12232415902140674,
+   "unparsed_units": 0,
+   "d3": {
+    "msdev": 0.692,
+    "q12": 0.744,
+    "ali20": 0.646
+   },
+   "d3_mean3": 0.694
+  },
+  "e4b mobile": {
+   "sets": {
+    "msdev": {
+     "units": 872,
+     "chars": 27550,
+     "contradicted": 102,
+     "unsupported": 3,
+     "unparsed": 0,
+     "contr_per_1000_chars": 3.702359346642468,
+     "chars_per_contr": 270.0980392156863,
+     "contr_rate_pct": 11.697247706422019,
+     "unsup_pct": 0.3440366972477064
+    },
+    "q12": {
+     "units": 2188,
+     "chars": 80965,
+     "contradicted": 200,
+     "unsupported": 4,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.470203174211079,
+     "chars_per_contr": 404.825,
+     "contr_rate_pct": 9.140767824497258,
+     "unsup_pct": 0.18281535648994515
+    },
+    "ali20": {
+     "units": 1186,
+     "chars": 35813,
+     "contradicted": 79,
+     "unsupported": 4,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.2059028844274424,
+     "chars_per_contr": 453.32911392405066,
+     "contr_rate_pct": 6.661045531197302,
+     "unsup_pct": 0.3372681281618887
+    }
+   },
+   "contr_per_1000_chars_mean3": 2.7928218017603297,
+   "chars_per_contr_mean3": 358.06079692220067,
+   "contr_rate_pct_mean3": 9.166353687372192,
+   "unsup_pct_mean3": 0.2880400606331801,
+   "unparsed_units": 0,
+   "d3": {
+    "msdev": 0.602,
+    "q12": 0.653,
+    "ali20": 0.604
+   },
+   "d3_mean3": 0.6196666666666667
+  },
+  "Prime6-3.5GB": {
+   "sets": {
+    "msdev": {
+     "units": 632,
+     "chars": 20982,
+     "contradicted": 61,
+     "unsupported": 1,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.9072538366218663,
+     "chars_per_contr": 343.9672131147541,
+     "contr_rate_pct": 9.651898734177216,
+     "unsup_pct": 0.15822784810126583
+    },
+    "q12": {
+     "units": 1175,
+     "chars": 47032,
+     "contradicted": 83,
+     "unsupported": 2,
+     "unparsed": 0,
+     "contr_per_1000_chars": 1.7647559108691955,
+     "chars_per_contr": 566.6506024096385,
+     "contr_rate_pct": 7.0638297872340425,
+     "unsup_pct": 0.1702127659574468
+    },
+    "ali20": {
+     "units": 1209,
+     "chars": 37265,
+     "contradicted": 75,
+     "unsupported": 1,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.0126123708573727,
+     "chars_per_contr": 496.8666666666667,
+     "contr_rate_pct": 6.20347394540943,
+     "unsup_pct": 0.0827129859387924
+    }
+   },
+   "contr_per_1000_chars_mean3": 2.2282073727828116,
+   "chars_per_contr_mean3": 448.79126252557836,
+   "contr_rate_pct_mean3": 7.639734155606896,
+   "unsup_pct_mean3": 0.13705119999916834,
+   "unparsed_units": 0,
+   "d3": {
+    "msdev": 0.677,
+    "q12": 0.682,
+    "ali20": 0.735
+   },
+   "d3_mean3": 0.6980000000000001
+  },
+  "Bolt 4GB": {
+   "sets": {
+    "msdev": {
+     "units": 257,
+     "chars": 11396,
+     "contradicted": 59,
+     "unsupported": 2,
+     "unparsed": 0,
+     "contr_per_1000_chars": 5.177255177255177,
+     "chars_per_contr": 193.15254237288136,
+     "contr_rate_pct": 22.957198443579767,
+     "unsup_pct": 0.7782101167315175
+    },
+    "q12": {
+     "units": 701,
+     "chars": 35675,
+     "contradicted": 91,
+     "unsupported": 6,
+     "unparsed": 0,
+     "contr_per_1000_chars": 2.5508058864751226,
+     "chars_per_contr": 392.032967032967,
+     "contr_rate_pct": 12.981455064194009,
+     "unsup_pct": 0.8559201141226819
+    },
+    "ali20": {
+     "units": 451,
+     "chars": 17469,
+     "contradicted": 34,
+     "unsupported": 9,
+     "unparsed": 0,
+     "contr_per_1000_chars": 1.9463048829354856,
+     "chars_per_contr": 513.7941176470588,
+     "contr_rate_pct": 7.5388026607538805,
+     "unsup_pct": 1.9955654101995566
+    }
+   },
+   "contr_per_1000_chars_mean3": 3.224788648888595,
+   "chars_per_contr_mean3": 310.09784171271014,
+   "contr_rate_pct_mean3": 14.492485389509218,
+   "unsup_pct_mean3": 1.2098985470179187,
+   "unparsed_units": 0,
+   "d3": {
+    "msdev": 0.526,
+    "q12": 0.619,
+    "ali20": 0.634
+   },
+   "d3_mean3": 0.593
+  },
+  "Prime6-2GB": {
+   "d3": {
+    "msdev": 0.599,
+    "q12": 0.5417,
+    "ali20": 0.7027
+   },
+   "d3_mean3": 0.6145,
+   "crit2": "53/54",
+   "crit7": "54/54",
+   "note": "Hydrogen judging skipped (Gemini quota 8%): no contradiction/unsupported numbers"
+  }
+ }
+}
