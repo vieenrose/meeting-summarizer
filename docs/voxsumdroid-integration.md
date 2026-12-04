@@ -411,3 +411,16 @@ Keep the Gemma E2B/E4B card for Ask. Prime6 was neither trained nor evaluated on
 ### RAM
 
 Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 720 kB at 32k (prefill 14.8 tok/s, decode 1.69 tok/s), 3 311 544 kB at 4k. The **mobile layout** (`prefill_decode_fused` + `voxsum.i8_attention`) is not viable for Prime6: KL 3.53 vs the split graph. The app must load the split graph (port of `mfa5`, #93). Reader ≈ 3.3 GB, plus live ASR; the 7 GiB gate can come down accordingly once measured with ASR.
+
+## 13. v6 for Prime Minutes — package index (2026-12-04)
+
+The next Prime Minutes version ships **Prime6-3.5GB** and **Prime6-2GB** and replaces all earlier summarizer models (Prime8 follows in the version after).
+
+| Item | Link | Pinned revision |
+|---|---|---|
+| Prime6-3.5GB (quality) | [HF](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` |
+| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` |
+| mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` |
+| Sizes and SHA-256 of every file | `reports/v6_release_manifest.md` | — |
+
+Prime6-2GB uses the same graph layout, signatures, embedders, prompts, sampler profile and engine as Prime6-3.5GB; §12 applies unchanged except Q1 (files: use the 2GB repo) and RAM (host RSS 2.25 GB at 32k; A53 not measured yet). Quality: d3 0.6145 (3.5GB: 0.6980), crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7. iOS: engine not built yet (needs macOS; steps in the engine card).
