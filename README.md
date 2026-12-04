@@ -13,6 +13,21 @@
 
 `v6` 系列都以 LiteRT `mfa::Engine` 在手機 CPU 上執行，每段讀 32k tokens。
 
+## v6 for Prime Minutes
+
+下一版 Prime Minutes 以 `Prime6-3.5GB` 與 `Prime6-2GB` 取代先前所有摘要模型（本次發佈僅含這兩個模型）。
+
+| 項目 | 連結 | 固定版本 |
+|---|---|---|
+| `Prime6-3.5GB` 權重、提示詞、取樣設定、manifest | [Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` |
+| `Prime6-2GB` | 54 段評估與判讀完成後發佈 | — |
+| 自訂 LiteRT 引擎（原始碼 + Android arm64-v8a） | [Luigi/Prime6-mfa-engine](https://huggingface.co/Luigi/Prime6-mfa-engine) | `280605e5ce8ad3a3fc1ae2651570dabe1fb9cc5f` |
+| 整合文件（§11 KV 格式、§12 App 團隊問答） | [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md) | — |
+| 驗收清單 | [Prime Minutes `docs/model-acceptance-checklist.md`](https://github.com/vieenrose/PrimeMinutes/blob/main/docs/model-acceptance-checklist.md) | — |
+| 發佈清單（檔案、SHA-256） | [reports/v6_release_manifest.md](reports/v6_release_manifest.md) | — |
+
+A53 實測（引擎 kvfix 版、5 執行緒）：3600 tokens 提示 prefill 22.7 tok/s、decode 3.27 tok/s、VmHWM 3.12 GB。App 的 `ReaderRegressionGate`（清單 §4）需在 App 內執行，尚未跑。
+
 ## Goal 1：`Prime6-3.5GB` 對 mobile-v2
 
 ![四個模型的雷達圖](docs/img/radar_v6.svg)

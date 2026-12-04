@@ -359,7 +359,7 @@ The `.spiece` is byte-identical to Gemma-4's (SHA-256 `e594c8a9…`). BOS = 2. S
 - The 32003 magic is still there; replace it by C = 32768.
 - Prefill feeds all prompt tokens except the last; the last one is the first `decode` step.
 - Softcap is **not** baked in: apply `30·tanh(x/30)` to logits in the engine.
-- Evaluation setting: prefill chunk 512, 5 threads.
+- Evaluation setting: prefill chunk 512, 5 threads on the A53 (4 on the host evaluation).
 
 ### Q4. SWA layers
 
@@ -367,14 +367,14 @@ Ring buffer of C_swa = 512 slots; position p is written at slot p mod 512, and `
 
 ### Q5. Prompt
 
-Built by `onepass_summary.py --prose-rd --rd-plan --max-tokens 3000 --temperature 0.7 --seed 1` with:
+Built by `eval/onepass_summary.py --prose-rd --rd-plan --max-tokens 3000 --temperature 0.7 --seed 1` with:
 
 ```
 RD_SENT_CHARS=36 RD_LO_FLOOR=8 RD_MEET_TOPICS=3,6 RD_LEN_A=2000 RD_LEN_B=0 RD_PART_FLOOR=300
 RD_LEN_CAP=2000 RD_SFT_NL=1 RD_MIN_CHARS=1500 RD_NOEX=1 RD_MIN_FRAC=0.07 RD_MIN_META=1
 ```
 
-- Text: `PROMPT_PROSE_RD` in `eval/onepass_summary.py`, without the lists line (`RD_SFT_NL`) and without the example (`RD_NOEX`), with 「全文約 2000 字」. `RD_PLAN_LINE` is inserted just before 「逐字稿：」; the transcript comes last, after 「逐字稿：\n」, one line per turn: `[m:ss] S1: text`.
+- Text: `PROMPT_PROSE_RD` in `eval/onepass_summary.py`, without the lists line (`RD_SFT_NL`) and without the example (`RD_NOEX`), with 「全文約 1500 至 1900 字」. `RD_PLAN_LINE` is inserted just before 「逐字稿：」; the transcript comes last, after 「逐字稿：\n」, one line per turn: `[m:ss] S1: text`.
 - One user message through the chat template, `enable_thinking=false`.
 - Parts: ≤ 32k tokens, cut at a speaker change (`distill/v5_parts.py`). Max output 3000 tokens per part.
 - The model first writes the plan line `# 計畫：A；B；…`. `split_plan` removes it from the minutes (it is kept apart and used only for the min-length rule and the title).
