@@ -328,7 +328,7 @@ Status: requested, 2026-11-19; to be implemented in the Prime Minutes engine (`a
 
 ## 12. Prime6-3.5GB in Prime Minutes — answers to the app team (2026-12-04)
 
-Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `distill/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
+Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `eval/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
 
 ### Q1. Artifacts
 
@@ -374,7 +374,7 @@ RD_SENT_CHARS=36 RD_LO_FLOOR=8 RD_MEET_TOPICS=3,6 RD_LEN_A=2000 RD_LEN_B=0 RD_PA
 RD_LEN_CAP=2000 RD_SFT_NL=1 RD_MIN_CHARS=1500 RD_NOEX=1 RD_MIN_FRAC=0.07 RD_MIN_META=1
 ```
 
-- Text: `PROMPT_PROSE_RD` in `distill/onepass_summary.py`, without the lists line (`RD_SFT_NL`) and without the example (`RD_NOEX`), with 「全文約 2000 字」. `RD_PLAN_LINE` is inserted just before 「逐字稿：」; the transcript comes last, after 「逐字稿：\n」, one line per turn: `[m:ss] S1: text`.
+- Text: `PROMPT_PROSE_RD` in `eval/onepass_summary.py`, without the lists line (`RD_SFT_NL`) and without the example (`RD_NOEX`), with 「全文約 2000 字」. `RD_PLAN_LINE` is inserted just before 「逐字稿：」; the transcript comes last, after 「逐字稿：\n」, one line per turn: `[m:ss] S1: text`.
 - One user message through the chat template, `enable_thinking=false`.
 - Parts: ≤ 32k tokens, cut at a speaker change (`distill/v5_parts.py`). Max output 3000 tokens per part.
 - The model first writes the plan line `# 計畫：A；B；…`. `split_plan` removes it from the minutes (it is kept apart and used only for the min-length rule and the title).
