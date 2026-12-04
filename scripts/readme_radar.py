@@ -1,4 +1,4 @@
-"""README radar 1: e4b mobile ft v2 (mobile-v2, latest E4B in Prime Minutes) vs v6 Goal 1 D2_S12 .tflite.
+"""README radar 1: e4b mobile ft v2 (mobile-v2, latest E4B in Prime Minutes) vs Prime6-3.5GB (Goal 1, candidate D2_S12 .tflite).
 
 One axis = the quantitative metric of one evaluation criterion (README table), each oriented
 so that higher = better and scaled to the best of the two models (best = 1). 3-set means
@@ -36,7 +36,7 @@ CRIT = [
     ("crit 5 · coverage d3", (0.692, 0.744, 0.646), (0.6742, 0.6780, 0.7226)),
     ("crit 6 · prefill tok/s @4k", (35.0,), (29.4,)),
 ]
-NAMES = ("e4b mobile ft v2 (mobile-v2, Prime Minutes)", "v6 Goal 1 D2_S12 .tflite")
+NAMES = ("e4b mobile ft v2 (mobile-v2, Prime Minutes)", "Prime6-3.5GB (Goal 1)")
 COLORS = ("#8a8f98", "#2f6fdb")
 
 labels, rows = [], ([], [])
@@ -63,7 +63,7 @@ ax.set_rlabel_position(0)
 ax.set_ylim(0, 1.02)
 ax.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
 ax.set_yticklabels(["0.2", "0.4", "0.6", "0.8", "best"], fontsize=7, color="#666")
-ax.set_title("Every metric: higher = better (3-set mean, scaled to best); labels: mobile-v2 / v6", fontsize=9, pad=28)
+ax.set_title("Every metric: higher = better (3-set mean, scaled to best); labels: mobile-v2 / Prime6-3.5GB", fontsize=9, pad=28)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
 fig.subplots_adjust(top=0.85, bottom=0.15)
 fig.savefig(sys.argv[1], format="svg" if sys.argv[1].endswith(".svg") else None)
