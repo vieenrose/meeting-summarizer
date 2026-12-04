@@ -63,6 +63,22 @@ C++ 守衛按模式隔離：`[446, 488]` 句號 EOS 加成＋≤6 時間戳狀�
 穩定區分／`Partial`／`SummaryComplete`）與增量串流 ASR。待辦：`mfa5` 前綴複用修正
 （CPU 實測皆 `reused 0`、預填 141–342 秒）＋上述 A53 浸泡，之後直播摘要才省得下轉寫等待時間。
 
+## v6 雷達圖 2（Radar 2）：Prime Minutes 下一版出貨 `Prime6-3.5GB` 與 `Prime6-2GB`
+
+下一個 Prime Minutes 版本以 **Prime6-3.5GB 與 Prime6-2GB** 取代所有舊摘要模型（Prime8 於再下一版）。
+
+![Radar 2：Prime6-3.5GB、Prime6-2GB、e4b mobile ft v2](docs/img/radar2.svg)
+
+| 模型 | 單元數 | 矛盾率 % | 每矛盾字數（↑佳） | 每千字矛盾 | 無依據 % | d3（3 集均值） |
+|---|---|---|---|---|---|---|
+| Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 |
+| Prime6-2GB | 未測 | 未測 | 未測 | 未測 | 未測 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
+| e4b mobile ft v2 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
+
+- **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
+- **Prime6-2GB** 未做 Hydrogen 評審（Gemini 額度）與 A53 RAM／預填量測，故 crit 1/3/4/6 為 **未測**，雷達圖僅畫已測軸（crit 2、crit 5）。
+- 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；腳本 `scripts/radar2*.py`。
+
 ## 連結
 
 - 主計畫：`v8_Master_Plan_v1.4_FastTrack_Bolt4GB_MultiFunc_2026-12-03.md`（scratch 存檔）。
