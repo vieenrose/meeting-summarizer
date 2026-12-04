@@ -57,7 +57,7 @@ def scale(v, hib, lg):
 
 labels, rows = [], tuple([] for _ in NAMES)
 for lab, v, hib, lg in AX:
-    tag = ("log, " if lg else "") + ("↑ better" if hib else "↓ better")
+    tag = ("log, " if lg else "") + ("higher = better" if hib else "lower = better,\ninverted: outer = lower")
     fmt = lambda x: f"{x:.0f}" if x >= 20 else f"{x:.2f}"
     labels.append(f"{lab} ({tag})\n" + " / ".join(fmt(x) for x in v))
     for i, r in enumerate(scale(v, hib, lg)):
@@ -66,7 +66,7 @@ for lab, v, hib, lg in AX:
 n = len(AX)
 ang = [2 * math.pi * i / n for i in range(n)]
 ang += ang[:1]
-fig, ax = plt.subplots(figsize=(11, 10), subplot_kw={"polar": True})
+fig, ax = plt.subplots(figsize=(11, 11.5), subplot_kw={"polar": True})
 ax.set_theta_offset(math.pi / 2)
 ax.set_theta_direction(-1)
 for name, r, c in zip(NAMES, rows, COLORS):
@@ -83,7 +83,7 @@ ax.grid(color="#ccc", lw=0.6)
 ax.spines["polar"].set_visible(False)
 ax.set_title("Prime6-3.5GB vs baselines — outer = better on every axis\n(axis-local scale: worst→best; log scale on crit 1 and 4; 3-set mean, Gemini Hydrogen judge, 43 meetings)\nvalues under each axis: mobile-v2 / E4B stock / Bolt 4GB / Prime6-3.5GB",
              fontsize=10, pad=34)
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False, fontsize=9)
-fig.subplots_adjust(top=0.83, bottom=0.14, left=0.14, right=0.86)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False, fontsize=9)
+fig.subplots_adjust(top=0.80, bottom=0.17, left=0.14, right=0.86)
 fig.savefig(sys.argv[1], format="svg" if sys.argv[1].endswith(".svg") else None)
 print("wrote", sys.argv[1])
