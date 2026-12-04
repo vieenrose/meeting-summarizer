@@ -8,18 +8,21 @@
 >（Fast-Track D1–D6、`Bolt-E4B` 唯一、零 `agy` Gemini Task）。v6 歷史已凍結搬至
 > [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)，不再更新。
 
-## 狀態（Day 4c，2026-12-04）
+## 狀態（Day 4c Phase-3，2026-12-04）
 
-- **BF16 合併勝出者 `a0.50`：** BRIEF **0.75**（500 字上限，`le_500c 0.8125`）、
-  `TITLE` **1.00**、RAG 0.9042、Check B-11 **7/7（100%）**、B-20 12/14；
-  `a0.75` 緊追（BRIEF 0.625），`a1.00` 較弱（BRIEF 0.5625、1 處時間洩漏）。
-  基底已乾淨量化（`v8_d4c_base.wover.safetensors`，K=31,735，0 NaN/Inf）。
-- **QAT-KD 完成：** `stage4c_qat_kd.py` 跑完 80 步（驗證 KL 0.086 → **0.076**），
-  `v8_d4c_qat.wover.safetensors`＋`.tflite.ids` 匯出落地；真機 `.tflite` Phase-3 評估
- （`:8842` 上 `eval_v8_tflite.py`）進行中。匯出後兩顆 GPU 皆閒置。
-- **已知缺口（尚未可出貨）：** Day 3b `RAG_QA 0.5149` 未達門檻（引用 ≥85%／棄答 F1 ≥0.85）；
-  Day-5 封測 `data/v8test/`（45 場 × 4 種子＋150 題 `RAG_QA`）＋盲測人評
- （Ŵ ≥ 72%、LCB₉₅ ≥ 62%、E_sev/段 ≤ 0.25、`TITLE` ≥ 4.3/5.0）皆未執行——達標前不宣稱可出貨。
+- **真機 `.tflite` 出口評估（dev N=16，`:8842`，5,552 秒）：**
+  Brief 合規 **0.75**（le_500c 1.00，均值 366.8 字，0 偽标筆）、
+  `TITLE` 有效 **1.00**（漏水 0）、RAG 可答引用 1.00、拒答零引用 1.00，
+  但均分 **0.7167**、通過率 0.625。主機速度 OK
+  （預填 93.75 tok/s，解碼 3.83 tok/s）。
+  完整報告：`reports/v8_day4c_phase3_20261204.md`、原始 JSON 在 `~/.cache/v8_day4c/`。
+- **已知缺口（尚不可出貨）：** RAG 均分 **0.72 < 0.85 門檻**
+  （Day-3b 0.5149 已收窄但未達標）；封測 `data/v8test/` 與 Day-5 盲測人評
+  （Whatt >= 72%、LCB95 >= 62%、E_sev/段 <= 0.25、TITLE >= 4.3/5.0）與 A53 浸泡皆待執行。
+- **下一步（fast-track D4->D5）：** 封存 `data/v8test/` -> A53 浸泡
+  （摘要 <= 28 秒、標題 < 5 秒、RSS <= 3.418 GB）-> 盲測人評 A/B ->
+  若封測 RAG 仍 < 0.85 則 RAG 側 Dr. GRPO -> Stage-4B 精簏 `<= 2.50 bpw`
+  （`~1.98 GB`、`qdu8`+HR+OCTAV+RCO、全局 donor k/v 用 `QC8W`）。
 
 ## 產品合約（三模式、單一共用 `.litertlm`、後綴熱 KV）
 
