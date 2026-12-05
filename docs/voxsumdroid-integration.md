@@ -419,7 +419,7 @@ The next Prime Minutes version ships **Prime6-3.5GB** and **Prime6-2GB** and rep
 | Item | Link | Pinned revision |
 |---|---|---|
 | Prime6-3.5GB (quality) | [HF](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` |
-| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` |
+| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` | Card revision a9bd7a9c (README only; weight files unchanged at c740721f).
 | mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` |
 | Sizes and SHA-256 of every file | `reports/v6_release_manifest.md` | — |
 
