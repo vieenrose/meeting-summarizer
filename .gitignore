@@ -8,3 +8,14 @@ logs/
 reports/
 __pycache__/
 *.pyc
+
+# --- 2026-12-04 (item Orca 84, decision owner) ---
+# Jeux de donnees generes ou sous licence et gros binaires : hors git.
+# 27 554 fichiers data/ et 8,9 Go de GGUF ont ete de-stages le 4 dec. a 23:21 UTC.
+# Les fichiers deja suivis par git restent suivis ; pour en ajouter un dans ces
+# arbres malgre la regle : git add -f <chemin>.
+data/**
+!data/keyfacts/**
+!data/reference/**
+deploy/gguf/
+*.gguf
