@@ -1,12 +1,12 @@
 # Meeting Summarizer — v8（Prime8）
 
-> **方向（2026-12-04，owner 決策）：v6（Prime6-3.5GB / Prime6-2GB）全部暫停，全力投入 v8。**
+> **方向（2026-12-05，owner 決策）：Prime6（Prime6-3.5GB / Prime6-2GB）是過渡模型：覆蓋率較高、摘要比所有舊模型更易讀，雖未完全解決摘要品質問題（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)），仍隨 Prime Minutes 下一版出貨並取代所有舊摘要模型；英文與簡體中文為已知限制（[#11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。v8（Prime8）持續改進至達到出貨門檻，於再下一版出貨。**
 > 新一代摘要器 **v8 / Prime8**：單一共用 `Bolt-E4B` `.litertlm`，32k 上下文三模式——
 > `SUMMARY_BRIEF_500`（≤500 字執行摘要＋Audio-Map）、`TITLE`（全場標題）、
 > `RAG_QA`（會議資料集問答，校準棄答、零 `##` 污染）——執行於手機 LiteRT
 >（`libLiteRt.so`＋分叉 `mfa::Engine`＋per-token INT8 KV）。排程見 `v8_Master_Plan_v1.4`
->（Fast-Track D1–D6、`Bolt-E4B` 唯一、零 `agy` Gemini Task）。v6 歷史已凍結搬至
-> [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)，不再更新。
+>（Fast-Track D1–D6、`Bolt-E4B` 唯一、零 `agy` Gemini Task）。v6 的實驗歷史與比較範例在
+> [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)；Prime6 的整合文件見 [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§12、§13）。
 
 ## 狀態（Day 4c Phase-3，2026-12-04）
 
