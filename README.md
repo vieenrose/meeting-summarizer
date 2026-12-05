@@ -37,8 +37,11 @@
 | Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 |
 | Prime6-2GB | 未測 | 未測 | 未測 | 未測 | 未測 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
 | e4b mobile ft v2 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
+| e4b mobile（Gemma-4 E4B 官方，未微調；參照） | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 |
+| Bolt 4GB（v5 架構，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
+- **參照模型：** e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆；雷達圖仍只畫 Prime6 與 e4b mobile ft v2，待 Note 10+ 速度數據齊全後再重畫含參照模型的版本。
 - **Prime6-2GB** 的 Hydrogen 評審尚未彙整，因此 crit 1/3/4/6 在表中仍標「未測」，雷達圖只畫已測軸（crit 2、crit 5）。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
@@ -54,6 +57,7 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 - 32k 期間裝置可用記憶體最低約 7.4 GB。
 - 32k 冷預填約需 25 分鐘，所以長會議必須靠增量預填與前綴 KV 複用，不能整段重算。
 - 「4k 冷／熱」兩次預填相同，因為都從頭預填，並未測試前綴複用。
+- **參照模型的 Note 10+ 速度（e4b mobile-v2、Bolt 4GB，LiteRT-LM CPU，4k／32k）：** 量測中，數據補上後更新此表。
 - **歷史資料（不可與上表比較）：** Prime6-3.5GB 在 Galaxy A53 的 32k 實測 `VmHWM` 3.407 GB、預填 14.8 tok/s、解碼 1.69 tok/s（見 [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)）。
 
 ## Prime8（v8）：研發中，尚未達標
