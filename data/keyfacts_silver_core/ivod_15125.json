@@ -1,0 +1,43 @@
+{
+ "session": "ivod_15125",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "DECISION",
+   "fact": "本月第十屆第八會期第一次會議決定召集委員選舉辦法。",
+   "ts": "32:17"
+  },
+  {
+   "id": 2,
+   "type": "NUMBER",
+   "fact": "本會召集委員選舉人名冊包含委員楊耀、陳瑩、黃秀芳、蘇喬慧、莊敬臣、賴惠元、吳玉琴、邱泰元、洪生漢、許志榮、林維洲、張玉美、溫玉霞、吳新雲、王婉玉。",
+   "ts": "32:30"
+  },
+  {
+   "id": 3,
+   "type": "ACTION",
+   "fact": "投票截止時間為上午十二時，若本會全體委員提前投票完畢，即提早開票。",
+   "ts": "33:20"
+  },
+  {
+   "id": 4,
+   "type": "POSITION",
+   "fact": "經在場委員推薦吳玉琴委員擔任發票員。",
+   "ts": "35:13"
+  },
+  {
+   "id": 5,
+   "type": "POSITION",
+   "fact": "經在場委員推薦洗手委員擔任計票員及監票員。",
+   "ts": "35:15"
+  },
+  {
+   "id": 6,
+   "type": "NUMBER",
+   "fact": "朱旭文 15人，掛出票數 15 張，未領票數 0 張，有效票數 15張，無效票數 0 張。2 個委員得票，票數如下：吳玉清委員 4 票，吳新穎委員 5 票，邱泰源委員 5 票，王婉玉委員 1 票。",
+   "ts": "1:52:58"
+  }
+ ]
+}

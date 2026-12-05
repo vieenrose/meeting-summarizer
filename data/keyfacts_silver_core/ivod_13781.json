@@ -1,0 +1,79 @@
+{
+ "session": "ivod_13781",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "DECISION",
+   "fact": "住宿會館整修經費為17200萬，但尚未分配。",
+   "ts": "56:42"
+  },
+  {
+   "id": 2,
+   "type": "NUMBER",
+   "fact": "今年編列的住宿會館整修預算為318萬。",
+   "ts": "56:53"
+  },
+  {
+   "id": 3,
+   "type": "NUMBER",
+   "fact": "1901萬3千元預算中包含住宿會館整修。",
+   "ts": "57:10"
+  },
+  {
+   "id": 4,
+   "type": "NUMBER",
+   "fact": "委員認為大安會館的椅子應重新整理，因為椅子老舊且難以移動。",
+   "ts": "57:54"
+  },
+  {
+   "id": 5,
+   "type": "DECISION",
+   "fact": "住宿會館整修時會一併更新家具。",
+   "ts": "58:14"
+  },
+  {
+   "id": 6,
+   "type": "NUMBER",
+   "fact": "地板維護費用為1卷1管，2管送給人家，1管都還好啊。",
+   "ts": "58:53"
+  },
+  {
+   "id": 7,
+   "type": "ACTION",
+   "fact": "會後了解狀況，幫委員更換椅墊。",
+   "ts": "59:14"
+  },
+  {
+   "id": 8,
+   "type": "NUMBER",
+   "fact": "立法院全院公車共81輛，其中首長坐車有4輛。",
+   "ts": "1:00:10"
+  },
+  {
+   "id": 9,
+   "type": "NUMBER",
+   "fact": "委員質疑首長坐車數量與委員派車數量不符。",
+   "ts": "1:01:38"
+  },
+  {
+   "id": 10,
+   "type": "NUMBER",
+   "fact": "扣除首長坐車後，臺北院區有77輛車。",
+   "ts": "1:02:12"
+  },
+  {
+   "id": 11,
+   "type": "NUMBER",
+   "fact": "扣除首長坐車及備用車後，臺北院區有73輛車。",
+   "ts": "1:03:58"
+  },
+  {
+   "id": 12,
+   "type": "NUMBER",
+   "fact": "臺北院區有57輛車可派遣，但每天要排休4個人。",
+   "ts": "1:04:02"
+  }
+ ]
+}

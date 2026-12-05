@@ -1,0 +1,43 @@
+{
+ "session": "ivod_15926",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "DECISION",
+   "fact": "委員已足法定人數，請出席委員推選臨時會議主席。",
+   "ts": "2:06:16"
+  },
+  {
+   "id": 2,
+   "type": "NUMBER",
+   "fact": "本次會議時間為中華民國一百一十三年五月十七日星期五中午十二時十分。",
+   "ts": "2:07:18"
+  },
+  {
+   "id": 3,
+   "type": "NUMBER",
+   "fact": "本次會議地點為本院曲先樓一零會議室。",
+   "ts": "2:07:33"
+  },
+  {
+   "id": 4,
+   "type": "ACTION",
+   "fact": "決定立法院經費稽核委員會召集委員三人，並決定輪值辦法。",
+   "ts": "2:07:44"
+  },
+  {
+   "id": 5,
+   "type": "DECISION",
+   "fact": "本一百二十九屆經費稽核委員會每月例行會議日期定於會期間每月的第三週的星期五中午。",
+   "ts": "2:09:33"
+  },
+  {
+   "id": 6,
+   "type": "ACTION",
+   "fact": "組織處許處長進講立法院一百一十三年度截至四月份止預算執行情形報告。",
+   "ts": "2:10:17"
+  }
+ ]
+}

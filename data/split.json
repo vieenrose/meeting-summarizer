@@ -1,0 +1,4 @@
+{
+  "note": "Held-out sessions for student evaluation. One per committee where possible, mixing budget review, clause-by-clause markup and general meetings. Never train on these.",
+  "heldout": ["ivod_16004", "ivod_16452", "ivod_17380", "ivod_17449", "ivod_17452", "ivod_17595", "ivod_17652"]
+}

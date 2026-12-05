@@ -1,0 +1,394 @@
+[
+ {
+  "model": "nemotron-3-ultra-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1000000,
+  "corpus": 0.0,
+  "probe": "ok"
+ },
+ {
+  "model": "hy3-preview-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 256000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "grok-code",
+  "in": 0,
+  "out": 0,
+  "ctx": 256000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "muse-spark-1.3-contributor-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1048576,
+  "corpus": 0.0,
+  "probe": "fail"
+ },
+ {
+  "model": "north-mini-code-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 256000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "minimax-m2.1-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 204800,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "longcat-2.0-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1000000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "deepseek-v4-flash-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 200000,
+  "corpus": 0.0,
+  "probe": "fail"
+ },
+ {
+  "model": "laguna-s-2.1-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 256000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "minimax-m3-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 200000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "muse-spark-1.2-contributor-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1048576,
+  "corpus": 0.0,
+  "probe": "fail"
+ },
+ {
+  "model": "x-preview-f-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1000000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "ling-2.6-flash-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262100,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "nemotron-3.5-lightning-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "ok"
+ },
+ {
+  "model": "hy3-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 190000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "kimi-k2.5-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "ring-2.6-1t-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262000,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "mimo-v2.5-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 200000,
+  "corpus": 0.0,
+  "probe": "ok"
+ },
+ {
+  "model": "nemotron-3-super-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 204800,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "big-pickle",
+  "in": 0,
+  "out": 0,
+  "ctx": 200000,
+  "corpus": 0.0,
+  "probe": "fail"
+ },
+ {
+  "model": "ling-3.0-flash-fin-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "ok"
+ },
+ {
+  "model": "ling-3.0-flash-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "trinity-large-preview-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 131072,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "glm-4.7-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 204800,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "glm-5-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 204800,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "mimo-v2-flash-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "minimax-m2.5-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 204800,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "mimo-v2-omni-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "mimo-v2-pro-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 1048576,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "qwen3.6-plus-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "ling-3.0-tiny-free",
+  "in": 0,
+  "out": 0,
+  "ctx": 262144,
+  "corpus": 0.0,
+  "probe": "untested"
+ },
+ {
+  "model": "gpt-5-nano",
+  "in": 0.05,
+  "out": 0.4,
+  "ctx": 400000,
+  "corpus": 0.1,
+  "probe": "fail"
+ },
+ {
+  "model": "deepseek-v4-flash-vision-exp",
+  "in": 0.14,
+  "out": 0.28,
+  "ctx": 1000000,
+  "corpus": 0.19,
+  "probe": "ok"
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "in": 0.14,
+  "out": 0.28,
+  "ctx": 1000000,
+  "corpus": 0.19,
+  "probe": "ok"
+ },
+ {
+  "model": "glm-5.3-flash",
+  "in": 0.15,
+  "out": 0.5,
+  "ctx": 1000000,
+  "corpus": 0.22,
+  "probe": "ok"
+ },
+ {
+  "model": "gpt-5.6-luna",
+  "in": 0.2,
+  "out": 1.2,
+  "ctx": 1050000,
+  "corpus": 0.36,
+  "probe": "fail"
+ },
+ {
+  "model": "qwen3.5-plus",
+  "in": 0.2,
+  "out": 1.2,
+  "ctx": 262144,
+  "corpus": 0.36,
+  "probe": "ok"
+ },
+ {
+  "model": "gpt-5.4-nano",
+  "in": 0.2,
+  "out": 1.25,
+  "ctx": 400000,
+  "corpus": 0.37,
+  "probe": "fail"
+ },
+ {
+  "model": "gpt-5.1-codex-mini",
+  "in": 0.25,
+  "out": 2,
+  "ctx": 400000,
+  "corpus": 0.51,
+  "probe": "fail"
+ },
+ {
+  "model": "minimax-m2.1",
+  "in": 0.3,
+  "out": 1.2,
+  "ctx": 204800,
+  "corpus": 0.47,
+  "probe": "untested"
+ },
+ {
+  "model": "minimax-m2.7",
+  "in": 0.3,
+  "out": 1.2,
+  "ctx": 204800,
+  "corpus": 0.47,
+  "probe": "ok"
+ },
+ {
+  "model": "minimax-m2.5",
+  "in": 0.3,
+  "out": 1.2,
+  "ctx": 204800,
+  "corpus": 0.47,
+  "probe": "ok"
+ },
+ {
+  "model": "minimax-m3",
+  "in": 0.3,
+  "out": 1.2,
+  "ctx": 512000,
+  "corpus": 0.47,
+  "probe": "ok"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "in": 0.3,
+  "out": 2.5,
+  "ctx": 1048576,
+  "corpus": 0.62,
+  "probe": "fail"
+ },
+ {
+  "model": "kimi-k2-thinking",
+  "in": 0.4,
+  "out": 2.5,
+  "ctx": 262144,
+  "corpus": 0.73,
+  "probe": "untested"
+ },
+ {
+  "model": "kimi-k2",
+  "in": 0.4,
+  "out": 2.5,
+  "ctx": 262144,
+  "corpus": 0.73,
+  "probe": "untested"
+ },
+ {
+  "model": "qwen3-coder",
+  "in": 0.45,
+  "out": 1.8,
+  "ctx": 262144,
+  "corpus": 0.7,
+  "probe": "untested"
+ },
+ {
+  "model": "qwen3.6-plus",
+  "in": 0.5,
+  "out": 3,
+  "ctx": 262144,
+  "corpus": 0.9,
+  "probe": "ok"
+ },
+ {
+  "model": "gemini-3-flash",
+  "in": 0.5,
+  "out": 3,
+  "ctx": 1048576,
+  "corpus": 0.9,
+  "probe": "fail"
+ }
+]

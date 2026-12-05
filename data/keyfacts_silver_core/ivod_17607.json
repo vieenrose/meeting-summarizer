@@ -1,0 +1,79 @@
+{
+ "session": "ivod_17607",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "ACTION",
+   "fact": "爸爸園費出息五人十人已足法定人數，開始開會。",
+   "ts": "23:57"
+  },
+  {
+   "id": 2,
+   "type": "ACTION",
+   "fact": "爸爸思想宣讀上次會議記錄，為幼兒園第十一屆第5會期，經濟委員會第21期全體委員會會議記錄。",
+   "ts": "24:09"
+  },
+  {
+   "id": 3,
+   "type": "DECISION",
+   "fact": "決定繼續審查2005年對中央政府總預算案。",
+   "ts": "24:35"
+  },
+  {
+   "id": 4,
+   "type": "ACTION",
+   "fact": "繼續審查2004年度中央政府總預算案。",
+   "ts": "24:50"
+  },
+  {
+   "id": 5,
+   "type": "ACTION",
+   "fact": "部長表示會跨關係人、跨機構討論，讓方向具體可行。",
+   "ts": "41:44"
+  },
+  {
+   "id": 6,
+   "type": "ACTION",
+   "fact": "部長表示初步已辦理半年多，後續會持續辦理，若大家認同方向會加緊並擴充場次。",
+   "ts": "42:50"
+  },
+  {
+   "id": 7,
+   "type": "ACTION",
+   "fact": "部長表示同意，謝謝邱玉偉委員，部長先回座，確定上市會議制度。",
+   "ts": "45:51"
+  },
+  {
+   "id": 8,
+   "type": "ACTION",
+   "fact": "部長請陳廷軍委員諮詢。",
+   "ts": "46:09"
+  },
+  {
+   "id": 9,
+   "type": "ACTION",
+   "fact": "委員S3請經軍部長。",
+   "ts": "46:15"
+  },
+  {
+   "id": 10,
+   "type": "ACTION",
+   "fact": "委員S4請機經部郭部長。",
+   "ts": "46:19"
+  },
+  {
+   "id": 11,
+   "type": "ACTION",
+   "fact": "會議將很快進行中層計劃的相關工作。",
+   "ts": "1:21:43"
+  },
+  {
+   "id": 12,
+   "type": "ACTION",
+   "fact": "會議尚未確定時程。",
+   "ts": "1:21:49"
+  }
+ ]
+}

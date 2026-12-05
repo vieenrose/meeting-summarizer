@@ -1,0 +1,79 @@
+{
+ "session": "ivod_17478",
+ "annotator": "SILVER:judge",
+ "source": "auto-extracted from transcript; NOT a human gold list | reduced to <= 12 decision/action-first facts for interpretable coverage",
+ "facts": [
+  {
+   "id": 1,
+   "type": "ACTION",
+   "fact": "委員希望醫院管理違範情況的相關情況再做說明，將“主選一”改為“支援”。",
+   "ts": "0:49"
+  },
+  {
+   "id": 2,
+   "type": "ACTION",
+   "fact": "委員希望在提出書報後再做動議。",
+   "ts": "2:06"
+  },
+  {
+   "id": 3,
+   "type": "ACTION",
+   "fact": "委員希望將“兩百三十七萬”改為“凍結100萬”，以照顧老漁民退耕生計。",
+   "ts": "2:26"
+  },
+  {
+   "id": 4,
+   "type": "ACTION",
+   "fact": "S1提及無人短距產業發展統籌型計劃，業主會有不同的要求。",
+   "ts": "21:18"
+  },
+  {
+   "id": 5,
+   "type": "ACTION",
+   "fact": "S1表示約束不會放任不管，會發展省光省能源裝置協助產業精簡人力。",
+   "ts": "22:52"
+  },
+  {
+   "id": 6,
+   "type": "ACTION",
+   "fact": "署長需就農業金融監理問題做回答。",
+   "ts": "47:19"
+  },
+  {
+   "id": 7,
+   "type": "ACTION",
+   "fact": "署長需就農建署、經管會檢查局、農業局在農業金融監理方面的分工及經費使用情況做回答。",
+   "ts": "47:40"
+  },
+  {
+   "id": 8,
+   "type": "ACTION",
+   "fact": "305案改主君。",
+   "ts": "48:21"
+  },
+  {
+   "id": 9,
+   "type": "ACTION",
+   "fact": "農藥署需就農民在颱風後提前採收導致農藥殘留不合格情況做說明。",
+   "ts": "1:02:55"
+  },
+  {
+   "id": 10,
+   "type": "ACTION",
+   "fact": "農藥署需就加強颱風後安全採收宣導做說明。",
+   "ts": "1:03:09"
+  },
+  {
+   "id": 11,
+   "type": "ACTION",
+   "fact": "農藥署需就委員關心的廠家履歷對農民補貼認證費用做說明。",
+   "ts": "1:03:48"
+  },
+  {
+   "id": 12,
+   "type": "ACTION",
+   "fact": "農藥署需就委員關心的產權申請者查核做說明。",
+   "ts": "1:05:33"
+  }
+ ]
+}
