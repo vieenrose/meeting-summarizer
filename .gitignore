@@ -23,3 +23,8 @@ deploy/gguf/
 # --- merged from main lineage (2026-12-05) ---
 deploy/
 site/dist/
+
+# --- item Orca 84 (suite, 5 dec.) : sorties de build et config agent hors git ---
+unsloth_compiled_cache/
+.agents/
+site/dist_v2/
