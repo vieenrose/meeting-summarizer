@@ -56,7 +56,7 @@ Checkpoint `D2_sub25_p5` (source `~/.cache/v6_goal2_sub25_ckpt/D2_sub25_p5_qat.w
 
 Fetch from `https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/resolve/c740721fddc6dfc27e44af031b9f7e4c3ab9f11e/<file>`.
 
-Metrics: LiteRT d3 0.6145, crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7, RSS 2.25 GB (host). Contradiction rate, unsupported rate, A53 RAM/speed: not measured (未測).
+Metrics: LiteRT d3 0.6145, crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7, RSS 2.25 GB (host). Contradiction rate, unsupported rate, A53 RAM/speed: non mesuré (A53 occupé, mesure différée, 2026-12-05).
 
 KL check (`~/.cache/prime6_mobile/scripts/kl_dump.py` + `kl_cmp.py`, 4 prompts of 2k–8k tokens, 64 positions each): 2GB split graph vs the 3.5GB split graph, KL mean 0.839, median 0.284, max 9.16 (different models, not a fidelity figure). Fidelity vs reference (Arm B, `p5_kl_2prompt.log`): ivod KL mean 0.361 / median 0.015 / top-1 0.832; ali KL mean 0.544 / median 0.058 / top-1 0.750. The 3.5GB "mobile fused" layout was not built for 2GB: it already loses too much for 3.5GB (KL 3.53), and the 2.5-bpw weights have no mapping in that layout, so the split graph is the shipped layout.
 

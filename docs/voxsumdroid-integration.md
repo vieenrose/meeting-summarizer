@@ -423,4 +423,33 @@ The next Prime Minutes version ships **Prime6-3.5GB** and **Prime6-2GB** and rep
 | mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` |
 | Sizes and SHA-256 of every file | `reports/v6_release_manifest.md` | — |
 
-Prime6-2GB uses the same graph layout, signatures, embedders, prompts, sampler profile and engine as Prime6-3.5GB; §12 applies unchanged except Q1 (files: use the 2GB repo) and RAM (host RSS 2.25 GB at 32k; A53 not measured yet). Quality: d3 0.6145 (3.5GB: 0.6980), crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7. iOS: engine not built yet (needs macOS; steps in the engine card).
+Prime6-2GB uses the same graph layout, signatures, embedders, prompts, sampler profile and engine as Prime6-3.5GB; §12 applies unchanged except Q1 (files: use the 2GB repo) and RAM (host RSS 2.25 GB at 32k; A53 non mesuré: A53 occupé, mesure différée, 2026-12-05; données de reprise sur le téléphone à /data/local/tmp/prime6_2gb/). Quality: d3 0.6145 (3.5GB: 0.6980), crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7. iOS: engine not built yet (needs macOS; steps in the engine card).
+
+### App checklist (Prime6-2GB and Prime6-3.5GB, split graph, 2026-12-05)
+
+Taken from `mfa_engine.cc` / `split_attn.cc` of the published engine (`Luigi/Prime6-mfa-engine` @ `0218b137`, `dist/android-arm64-v8a`) and from §12. Nothing else is needed for either model.
+
+**Files, one folder, all from the model repo (pin by SHA-256 in its `manifest.json`):**
+- `prime6_2gb_main.tflite` (or `prime6_3p5gb_main.tflite`) and its `.ids`, in the same folder (the engine reads `<main>.ids`).
+- `embedder_quantized.tflite`, `per_layer_embedder_quantized.tflite`, `auxiliary.tflite` (RoPE and masks; found by name in the same folder).
+- `tokenizer.spiece` (SentencePiece, Gemma-4), `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja`.
+- `prompts/summary_prompt.txt`, `prompts/title_prompt.txt`, `sampler_profile.json`.
+- Not shipped: any `.wcache`. The XNNPACK weight cache is built on the device on first load (pass a writable path as the cache argument).
+
+**What the engine does by itself (no app code):**
+- Split graph: detected from `auxiliary.tflite` and the `prefill_*` signatures. Prefill block = largest `prefill_N` ≤ `MFA_PREFILL` (default 512; the A53 measurements use 128).
+- `voxsum.split_attn` (int8 split-cache attention) is selected when the decode signature has `kv_scale_k_0` (both Prime6 graphs). CPU only.
+- Per-token, per-head int8 KV: the engine quantises each new K/V row (`s = max|x|/127`, floor 1e-12, `q = round(x/s)` clamped to ±127) and writes it with its scale at slot `(start + t) mod C`.
+- Cache length: the magic 32003 is replaced by C = 32768 at load.
+- SWA ring: the sliding-window cache size is read from the graph shapes (512). `MFA_SWA_SNAPS` is optional (default 0).
+- `.ids` scatter: the graph returns logits for the kept ids only; the engine writes them into a full-size buffer and every other id stays at −inf.
+
+**What the app must implement:**
+- **Logit softcap `30·tanh(x/30)`.** It is not in the published engine (no `tanh` or softcap in `mfa_engine.cc`; the graph does not bake it in, §12 Q3). Apply it to the logits returned by `step()` / `generate()`, before the sampler (DRY, top-k, top-p, min-p, temperature), as §12 Q3 requires.
+- **Sampler, minimum length, meta guard, merge6, title** exactly as §12 Q5–Q10 (the engine has no sampler; `prefill_prefix` + `step(tok, pos)` is the low-level API).
+- **Token ids.** Prompt ids are full-vocabulary ids from the Gemma-4 tokenizer; BOS = 2; stop ids 1 and 106.
+
+**Checked and not needed for Prime6 (listed so nobody builds them):**
+- `split_attn` is the only custom op in the split graph (`voxsum.split_attn`). `voxsum.i8_attention` (`fused = 1`) belongs to the mobile fused layout, which §12 rules out; do not implement it for Prime6.
+- Hadamard rotation: `prime6_2gb_main.tflite` contains `hadamard_64` tensors, i.e. the rotation is computed inside the graph with ordinary ops. The engine has no rotation code and needs none.
+- Group-wise lm_head: no such op in the 2GB graph or in the engine. The output projection is the reduced vocabulary (`.ids`, 31 735 ids), handled by the scatter above.
