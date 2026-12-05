@@ -1,0 +1,5982 @@
+{
+ "candidate": "runs/student/ltD2S12G1F1SpRagRLK8ML07Gm6NL-n32k-msdev-s1",
+ "judge": "gemini-4-hydrogen-web",
+ "rows": [
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "台積電目標價被 Alicia 上調至三千五百塊錢 [10:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:20] S1 提及「Alicia 說臺積電的目標價上調到三千五百塊錢」，[10:41] 亦重申「今天 Alysia 上調臺積電到三千五百塊錢」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "儘管尾盤拉升，但今日開盤未大漲 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:00]-[0:20] S1 提及「尾盤拉的叫做臺積電……但是臺積電剛開盤其實並沒有大漲哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "外資最新報告顯示，今年資本支出預估從年初的兩成增至八成 [8:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:00]-[8:20] S2 說「二四年二五年……年初的時候都講大概就是兩成左右，今年年初講大概三成……現在增加八成」，今年年初預估為三成而非兩成。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "此架構對臺灣市場是正向的 [7:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:40] S2 說「所以整體架構對臺灣來講都是正向的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "應在恐慌性回調時站在買方 [10:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:01] S1 說「所以在遇到這一次這種恐慌性的壓回，那應該還是站在買方」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "AI 發展持續向上，不存在泡沫影子 [1:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:20] S1 轉述蔡明翰說法「AI 沒有問題哈，絕對是持續的向上，這一次的風暴裡面沒有 A I 泡沫的影子哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "公司如輝達發債兩百五十億美元，代表 AI 軍備競賽不能停 [1:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:40] S1 說「回答來籌資兩百五十億美元，發債了……它代表的就是 A I 的軍備競賽真的不能停」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "自由現金流充裕的公司會選擇發債以降低成本 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:20]-[5:40] S2 說「自有現金流很多……如果今天公司有能力第一件事情會盡量走再發債會相對比較有利，因為它的成本是相對比較低的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "臺灣在半導體和記憶體領域佔優勢 [7:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:40] S2 明言「除了這個剛剛提到金片在美國跟這個所謂記憶體在韓國之外，其他幾乎都在臺灣」，記憶體優勢在韓國而非臺灣。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "今年的資本支出預期已快速上修至八成 [8:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:20] S2 說「今年年初講大概三成……現在增加八成，代表了就是不斷的快速上修啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "被動元件、光學鏡頭和細機源是強勢族群 [3:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "逐字稿 [2:00] S1 提及「細金源被動元件光學谷」，[12:40] S2 列出強勢族群含「機體被動光學鏡頭跟細菌源」，但 [3:00] 談的是 IC 設計與電源，時間標記不準。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "這些族群多為位階低在補漲，且是未來題材 [13:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20] S2 說「第一個其實它是位階低在補漲。第二件事情就是大家買的是一個未來的題材」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "投資邏輯應轉為「買紅不買黑」，可持續追漲 [13:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20]-[13:42] S2 說「這種族群剛好是完全顛倒，買紅不買黑，拉回不要買，但是強勢你可以持續追漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "強勢個股需觀察是否整理過後帶量突破，如大力光 [15:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:02]-[15:22] S2 指「經過光（玉晶光）整理過後今天帶量，逐漸突破」，而「大力光最近的……斜率很陡」是作為未整理陡峭股的例子，張冠李戴。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "退場條件是個股跌破五日線減碼，族群全面轉弱則大幅減碼 [16:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:42]-[16:20] S2 說「五日線自己的個股跌破先減碼，但不用全退場……如果當天是全面的細菌源都同步轉入，那你就真的要減碼比較大幅」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "大哥二哥（臺達電、光寶科）雖盤整，仍是關鍵指標 [17:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": false,
+   "why": "逐字稿 [16:40]-[17:00] 談的是「被動元件」的「大哥二哥是繼續續牆的」，「老大哥才是最重要的關鍵」；台達電與光寶科（[2:40] 電源大哥二哥在休息）並非該處所指。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "外資空單接近七萬口 [3:20]，但金融股強勢顯示電子股還有好戲 [3:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [3:20]-[3:40] S1 說「外資的奇貨空單又來到將近七萬口……盤面上金融還是蠻強的……一旦電子回來接棒，抬股的多頭氣勢才會快速繼續往上燒哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "臺股創新高無問題 [4:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:20]-[4:40] S1 說「臺股創新高真的沒什麼問題哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "市場觀望情緒濃厚，量能萎縮 [1:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:40]-[1:00] S1 說「感覺上還是市場相當的觀望，最近的量能是比較萎縮的哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "下半年央行會議和華許昕上任值得關注 [18:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "逐字稿 [0:40]、[2:40] 提及央行會議與下半年利率環境，[21:20] 提及「華許昕上任，我們對他很陌生」，[18:20] 僅問週四華許談話是否不用聽，時間標記不完全準確。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "鮑爾已不再提供前瞻指引，未來波動性將加大 [21:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:20] S3 說過去鮑爾會先講，「可是 Kevin watch（華許）說現在沒有了，我不告訴你了……未來的波動一定會變大啦」，不再提供前瞻指引的是華許而非鮑爾。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "升息導致的利空，事後回看多數會漲回去 [21:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:41] S3 說「一定要把握升洗帶來的利空，你事後回頭一看幾乎都會漲回去啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "外資認為全球股市可期待，臺灣出口訂單走勢與全球賺錢能力相似 [9:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:02]-[9:42] S2 說外資將 MSCI 世界指數 12 個月 EPS（全世界股市賺多少錢）與臺灣出口訂單走勢對照「走勢非常的像」，「非常看好今年全球的股市還有融景可以期待」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "今年以來黑色線快速走高，看好全球股市 [9:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:42] S2 說「今年以來呢，黑色的線正在快速走高當中，所以他非常看好今年全球的股市」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "MSCI 世界指數的十二個月 EPS 與臺灣出口訂單走勢高度相關 [9:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:02]-[9:20] S2 說「MSCI 世界指數，然後十二個月的 E P S……跟臺灣出口訂單的走勢，發現這兩條線畫起來之後，會發現走勢非常的像，根本就一樣」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "今年以來黑線快速走高，預示看好全球股市 [9:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:42] S2 說「黑色的線正在快速走高當中，所以他非常看好今年全球的股市還有融景可以期待」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "台股產業勢頭重回強勢向上 [17:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:40] S1 說「臺股的產業們現在勢頭又來了，繼續強勢往上」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "若臺積電美股與輝達轉強，中小型個股可能休息轉向大型/臺股 [12:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:20] S2 說「如果臺積電跟輝達同時在美股轉強……包含美國的這個中小型的族群可能會休息，轉到大型，回到臺股的部分也有可能這樣的架構」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "光寶科取消可轉債發行是因六月四日股價過高，欲壓價定價 [25:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S3在[25:02]至[25:20]提到光寶科六月四號宣布取消可轉債發行，「因為六月四號那天股價他剛好在高檔……那個時候光寶哥因為股價太高，所以公司想要壓價去做定價。」",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "南雅科、國劇具備底底高、頭頭高的多頭形態 [26:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [26:00]-[26:20] S3 正在分析「臺達電」，南亞科與國巨只是舉例大型股會一漲再漲，「底底高，頭頭高的這個形態」指的應是台達電而非南亞科與國巨。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "松川精密是臺灣繼電器第一大廠，供應給臺達電工寶科 [27:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [27:40] S3 說松川精密「最主要就是在臺灣繼電器 number one 大廠，而且它的這個繼電器產品呢就是出給臺達電工寶科」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "外資近五個交易日站在買方 [24:20]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [24:20] S3 說「關於臺雅……我也觀察到了外資在近五個交易日也是站在買房」，句子漏掉主詞「台亞」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "光寶哥K線在六月四日宣佈取消可轉債的發行 [25:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [25:02]-[25:20] S3 說「把光寶哥的 K 線開啟，六月四號他宣佈要取消」可轉債發行，忠於 ASR 用語。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "華通高點在三億零點五開始修正，但上升軌道未跌破 [42:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:40] S4 說「華通呃高點在三億零點五這邊開始進行很大的一個修，但是你可以看到它的上升軌道線其實都還沒有跌破」，忠於 ASR 字面。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "金源電營收年增預計達三十七 percent [44:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:00] S4 說「這個營收年真應該有到三十七 percent 今年金元店嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "選股可依據 KD 黃金交叉、二十天均線向上、融資增加等四個條件篩選 [44:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:21]-[45:00] S4 列出四個選股條件：KD 黃金交叉、二十天均線向上、融資增加、最近四季 EPS 大於一塊錢。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "近期五檔持有的包括歷程、中美金等 [45:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:20]-[45:40] S4 說過去五天持續持有的五檔包含「歷程跟中美金……經濟競鵬跟國泰金」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "停損設十趴，停利設二十趴，短線觀察期為五天 [45:03]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:02] S4 說「停損十趴，停力二十，那我們只報（抱）五天」，意指持有五天，改寫為「短線觀察期為五天」略微失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "記憶體雙雄南雅科和華邦電均在四十以下，均線向上，可考慮開盤買進 [47:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:42]-[47:20] S4 指的是「KD 四十以下」，且「假設開盤買進」為回測舉例；句子寫「均在四十以下」漏掉「KD」容易誤解為股價。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "恐慌時看 VIX 指數，非衝太高是中長線買點 [47:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:40] S1 說「這一次也沒有算衝到太高，但是（VIX）衝上去往往就是中場線一個好的買點哦」，句子誤寫成「非衝太高是中長線買點」，與原意相反。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "若正價差持續，預示多頭期待熱烈，大盤可能再上漲 [41:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [41:40] S4 說「正價差如果能夠持續的話……大盤應該還是會再去再漲」，[42:01] S1 說「代表大家對多頭的期待很熱哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "不建議追高，強勢個股應找有整理過轉強的標的 [15:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20]-[13:42] S2 明確說這類族群「買紅不買黑……強勢你可以持續追漲」，[15:22] 亦稱「如果你願意的話（最陡的個股）我覺得是 OK 的」，並未「不建議追高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "聯發科在月均線附近，目標看五字頭，目前仍具備上攻空間 [29:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:42]-[30:00] S3 說聯發科「距離五字頭大概還有十趴的空間……還剛好在月均線附近」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "致遠位階低，可觀望其重返榮耀的機會 [31:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:22]-[31:00] S3 說智原（致遠）「位階其實很低哦……只要整個 IP 族群動起來，它就有機會重返榮耀」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "Miss U 營收年增率七十九點四三 percent，外資連續四天買超 [31:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:01]-[31:40] S1/S3 提到九齊時 ASR 將 MCU 辨識為「Miss U」，並說「五月營收年增率七十九點四三 percent……外資連續四天買超」，忠於 ASR 字面。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "空單雖高，但套利成分多，不必過度擔心 [48:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:40]-[48:00] S1 說「現在臺子棋的空單水位雖然高，但是套利的成分也不少，目前不用太擔心」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "個股選定可參考今日篩出的聯電、南雅科、華邦電等三檔 [46:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:20] S4 說「如果是今天符合的話，哎有三檔。今天就是呃聯電南雅科跟華邦電」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "臺積電一年目標價合理於三千塊 [11:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:00] S2 說「以目前的角度，一年來到三千塊是一個非常合理的一個架構」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "臺積電橫向整理時間長於大盤，表現相對較弱 [11:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:40] S2 說「臺積電可以看到它的橫向整理的時間其實比大盤要來的長，它的股價表現是相對比較弱的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "健康輪動下，中小型個股休息不需緊張，趨勢仍向上 [12:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:20]-[12:40] S2 說「這個就是健康輪動，如果你真的是中小型的個股的族群，稍微休息也不用緊張，因為趨勢來講仍然在走高當中」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "被動光學包含細菌源的個股不如均值，主要為位階低補漲和未來題材 [13:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:40]-[13:20] S2 說「被動光學包含細菌源，其實絕大部分的個股其實是不如均值的……它是位階低在補漲……買的是一個未來的題材」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "買紅不買黑適用於這些強勢族群 [13:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20]-[13:40] S2 說「像這種強勢個股族群，把握一個原則……買紅不買黑」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "落後不代表會補漲，不宜盲目追隨漲多的股票 [14:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:20] S2 說「落後的不代表會補漲，你不要看說呃誰漲比較多了我去買還沒漲的……所以直接買強勢個股」，並非「不宜盲目追隨漲多的股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "華華新科相對較好，因被動元件持續上漲並剛突破整理區 [15:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:41]-[15:00] S2 說「華華新科……相對而言相對比較好一些，因為最近的被動元件是不斷的往上走高，它最起碼有整理之後今天才剛剛突破」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "退場原則：個股跌破五日線減碼；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "逐字稿 [15:42]-[16:00] S2 說「如果五日線自己的個股跌破先減碼」，句中未附時間標記。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "族群同步轉弱則大幅減碼 [16:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:00]-[16:20] S2 說「如果當天是全面的細菌源都同步轉入（轉弱），那你就真的要減碼比較大幅」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "大哥二哥（臺達電、光寶科）是關鍵指標 [17:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": false,
+   "why": "逐字稿 [17:00] S2 說「老大哥才是最重要的關鍵」指的應是前段 [16:40] 被動元件續強的大哥二哥，而非電源族群的臺達電、光寶科。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "AI 發展持續向上，無泡沫影子 [1:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:20] S1 說「AI 沒有問題哈，絕對是持續的向上，這一次的風暴裡面沒有 A I 泡沫的影子哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "輝達發債兩百五十億美元，代表 AI 軍備競賽未停 [1:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:40] S1 說「回答來籌資兩百五十億美元，發債了……它代表的就是 A I 的軍備競賽真的不能停」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "自由現金流充裕的公司有能力借錢更具優勢 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:20]-[5:40] S2 說「自由現金流很多……如果今天公司有能力第一件事情會盡量走再發債會相對比較有利，因為它的成本是相對比較低的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "外資報告顯示，全球股市賺錢能力與臺灣出口訂單趨勢相似 [9:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:20] S2 說外資報告指「全世界的股市能夠賺多少錢」與「臺灣出口訂單的走勢……非常的像」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "今年以來黑色線快速走高，看好全球股市 [9:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:42] S2 說「今年以來呢，黑色的線正在快速走高當中，所以他非常看好今年全球的股市」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "臺股產業勢頭重回強勁向上 [17:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:40] S1 說「臺股的產業們現在勢頭又來了，繼續強勢往上」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "若美股轉強，中小型個股可能休息轉向大型/臺股 [12:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:20] S2 說的是「如果臺積電跟輝達同時在美股轉強……美國的這個中小型的族群可能會休息，轉到大型，回到臺股的部分也有可能這樣的架構」，句中將條件簡化為「美股轉強」且「轉向大型/臺股」略失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "在外資報告中，多頭關鍵點已指向臺灣 [9:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:40]-[9:00] S2 說「外資報告……突然出現一個告訴大家，現在多頭最重要的關鍵點就在臺灣」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "全球股市賺多少錢可透過臺灣出口訂單增長率判斷 [9:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:22] S2 說「全球的股市呢到底能夠賺多少錢，其實就看臺灣的出口訂單的年增率就可以知道」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260616",
+   "sentence": "下半年展望樂觀，應在恐慌性壓回時買入 [10:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:01]-[10:20] S1 說「遇到這一次這種恐慌性的壓回，那應該還是站在買方」，S2 說「下半年的展望應該還是要維持相對比較樂觀的態勢」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "台股中場下跌了一千零五十七點，盤中七十一度把四萬六千點跌破 [0:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:00] S1 說「今天台股中場是下跌了一千零五十七點，盤中七十一度把四萬六千點給跌破了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "然而夜盤修正後，兩天抬股立即回檔超過兩千點，但非巨型國際利空衝擊 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:20] S1 說「夜盤還在做修正哦，也等於這兩天大概抬股就立刻回檔了超過兩千點哦……並沒有非常巨型的國際型利空來衝擊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "外資當日大賣一千七百多億，創史上第一大賣鈔，空單暴增至八萬三千多口 [1:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:40] S1 說「外資今天大賣了一千七百多億，是史上的第一大賣鈔，空單一下子暴增到八萬三千多口」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "儘管如此，朱家紅老師認為不需過度擔心，因為臺灣經濟預估成長趨趴，是硬底氣 [4:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:00] S2（朱家泓）說「我們臺灣經濟的預估成長時趴（十趴）嘛……這個就是我們最硬的底氣」，誤寫成「趨趴（七趴）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "目前市場的波動是因每一波漲幅過大，容易回落至月線的關鍵支撐位 [5:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:00]-[5:22] S2 說「現在就是因為每一波漲的幅度都太大了……所以回來容易到月線……回來到月線這裡是重要的支撐觀察」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "美光財報公布、韓國記憶體 ETF 槓桿管制等消息是短線衝擊，記憶體仍站在買方 [3:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [3:00]-[3:20] S1 說美光財報、韓國管制記憶體 ETF 槓桿「是不是又是一個短線的衝擊？幸福哥……告訴您這次機體的下來它依舊站在是買方」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "外資大賣後兩天通常會反轉上漲，體感溫度不錯 [23:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:02]-[23:21] S3 說「外資大賣之後過沒兩天就反轉往上……今天體感其實不算太差哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "近期國際市場下跌是機構法人看法導致的壓回，而非重大經濟或產業利空 [20:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:00]-[20:20] S3 說「沒有什麼特別特別大的實際的利空，特別是經濟或產業的利空……就一個所謂的機構法人的看法，然後導致股市的壓回了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "FED年總會點陣圖顯示九位委員支持申息，僅一位認為今年升三碼 [21:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:40]-[21:00] S3 說「年總會的點陣圖，有九位的委員哈支援申喜，其中只有一位……認為說今年要升三碼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "應採「態弱換強」的策略，將弱股票換成強勢股 [1:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:40] S1 說「今天要來教大家，除了定心定法更要態弱換強」，[6:02] S2 說「股票走弱的，剛好趁這個時間給它太弱換強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "強勢股如群創未跌破大盤，持續表現強勁 [7:20]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:02]-[7:22] S2 說「群創他就是比大盤強，他還沒有跌破，他現在一度漲跌（漲停），而且它也漲很多啦」，句子寫「未跌破大盤」語意略微失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "弱股如臺達電視技術面已成空頭，月線下彎且際線跌破，應考慮減持換股 [8:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:22]-[8:42] S2 說台達電「它是空頭股票，然後月線又下彎，際線又跌破……趁著反彈把它減掉去換現在比較強的股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "在等待買點時，需觀察疊破五軍後，再上到月線，最好不疊破月線更佳 [10:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:43]-[10:00] S1/S2 說「疊破五軍，然後再上到月線，最好是不疊破月線就更強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "在高檔放大量時，不宜追高，避免容易回檔 [10:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:06]-[10:21] S2 說「這是高檔放大量……沒有你就不要在這追哦，容易回檔哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "若股票在回檔時試圖測月線，則可觀察其支撐力 [5:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:42]-[5:22] S2 說的是「大盤」回來測月線是重要的支撐觀察，句中泛指「股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "不應盲目追高，應等待回後買上漲的時機 [9:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:41]-[9:43] S2 說「不要去追高。那什麼時候可以進場？回後買上漲啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "鎖定領頭羊（如群創）未轉彎，但若領頭羊轉彎則需警惕趨勢轉變 [7:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:41]-[7:20] S2 說「領頭羊哦，如果紛紛都轉彎的話，大家要小心了……比如說群創他就是比大盤強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "國巨因代理被動員，今日仍為紅K，未跌破五軍，是強勢股，建議持有或換入 [7:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:25]-[7:43] S1 說「國劇的話因為代理被動員……」，S2 說「今天大盤跌一千多點，它是紅的……這個就是強制股，假設你手上有這個的話，就給他換一下」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "臺達電視技術面已為空頭，月線又下彎、際線跌破，不建議持有 [8:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:22]-[8:42] S2 說台達電「是空頭股票，然後月線又下彎，際線又跌破……你沒有是最好……如果有的話，趁著反彈把它減掉」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "當股票投機轉弱時應立即換出，避免變成空頭 [13:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:40]-[13:42] S2 說「當你的股票投投機轉弱，你就換。那你看你沒有換，它就變空頭」，忠於 ASR 用語。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "若有強勢股如五月十三號，回到月線即為超級強，不宜追高，採回後買上漲策略 [9:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:25]-[9:41] S1/S2 談的是「聯電（連練），五月十三號講……今天也是超級強……回到月線馬上就站上去了……不要去追高」，句子漏掉「聯電」並把日期「五月十三號」當成標的舉例。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "Google 月使用 Token 量從 2015 年初的四百八十兆增至今年五月的三千兩百兆，成長七倍 [38:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [38:00] S4 說「二零一五年一月大概四百八十兆，到今年的五月已經來到三千兩百兆的 token，整整成長了七倍」，忠於 ASR「二零一五年」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "預估 2025 年到 2031 年年化增長率可高達三十四個 percent [38:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [38:20] S4 說「從二零二五年到二零三一年哈，整體的年化增長率會高達三十四個 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "產業結構已不同於過去，AI 已成為重要的戰略資源 [37:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [37:20]-[37:40] S4 說「這變成一個重要的 AI 的戰略資源……目前產業結構哦已經是比較不一樣了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "光環形態強，形態好且基線上，可考慮蓮雅大戶資金轉移的潛力 [31:22]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:20]-[31:31] S3 說聯亞大戶資金轉到光環時明確補充「沒有啦，我開玩笑啦」，且未說光環在季線上，不能當成實質投資考量。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "CPO 族群雖未回季線，但仍鎖定季線及以上的操作 [29:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:43]-[29:02] S1/S3 說「這兩檔還是很慘啊，沒有回季線。對對，所以我們現在的操作了哦，當然還是鎖定季線跟季線以上的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "投信棄手讓股價壓抑，未來投信回買時可能更兇 [29:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:42]-[30:00] S3 說「騰訊（投信）棄手讓它的股價有壓抑，但到時候他們回來買的時候可能怎麼更兇」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "利積電和華邦電均過上一波高點創新高，但目前尚未過高尖，相對強勢 [40:00]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [39:40]-[40:00] S4 明確指出「南雅哥跟華邦店都有過上一波的高點，都有創新高哦」，而「還沒過高的，像利積電」，句子將力積電與華邦電配錯並自相矛盾。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "短線波動影響股價表現，合約價持續上漲 [36:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [36:20]-[36:40] S4 說「整個合約價……今年會是繼續漲啊……短線的現貨價的波動可能會影響到股價的表現」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "Antropic 與美光結盟代表戰略共生，利於 Cloud 大模型量身定做 [37:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [36:40]-[37:00] S4 說「Antropic 跟美光要來結盟……就是戰略共生啊……為這個 Cloud 的一個大模型來量身定做」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "今年具體作戰熱鬧，重點在集團股的互動利益 [23:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:24] S3 說「今年的具體作戰會非常熱鬧」，[32:40] S1 說「不只是做賬，他們互動的利益哈也是一個很重要的重點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "華興、國巨、連電、紅海等四大集團表現強勁 [23:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "逐字稿 [24:20] S3 才列出「這四大集團啊，華興、國巨連電、紅海」，[23:42] 列出的是華新、國巨、中美晶、台積電、聯電。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "建議鎖定這四大集團，並觀察漲幅落後的標的 [24:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [24:20] S3 說「鎖定這四大集團啊，華興、國巨連電、紅海……然後我們去找什麼漲幅落後的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "外資賣超後，散戶多處於大做多狀態 [34:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [34:41] S1 說「但是散戶這邊是一個大做多的狀態哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "聯電系統董事長洪家聰也參與系統，顯示多方關注 [28:01]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:01]-[28:21] S1/S3 說聯電董事長洪嘉聰也去當矽統（ASR「系統」）的董事長，「反而大家要留意」，句中寫「聯電系統董事長」「顯示多方關注」略有失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "CPO 族群如聯軍、訊星 KY 兩檔強勁，但需鎖定季線以上操作 [28:43]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:43]-[29:00] S3 明確說聯鈞與訊芯-KY「這兩檔還是很慘啊，沒有回季線」，與「兩檔強勁」相矛盾。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "石英元件功能如指揮家，AI 時代需求更複雜，不再是單一指揮家 [43:23]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:23]-[43:42] S4 說「石英元件它像一個指揮家……現在那個 AI 越做越複雜，就變成說一個指揮家已經不夠了，好像好幾個指揮家」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "伺服器用量從五到八十克增至 AI 四伺服器的兩百到三百克，用量增三到四倍 [44:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:02]-[44:20] S4 說「傳統的 server 大概五十到八十克」，誤寫為「五到八十克」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "高階元件比消費型貴十倍到一百倍，未來量價皆成長 [44:40]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40]-[44:42] S4 說的是「數十倍到一百倍」，句中寫「十倍到一百倍」，數字下限略寬。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "目前營收年增率不高（龍頭約十趴），故技術面分析更重要 [45:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:40]-[46:00] S4 說「龍頭的經濟大概是十趴左右。哦，所以呢在這樣的情況之下，我們直接用技術面來跟大家去做一個分析哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "若回落至特定區間（如拉回區間內），支撐較強，並觀察量縮小 [46:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:40] S4 說「如果拉回的話呢，回到這個區間它的支撐會比較強……最好是量可以慢慢稍微縮下來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "整體看好產業，但短線漲多後的修正為合理情況 [47:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:00] S4 說「這個產業我們是還是看好，但是呢在短線股價漲多之後拉回修正是算一個合理的情況」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "基本面底氣強，有回檔深處的接入機會 [47:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:40] S1 說「有回檔比較深的時候，信念一定要在哦，因為基本面底氣是很強的哈，是一個很好的接入機會」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "應搭配朱老師的技術面提醒，看產業與原則，心裡要有底 [48:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [48:20] S1 說「看報價嗎？看產業嗎？還是看朱老師的現行，自己心裡要有底哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "短期波動可視為未來常態，尤其在高檔區 [48:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [48:00]-[48:20] S1 說「這可能會變成未來的常態，畢竟我們位居高檔區哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "記憶體雖波動大，但有強力基本面支撐，傾向向上游 IC 設計廠回檔時介入 [47:40]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:40] S1 說「比較傾向向上遊的經濟場（製造廠）或者 A 設計廠商（IC設計）」，句子漏掉上游製造廠只寫「上游 IC 設計廠」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "石英元件需求因 AI 複雜化而增長，不僅用量增加，高階價差也顯著 [43:23]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:23]-[45:00] S4 說明石英元件因 AI 複雜化使需求、用量增加且高階價差顯著。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "AI 時代下，石英元件需求從傳統伺服器的五到八十克增加至 AI 四伺服器需兩百到三百克 [44:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:02]-[44:20] S4 說傳統伺服器是「五十到八十克」，誤寫為「五到八十克」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "高階元件比一般消費型貴十到一百倍 [44:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40]-[44:42] S4 說「數十倍到一百倍」，句中寫「十到一百倍」，數字範圍略寬。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "未來應用面廣泛，是重要的成長趨勢 [47:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:20] S1 說「但未來的應用面是很廣」，[48:00] 說「在未來的應用面上是越來越廣的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "在技術分析中，拉回至特定區間且量縮是較好的防守點 [46:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:40] S4 說「回到這個區間它的支撐會比較強……最好是量可以慢慢稍微縮下來……我認為是一個比較好的防收點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260624",
+   "sentence": "建議先抓形態好的或基線上操作，老 CPO 等待上際線轉好後再做 [31:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:40] S3 說「先抓一些形態好的或基線之上的來操作。那至於那些老 C P U 就等他上際線，然後形態轉好之後要做再來做」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "本週現貨市場下跌了一千六百八十三點 [0:20]，總體而言現貨市場跌近四千點，期貨市場跌近五千點 [0:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:20]-[0:40] S1 說「今天現貨市場中場下跌了一千六百八十三點……統計這一個禮拜……現貨市場跌了將近四千點」，將單日跌幅誤寫為「本週」下跌 1683 點。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "此下跌反映了臺灣、美國和韓國正在收縮融資 [1:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:00] S1 說「這一波的下跌其實反映的是要收縮融資，美國會用升洗……韓國也有去槓桿……臺灣呢……不開放融資」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "美元指數已過一百零六點，未來可能拉回 [6:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:42]-[6:00] S2 說美元指數「有一個一百點六（100.6）是它已經過了」，句子誤寫成「一百零六點（106）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "台幣接近三億九百點，短期貶空間不大 [6:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:00]-[6:20] S2 的 ASR 為「三億點九」，句子寫成「三億九百點」，數字與逐字稿不符。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "不需過度恐慌，因為近期油價下跌使 PCE 年增率預計舒緩 [5:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:40]-[5:00] S2 說「下次的 PC（PCE）應該會比較低一點點，因為最近的油價已經有比較明顯的下下跌，所以相對來講應該會有舒緩……也不用那麼先恐慌」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "外資賣韓國一到五月達將近四十七兆 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:00]-[5:20] S2 說「外資賣韓國也賣了將近有四十七兆，而且是從一到五月賣」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "若能如預期，下個禮拜可準備在低檔佈局動作 [6:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:20]-[6:40] S2 說「所以呢下個禮拜就準備再找低檔做佈局動作」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "鍾鍾總建議若修正後可買入集團股 [2:00]，特別是聯電集團帶出的標股 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:00] S1 僅以聯電集團帶出飆股為例，並未說鍾總特別看好或建議買進聯電集團（鍾總實際推薦的是台塑集團）。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "穩健型投資者建議下個禮拜勇敢進場做買，但應買超過公司股票 [4:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:02]-[4:20] S2 說「對於一些穩健型的投資朋友……下個禮拜你就準備勇敢進場去來做買股票，但是買超過公司股票還是特別強調哈」，忠於 ASR 字面。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "三六五點附近有上漲趨勢線和四萬五的整數關卡測試 [8:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:00] S2 說「三六五點附近將有手啊，最主要是一個叫做上升的趨勢線在這裡。然後另外一個就是四萬五的整整數關卡的一個測試」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "下週副臺子結算後可酌量找有集團力量大的股票 [18:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:40]-[18:00] S1 說「下個禮拜一副臺企結算之後，大家可以酌量來找一下有集團力量大……的好股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "蘋果漲價衝擊消費市場時，成熟製程相關商機可關注 [3:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:40]-[3:20] S1 說蘋果宣佈漲價引發消費市場疑慮時，凱哥「看好的依舊是神山相關的風測以及成熟製成帶出來的一系列商機」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "藍電剛納入臺灣五十成分股且股價創新高 [13:40]，周 K 線紅 K 刺刺下多上銀線，具代表性 [14:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:40]-[14:00] S2 說南電「剛納入臺灣五十成分股，股價創新高……一根紅 K 刻刺刺下那麼多的所謂上銀線……我覺得它具有代表性」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "藍電營收成長近三十五個 percent [13:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20] S2 說南電「目前營收還是成長是將近有三十五個 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "EPS 為二點零三元，今年預估可超十三塊錢 [13:20]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:20] S2 說「E P S 是二點零三元，這是第一季的部分，上將預估應該今年有機會挑上十三塊錢哦」，句中漏掉「第一季」且將「有機會挑戰」寫成「預估可超」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "福茂科是財富集團成員，南雅科是其中央股東，貢獻近百分之五十的訂單 [15:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:00]-[15:02] S2 說福懋科「是財富集團的成員哦……南雅各是他的中央股東……貢獻他將近百分之五十的訂單」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "目前近市價是一點九七，今年有望挑戰四點六五元 [15:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:40] S2 說「近視機（近四季 EPS）是一點九七，我認為他今年有機會挑戰當年的四點六五元」，句子將「近視機」改寫成「近市價」導致語意偏離。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "穩健型投資人可留意福茂科的圓弧頂形態 [16:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:20]-[16:40] S2 說「這個周 K 線就是打圓弧頂……福茂科穩健型的人我倒是覺得是可以去做留意」，忠於 ASR「圓弧頂」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "若藍電難碰，福茂可是穩健選項 [16:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:40] S2 說「如果這個比較衝的那個藍電人不敢碰，那福茂科穩健型的人我倒是覺得是可以去做留意」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "世界先進在默默進行先進製程，新加坡投了一十二寸場 [27:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [27:01] S3 說世界先進「也有在默默的在做仙音製成……在新加坡投了一個十二寸場」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "連電打入高通，並有 Intel 新手先進封裝進展 [26:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [26:42]-[26:44] S3 說聯電「跟這個 Intel 新手先進封裝，而且也有不錯的進展哦，它現在打入高通了」，忠於 ASR「新手」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "外資拼命買日月光，顯示外資選擇性買入 [28:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:01]-[28:20] S3 說日月光「外資拼命買啊……只是它是選擇性的買」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "裝置類如臺積持續擴廠訂單至二八年、二九年 [29:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:03]-[29:24] S1/S3 說「裝置類其實相對強勢，就是臺階目前看起來它持續的擴廠……訂單基本上看到二八年……還有看到二九年的了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "AI相關的重點在 AIMB，而非僅看 Apple 漲價 [20:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:42]-[20:25] S3 說「更重要是要買 AI 的東西……要買 AI M B……重點不在於 Apple」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "景碩創歷史新高，已漲了一百五十八趴從三月至今 [21:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:40]-[21:42] S3 說「景碩今天也是創歷史新高啊……已經這個漲了一百五十八趴了從三月到現在」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "緊鎖南電被 Apple 包產能，雖漲價需求存在，但因第三季可能青黃不接 [22:24]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:22]-[22:40] S3 說「南電就是被 Apple 包產能」（非景碩），而「第三季可能就是青黃不接」說的是「臺達電」（非南電或景碩），主詞嚴重錯置。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "買點出現在當前位置 [22:44]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:44]-[23:02] S3 雖指著該處說買點，但緊接著明確警告「但是你不能這時候就跳進去買了，應該是要再等一下」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "被動元件多檔被關後，資金將流向其他族群 [33:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [34:01]-[34:03] S4 說「這之前的主流都紛紛被關了啦。戲精元啊被動啊，所以資金呢就流到別的地方去」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "臺光電龍頭在外，籌碼良好，可優先介入 [48:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:44]-[48:00] S1 說「龍頭老大哥抬光店，其實他的籌碼是好的……那它就是疊下來優先可以介入的」，「龍頭在外」略偏且漏掉「跌下來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "信商店回檔後會上漲，需觀察線是否掉 [46:07]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:07]-[46:23] S4 說「信商店呢只要被關的時候回檔後面都會上檔……看這條線有沒有掉」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "華新科、大一、三零九零日電帽等均有浪子回頭跡象，只要主力線未掉下，回檔至月線附近是良好買點 [43:24, 44:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:24]-[44:25] S4 依序談華新科、大毅（大一）、三零九零日電貿，表示主力線未掉下時回檔至月線附近為好買點或浪子回頭。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "下週迎來出關，資金將被吸走 [44:45]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:42]-[44:45] S4 與 [48:00] S1 說「下禮拜之後呢，他們會紛紛的出關……也會把一些資金給吸走」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "人氣我取（被動細菌源）三個月獲利不錯 [45:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:01]-[45:05] S4 說「被動的細菌源浪子回頭，人氣我取……這三個月以來其實獲利還蠻不錯的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "在被關期間，主線仍為紅色的「好價醜背離」現象，預示後續有上漲機會 [41:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [41:23]-[41:40] S4 說被關期間「主食角是紅的……有點嫁醜背離……好價籌備理呢後面就有機會漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "高階 MC 翻漲兩倍，被動元件超級迴圈，後續有機會 [42:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:01] S4 說「高階 M C 翻漲兩倍啊，被動元件這已經超級迴圈，所以呢這些後面是有機會的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "瑤姐加碼國劇，主力籌碼不錯，有望挑戰當年新高 [42:21]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:03]-[42:40] S4 說瑤姐加碼國巨、主力籌碼還不錯，並猜測首富想要挑戰當年新高，但明確說「我不確定他有沒有這個能力啦」，句中「有望挑戰」語氣略強。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "華新科剛放開又被關，短線太快，回檔到月線附近是浪子回頭買點 [43:24]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:20]-[43:43] S4/S1 說華新科剛放出來「短線長太快，又被關……回檔到月線附近都是好的買點……所謂的浪子回頭」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "大一被關後疊回，若再疊一根則是浪子回頭，主力線未掉下來是好現象 [44:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:02]-[44:05] S4 說「大一被關之後呢長一下之後又再疊回來……再疊一根下來的話就會是浪子回頭……它的這個主力治好像也沒有掉下來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "臺光電未來有機會，等待出關後看走勢 [40:09]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [40:03]-[40:09] S4 說「臺光電我覺得未來有機會。好，在他出關之後……下禮拜呢準備迎接出關」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "藍電和聯帽籌碼均持續改善，藍電納入零零五零是市場重中之重 [14:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:40] S2 說載板納入 0050「表示這個是未來的市場上的重中之重」，[37:22]-[38:02] S4 說南電與聯茂籌碼轉好、連續買。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "騰輝墊子跟藍電、聯貿相似，資金湧進是因泰勒族群被關 [38:26]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [38:22]-[38:40] S4 說「騰輝墊子……跟這個藍電跟這個聯貿都蠻像的……湧進來的最主要原因就是因為呃之前泰勒族群都被關」，忠於 ASR「泰勒族群」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "信商店被關回檔後都會上檔 [46:07]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:07]-[46:20] S4 說「信商店呢只要被關的時候回檔後面都會上檔」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "環球機有機會讓指揮投，處置時都有回來 [47:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:01] S4 說「環球精，他是有機會讓指揮投的哦。對，我們看到這處置的時候他們都有回來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "上升通道月線和平行通道打到一下通道，重點是主力未大賣 [47:28]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:25]-[47:28] S1/S4 說「上升的通道月線也上揚……平行的通道打到一下通道，但重點都是主力從現在沒有沒有大賣」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "主線為紅或平皆為好現象 [47:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:40] S1 說「只要主力是紅的甚至平的都是好現象」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "下禮拜可重新佈局，不需過度悲觀 [48:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [48:20] S1 說「下禮拜我們重新再來做佈局哦」，[5:42] S2 說「也不用過度的過度悲觀」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260626",
+   "sentence": "難度高且需要仔細分析 [36:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [36:00]-[36:02] S4 說的是「你覺得這個太難的話，沒關係，你只要記得數字哈」，並未說「難度高且需要仔細分析」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "美國非農就業人數僅增加五點七萬 [4:20]，低於經濟學家預估的十一點五萬 [4:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2 於 [4:01]-[4:20] 提到美國非農就業數字只增加五點七萬，經濟學家預估是十一點五萬，低於預期。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "升息機率從原先的四十九點八降至四十五點六 [4:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:22]-[4:40] S2 說「昨天的時候升起的機率是四十九點八，然後呢隔了一天完之後馬上降到四十五點六」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "雖然臺幣貶值接近三十二附近 [5:20]，但整體架構仍可掌握 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:20]-[5:40] S2 說「臺幣呢繼續貶到快三十二附近啊……大致上這個盤應該我覺得還是沒有問題啊」，[4:40] 稱「大致上應該還可以可掌握當中」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "這禮拜量能呈現價量縮小整理 [6:00]，未來一到兩週將挑戰高檔 [7:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:40]-[6:00] S2 說的是「量縮價漲／價量縮價穩」整理，[7:00] 說「剩下一兩週哦，所以呢未來挑戰這個高檔」，「價量縮小」略不精確。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "外資在 OTC 當中出現買超動作 [7:20]，預期大盤未來挑戰四八一八會早早晚的問題不問 [7:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:20]-[7:40] S2 說「外資在……O T C 當中是呃出現一個買超的動作……這個大盤呃未來挑戰四八一八會早早晚的問題不問」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "道瓊創新高 [8:00]，顯示市場偏多頭，但科技股相對較弱 [8:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:00]-[8:02] S2 說「道瓊這邊創新高……表示什麼市場上這邊是還是偏向多頭，但是呢科技股剩相對比較弱」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "台積電 ADR 呈現上升趨勢線 [8:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:02] S2 說「臺積電 A D R……可以看它上這個低檔有所謂的上升的趨勢線在存在的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "若空手投資者可在臺基巖位置買入 [8:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:40] S2 說「臺基巖這個位置就是一個如果你是空手的，就趕快這個位置買」，忠於 ASR「臺基巖」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "此位置參考了六月四號台積電股東會董事長的言論 [9:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:40]-[9:20] S2 說「上次哦六月四號臺積電股東會……董事長這邊講啊，未來幾年都很好，買臺機電的股票請繼續……現在這個點跟他臺積的股東會的價錢是差不多了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "鍾大膽提醒上週說本週應接回股票 [1:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:20]-[1:40] S1 說鍾大膽「有說上個禮拜殺完之後，這個禮拜四 G（時機）是要把股票接回來的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "凱哥提到飛龍就業數字不如預期 [4:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:01]-[4:20] 談論非農就業數字的是 S2（鍾總），並非凱哥（S3，於 [19:03] 才開始發言）。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "上個禮拜分析指出本週一可能大跌，上半周找買點，下半周找賣點 [5:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:40]-[5:00] S2 說上週分析「這禮拜一嗯擋大跌你就趕大跌……上半周你找買點，下半周找賣點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "臺碩集團撐撐盤是盤面重要重點之一 [5:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:00]-[5:02] S2 說上週分析的第二個重點就是「臺碩集團撐撐盤」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "鍾鍾總建議把握六月入賬期尋找裝置股 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:40]-[2:00] S1 說中大膽提醒「裝置股應該會很厲害哦，六月通常是入賬的高峰期……等一下幫您挑一批他覺得最棒的裝置股啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "六月通常是入賬高峰期，且許多公司本益比仍偏低 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:00] S1 說「六月通常是入賬的高峰期，而他們的本溢比都還很低，很便宜」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "三位來賓皆提及鍾大膽的觀點 [1:40]；",
+   "verdict": "unsupported",
+   "raw_verdict": "unsupported",
+   "anchor_ok": false,
+   "why": "逐字稿中僅主持人 S1 於 [1:40] 介紹鍾大膽的觀點，並無三位來賓皆提及鍾大膽觀點的內容。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "裝置股可期待台積電法說會前的好消息 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:00] S1 說「進入到臺積電法說會前，六月營收陸續出爐……裝置股應該會很厲害哦」，[10:40] S2 亦指裝置股「朝著臺積電法所謂公佈之前的一些期待」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "近期雙翔（明、雅）創高，顯示裝置股趨勢穩固 [10:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:00] S1 說「小明跟雅翔都是雙翔哈……也都在創高哦」，[10:21] S2 接續談裝置股。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "具備四個重點：台積法說激勵、川普支持台積擴大亞歷山那州產能 [11:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:00]-[11:20] S2 說裝置股有四個重點：「第一，臺積類的法說激勵。第二個就是川普子民（指名）臺積電要再擴大亞歷山那州產能」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "六月營收預期不錯 [11:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:40] S2 說「接下來要公佈的六月份的營收，應該他們應該還是會不錯的部分」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "本益比相對較低 [11:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:40] S2 說「再就是相對他們的本意比是比較低的部分啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "智盛、瑞華等公司表現強勁 [12:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:40]-[12:00] S2 說「這段時間像智盛瑞華（志聖、蔚華科）呃這樣最近衛華哥就很強哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "二四六七的制勝營收突破十億 [12:40]，Y-Y 成長七十六個 percent [12:40]，盈利率升至二十四點四 [13:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:20]-[13:00] S2 說「二四六七的制勝……五月份的營收哎已經突破十億了……連增七十六個 percent……盈利率……現在二十四點四」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "財務報表改善，淨值穩定在二三十二三十二十二四十五三每天 [13:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:40] S2 的 ASR 為「這幾年二十三十二三十二十二四十五三每天都這塊錢，所以整個財務報表也越來越算是越來越好哈」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "月K線顯示有相對低檔支撐買盤 [14:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:20] S2 說「我們來看月 K 線，兩根的月的月 K 線長的下影線……這應該是有相對的一個低檔的支撐的買盤」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "右下角公司（先進封裝）雖股價低迷 [15:00]，但前五個月營收創新高 [15:40]，EPS 法人預估今年達五十五塊 [16:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:00]-[16:00] S2 說「右下角……半導體的高階的先進封裝裝置……前五個月六十七點八……營收哎創新高……全年 EPS 法人有人預估五十五塊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "本益比為二十五倍，配息二十塊、配息十八塊 [16:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:00]-[16:20] S2 說的是「本一比二十五倍……公司賺二十塊配你十八塊」，誤寫為「配息二十塊、配息十八塊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "目前處於低檔，可做留意 [17:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:00]-[17:20] S2 說「在低檔的右下角的這個紅的部分倒是可以做一個留意」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "臺光電營收創歷史新高，年增率一百二十 percent [19:00]，股價破六千塊錢 [19:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:00] S1 說「臺光電……今天股價破六千塊錢，營收再創歷史新高，年增率一百二十磅」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "西哲龍頭廠的進度將使明年超過全球最大的韓國斗山廠 [19:23]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:21]-[19:23] S3 說台光電「是西西爾（CCL）的龍頭廠……臺光在明年就會超過全球最大的韓國斗山廠」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "一千萬片產能對比老二台耀明年的四百萬片月產 [19:46]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:44]-[19:46] S3 說「老大，大概現在是一千萬片的產能哈，到明年……老二臺耀，明年大概是四百萬片的月產的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "緊縮是臺灣最大，但客戶非韓國的美光 [21:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:00]-[21:20] S3 說「BT 臺灣最大就是緊縮……緊縮沒有韓國的客戶啊，緊縮的載滿客戶就是美光嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "臺灣窄板落後於去年年底的三菱瓦斯大漲 [20:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:43]-[21:00] S3 說「臺灣的窄板是落後的……去年的年底的三菱瓦斯大漲……可是我們的緊縮跟增頂都是落後的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "三星海力砍價主要因其窄板落後，而非報價下降 [20:43]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:43]-[21:00] S3 說三星海力士砍價是因為「之前他們的翟百金先漲價了」，而「臺灣的窄板是落後的」所以臺灣報價不會降；並非三星海力士因自身載板落後而砍價。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "臺積電法說會將明確指出 ABF 仍缺六座廠 [22:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:00]-[22:20] S3 說「臺積電法說會很明確告訴你說，目前臺積電的 ABF 的載板還是很缺，很缺還缺六座的 ABF 的廠」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "此缺口只有臺商可供應 [22:22]，故法說前可買相關供應商或高股息 [22:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:22] S3 說「這韓國也沒辦法供應，只有臺商可以供應……法會之前還是可以買一些相關供應商……再就是可以買一些高股息」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "南電逆勢走強 [22:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:42] S3 說「南電今天呃是逆勢走強的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "錦碩翻紅顯示打不下去，公司強度很強 [23:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:44]-[23:00] S3 說「錦碩……它翻紅……你就知道它是打不下去的，就東西它其實是很強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "緊縮積極擴場，今年擴最多為增底 [23:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:20] S3 的 ASR 為「以產能擴充來講，今年緊縮擴最多其實是增底……緊縮是很積極在擴場」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "外資與投信同步加碼 [24:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:40] S3 說「外資跟頭信同步都是站在加碼的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "量能縮小，趨勢未變 [23:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:22]-[23:40] S3 說「周線上去量是縮掉的……看起來趨勢沒有改變」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "Meta 出售算力影響盤面 [33:20]，但 AI 大廠財報亮眼 [47:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [33:20]-[33:40] S1 說「Meta 的算力……今天看來還是影響盤面」，[47:25] S1 說「各 AI 大廠結出來的財報都是非常的亮眼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "Google TPU 可能不用台積電的 CoVaS 封裝的傳聞存在 [35:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [35:20]-[35:40] S4 說「Google 新一代的 TPU 傳聞不用臺積電的 COVI 四（CoWoS）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "但 Intel 的 EMIB 量率為九十八 percent [36:20]，難度遠高於零到九十 percent [36:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [36:20]-[36:40] S4 明確說 Intel 良率是「九十趴」，「目前 coas（台積電 CoWoS）的一個量率是九十八趴」，句子將 98% 配給 Intel EMIB，張冠李戴。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "過去利空消息如四月六號的新聞導致股價下跌至一七六零 [37:00]，後續上漲至兩千五 [37:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [36:40]-[37:00] S4 說「四月六號也有同樣的新聞……股價那時候跌到一七六零啊，後面嘞……漲到兩千五」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "觀察技術面，第一點回撤至禮拜二位置 [37:40]，法說前有起漲機會 [37:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [37:20]-[37:40] S4 說「今天第一點（低點）又回車到這個禮拜二那裡……這個可能就是這個法說前股價準備起漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "震盪難免，觀察市場大戶操作 [38:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [37:43]-[38:00] S1 說「股價來到高檔，震盪是難免的，所以我們要看一下市場大戶在做什麼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "Intel 搶臺積訂單非利空，而是利多 [38:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [38:20]-[39:00] S4 說的是若 Intel 搶到部分訂單，「對臺灣的風車（封測）股來講……應該是個利多」，句子漏掉「對臺灣封測股而言」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "外資在日月光、台星科、金源店等連續三千買超 [39:20]，大戶持股轉增 [39:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [39:20]-[39:40] S4 說外資在日月光、台星科、京元電「都有連續三千的買超」，四百張大戶亦增持或轉增，忠於 ASR「連續三千」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "均線糾結狀態 [41:40]，不動後若向上則可能大幅噴出 [42:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [41:40]-[42:00] S4 說「股價目前是均線糾結的狀態……不動一旦動上去也可能就是一個比較大幅度的噴出」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "雷虎和外接皆為買超，投信不願大舉買入因涉及政策風險 [30:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:00]-[30:20] S3 說「這是雷虎哦，你看這個外接是蒙買，我覺得頭信真的是不太敢買啊，因為畢竟這是跟政策相關」，忠於 ASR「外接」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "中央店具紮實無人機技術 [30:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:42] S3 說「中央店（中光電）其實是這裡面比較紮紮實實，真的有在做無人機」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "短線看九三九過後更佳 [31:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:02] S3 說「九三九還沒過，九三九過應該就會比雷虎更漂亮」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "八月機器人大展前，大戶已開始佈局 [45:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40]-[45:00] S4 說「大戶又開始為八月份的機器人大展在做佈局了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "臺灣競爭力不只看人形，工業機器更佳 [45:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:01]-[45:21] S1/S4 說「競爭力不一定要先看人形的……工業機器人這一塊哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "大人為從一〇〇多漲到兩百九十一 [45:40]，六月電腦展後大戶開始高調調節 [46:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:21]-[45:40] S4 說從一百多漲到兩百九十一，六月電腦展登場後「大戶這個地方開始風高（逢高）調節了」，句中誤寫為「高調調節」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "雙重題材（自動化倉儲物流+軍工+PCB鑽頭）的股票有三重加溫 [46:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:24]-[47:00] S4 說該檔起初提雙重題材（自動化倉儲物流、軍工），加上第三個題材 PCB 鑽頭，「最近有三重題材在做加溫」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "低價股若有大戶進貨值得觀察 [47:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:02] S4 說「低價有大戶在進貨的股票，我覺得接下來也值得大家來做觀察了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "傳聞不恐怖，應把握每次下跌機會 [47:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:25]-[48:00] S1 說傳聞從去年到現在都沒少過，「我們就要把握每一次跌下來的機會才對」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "風測場震盪整理，但法人加碼，機器人大展在即 [48:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [48:00] S1 說「風測場呢現在受到這樣的傳聞都比較震盪整理哦，但是大戶或者是投信法人們有在加碼的優先考慮，而機器人八月中又有一個大展」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "下週將點出看好產業方向 [48:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [48:20] S1 說「下個禮拜我們已經把大家看好的產業方向都已經點出來了」，意指今日已點出下週方向，而非「下週將點出」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "軍工是穩盤要角，也是政府決心的體現 [33:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [33:00] S1 說「軍工很重要哦，它是一個穩盤要角，也是政府的決心」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "雷虎形態顯示大量高突破，若不過量則可追加 [30:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:20] S3 說「我說的蛋糕突破（大量高突破）就是還是要再追加的動作」，並未說「若不過量則可追加」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "中央電外資買單量達一萬兩千多張 [30:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:40]-[30:42] S3 說中光電外資買單累計「是一萬兩千多張」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "攝像頭題材連續出大量，形態強於昨日 [31:25]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:23]-[31:25] S3 說做攝像頭的這檔「連續出大量……它的形態是比昨天還要更強哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "亮燈漲停的長龍航、臺系表態支援政府政策 [31:45]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:44] S3 說「像長龍航臺（長榮航太）那些今天都亮燈漲停，所以都是表態，支援政府的政策」，句子將單一公司名稱拆成「長龍航、臺系」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "進入台積法說會滯後期，持續觀察相關族群 [32:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [32:00]-[32:01] S3 的 ASR 為「進入了後臺積澱，就是臺電法說會滯後。對，我覺得這個族群可能還是可以持續觀察」，忠於 ASR「滯後」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "凱哥分享載板三星海力砍價與臺光電亮麗成績單 [18:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [18:20] S1 說凱哥要來分享「為什麼三星海力是要砍仔版的價錢呢？可是臺光電又繳出非常亮麗的成績單」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "被動元件雖漲兩百多趴 [27:22]，合身堂全面漲價公告，市場疑慮S7R取代NP0 [28:00]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [27:22]-[28:00] S3 先講國巨「漲兩百多趴」，再換講禾伸堂發出全面漲價公告與 S7R 取代 NP0 的市場傳聞，句中將兩者混在一起。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "AI規格不容忍誤差值，不應立即下跌 [28:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:20]-[28:40] S3 說若真的取代「今天應該……再往下，沒有啊」，且「AI 的規格來講是不太能夠容忍這樣的誤差值」，改寫成「不應立即下跌」語意略偏。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "何生堂和信長笛是被動元件的精神領袖 [29:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:01]-[29:03] S3 說「這兩家（何生堂跟信長笛）是被動的誒這個精神領袖」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "政府開始護盤以配合年底選舉 [29:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:22]-[29:40] S3 說「政府要更大的使命，就是今年有年底要選舉的事情。哦，所以政府開始在護盤」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260703",
+   "sentence": "貴買月線轉上萬，顯示盤面安定 [30:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:40] S3 的 ASR 為「貴買的月線轉成上萬了……所以告訴你這盤安安了」，忠於 ASR「上萬」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "目前台股震盪超過千點 [0:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1於[0:20]提到「現在常常有這樣的一個情況震盪超過千點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "日盤中場下跌三百七十九點 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:20] S1 說「到了今天的日盤……中場還是下跌了三百七十九點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "央行總裁楊金龍提到 AI 估值問題不大，但槓桿問題較嚴重 [0:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S1於[0:20]-[0:40]提到「央行總裁楊金龍有出來說話，他倒倒是有提到 AI 的估值不是太大的問題，不過槓桿的問題他覺得是比較嚴重的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "九四百多億的量能持續縮小 [0:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [0:40] S1 說「量能還是持續的縮下來哈，來到了九千四百多億」，誤寫為「九四百多億」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "熱門族群如被動元件和和升堂創歷史新高 [1:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:00] S1 說「熱門族群倒是都有領頭羊跑出來哦，例如被動元件的和生堂今天再創歷史新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "漲價升級 AI 題材仍是臺灣主力 [1:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:00] S1 說「不要忘記我們漲價升級 AI 題材依舊是臺灣的主力哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "月線下回測試顯示部分投資者耐心已磨盡 [1:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:00]-[1:20] S1 說「在月線下來回測試，可能很多人的耐心已經被磨得差不多了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "下週臺積電法說會的表態是市場關注重點 [1:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:20] S1 說「下個禮拜臺積電法說能不能正式表態，我們今天來賓有一個明確的方向要給大家哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "融資位階偏高，約在四萬點，但三萬八點可能斷頭 [6:21]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:21] S2 說「融資在位階這麼高的一個狀況下呢……大概跌到四萬點還不會斷頭啊，但是疊到大概三萬八就會斷頭」，並非「融資位階約在四萬點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "外資持續避險調節賣潮 [6:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "S2於[6:21]提到「外資呢也持續的避險了啊在做調節啊，持續的在做一個賣潮」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "亞航總裁表示出口商可無限量賣貨，三十二是長線重要防守位置 [6:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:40] S2 的 ASR 為「亞航總裁也說哈，現在出口商啊可以無限量的賣貨賣會啊……所以三十二過去來說也是臺股一個長線重要的一個防守位置」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "龍醫生認為下週需正式表態 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:20]-[1:40] S1 說「龍醫生伊森……他說下個禮拜真的要表態嘍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "建議埋伏被動元件和和昇堂等創歷史新高的標的 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [1:40]-[2:00] S1 說現在要埋伏被動元件與矽晶圓，和生堂創高只是舉例說明被動元件動態，非直接建議埋伏和生堂等已創高標的。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "古奇小王子建議長線埋伏法人報告的好料，短打軍工和十一元件的回檔 [2:20] [2:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:20]-[2:40] S1 說古奇小王子建議「長的要埋伏……要看法人的報告。今天有拿出好料來……短打呢，哎，軍工十一元件今天回檔可是大戶還在」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "行囊股神指出六月營收業績亮眼，已有百二十八家創下歷史新高 [3:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [2:40]-[3:00] S1 說「行囊股神……告訴大家六月營收截至目前為止好厲害，已經一百二十八家創下歷史新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "科技趨勢型 ETF 是打包多個族群的好方式 [3:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [3:20] S1 說「沒有辦法一檔一檔買的話，主動是科技趨勢型的 E T F，幫你一次打包，這個也是很重要的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "硬守在越線附近有支撐，第一檔約在四萬四到四萬五 [4:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [4:00] S2 說「硬是守在越線這邊……第一檔呢大概四萬四到四萬五的這個地方都有莫名的支撐的哈」，忠於 ASR「第一檔」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "美股蘋果和博通達成晶片合作協議，輝達H系列晶片有機會賣到中國 [5:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:00]-[5:20] S2 說「蘋果跟博通啊也達成這樣子一個晶片的合作協議。那包括呢在輝達的 H 系列金片哈，那現在也有機會可以賣到中國去啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "道瓊創歷史新高，資金正在科技股轉移至其他產業，非整體走空 [5:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [5:20]-[5:40] S2 說「道瓊市場創歷史新高……市場的資金做一個再平衡啊，也就是在科技股半導體呢啊跑到船產呢……並不是說整個市場就走空了哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "臺積電在四萬四千五到四萬五之間撐了近十幾個交易日 [6:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:00] S2 提到台積電之後切換回談論大盤指數「四萬四千五到四萬五，這邊一直都撐得不錯，撐了大概快十幾個交易日」，誤把大盤點位配給台積電。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "中期指標四萬點不易被破，但三萬八可能斷頭 [6:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:02]-[6:21] S2 說「中期鐵板我認為四萬的這個位階哈也不太容易被點破……跌到四萬點還不會斷頭啊，但是疊到大概三萬八就會斷頭」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "投信持續加碼，經營商本週又大賣一次 [7:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [6:42]-[7:00] S2 說「投信呢持續的在做一個加碼……而經營商呢本週又大賣了一次啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "若下週法說會後外資上調目標價，量能需衝出至一二兆或一三兆以上 [7:40]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [7:20]-[7:40] S2 說的是量能必須來到「一點二兆哈，到一點三兆以上」，誤寫為「一二兆或一三兆以上」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "當前階段無明顯供給時，可用線股操作並避免過大槓桿 [8:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:01]-[8:20] S2 說「沒有一個明顯供給的話呢，那可能用線股去操作哈，不要放太大的一個槓桿會比較好」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "南電六月底表現強勁，瑞玉從低檔上來，皆在高姿態整理 [8:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:21]-[8:41] S1/S2 說南電「六月底講的，今天也是一個……漲停板，瑞玉也是從低檔上來……都還算蠻強勢的整理（高位階高姿態整理）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "今年特別注意臺速集團旗下的老牌產或電子零元件翻身機會 [9:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [8:45]-[9:00] S2 說「今年可以特別注意一下，在臺速集團下面的這些已經老牌的船產啊好，或者是電子擂鼓哈，有這樣子翻身的機會」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "被動原件盤中一度漲停板，是保護原件和被動原件的一部分 [9:02]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:01] S1 說的是「新寢（興勤）期間盤中一度漲停板，是保護原件，也是被動原件的一環」，句中漏掉個股「興勤」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "三英電機穩住狀況，近期主力從上週賣超轉為轉買跡象 [9:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:20]-[9:40] S2 說「三英電機電機也只穩了……最近一個月市場主力賣超蠻熊……現在看起來已經有些轉買回來的跡象」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "和升堂漲回千元之上，創歷史新高 [9:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [9:40]-[9:41] S2/S1 說「和生堂……又漲回到了千元之上。是不它是創下歷史新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "國際華新科尚未衝，ABF強勢拉升，下週有機會因日韓直穩而動 [10:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:00]-[10:20] S2 說「國際華新科還沒有在衝……ABF 也強勢拉好……下個禮拜應該有機會啊，因為畢竟日韓的部分都已經直穩了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "第一次拉回三成甚至四成是不錯切入點 [10:25]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:25]-[10:40] S2 說「創高之後第一次拉回來三成，甚至來到四成，這都是第一次不錯的一個切入的位置啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "下半年伺服器帶動彈子電容、鋁質電容用量將提升 [11:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [10:40]-[11:00] S2 說「下半年在 AI 的……伺服器所帶動之下呢，在彈子電容啊鋁質電容哈……用量都會提升啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "等下一代再到下半月有機會戰回高點 [11:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:02]-[11:20] S2 說「等下一代再到這個下半月……千金股我覺得應該是有機會再戰回去啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "券商上修目標價至今年二十一塊，明年三七塊 [11:42]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [11:42] S2 說「券商今年也上修了哈，今年到二十一塊，明年到三七塊」，這顯然是 EPS 預估（前文已說目標價一千四、一千五），並非目標價 21 元、37 元。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "二零二六到二零二七年增長率較大，今年需注意邊緣 AI 題材 [12:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:00] S2 說「二零二六到二零二七的這一波的這個成長，它的一個年增率來說相對是會比較大的……反而在今年要注意的在邊緣 AI 這個題材」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "華興科回到月線，若三四天不再破低，是不錯切入點，大戶持股穩定 [12:20] [13:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [12:20]-[13:00] S2 說華新科「第一次拉回到月線……大概三四天不再破低的話呢，反而是一個不錯的切入點啊。那大戶持股是維持穩定」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "細菌源有漲價預期，可能出現超級循環 [13:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:00]-[13:20] S2 說「細菌源呢最近也是有這樣漲價預期……會不會有這樣的超級圓」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "戲精元龍頭環球金今日再拉出漲停板 [13:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:28]-[13:40] S2 說「在戲精元這個部分呢，龍頭部分環球金。好，那今天開始有這個再拉出了一根漲停的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "未來三季合約價將上跳增，二零二八年缺口擴大 [14:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [13:40]-[14:00] S2 說「未來這三季的細菌園的合約價也是會……往上跳增……今年出現缺口，那明年呢哈開始缺口擴大，到二零二八年」，句中寫「二零二八年缺口擴大」時間表述略偏。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "成熟製程電子零元件可能爆發，預告邊緣 AI 普及化 [14:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:00]-[14:20] S2 說成熟製程、MCU、成熟電子零元件「今年的突然都是谷底開始爆發……可能就是預告了未來邊緣 AI 的這種普及」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "合金創高可蓋印章，主要用於功率和車用部分 [14:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:40]-[14:41] S1/S2 說合晶「有創高就可以蓋一個（印章）……主要用在功率跟車用的部分啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "十二寸產能今年兩岸開始開出，產能利用率拉升 [15:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [14:41]-[15:00] S2 說「十二寸的產能啊，今年兩岸也開始開出了，所以它在產能利用率拉昇之下會更有爆發力」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "FOPLP研發方形細菌源，鮮印製成更有效率 [15:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:02]-[15:20] S2 說 FOPLP 題材「它也研發這樣子一個方形的細菌源……鮮印製成來的話呢……儘量要讓它這個可以利用到完整的話，就要採用這樣方形的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "合金回檔不易破五日線，建議在十日線到月線中間切入 [15:22] [16:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:20]-[15:43] S1/S2 說合晶「幾乎搞不好是五日線都不容易破……大概回到十日線到月線中間……就是一個不錯的切入點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "量縮時不應過度追高 [15:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [15:41] S2 說「量說我覺得大家就不要去過度追」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "環球晶可等回月線附近為不錯切入位置 [16:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:42] S2 說「環球晶就可以稍微等一下，如果回到月線附近啊，都是一個不錯的切入位置」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "上漲不盲目追，下底確認產業趨勢未變則可勇敢佈局 [17:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [16:43] S1 說「上漲的時候不要 formal，下底的時候要確認其實產業趨勢沒有改變，反而要勇敢一點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "新金源漲價、被動原件震盪是國際市場回檔影響 [17:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [17:40] S1 說「新金源在漲價，被動原件……多少都是因為漲多了出現震盪回檔以及國際市場有一些回檔的狀況哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "長線看法人報告，短線跟著大戶走，行情震盪量縮非壞事 [18:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [18:20] S1 說「行情震盪量縮不見得是壞事……長線可以看一下法人的報告……短線跟著大戶走」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "七月漲率八十八，好戲仍在後頭，需有信心 [18:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [18:40] S1 的 ASR 為「一樣是七月漲率八十八這件事情目前還沒有發生，所以可見的好戲可能在後頭，但是需要點信心啊」，忠於 ASR。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "軍工和十一元件回檔是短打好機會 [19:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:00] S1/S3 說「時間遠見（石英元件）軍功……有點回檔，你覺得是短打的好機會？對，短打的好機會了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "外資賣超四百七十億，投信買入一百五十幾億 [19:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [19:20]-[19:40] S3 說外資「今天也賣了四百七十億，然後投信天天買，好，今天買了一百五十幾億」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "七月上漲機率有八十趴，十個十二個月份中第二高 [20:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:20] S3 說「七月份上漲機率有八十趴……是這個十個十二個月份以來第二高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "第四季易漲，S&P 500過去十年上漲機率是一百趴 [20:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [20:40] S3 說「第四季最容易漲……S M P 五百，好，過去十年上漲機率是一百趴」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "上半年最強為記憶體和被動元件，近期漲到細菌、功率及時因元件的新漲價概念股強勢 [21:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:00] S3 說「上半年最強就是 BCB 記憶體跟被動元件嘛。可是最近就是漲到像是細菌，功率元件跟時因元件，新的漲價概念股嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "慢動作者參考法人報告找機優股，快動作者挑十英元件和軍工 [21:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:20] S3 說「動作比較慢……就參考一些法人報告……去找這個機油股」，另一策略找大戶增加的「十英元件跟軍功」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "輝達羅剎CPU採臺積電兩奈米加S六，法人調高臺積電目標價至花旗三千八 [21:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [21:40]-[22:00] S3 說「輝達的那個羅剎這個 CPU，它是採用臺積電的兩奈米加 S 六……花旗有看到三千八」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "南亞科大盒看六五，凱基看七百二，認為機體原廠爆發力強 [22:21]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:22]-[22:40] S3 說南亞科「大盒是看到六百五嘛……凱基七百二，他認為它是最具有爆發力的機體原廠」，「六五」漏掉「百」字。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "拉回時可分批佈局，因臺積電未在法說前大漲 [22:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [22:00] S3 說「在法縮淺，臺基建股價如果有拉回……也可以分批去做佈局啊，因為……臺積電沒有在法縮前先大漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "AI 相關的次產業成長動能強勁 [14:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": false,
+   "why": "逐字稿 [43:22]-[44:40] S4 談及 AI 次產業成長動能，但標記 [14:00] 不準確（[14:00] 為 S2 談矽晶圓）。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "電子零元件預計是今年稅後年增幅度最高的 [44:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:21] S4 說「按照呢預估今年的呃稅後存役的年增幅度來講的話，電子零元件是最高的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "未來核心持股包含臺光電、臺達電、臺基電等臺股三本座之外的優質成長公司 [45:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40]-[45:02] S4 說未來核心持股包括「臺光電臺達電、臺基店，這個是所謂的臺股的三本座之外……還有一些次產業……非常優質的成長公司」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "載板缺貨缺口將放大至二零二八年後 [45:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:20] S4 說「載版的缺貨不是在現在，是在明年以後才會很明顯的這個缺口會放大到二零二八年以後」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "六月營收創歷史新高的公司多經過回檔，是佈局便宜的良機 [45:41]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [45:41] S1 具體指「兩家公司（聯亞、欣興）都是六月營收有創歷史新高，而且都經過回檔了」，句中泛化為「創歷史新高的公司多經過回檔」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "零零四一零 A（永豐臺灣科技趨勢）基金經理人為內行旗艦型，成立以來報酬率超十一倍，勝過大盤近三倍 [46:20]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:00]-[46:40] S4 說 00410A 由永豐既有主動式基金（旗艦型基金）經理人兼任，該既有基金成立以來報酬率超十一倍、大盤近三倍，非 00410A 本身成立以來績效。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "目標是賺取價差和配息雙贏 [46:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [46:40]-[46:42] S4 說「很重要就是呢能不能習值跟價差能夠雙賺雙贏啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "募集期間為七月十三號到十七號 [47:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [47:20] S1 說「募集期間哈，七月十三號到十七號」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "AI 趨勢不會停下，需透過主動團隊（有科技背景）來掌握先進製成、先進封裝等變化 [43:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:40]-[44:00] S4 說「AI 的趨勢是不會停下來的……要透過主動的團隊，尤其是操盤經理人，本身有科技背景的話，我覺得更能夠弄懂先進製成、先進封裝」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "電子零元件、網通、半導體是未來買進方向 [44:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40] S4 說「未來呢就會分別呢是買進哦電子零元件、半導體跟網通光通訊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "茂聯 AI 比重約四成，與龍頭純度相同 [38:21]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [38:00]-[38:21] S4 說的是「宏致」未來 AI 比重超過五成，純度跟龍頭「茂聯（AI 比重約四成）」一樣，並非茂聯與其他龍頭相同。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "記憶體七月十號法說會將推升毛利率，或挑戰七十趴以上 [39:02]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "逐字稿 [39:01]-[39:20] S4 說「七月十號……有法收會」，但推升毛利率挑戰 70% 以上靠的是「漲價的動能」，而非「法說會將推升毛利率」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "漲時出量、拉回縮量是正常籌碼調整 [39:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [39:20]-[39:22] S4 說「漲的時候出量……一拉回的時候量都縮……代表其實真正常多的籌碼並沒有鬆動」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "若月均線重站上，具轉強動能 [39:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [39:40] S4 說「回到月均線之後呢……重新的站上它的上升軌道……相較於前高應該也還有呢繼續再往上推升的動能」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "長線投資者可參考法人報告，不因股價不動而認為無價值，是佈局良機 [32:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [32:00] S1 說「法人的報告都做好研究了……不要因為股價不動就覺得他們長線沒有價值，反而是一個可以值得好好佈局」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "短線則跟著大戶走，十英元件和軍工的回檔適合短打 [32:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [32:20] S1 說「短線呢跟著大戶走，十億元件跟軍工今天的回檔……不妨趁著……大戶還在的時候做一點短打」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "蹲點時應等一根帶亮的紅K才轉強 [25:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [25:00] S3 說「等一根紅 K 就是一根帶亮的紅 K，基本上就有機會轉強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "軍工和石英元件是大戶買超多的兩大族群 [27:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [27:00] S3 說「上禮拜大戶買超最多的就兩個族群，第一個就是石英元件……第二個就是這個軍工組」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "長龍航泰獲利穩健，五月EPS為零點八一，年增兩千趴 [28:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:00] S3 說「長龍行泰的好處就是哎它獲利相當穩健啊……五月份 E P S 是零點八一嘛，也年增兩千趴嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "中光電軟硬體全自主研發，目標年底無人機產能充至五千臺 [29:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:00]-[29:20] S3 說「中光店……是軟硬體，基本上是全自主研發哦……到年底要充到五千臺」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "經濟（AI相關）宣佈七月十漲價十到三十趴 [30:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:20] S3 說經濟（晶技）宣佈「七月十要漲價十到三十 percent」，且為跟 AI 伺服器較有關的兩檔之一。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "西華較活潑強勢，破五日線是不錯買點 [31:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [31:01]-[31:20] S3 說「西華就比較活潑一點，比較強勢哦……破五日線我覺得是一個不錯的買點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "法人的報告已整理好，找出右下角被低估的股票 [18:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [18:20]-[18:40] S1 說「今天是俊也幫我們整理了非常多內外資的報告，找出右下角被低估的股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "落難股如戲精圓、環球晶值得留意，環球晶法蘭斯目標一五 [23:41]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:41] S3 說「環球鏡的話，法蘭斯看到一千五吧一千五」，誤寫為「一五」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "聯貿抗跌，看是否有機會出量向上攻 [24:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [23:43]-[24:00] S3 說「聯貿也是啊，連帽算是很抗諜哦……看有沒有機會說誒出輛就攻嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "光寶科抗跌抗壓，六月年月雙增，目標價三百塊 [24:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [24:20]-[24:40] S3 說「光寶科最近算是很抗跌……六月份的時候其實相當不錯，年月雙增……元大的目標價給大家看到三百塊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "華通更落難，六月年月雙增，壓力三百，支撐兩百出頭，跌破均線是買點 [25:40] [26:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [25:22]-[26:20] S3 說華通「更落難……六月是年月雙爭……三百就是它的壓力嘛，那兩百出頭就是它的支撐……跌破的時候均線，哎搞不好就是一個另一個買點啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "快動作策略是抓大戶買超最多的石英元件和軍工組 [27:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [27:00] S3 說「快動作要快……抓一下上禮拜大戶買超最多的就兩個族群，第一個就是石英元件……第二個就是這個軍工組」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "長龍航泰形態剛起掌，不應急於追高，回無日線是好買點 [28:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [28:20]-[28:44] S3 說長榮航太「這個形態可能是剛起掌而已……回到無日線這邊其實都是不錯，買點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "中光電目標年底無人機產能在五倍成長至五千臺 [29; 29:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [29:00]-[29:20] S3 說「今年無人機的產能啊，一個月一千臺，到年底要充到五千臺，所以是五倍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "AI施武器相關的經濟和西華可短打，經濟七月十漲價十至三十趴 [30:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:20] S3 說「實跟 AI 施武器比較有關的兩檔，就是經濟跟西華……經濟……宣佈要漲價，七月十要漲價十到三十 percent」，[30:40] 提可短打。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "若再回到月線之上，可考慮短打 [30:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [30:40] S3 說「如果說再回到月線之上，哎可以搞不好可以做個短打」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "臺灣基本面強，AI 帶動科技股，電子股佔大盤市值已達八十三 percent [41:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [41:02]-[41:20] S4 說「臺灣的基本面很強，都是因為呢 AI 帶動科技股……電子股佔大盤的市值比重……現在已經大約來到八十三 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "非臺積電中，去年漲幅贏過臺積電的平均單年度報酬率為一一六 percent [42:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [41:40]-[42:00] S4 說「像去年來講的話，漲幅贏過臺積電的個股，它的平均的單年度的報酬率是一一六 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "二零二四年預估一六十八 percent [42:02]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:02] S4 說「二零二四年是一百六十八 percent」，為已發生的歷史報酬率，誤寫為「預估」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "十年大盤指數漲了四點四倍 [42:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:02]-[42:20] S4 說「過去這十年哦，大盤指數漲了大概有四點四倍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "購買前二分之一的主動式基金十年報酬率可達八百六十三 percent [42:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:20] S4 說「只要買到前二分之一的主動式基金的話，他們的十年報酬率就是八百六十三 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "聚焦科技股，排名前二分之一基金平均報酬率可達一百零六倍 [42:40]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "逐字稿 [42:40] S4 說的是「一零零六本身（1006%）十倍，十年剛好漲了十倍」，誤寫為「一百零六倍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "零零四一零 A（永豐臺灣科技趨勢）是聚焦科技趨勢的產品 [43:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:00]-[43:20] S4 說「零零四一零 A 即將呢要登場了，這是永豐臺灣科技趨勢。哦，所以很清楚就知道是聚焦在科技趨勢」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "需透過有科技背景的操盤經理人來理解產業變化 [44:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [43:40]-[44:00] S4 說「要透過主動的團隊，尤其如果是操盤經理人，本身有科技背景的話，我覺得更能夠弄懂……科技產業的變化」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260709",
+   "sentence": "未來買進核心是電子零元件、半導體和網通光通訊 [44:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "逐字稿 [44:40] S4 說「未來呢就會分別呢是買進哦電子零元件、半導體跟網通光通訊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "目前大盤雖連續兩天反彈兩千三百七十五點 [0:20]，但技術面已轉為空頭反彈 [1:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20] S1 說「連續兩天彈了兩千三百七十五點」，且 [1:20] 說「現在叫做空頭反彈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "短線上，大盤需先站上月線並維持一兩天後才算轉強 [6:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[5:40]-[6:04] S2 表示「先佔到月線上啊，維持一兩天讓月線又又向上...把這個下降階線突破，是，那我們這個空頭啊就算是轉強了」，句子略去突破下降切線的最終條件。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "若能突破下降切線，空頭趨勢才算轉強 [6:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:04] S2 提到「把這個下降階線突破，是，那我們這個空頭啊就算是轉強了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "雖然大跌時散戶傾向於有賺就跑的保守心態 [4:22]，但國內經濟基本面仍創新高，預期每月有九百億以上，全年可見一兆 [4:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:00]-[4:24] S2 指出「散戶啊變成改短打了...有賺就跑...比較保守」，且「經濟呃還在創新高...預期啊每個月都有九百億以上啊，全年可以看到一兆哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "成長率亦在十趴以上 [4:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:04] S2 表示「那我們的這個成長率呢也都在十趴以上啊，都在十趴以上」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "若大盤能過月線，則空投的轉強機率增加 [6:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:42] S2 說「如果月線過，那破切的機率就會增加」（破切即空頭轉強）。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "不應追高，因當前高點已碰到月線的壓力 [5:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:20] S2 表示「今天的高點啊剛好就碰到月線的壓...盤中大漲一千多點，不要去追高，因為這個地方就是月線的壓力啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "收盤時留有上影線 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:20] S2 提到「那收盤呢也留了一個上影線啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "強反彈的股票需疊超過十五趴以上，且疊三四天左右 [8:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:22]-[8:24] S2 說明「要超過十五趴以上。疊十五趴以上啊，大概疊三四天你就會有這個這個幅度了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "級疊（如跌停疊停）兩天即可出現 [8:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:40] S2 提到「什麼叫級疊，就跌停疊停疊停啊，這種就叫級疊。你說兩天就有了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "選株需看底部是否有大量爆量（至少擴兩倍以上）[9:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:44]-[9:02] S2 指出「底部有一根大亮...那這個量呢最少要擴兩倍以上」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "避免長黑或無止疊訊號 [9:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:04]-[9:20] S2 表示「萬一還是一根長黑的話，表示明天還會疊哦，所以要有止疊的訊號啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "進場必須符合四個條件：疊深、爆量、有止疊訊號、確認買點 [9:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:22]-[9:44] S2 依序提出疊深、爆量、止疊訊號、確認買點四條件，並於 [9:44] 說「你一定要這四個都要符合那符合你進去」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "交易時應堅持立式交易原則，昨日低點不可破 [10:03]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:01]-[10:03] S2 強調「這是立式交易...你就是每天昨天的低點不要破」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "套牢者應以解套或少賠為目標 [10:24]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:24] S2 提到「被套牢搶反彈的紀律去去解套或者少賠」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "賣出時須配合趨勢完成多頭才可考慮 [11:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[11:20] S2 原話為「要趨勢完成多頭你才可以去買」，是指「買進」而非「賣出」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "被動元件記憶體是公投反彈，細金源素化股則為多頭回檔，應優先選擇心態好的產業 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40] S1 忠於 ASR 提到「被動元件記憶體它們也是公投反彈...但是像細金源素化股，它們是多頭回檔...優先選擇這型別心態好的產業」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "老AI相關的偽創在德州廠動工，黃仁勳站臺，偉創偽影漲停板，臺股若要返工，老 AI 需歸隊且評價合理 [2:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:20]-[2:40] S1 提到「偽創在德州廠的動工黃仁勳來站臺，今天偉創偽引都漲停板，如果臺股想要繼續返工，老 AI 一定要回來歸隊，他們的評價也最合理」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "外資看法未改變，漲價題材不變，但目標價空間已拉出來 [3:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:00] S1 指出「外資的看法，漲價題材沒有改變哦，可是目標價的空間卻已經拉出來了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "建議在主力資金聚集且月線上又有大戶加持時才放心進場 [3:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:20] S1 轉述布魯建議「一定要買主力資金真的在聚集的，在月線上又有大戶加持的才是我們現在可以放心進場的標的哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "外資對成熟製程的連電和形態良好的載板看法正面 [3:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:00] S1 提到「針對的叫做成熟製程裡的連店，還有就是形態相對好的載板，外資的看法，漲價題材沒有改變哦」（[34:20] 亦稱看法正面）。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "高盛和美銀均不認為股市暴跌是基本面惡化 [20:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[20:00]-[20:02] S3 表示「高盛跟美銀這一波他講得很清楚，股市暴跌不是基本面惡化...美瑩也說，哎，他也不認為是基本面有什麼改變」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "聯電目標價（麥格里）為二樓八，聯發科目標價為一萬 [36:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[36:41] S1 提到「麥格里看聯電二樓八，看聯發科一萬」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "此目標價基於預期 2025 年庫存修正結束，需求增加 [37:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:40] S4 指出「主要幾個原因呢就是二零二五年開始它的庫存修正結束了，所以需求開始增加了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "ASP 和毛利率同步上升是漲價迴圈的實質表現 [38:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:02]-[38:22] S4 說明「只要這些事情實際發生的話，它的 ASP 就價格毛利率都可以同步的上升...所有的漲價起來都是這個嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "聯電的二十二年目標價雖高，但若成長性夠強則可接受 [39:22]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[38:40]-[39:22] S4 與 S1 討論的是「用二零二八年的二十二倍（本益比）」，而非「二十二年目標價」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "在外資報告中，殺下來後若看法未改變，代表基本面仍良好 [47:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:40] S1 總結「殺下來之後呢，看法有沒有改變呢？如果沒有改變，就代表一件事情，基本面還是很好哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "CPU 已因融資斷頭而全面回暖，美股柯西倫和劉明也大漲 [2:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:00]-[2:20] S1 提到「CPU 真的叫做跌倒融資斷頭了...看起來全面回暖，美股的柯西倫跟劉明也都大漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "老 AI 相關股如偽創、偉創因德州廠動工和黃仁勳站台而表現強勁 [2:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:20]-[2:40] S1 指出「偽創在德州廠的動工黃仁勳來站臺，今天偉創偽引都漲停板」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "散戶應注意，強反彈多發生在疊很深的股票，幾乎摸底三次仍未到 [8:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:00]-[8:02] S2 說「這些強力反彈哦都是疊很深的股票...大家幾乎是摸可能你摸底摸三次哦還沒有摸到」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "抄底原則是用現股，而非立即開槓桿 [29:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:20]-[29:23] S3 與 S1 提到「我要來抄底有一個原則啦，先用現股啦...都已經去槓桿了，現在抄底又開槓杆，先用現股」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "紅海、廣達、偽創等有價值低本一比的公司是資金避風港 [33:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[32:40]-[33:00] S1 表示「紅海廣達偽創等等的...這些有價值低本一筆的公司在這一波絕對是妥妥的資金避風港」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "大型全職股需表態，具備合理價格值得參考 [33:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[33:00] S1 提到「大型全職股一定要表態。這邊的話還算蠻便宜合理的，都值得您做參考」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "CPU 產業未來方向仍是趨勢，但融資維持率已幾乎清出 [28:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[28:21]-[28:41] S3 說明「產業 CPU 是未來的方向...融資維持率。如果看一下幾乎怎麼樣？都都已經差不多清出去了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "國際大廠股價上來時，要注意海股的低點浮現 [29:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[28:43]-[29:00] S3 忠於 ASR 說「如果國際的大廠的股價已經慢慢上來了，其實海股的這些個股，你反而要注意它的低點是不是浮現」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "光勝雖年線被疊破，但六月營收不如市場預期缺料 [30:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:05] S1 說「光勝是把年年限都疊破掉了」，且 [30:23]-[30:41] S1 與 S3 提到「六月營收是不如市場一直說缺料缺料」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "還與 K Y 前丟銀時年增百分之五十，具備美國製造和廣觀感測第一市佔率的機會 [31:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:46]-[31:20] S3 忠於 ASR 提到「還與 KY...前丟銀時年增百分之五十...他是美國製造...八百 G 的廣觀感測其實市佔率全國第一，其實是有機會的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "追蹤文茂，去年十二月十八日朱老師已提過其為多頭標的 [31:43]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[31:43] S1 說「去年十二月底的時候，十二月十八號還記得朱老師就有講到文茂是一個多頭拍的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "團進團滅時期是有機會反應的 [32:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[32:03]-[32:20] S3 提到「這個應該是團進團滅差不多了，團進團滅差不多時候是有機會啦，有機會去反應」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "漲價題材可分為三類：已漲久且漲幅大（計提）[35:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:04]-[35:06] S4 忠於 ASR 分類「第一塊是已經漲價很久了，股價也漲很多了，對吧？這是計提」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "今年正在發酵如 ABF、CCL（營收可見，近期修正）[35:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:20]-[35:24] S4 提到「今年正在發酵的，就像是被動檔案 ABF、 CCL 都屬於這種...營收也看得到了...最近也有修正」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "漲預期的如陳卓、謝金元（營收未完全反映或年底/明年才發酵）[36:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:42]-[36:02] S4 忠於 ASR 指出「就像陳卓這種...謝金元是之後會漲，但是現在營收還看不太出來...或者是他說是年底才開漲，年底明年才實際要漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "聯電目標價受麥格里外資看好，目標為二樓八，聯發科為一萬 [36:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[36:41] S1 提到「麥格里看聯電二樓八，看聯發科一萬」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "ABF三年成長目標為四倍，2026到28年爆發性成長缺口持續擴大 [40:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:00]-[40:04] S4 說明「這三年來他抓要成長四倍...你看二零二六到二八年是基本上是爆爆發性的成長，缺口會持續的一直在擴大」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "南電在 PCB 中佔六十七趴，相關 PCB 類股如南雅、CC L已遲到，值得關注 [45:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[44:41]-[45:20] S4 講的是「南雅」持有「南電」六十七趴，因此所有熱門 PCB（與南亞科記憶體）他（南亞）都「吃到了（ASR：遲到了）」，並非南電在 PCB 中佔 67% 或相關類股「已遲到」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "強勢股臺積電子仍是第一波攻勢的潛力股 [46:22]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[46:21]-[46:22] S1 介紹的是「臺積電子公司精彩（精材）」，漏掉「公司精彩」而誤寫為「臺積電子」導致主詞錯誤。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "金牛族群優先承接前陣主流及營收優質的標的 [43:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:00]-[43:20] S4 忠於 ASR 表示「金牛族群...大家會先優先去接的都是前陣主流跟營收比較比較優質的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "若想參與短線追漲，建議等 MACD 開始向上後再參與 [42:47]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:44]-[42:47] S4 建議「等到你的這個 MACD 開始往上了，再回來參與這種短線的追漲交易」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "不適合 DJ 的人應等第一週開始往上時再參與 [41:23]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[39:41] 與 [41:23] S4 區分「可以等的人」去做 DJ（低接），而「等不了人，你等第一週開始往上...再來參與」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "在震盪盤中，先找月線反彈的標的，短期表現機會較高 [44:03]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:02]-[44:41] S4 提到「挑選月線就反彈的裡面找幾檔來講，我覺得短期它表現的機會就比較比較高啦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "PCB 主要包括藍店、南雅、CCL 連帽、彩虹等材料 [44:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:06]-[44:20] S4 忠於 ASR 列出「PCB 主要是這幾個嘛，藍店剛剛有提到，然後材料的南雅， C C L 的連帽，彩虹也是材料」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "工業電腦是新跑出的主選，鹽化因AI長期和業績創新高成為避風港 [44:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:20]-[44:40] S4 與 S1 忠於 ASR 提到「工業電腦也是一個蠻新跑出來主選...鹽化...成為是 AI 後面比較漫長的，然後業績也好，也有創新高，所以就變成避風港了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "觀察儀表板趨勢，行情好不好可判斷，避免過度敏感於風度圖 [42:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[41:43]-[42:04] S4 說明「自己做這個儀表板...變成一個趨勢概念，不是像之前那種風度圖太敏感...你把它當成一個是行情好跟不好了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "短線交易者應等回到特定區間才適合交易 [42:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:07]-[42:20] S4 指出「如果你是喜歡短線交易的，你還是要等它回到這一段才比較適合交易哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "加權比強，顯示多頭趨勢未改變 [42:23]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[42:22]-[42:24] S4 僅說「加權比較強」，並未說「顯示多頭趨勢未改變」，且節目中朱老師明確指出大盤為「空頭」([1:20]、[7:01])。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "散戶體感敏感，可參考貴買指數 [42:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:24]-[42:40] S4 提到「貴買指數就是對散戶的體感比較敏感的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "若不想疲累，等 MACD 上升再參與短線追漲更易成功 [42:45]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:41]-[42:47] S4 表示「如果你是不想要這麼累的，我建議也是一樣等到你的這個 MACD 開始往上了，再回來參與這種短線的追漲交易，會相對容易很多」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "金牛族群會優先接前陣主流和營收優質的公司 [43:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:02]-[43:20] S4 說「金牛族群...大家會先優先去接的都是前陣主流跟營收比較比較優質的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260722",
+   "sentence": "當前成交量九千多億，仍是反彈量 [43:24]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:23]-[43:24] S1 與 S4 提到「今天成交量其實不算大，還是九千多億而已，還是算是反彈的量」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "目前大盤中場下跌兩百一十四點 [0:00]，但尾盤有所拉升，尤其中小型股已強漲第五天 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:00]-[0:20] S1 提到「中場是下跌兩百一十四點...但尾盤也還是慢慢的拉了上來，尤其是貴買，就是我們的中小型股今天已經算是強談的第五天了哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "市場呈現「圍陽光普照」的溫和狀態 [0:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:40] S1 忠於 ASR 說「現在看似溫和，事實上有一點叫做圍陽光普照的狀況哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "外資在臺股創下兩個月以來最大買超 [6:40]，且VIX已創三個月新低，顯示法人避險情緒下降 [6:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:21]-[6:40] S2 指出「波動率指數哈。那昨天的話呢已經算了三個月的新低，表示市場上呢法人在做避險的這個情緒已經開始在做下降啊...昨天創下了兩個月以來最大的買超」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "指數在四萬五到四萬四之間是密集套牢區，短期難易突破 [7:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:00] S2 說「四萬四到四萬五啊，這個位階以上啊，這邊是一個密集套牢區啊，所以這個地方要一次占上可能沒有那麼容易」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "八月中旬前仍是多方控盤格局，四萬二不易撤 [8:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:00]-[8:20] S2 表示「八月中旬以前我認為仍然是多方的一個控盤格局。所以呢四萬二這個地方呢...否則獅王我覺得沒有那麼容易再回來撤了哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "輝達持續緩緩墊步上漲，代表AI趨勢穩固 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:20]-[1:40] S1 提到「輝達持續緩緩地往上墊步，就代表 AI 這件事情現在是穩了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "高盛背書CCARO和窄板具備強勁漲價升級規格 [2:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40]-[2:00] S1 忠於 ASR 說「高盛吼一直在背書 CCARO 還有所謂的窄板，它背後有非常強勁的漲價升級規格等等的理由」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "CPU剛起跑，零化音絕對受惠 [2:20]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[2:00] S1 原話是提問「零化音到底絕對受惠股是什麼」，而非直接斷言「零化音絕對受惠」，語意略有簡化。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "南雅科第二季EPS為14.66元，繼承率超過七成 [21:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[21:20] S3 忠於 ASR 說「南雅科哈，第二季 EPS 十四點六六哈，這個繼承率是超過七成」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "南雅科未來有創新高的機會，尤其七月營收月增率達49% [23:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[23:20]-[23:40] S3 提到「再往上創新高的機會哎又會非常大...七月份哎公佈出來的零收哈，月徵率哇又達到四十九塊（%）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "今年預估AI伺服器需求從11塊增至明年35塊 [11:40]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[11:40] S2 說「加速器的載板。所以今年預估十一塊，好明年三十五塊」，11元與35元是載板個股的 EPS 預估，並非「AI伺服器需求」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "水冷版與快接頭需求將因AI伺服器全面標配化而大增 [41:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:42]-[41:00] S4 表示「藝人（液冷）全面標配化，所以接下來水冷版跟快接頭需求會大增」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "早期報告顯示2026到2028年PCB年複合成長率可高達85% [10:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:02] S2 指出「二零二六到二零二八 PCB 的年步的成長率呢甚至可以高到百分之八十五啊，而且外資這個報告不是在這一週才出的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "AI適服器出貨成長幅度已從28%上調至31% [40:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:20] S4 提到「吉方科技呢現在將 A I 適服器的出貨的成長幅度從原本二十八回稅上調到三十一 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "高檔科技巨頭財報無論好壞都引發股價波動，如太空公司目標明年算力達10GW [4:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[4:20]-[4:40] S2 分別談到高檔公佈財報摔下來、低檔公佈財報噴發，以及 Space 公司財報目標明年算力 10GW，將後者當作高檔波動舉例略有失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "太空資料中心計畫明年送上太空，目標極為誇張 [5:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:40]-[5:00] S2 說「明年就要把太空這個資料中心送上太空了。這個分真的非常誇張」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "陰霾已解除，道瓊仍在創新高，SNP處於歷史高檔 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:20]-[5:40] S2 表示「這樣的陰霾已經解除了...道窮還在持續創新高，然後 SNP 在歷史高檔」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "費半四、五、六月已漲了一倍，回檔一半是合理的 [6:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:40]-[6:00] S2 說「費半四五六月已經漲了一倍起來...它回回檔了一半，我覺得這個還算合理啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "市場資金開始回流至偏風險性和投機性資產 [6:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:00] S2 提到「市場這資金呢又開始回到比較偏風險性的資產啊，又回到這種比較偏這種投機性的這樣子一個交易啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "Sandisk財報顯示模組場表現強勁 [2:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[2:20] S1 原話是「Sandisk 疊，我們的機體沒有哎，顆粒場也在漲，模組場更是因為快要結出半年爆了...展開了補漲行情」，並非 Sandisk 財報顯示模組廠表現強勁。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "紅海一個月營收近一兆元 [2:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:40] S1 說「看到紅海，哇，一個月的營收接近一兆了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "季報漂亮不代表股價一定漲，如Google獲利優於預期後股價先跌七八 [19:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[19:20]-[19:40] S3 提到「獲利公佈出來，只要是亮眼的股價通常盤後都是疊的...Google 公佈出來獲利哎優於預期...哪一天股價 Google 跌了七八」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "產品報價才是景氣好壞的關鍵 [20:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[20:00] S3 表示「景氣是好壞啊，我們也不用自己去猜，最主要的一個指標我們說過就看產品的報價」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "七月現貨價格已漲29%，機構預估下半年可能上漲45%到80% [20:40]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[20:40] S3 說「七月份的現貨價哈又漲了九個 percent，最近三個月又漲了二十九 percent」，句子誤將近三個月漲幅 29% 當成七月漲幅。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "雙紅累計前七個月營收年增83%，創同期新高 [45:45]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:45]-[46:00] S4 指出「雙紅...累計前七個月營收年增是百分之八十三，創下同期新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "南雅科最高505元仍顯委屈，值得關注 [24:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[24:20] S3 提到「最高五百零五好像還是蠻委屈的啦。好，所以我覺得說南雅科的部分未來還是值得繼續關注」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "金豪科獲利特性接近IC製造，被低估，第二季大賺20塊 [25:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[25:00]-[25:40] S3 說金豪科「把它當做 IC 製造，它自己又沒有精元廠啊...獲利的特性會比較接近哈基因源製造（晶圓製造）...第二季哈是大賺...二十塊」，「接近IC製造」與原話略有出入。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "零一在右下角，EPS上百年賺7.6元，本益比14倍，七月營收創歷史新高 [31:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:41]-[31:20] S3 忠於 ASR 說「零一的部分哈...這地方上百年賺七塊六...本利比目前也是十四倍，下半年七月營收，哎創歷史新高了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "零化音是傳輸介質所需，晶片脆度高，目前難度高達四寸圓 [14:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[14:20] S2 表示「最終做傳輸的這個介質都是要用零化音的...那個晶片是非常脆的，現在大概只能做到二到三寸的，好一點可能有到四寸金圓。因為它做的那個難度太高了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "Lumina預期未來瓶頸可能在零化音缺貨而非記憶體 [15:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[14:42]-[15:00] S2 提到「Lumina 也說未來的瓶頸會在林化音的這個缺貨可能比記憶體還缺啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "連雅近期量能不同於前段，資金開始進場 [15:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:00]-[15:20] S2 指出「連雅...它的量能跟前面的這個層級明顯不同，對，表示資金有進來哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "全新主力資金支持買進，拉回時可在際線下抄底 [16:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[16:02]-[16:20] S2 提到「全新呢也是在股災當中的哈，主力那支援的這個做一個買進...拉回我覺得是可以納入在口袋名單當中哈，那同樣際線之下呢哈，這邊應該算是在做一個抄底哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "積極卡位在光訊和光電領域 [16:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[16:20] S2 說「包括他積極的卡位呢哈，在這個光訓跟光電子的一個領域啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "南雅科、華邦電、網紅、金豪科皆具備良好表現 [21:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[21:20]-[21:40] S3 列舉「南雅科華邦電網紅跟金豪科上面是這個顆粒這一組啊」，財報獲利皆亮眼且外資投信強力回補。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "華幫店上半年賺7.65元，遠超去年0.88元 [22:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:00] S3 提到「華幫店公佈出來哈...這上半年賺了七點六五元的數字，遠遠超過去年的零點八八」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "八月四號多方缺口後，前一天低點144是不應跌破的支撐 [22:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:20]-[22:40] S3 忠於原話「八月四號這裡有一個這個多方缺口...回撤完缺口前一天八月四號的低點一四四不要去跌破」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "最有機會突破高點的是南雅科 [23:06]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[23:06] S3 說「接下來我認為最有機會去突破高點的應該是南雅科的啦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "第二季EPS 14.6元，七月營收月增率達49% [23:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[23:20]-[23:40] S3 提到「第二季 EPS 賺了十四點六元哈...七月份哎公佈出來的零收哈，月徵率哇又達到四十九塊（%）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "南雅科最高五百零五仍不合理 [24:20]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[24:20] S3 原話為「最高五百零五好像還是蠻委屈的啦」，意指股價被低估，寫成「仍不合理」語氣略強且略有失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "金豪科目更接近IC製造，被低評，第二季比南雅可更高 [25:40]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[25:00]-[25:40] S3 說金豪科獲利特性接近「基因源製造（晶圓製造）」而非「IC製造」，且「EPS 第二季比南雅可還來得更高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "AI模組廠商中最積極的是奇宏，MRDIM平寬速度提高60% [26:22]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[26:22]-[26:40] S3 講的是「一頂（宜鼎）...MRDIM 的部分...平寬速度要提高六成...AI 的市場算是模組廠商當中最積極」，誤植為「奇宏」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "券商估計第二季EPS可達100塊，股價衝高至漲停板 [27:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[26:40]-[27:00] S3 提到「有券商估計哦，第二季的 E P S 可以賺到一百塊的數字...股價衝高到漲停板了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "若明日財報漂亮，開高注意是否隔日反手調節 [27:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[27:02]-[27:20] S3 說「如果說哎明天真的哎財報公佈非常的漂亮啊...可能開高要注意一下會不會是隔日從哈這地方反手來做調節」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "機器人時代來臨，不僅是Nvidia，Google也推出Jumni Robotex ER2 [34:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[33:21]-[34:40] S4 表示機器人時代來臨，不只 Nvidia，「Google 也打算要推出機器人的高階大腦...叫做 Jumni Robotex E R two」，並介紹該模型能力。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "下一波AI浪潮即為機器人 [34:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[34:22]-[34:40] S4 提到「華人性呢特別提到，下一波的 AI 浪潮就是機器人」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "臺灣八月19日至8月22有全臺最大自動化機器人展 [35:24]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:24]-[35:40] S4 說「八月十九號到八月二十二號有一個全臺灣規模最大的自動化的機器人在（展）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "相關個股將輪動 [36:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[36:01] S4 提到「相關的這個機器人的這個個股會輪動」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "推薦概念股包括達明、河村、所羅門、蒙利、炎華、林華、銀陽和元綱 [36:40]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[36:22]-[36:40] S4 表示這些是「黃爸爸（黃仁勳）特別提到的一些機器人相關的一個概念股」，且明確說「像這個零華已經長一大段了，我們就不太不再去特別提它」，並非全數為講者推薦。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "全球趨勢下，臺灣廠商發展不可小覷 [37:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:04] S4 指出「跟這個全球的趨勢去做接軌，臺灣廠商這些廠商後世的一個發展啊其實都不可以小覷」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "公控大廠創歷史新高，上半年大賺9.05元 [37:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:20]-[37:23] S1 與 S4 提到「公控大廠哦，他說歷史新高頁...它上半年呢大賺九點零五元」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "炎華切入輝達生態系，未來可能延伸至機器人相關生態鏈 [38:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:00]-[38:20] S4 說「炎華，因為它切入到這個輝大 Joe 的這生態系，所以未來它...可能會切入到所謂的機器人相關的一個生態鏈哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "二四六四開發輝達 Omniverse 數位軟生AI人形，具一魚兩吃概念 [39:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:43]-[39:21] S4 提到「二四六四的萌利...成功開發輝達的 Omniverse 的這個數位軟生這個 AI 人形機器人...它有點一魚兩吃的概念」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "萬潤漲停，外資和投信小幅加碼 [39:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[39:24]-[39:40] S4 說「像今天萬潤漲平板嘛，好，整個族群又來了。那麼外資呢跟頭系最近都有小幅度加碼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "BBU需求因CSP資本支出提高，九大CSP在2026年目標突破886億美金 [40:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[40:01] S4 說「九大 CSP 的資本支出啊，在二零二六年...要突破八八六七億美金哦」，句子少了一位數誤寫為「886億美金」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "吉方科技AI伺服器出貨成長從28%上調到31% [40:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:20] S4 提到「吉方科技呢現在將 A I 適服器的出貨的成長幅度從原本二十八回稅上調到三十一 percent」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "AI四伺服器將全面標配水冷、無風扇，異能用量大幅成長 [41:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[41:00]-[41:22] S4 說明「A I 四伺服器的藝人將全面標配化...改為水冷，後來全部無風扇哦...所使用到異能相關的一個數量是幾乎是呈現的一個大幅度成長」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "齊宏、高麗、雙紅、富士達及健準麥科表現不錯 [42:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:01]-[42:03] S4 指出「包括齊宏之外呢，像是高麗、雙紅、富士達還有健準麥科，甚至連紅準...今都是有出現很不錯的一個表現」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "順達、新勝利率先漲停，但入手難度較高 [43:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[42:40]-[43:20] S4 說順達與新勝利漲停，接著 S1 提到「大哥 A S K Y」，S4 說價格較高、較不容易入手的是「AES-KY」，並非順達、新勝利。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "光寶科已從跌破100元到260元，法人展望看好 [43:43]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:23]-[43:43] S1 與 S4 提到「不到一百的光寶珂今天已經到了兩百六十塊了。但是目前法人對於光寶科它的後世展望相當看好」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "外資連續兩天大買，投信賣超縮手，走勢強勢 [44:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:02] S4 忠於原話「原本呢賣超的投信這邊開始賣超縮手...外資這邊連續兩天的大買，所以導導致說現在股價是相對比較強勢的一個走勢的原因」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "低進高出是當前策略 [44:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:22] S4 建議「大家還是採取所謂的呃低進高出，好，上下起手的方式」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "雙紅七月營收月增39%，年增166.7% [45:45]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:45] S4 指出「雙紅最新公告的營收呢七月份營收呃月徵三十九 percent，年增一六六點七」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "英雄所見略同，但故事在於早期AI Server表現較弱 [46:22]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[46:22] S4 原話是「他之前在 AI server 這一塊的比較（比重）相對比較低」，並非「表現較弱」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "順達七月年增20.9%，未來BBU放量使其成為標配 [47:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[46:42]-[47:00] S4 提到「順達七月份的這個年增二十點九 percent...展望未來二零二六到二零二七年哦，這些 B B 優惠持續的一個放量，讓它變成標配嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260806",
+   "sentence": "散熱第二季吃癟，現被環空至BBU開始發力 [47:21]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[47:21] S1 原話為「散熱其實在前面第二季的時候是比較吃癟的...現在都被環空到了（還公道了），然後 BBU 應該來一下」，句子「被環空至BBU開始發力」語意略有扭曲。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "加權指數跌一百七十點不算重 [0:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20] S1 提到「其實今天加權指數跌一百七十點不算重」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "中小型股有通殺的味道 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20] S1 指出「可是中小型股有一點點通殺的味道哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "雖然契約營收創新高且半年報亮眼 [0:40]，但接下來應迴歸平靜實值的基本面和籌碼 [1:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:40]-[1:00] S1 忠於 ASR 說「有很多的契約營收是創新高的，半年報結出來也非常亮眼的...接下來我們就是迴歸到平靜實值的基本面，還有籌碼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "投信目前未大買或大賣，正等待下個禮拜的佈局 [1:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:00] S1 提到「投信今天竟然沒有買，當然也沒有大賣了，就是等著下個禮拜的佈局」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "六月國營放款暴增兩千五百七十五億 [3:40]，其中一千八百一十五億用於投資理財，佔近七成 [4:00]，這可能形成潛在壓力 [4:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:40]-[4:20] S2 表示「國營的放款的情形啊...個人的放款暴增兩千五百七十五億哦，其中...投資的相關的部分啊，一千八百一十五億...佔了快七成...我覺得這塊是一個潛在的壓力」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "韓國投資人湧入美國三倍ATF [4:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:20] S2 忠於 ASR 說「他們國家的投資人啊湧入到美國三倍 A T F 哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "MHI預估調降機率較高 [5:00]，去年五月調升後三個月漲十三趴、八月漲十四、二十八點一九 [5:01, 5:20]，今年二月一升二降漲二十六點三一 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:00]-[5:20] S2 忠於 ASR 列出「MHI...應該是調降的機率比較高...去年五月的時候全面調升之後，三個月之後漲十三趴，八月呢這邊漲十四，然後這邊漲二十八點一九，今年呢二月的時候一升二降，漲二十六點三一」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "臺股建議越界近四萬五附近降低持股比重 [6:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:42] S2 忠於 ASR 建議「臺股我在下禮拜我給投資人一個建議就是呃越界近到四萬五附近，你要把你手中的持股比重降低」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "短線獲利滿足了，因為一點一兆兩天禮拜三禮拜二也有兩天一點一兆出貨 [7:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:00]-[7:02] S2 說「我認為啊短線獲利滿足了...這邊有兩個一點一兆兩天禮拜三禮拜二也有兩天一點一兆...都已經在這個禮拜的二跟三都出了哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "六月後很少有快樂兩個禮拜，今日量算是一波反彈的新低 [7:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:21]-[8:00] S2 提到「六月之後啊，真的是啊，我能很少有快樂兩個禮拜...今天的量算這一波的反彈的新低」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "零點六一八四八三四已過，多方操盤任務到此為止 [8:03]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:00]-[8:20] S2 說「反彈列零點六一八四八三四已經過了。換句話說，對多方在操盤的人，這波這次的任務到了，零點六一八夠了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "ADR雙雙走穩 [8:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:20]-[8:40] S2 提到「到總檯現在 A D R 這邊呢雙雙的就走走穩哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "道瓊仍往上走 [8:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:40] S2 說「道瓊哎還是往往上走」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "台積電走勢糾結於際線位置 [8:40]，目前隻手部分不會向上供給 [9:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:40]-[9:00] S2 忠於 ASR 表示「臺基走勢就是會糾結在這個際線位置...臺積電現在目前也隻手的部分不會往上供給」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "上市融資增加四十三億 [9:01]，但相較五月二十九號的六十點八七不突出 [9:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[9:00]-[9:02] S2 明確說「上市融資...增加金額我覺得不突出，是上貴（上櫃），昨天上貴...增加四十三億，是，這僅次於五月二十九號的六十點八七」，並非上市融資。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "昨日融資佔比創下六月以來新高 [9:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:22]-[9:40] S2 指出「昨天的融資相對成交量的佔比是創下這六月以來新高新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "下禮拜將公佈第二季財報，大咖已陸續完成 [10:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:00] S2 說「那下禮拜是公佈第二季財報。大咖的都在這個禮拜都陸續公佈完成了陸續公佈了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "下週靜觀其變 [10:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:00]-[10:20] S2 建議「那接下來下禮拜就就靜觀其變」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "韓國人積極買入美國三倍槓桿ETF [10:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:21] S1 說「韓國人是做美國的三倍槓槓」，且 [4:20] S2 提及湧入美國三倍 ETF。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "鍾總建議考慮獲利了結 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:20]-[1:40] S1 轉述「鍾大膽說我們不要把獲利報過一座山，我們現在有一些最好能夠獲利了結，收回口袋裡」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "高值利率低本一筆是避風港的好選擇 [1:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40] S1 提到「高值利率低本一筆一直是它的強項。等下來幫您挑出，股價真的非常穩，讓您避風沒煩惱」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "鍾大膽建議在高值利率低本一比的股票中尋找避風港 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40] S1 介紹鍾大膽選股強項為高殖利率低本益比，作為避風標的。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "黃鵬凱認為CPU和細金源應以利多看待，趁回檔冷靜觀察 [2:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40]-[2:20] S1 轉述「黃鵬凱凱哥...他說對 CPU 還有像細金源其實是應該以利多看待，趁著回檔好好冷靜看一下」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "思俊預期八月是否極泰來的一個月 [2:40]，重點篩選股災後投信不離不棄且搭配半年報出爐的標的 [3:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:20]-[3:00] S1 轉述「思俊也要講...八月應該就是一個否極泰來的一個月哦...幫您篩出到底股災過後，投信不離不棄的有誰搭配半年報的出爐」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "臺股若接近四萬五，建議降低持股比重 [5:42]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:42] S2 建議「臺股我在下禮拜我給投資人一個建議就是呃越界近到四萬五附近，你要把你手中的持股比重降低」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "下禮拜期待台積電營收，無論好壞都應先分散持股 [6:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[6:00]-[6:20] S2 原話是「你都應該是要先散（閃）一下...這個位置我也是建議先跑一下哈」，意指先獲利了結或閃避出場，而非「分散持股」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "短線獲利滿足後，預計市場將做盤整，不易再向上攻 [7:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:21] S2 表示「我個人認為說這邊應該是稍微會有呃應該不會再攻上去，頂多是這邊做盤整」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "六月後不連續兩週上漲的趨勢已出現 [7:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:40]-[7:42] S2 說「六月後沒有兩週是上漲的哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "九日K線快進八十了 [8:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:00] S2 忠於 ASR 提到「九日 K 店快進八十了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "零點六一八夠了，無需再往上攻 [8:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[8:20] S2 說「零點六一八夠了，哦這樣就夠了，不用再往上攻」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "在四萬到四萬五區間回血時，不應立即融資all in [17:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[17:20] S1 提醒「四萬到四萬五，大家回血很開心，可是不要一回血又融資給他 all in 下去哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "首選避風港是低本一筆高值利率的公司 [18:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[17:40]-[18:00] S1 說「如果一定要挑避風港的話，低本一筆高值利率的公司一定是首選」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "川普提議對中國多精細模組加徵關稅 [20:01]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[20:22]-[20:40] S5 提到川普宣佈針對「多精細（多晶矽）」加徵關稅，並在 CPO（光模組）提出禁令制度，句子將兩者合併為對多晶矽模組加徵關稅略有混淆。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "影響最大的是太陽能 [20:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[20:40] S5 說「其實整個多金系目前其實影響最大的其實就是太陽能啊，其實就太陽能」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "合金大陸產能多，三井已將產能從中國移出海外生產 [22:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[21:42]-[22:00] S5 表示「合金（合晶）...在日本有頭一家三井的細菌原廠，所以他（合晶）把他的產能已經陸續從中國移出來」，是合晶移出產能而非三井。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "環球先進製程受美國合約影響 [22:01]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[22:00] S5 原話是「環球進階沒疊（環球晶今天沒跌）嘛，因為環球經濟基本上在大陸是沒有什麼產能的，而且他們也是該跟美國籤一個合約」，並非「環球先進製程受美國合約影響」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "SWA的股價變化非實質獲利變化，不宜過度關注 [23:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[23:41] S5 指出「Swani 的這個東西它是股價的變化...不是它實質的獲利的變化...不要把這個事情把它看得太嚴重」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "D能否守住是關鍵，若守住將繼續往上走 [24:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[24:00] S5 說「現在要看的就是，哎，這個的 D 能不能守住，哦這個 D 如果守住，應該還會再往上走了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "環球精是十二吋以上高階製成的領導者，得利於美國CPO相關光收發器需求 [25:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[25:00] S5 講完環球晶十二吋高階矽晶圓後，隨即切到下一個話題「這就是美國要進（禁）這個中國的這個呃 CPO 相關的光收發器」，並非環球晶得利於美國 CPO 光收發器需求。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "林海和IT皆為開高走低，是短線漲多後的壓回 [25:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[25:22] S5 忠於 ASR 提到「林海是開高走低哦， I T 也是開高走低。所以我覺得是短線的漲多之後的一個壓回」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "中紀創作等國外生產者受影響較小 [26:02]，連雅全新最受惠於光模組產能增加 [26:05]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[26:02]-[26:05] S5 說中際旭創在國外生產、聯亞全新最受惠是因為「銀花音（磷化銦）這個產能一出來，對他們都是正面的」，而非「光模組產能增加」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "頭型持續買入，前期大量在高位，當前下殺是醞釀上漲的過程 [26:40]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[26:22]-[27:00] S5 指投信持續買聯亞，「在下沙之前的這一段...已經先往上了...現在又站回去了。而且這個大量就在這裡...大量高就是已經占上了」，並非「前期大量在高位，當前下殺是醞釀上漲的過程」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "投信賣出非因無零還原極板，而是認為本益比太高 [27:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[27:43]-[27:45] S5 忠於 ASR 說「投信賣它不是因為它沒有拿到零還原極板，而是覺得它本意比太高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "神機（軍工）下禮拜可關注立法院預算相關敏感時間 [12:24]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:20]-[12:40] S2 指出「神器（神基）...下禮拜可以注意到軍功的部分哦。各位要注意到立法院的這個預算的部分...到一個很敏敏感的時間」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "上半年營收成長七點五三 [13:00]，今年預估挑戰九塊 [13:20]，目前本益比十二倍 [13:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[13:00]-[13:40] S2 提到「上半年營收成長七點五三...今年市場上預估有機會挑戰九塊...本一筆現在十二倍哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "目標價法人目標價已上修至元大三百七 [40:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:20]-[40:40] S7 說光寶科「法人目標價都有上修，都有到像元大還上修到三百七」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "星星（3037）前景看好ABF長約價，可能鎖到二零二八年 [41:24]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[41:21]-[41:40] S7 提到「三零三七的星星...因為 A B F 就前景相當看好，不管揮打超偉都要鎖這個 A B F 的長約價，可能鎖到二零二八年哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "一五九七值得關注自動化大展題材 [42:43]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:43]-[43:00] S7 說「一五九七的值得...因為這個月大概有個題材就是自動化大展嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "第二季獲利零點八六，EPS為一百趴 [43:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[43:00] S7 原話為「第二季哦是獲利零點八六，好，等於說技真（季增）是一百趴」，並非「EPS為一百趴」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "投信近期買多PCB、GET和機器人相關標的 [44:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:00]-[44:04] S7 忠於 ASR 說「投信買的股票，大部分都是 PCB 最多...前兩天開始買 GET...然後有買一部分的機器人」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "望紅營收亮眼，集體營收達一百零八塊 [44:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:40]-[44:43] S7 忠於 ASR 提到「望紅...營收...也是相當亮眼，集體的營收都不用，毋容置疑啊，一百零八塊對」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "預創受主羊同買，機器人投信買上影、蒙力 [45:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:48]-[45:00] S7 忠於 ASR 說「預創這波是主羊同買...機器人部分啊，投信就買兩檔而已，一檔是上癮，一檔是萌力」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "上影公告年月雙增，目標價永豐四百多、凱基四七八統一是四六零 [46:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:40]-[46:02] S7 提到「上一（上銀）...剛公告已經收了，相當不錯哦，年月年月雙增...永豐我都要四百多...凱基四七八統一是四六零」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "拉回三百七仍可操作，機器人漲幅需增速加快 [46:41]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[46:26]-[46:41] S7 與 S6 說「拉回三百七沒破啊，都是還是可以操作...希望它的營收的增速啦，可以再快一點」，是希望「營收增速」加快而非「機器人漲幅」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "依據投信成本，拉回頭型成本附近可進場 [47:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:01]-[47:20] S7 忠於 ASR 說「跟著投信買嘛...拉回，如果靠近投信的成本，那你就可以跟著進場...跟頭型成本差不多可以進場」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "華通第二季不如預期，但凱基調高目標價至三百六 [47:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:24]-[47:40] S7 指出「滑通的話，因為今天公報公告他的這個第二季季報稍微不如預期哦...凱基把它目標價調到三百六」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "光寶科財報漂亮，第二季賺三塊一 [40:20]，走勢強勢，只要拉回可勇敢低階 [40:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:08]-[40:40] S7 提到光寶科「財報太漂亮了，第二季就賺了三塊一嘛...只要拉回就可以勇敢低階」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "七十七家公司七月營收創歷史新高 [35:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:20]-[35:40] S7 說「目前來看七月份營收繳出來的七十七家是歷史新高的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "預計月底將破百家 [35:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:40] S7 表示「預計應該會破百家到月底啊，應該到這個十號全部公佈完應該會破百家」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "南雅科、金豪科等上市年增前五名多助解套 [36:01]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[35:40]-[36:01] S7 提到「上市年增前五名的，其實大部分都是讓你先解套的，比如說南雅科、金豪科哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "基本面好的公司即使碰股災也易率先解套 [36:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[36:02]-[36:20] S7 說「基本面好就是會縱使碰到股災，也會讓你率先解套」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "選股邏輯為年增雙增且EPS增長率超過五十趴 [37:00]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[36:40]-[37:00] S7 原話是「第二季是年紀（年季）雙增 E P S，好，然後繼增率（季增率）要高，然後超過五十趴」，句子寫成「年增雙增且EPS增長率」略有誤差。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "季線上財報好者逢回偏多 [37:05]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:04]-[37:06] S7 說「一種在季線之上...財報越好，那基本上就是逢回偏多嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "季線下者可來回做價差，如到季線減碼 [37:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:20]-[37:22] 與 [39:02] S7 提到「如果在季羨之下...你就要來回做價差...比如說到季線啊，你就要稍微做減碼」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "策略是跟著投信買的，靠近成本就進場 [37:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[37:40] S7 說「策略很簡單，就跟著投信買嘛，就是它成本在哪裡靠近它成本你就買」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "C C L的三個連帽為七月十七號的亮點 [38:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:00] S1 提到「C C L 的三個連帽，對不對？這是七月十七號講的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "南雅科在第一輪上游顆粒中現況最漂亮 [38:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:22] S7 忠於 ASR 說「南雅哥也是在所有的這個第一輪好上游顆粒部分它算是現行最漂亮吧」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "季線上（年增雙增）股票可留意，持股續報無問題 [39:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[39:00]-[39:02] S7 表示「上面這一塊就是季線之上...有拉回，我覺得都還可以多做留意，或者你持有的續報都還沒什麼問題」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "季線下股票如一頂，先基線賣一趟，再謹慎操作 [39:25]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[39:02]-[39:40] S7 說「比較經典的例子就是今天一頂...你就是基線先賣一趟嘛...今天沒有開很高，我們就要稍微謹慎一點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "光寶科第二季賺三塊一是強勢組 [40:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:00]-[40:20] S7 提到「先看光寶科。強勢組...第二季就賺了三塊一嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "三星（3037）V型反轉，季線站穩三天 [41:24]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[41:21]-[42:00] S7 介紹「三零三七的星星（欣興）...算是 V 型反轉...季線這邊已經站穩三天啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "一五九七自動化展題材，獲利零點八六 [43:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:43]-[43:00] S7 說「一五九七的值得...自動化大展嘛...它在第二季哦是獲利零點八六」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "投信偏好PCB、GET及機器人相關 [44:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:00]-[44:04] S7 忠於 ASR 指出「投信買的股票，大部分都是 PCB 最多...前兩天開始買 GET...然後有買一部分的機器人」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "望紅營收亮眼，集體營收一百零八塊 [44:43]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:40]-[44:43] S7 忠於 ASR 說「望紅...集體的營收都不用，毋容置疑啊，一百零八塊對」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "預創受主羊同買 [45:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:48] S7 忠於 ASR 提到「預創這波是主羊同買」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "上影年月年月雙增，目標價高達永豐四百多 [46:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:40]-[46:00] S7 說上銀「剛公告已經收了，相當不錯哦，年月年月雙增...目標價，對，比如說永豐我都要四百多」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "拉回三百七仍是操作區間 [46:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[46:26] S7 表示「拉回三百七沒破啊，都是還是可以操作」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "跟著投信成本進場是有效策略 [47:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:01]-[47:20] S7 指出「跟著投信買嘛...靠近投信的成本，那你就可以跟著進場」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "基本面和財報是最強底氣 [48:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[48:40] S1 總結「就是它的基本面，它的財報一定要好。這個是最強的底氣哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "不要只擔心不動作，若財報好信心可增加 [49:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[49:00] S1 說「千萬不要在那邊哈都不動作只是很擔心哦。如果您知道財報這麼樣的好的話，也許您的信心就可以多增加一些嘍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260807",
+   "sentence": "接下來市場將分化為強弱分明，著重基本面與投信買盤 [49:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[49:20] S1 表示「可能會變成強弱分明哦。所以今天的來賓都非常著重在基本面跟投信的買盤上面」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "目前台股殺尾盤下跌四百多點，上市量僅六千多億，創今年第二低量 [0:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:00]-[0:20] S1 提到「今天台股有點殺尾盤哦，跌了四百多電，重點在今天的量能上市量只有六千多億，創下了今年應該是第二低量哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "此週重要事件包括華旭財報公布和全球央行年會決策美國利率走向 [0:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[0:20] 與 [2:44] S1 說的是「回答（輝達）要公佈財報了」且「華旭也要講話哦」，並非「華旭財報公布」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "美債公債直利率上飆對科技股不利，台股呈現中高位橫盤整理 [0:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20]-[0:40] S1 表示「美國所謂的償債公債的直利率往上飆，對於他們的科技股相對不利哦，臺股也呈現比較悶哦，屬於中高位階的橫盤整理」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "量縮與橫盤整理代表市場正在等表態 [0:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:40] S1 說「量低，然後橫盤整理就是等表態呀」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "全球央行會議的重要性不及輝達財報，因為後者資訊更明確 [4:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:20] S2 指出「全球央行會議我覺得它的重要性不及輝達的財報...滑雪（華許）已經講了嘛...所以呢它應該不會有太明確的說法哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "美國股市做圓弧頭，按破浪理論可能仍有跌勢 [4:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:40] S2 忠於 ASR 說「美國的股市，現在大家看一下它好像要做一個圓弧頭了，按照破浪理論上來講還會有一波的跌勢」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "但過去三四年美國股市常在做頭後反轉，此波亦有此跡象 [5:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:01]-[5:05] S2 提到「在過去的這個三四年裡面呢哈...美國股市呢它經常會怎麼樣？哇做了一個頭出來，然後呢直接反轉...它這一波也有這個味道」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "需待輝達財報後再判斷走勢 [5:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:20] S2 表示「等到呢這個輝達公佈財報之後，那個時候呢那個走勢明確了哈，我們再來用力一點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "橫盤盤整已持續第四天，成交量縮小是好事，顯示籌碼更乾淨 [6:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:43]-[6:00] S2 說「到今天是這個橫向盤整的第四天了啊，那成交量一直縮小，其實這是好事...籌碼反而會變得比較乾淨了啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "若拉回碰觸四萬點將破，演變成 ABC 波下跌 [6:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:00] S2 指出「萬一它拉回來的話，就碰到四萬點的話，那一定破哦，一定破，車就變成 A B C 波的下跌了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "看多理由包括主計數預估今年 GDP 年增率為百分之十一點零五，並非39年的新高 [6:20]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[6:20]-[6:40] S2 原話是「主計數預估今年的 GDP 年增率百分之十一點零五，三十九年的新高哈」，而非「並非39年的新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "七月整體上市上櫃營收達五點七九兆，年增定百分之四十七點五 [7:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:40] S2 忠於 ASR 提到「整體市場上市上櫃公司呢，七月份營收五點七九兆，年正定百分之四十七點五」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "平均所需量能約一點一點二兆左右才可能突破18218點 [7:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:00] S2 忠於 ASR 字面說「大概平均要一點一點二兆左右，它才有機會突破這十八二一八啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "臺積電在等待財報答覆，目前處於週的橫盤第十週 [7:20]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[7:00]-[7:22] S2 與 S1 說臺積電「是在等回答（輝達）嗎？我覺得有可能哦...這是周的橫盤，十人周」，句子寫成「等待財報答覆」略有失真。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "預估噴出機會較大，若貨幣持續成長則無跳水理由 [7:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:41]-[7:42] S2 與 S1 忠於 ASR 說「我覺得他噴出的機會會比較大。想不出跳水的理由，如果他的貨幣一直成長的話」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "用今天的收盤價算，臺積電預估本益比僅十六點七倍，相較於一國二零二七年EPS一百四十三，太委屈了 [8:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:43]-[8:00] S2 忠於 ASR 提到「外接一國二零二七年 EPS 一百四十三嘛...用今天的收盤價來算，它預估這個本溢比才十六點七倍。對臺基店來講十六點七倍實在是太委屈了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "建議不知道買什麼股票可定時定額分批承接，避免吃虧 [8:22]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[8:20]-[8:23] S2 明確建議分批定時定額承接「臺旗艦（台積電）」，句子省略了標的名稱。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "陽極工程相對委屈，從低點反彈後，因八月二十號除權息而跳空至六百一十一塊 [9:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:00]-[9:42] S2 說明「陽氣工程是比較委屈一點的哈...它今天會變成六百一十一塊，其實最主要原因是因為它除全席了，在八月二十號它已經除全席了，所以它直接那個呃跳空下來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "其在年限處有強力支撐，且預估本益比十九倍偏低，在手訂單已超五百億，能見度至二零二七年底 [10:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:02]-[10:20] S2 提到「第一次碰年限應該都會有相當強力的支撐啊...預估它的本意比才十九倍，也算是還蠻低的...在手訂單呢早就超過五百億了哈，能見度已經到二零二七年年底了哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "光寶科在介紹後一度下跌，但今日拉漲停，七月營收年增率百分之三十七點六 [11:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:42]-[12:20] S2 說光寶科「介紹了以後呢，他哎怎麼下來了...結果他今天就拉漲停了...七月份營收年增率百分之三十七點六哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "上半年EPS四點八元，年增六十六%，取得兩家CSP客戶認證，未來兩年各貢獻十億美元營收目標 [12:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:20]-[12:40] S2 指出「上半年的 E P S 四點八元，年終於百分之六十六哦...取得兩家 CSP 客戶的認證，它接下來兩年呢，他大概可以各可以貢獻十億美元給他做營收的目標哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "籌碼穩定，不建議追高，可觀望臺達店是否需要「救救」光寶哥 [13:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[13:00]-[13:04] S2 與 S1 原話是「要不要救救臺達店？...反過來了哎...先講臺達電救救光寶哥...現在啊就是由光寶科啊小弟變大哥了」，主客顛倒。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "群聯外資買盤不多，頭型持續賣超，總庫存從高峰期的ㄧ萬多張減至不到四千張 [23:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:42]-[23:02] S3 忠於 ASR 表示群聯「外資雖然說有買...買盤不多，但最主要是頭型...一直在賣...賣超群年賣到現在可能總庫存大概不到四千張，是從原本在高峰起一萬多張賣到快到四千張」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "法人觀望，未來一週可能來到兩千兩百五十塊附近 [23:41]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[23:41]-[23:43] S3 說「G 線（季線）目前...在未來將近一個禮拜時間會來到這個相對低點，這低點對過來就大概在兩千兩百五十塊附近」，指的是季線扣抵位置而非股價或法人觀望。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "建立線目前下彎，但即將轉為上彎，今日成見多頭排列，陷阱上較強 [24:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[24:24]-[24:44] S3 忠於 ASR 提到「季線目前是一個下彎格局，但即將要轉為上彎了...今天成見多頭的排列...建立線上段來看的話，陷阱上就比較強一些」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "機體模組場中，微缸、雨沾、實權等小型股多站穩基線，有補量轉強潛力 [25:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[24:44]-[25:00] S3 說「建立啊，微缸啊，雨沾啊實權啊，其實都佔到基線以上了。所以看起來機體模組場這個區塊看起來有這些中小型的股票慢慢有轉強的態勢...在補量之後就有機會轉強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "陽極工程除權息後跳空，疊到年限有強力支撐 [9:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:40]-[10:02] S2 說明陽基工程「八月二十號它已經除全席了，所以它直接那個呃跳空下來...疊到年限...應該都會有相當強力的支撐啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "預估本益比十九倍低，在手訂單超過五百億，值得注意 [10:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:02]-[10:20] S2 指出「預估它的本意比才十九倍，也算是還蠻低的...在手訂單呢早就超過五百億了哈...應該可以值得注意一下了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "老 AI 相關如伺服器、散熱、電力皆是觀察重點 [11:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:42]-[11:00] S2 提到「已經沉浮了很久的這個老 A S 伺服器，那還有散熱，還有電力呢都應該是我們接下來要觀察的重點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "散熱族群前波漲多已拉回休息，電力和老 AI 適服器表現委屈 [11:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:00]-[11:20] S2 表示「散熱族群呢，它前一波已經漲漲了非常多，現在已經拉回來休息了。那電力呢是比較沒有動，這個老 AI 適服器也沒什麼動哈...其實都還蠻委屈的哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "小兩位數及個位數反彈幅度偏小，值得關注 [11:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:20] S2 說「小兩位數，還有甚至於這個個位數的反彈幅度啊，所以是比較委屈一點了哈...我覺得這些股票都是可以值得注意的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "光寶科七月營收年增百分之三十七點六，上半年EPS四點八元年增六十六% [12:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:20] S2 指出光寶科「七月份營收年增率百分之三十七點六哈...上半年的 E P S 四點八元，年終於百分之六十六哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "取得兩家CSP認證，目標貢獻兩年各十億美元營收 [12:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[12:40] S2 提到「取得兩家 CSP 客戶的認證，它接下來兩年呢，他大概可以各可以貢獻十億美元給他做營收的目標哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "籌碼穩定，建議觀望而非追高 [13:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[13:00] S2 表示「它籌碼還是穩定的哦...可是呢現在要不要去追高哈，我倒是覺得可能要考慮一下了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "臺達電預估本益比二十六倍偏低，可持續觀察 [14:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[14:00]-[14:20] S2 說臺達電「預估本益比的話才二十六倍...對臺達店來講其實是一個偏低的本溢哦。所以我是覺得大家是可以在呃持續觀察注意的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "華晨（一五一九）離低點近，技術面有頭肩底形態 [14:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[14:40]-[14:42] S2 提到「一五一九的華晨哈，是因為它離它的低點實在很近...從這個技術面來看，哎他有一點機會做一個這個頭肩底的味道哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "儘管七月營收年減，但EPS年增率二十四點六%，毛利率未降 [15:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:01]-[15:03] S2 指出華城「七月份的營收呢是月徵可是年減的...它的這個 EPS 還是呢年增率百分之二十四點六...毛利率沒有並沒有降低」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "成長動能來自AI資料中心、強韌電網計畫及美國基礎建設 [15:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:40] S2 列舉「AI 資料中間還有臺電的強韌電網計劃，還有美國電力基礎的建設，還有高科技建廠，那是今年一成長的主要動能」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "零元件短缺導致交貨期延至兩年半到三年 [16:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[16:21] S2 說「因為變壓器的這個零元件短缺，所以它的交貨期呢這一延到兩年半到三年」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "六百三十六塊是強勁支撐，若能守住則為安全標的 [17:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[17:00] S2 表示「六百三十六塊會是它的一個非常的強硬的強勁的支撐...如果能守得住的話，那我們是覺得說這張股票還是一張安全的股票」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "三季末開始大量出貨，老 AI 伺服器、散熱和電力是觀察重點 [10:41]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:41]-[11:00] S1 與 S2 提到「第三季末要開始大量出貨，這個這個 Rubin 這個系列了哈...老 A S 伺服器，那還有散熱，還有電力呢都應該是我們接下來要觀察的重點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "高配股如金豪科、建立威鋼表現亮眼，資金尋求高息超五趴的公司 [22:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[21:44]-[22:00] S3 說的是「尋找這種直率（殖利率）超過五趴以上的公司」，並非「高配股」，且 [25:42] 特別說金豪科配息率可能沒那麼高。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "九月十月將納入高股利成分股，資金可能提前卡位 [22:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[22:02]-[22:20] S3 提到「九月十月就開始陸續調整明年高配鞋股票會納入到新增的高股利成分股。所以我相信有一些資金可能提前在算這種東西提前在做一個卡位」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "群聯外資疑慮來自於去年賣超多，總庫存減至不到四千張 [23:02]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[23:02] S3 說「頭型（投信）不知道為什麼就對去年（群聯）特別的感冒，一直在賣...賣到現在可能總庫存大概不到四千張」，是投信而非外資，且「去年」是群聯的 ASR 誤辨。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "未來一週可能在兩千兩百五十塊附近測試低點 [23:41]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[23:41]-[23:43] S3 指的是季線扣抵位置未來一週來到 2250 元附近，並非股價在 2250 元測試低點。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "金豪科短線線型強，但需等IC設計聯巴科轉牆指標性更重要 [25:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[25:44]-[26:02] S3 忠於 ASR 說金豪科「短來看它線型是比較強的...可能要等到整個豬圈轉牆，或者等到 I C 設計的聯巴科轉牆之後，我覺得這個指標性也比較大」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "納科雖被三星拖累尾盤跌破無限時限，但若後天站穩十線有機會挑戰歷史新高 [26:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[26:02]-[26:20] S3 忠於 ASR 提到「納科...被三星拖了一下...無限時限被疊破了...如果說明後天能夠站穩十線的話，我覺得他還是有機會去挑戰歷史新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "全球希望與全球ETF均創新高，顯示指標性強 [26:43]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[26:42]-[26:44] S3 說南亞科「也是全球希望，因為全球也是他創新高」，且全球記憶體 ETF 報酬率最高，並非「全球希望與全球ETF均創新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "航運股短線強勢，SFI連續四周上漲 [27:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[27:40] S3 提到「航運股現在是呃短向是強勢的，因為報價在漲。我們看到 S F I 上個禮拜公佈出來是連續四周的上漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "基本面支撐良好，不只臺灣航母在漲，而是全球擴散效應 [28:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[28:00]-[28:20] S3 忠於 ASR 說「有基本面的支撐。那你會發現到不只有臺灣的航母在漲，其實全球行股都跟馬斯基一樣...而是全球擴散的效應」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "萬海創今年新高猛烈，主力回歸，關注歐線起貨等報價 [29:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:01]-[29:40] S1 與 S3 忠於 ASR 提到「萬海創今年新高真的好猛哦...主力回來了...看相關的報價網站，像所謂的歐線起貨」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "操作上不追高，沿五日線做多；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:02] S3 建議「不要追高啦，沿著五日線去做多」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "跌破十日線則出場 [30:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:02] S3 說「過去航海王關係就是跌破十日線你就走」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "長龍業績穩定度優於萬海，長線者可靠近無限封低承接 [30:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:40]-[30:42] S3 忠於 ASR 提到「長龍蛋它業績的穩定度比萬海來的更好...如果靠近到無限可以封低承接」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "新星彈為遊輪代表，受中東塞港影響，油價上漲有助益 [32:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[31:40]-[32:20] S3 忠於 ASR 說「新星彈就是遊輪的代表...面臨到很嚴峻的塞貴的情況，塞港的情況，所以油價...後續上漲對新來講是有幫助的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "買黑不買紅，法人買方迴流後具表現空間 [32:21]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[32:20] S3 指出「紅黑交錯的話你就買黑不買紅...法人買方如果能夠迴流的話，應該是有後續的表現空間」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "SpaceX成長性極高，未來五年營收預估二十一倍，超輝達七倍 [43:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:20]-[43:22] S4 提到「SpaceX 它的成長性未來五年...它的營收大概二十一快二十一倍了...輝達它估值是大概在二點八八倍，所以認為說它還呃超過輝達的七倍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "八月底將首度發布V3營收，供應鏈利多顯著 [43:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[43:40] S4 原話為「八月底要首度營運所謂的一個啊 starting（Starlink）的 V 三」，並非「發布V3營收」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "深達科頭肩底形態已成，需越過頸線才有機會 [45:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:44]-[45:22] S4 提到「深達坑...走了一個線形是我們講說呃頭肩底啊...要越過頸線，它肯定要拉一些量能啊突破以後，那基本上有一些機會」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "未來若熱度回歸定國衛星，則有機會 [45:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:40] S4 忠於 ASR 說「未來如果說哎剛好這個熱度又回到定國衛星，那我覺得這些來講，如果它越過僅限，那當然就有機會了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "異能（如邦達）切入 SpaceX 供應鏈，電池電磁殼、機構件、散熱皆涉足 [46:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[45:42]-[46:20] S4 介紹的是「異能（液冷）」業務的某家公司切入 SpaceX 供應鏈，將「異能」當作公司名稱並加上逐字稿完全沒有的「邦達」屬張冠李戴且無依據。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "今年營收達二點八五，年增六十六%，前七月年增約三十趴 [46:40]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[46:20]-[46:40] S4 說「今年來講說上面（上半年）已經達到二點八五，年增是六十六趴」，2.85 元是上半年 EPS，並非「今年營收達二點八五」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "八十七到九十本來為長期底部區間 [47:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:00] S4 提到「目前走的是一個基本上八十七到九十本來就是一個長期的一個底部」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260824",
+   "sentence": "在量能低迷時研究股票是沉澱的良好選項 [48:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[48:20]-[48:40] S1 總結「在這個時間點在家研究股票也是一個不錯的選項，因為現在正在沉澱，就等突破哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "近期市場面臨 CPI 年增率公布後聯準會九月升息機率高達將近九十個百分點 [0:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:00] S1 提到「CPI 年增率開出來之後，看到聯準會的九月升習機率已經高達將近九十個百分點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "市場反應與預期不同，台股一度跌近八百點，主要受 OpenAI 延後掛牌和 AI 相關的「鬼故事」影響 [0:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20] S1 指出「今天的盤中一度又跌了將近八百點，跌的就是星期天又有 AI 鬼故事啦，這個 OpenAI 說它要延後掛牌」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "部分專家提出 AI 發展過快，建議大家降規降速 [0:40]，但這可能為商場陰謀，許多 AI 股被錯殺 [2:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[0:20]-[0:40] S1 說「AI 現在發展的太快了，最好大家都降規降速哦」，且 [2:20] S1 轉述漢偉哥「其實這是商場的陰謀，今天很多 AI 股是被錯殺的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "國際指標如馬士機創下 2022 年以來歷史新高 [29:41]，顯示航運業趨勢強勁 [30:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:41]-[30:20] S1 與 S3 提到「馬士機...今天創一下二零二二年以來的歷史新高了...整個全球的航運股航運指數...其實表現都不錯」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "應關注 PCB 營收創新高，但股價尚未過高，是機會點 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40] S1 說「看到像 PCB 八苑營收創新高的幾乎全部清一色排出來哦。可是股價卻都還沒有過高，這就是機會啦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "AI 相關概念如創意、希望等在盤面上表現強悍 [11:43]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:43] S1 忠於 ASR 提到「SICK 相關概念我在盤面上是強悍的哦，像創意啊還有希望等等的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "AI 發展的討論中，有專家認為 AI 末日論是商業考量，旨在希望產業放慢最先進模型的開發速度 [19:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[19:22]-[19:42] S3 表示「他一向以來都是這種 AI 末日論的一個愛好者...有一點我覺得是商業的考量啊...因為他希望說整個產業放慢最先進的模型開發速度」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "Anthropic 已開放政府派員檢查原始程式碼，這可能阻礙其他競爭對手發展 [20:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[20:02]-[20:20] S3 指出「Anthropic 已經開放，政府可以派員來檢查他的一個原始程式碼...所以這件事情其實是在阻礙整個其他競爭對手的發展」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "八月份 CPI 核心數據超預期，使九月升級機率從六十跳到百分之八十六 [4:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:41]-[4:00] S2 提到「八月份的 C P I...只有呢核心 CPI 呢它是超過市場的預計哦，九月升級的機率呢立刻從百分之六十跳到百分之八十六哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "儘管如此，市場未如預期下跌並大漲 [4:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:20] S2 說「這個股市應該要跌了吧，結果沒有說啊反正大漲，對不對？市價指數大漲」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "第一關為台指協結算，外資淨空藍部位為八點二萬口，但已回補兩千三百一十三口空單 [4:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[4:40] S2 忠於 ASR 指出「第一關是臺子協要結算，然後到今天為止呢，八點二萬口我的外資的淨空藍部位。不過今天已經回補了兩千三百一十三口的這個空單了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "第二關是九月十七號聯準會利率決策，預計升息一碼 [5:20]，若不升息則獨立性受質疑 [5:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[5:00]-[5:22] S2 提到「九月十七號的這個美國聯整會的利率決策了，現在看起來大概應該會升起一碼了哈...它不升級的話，反而呢大家會說哎那你這個點轉會呢獨立性不見不見了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "日本央行已決定升息 [6:20]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[6:03]-[6:22] S2 預測日本央行「十七號十八號...這次升旗是升定了」，這是講者對未來會議的強烈預判，寫成「已決定升息」語氣略強。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "若日元不升值反而貶值，配合聯準會升息，美元將升值，對股市不利 [6:42]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:22]-[6:42] S2 說「萬一日這個日元呢沒有沒有升值了...它開始貶值的話，那再加上呢如果聯準會它確實有升息的話...這樣的美元呢會升值哦。那美元升值的話對對我們股市是比較不利的哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "如果中東局勢趨緩，可能導致利空出境 [6:01]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[6:01] S2 忠於 ASR 表示「如果到時候呢中東的這個局勢哎趨緩的話，哎搞不好呢就立空出境了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "九月月線目前留有上影線並小幅虧損 [7:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:00] S2 忠於 ASR 說「這個九月份的月線是留了一個上影線，收個小虧，對不對？」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "若本週周線收黑，九月月線將收黑，十月有第二次探底機會 [7:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:00]-[7:22] S2 提到「這個禮拜的周線嗯如果是收黑的話，那麼呃九月的月線就會收黑了...那十月呢繼續往下探底的機會會非常大...第二次探底」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "反之，本週周線收紅，九月月線可能收紅，十月更具上漲機會，尤其考慮第三季財報佳績 [7:22]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[7:22]-[7:40] S2 指出「如果呢這個禮拜的周線是收紅的話，那九月份的月線收紅的機會就很大了。如果九月份收紅的話，我覺得十月份繼續收紅機會更大。為什麼？因為十月要公佈...第三季的財報了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "目標價可能在五萬零五百到五萬兩千五百點之間 [8:00]。",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[7:42]-[8:00] S2 說「如果說九月十月線都收紅的話，我覺得應該有機會看到五萬零五百到五萬兩千五百點」，句子略去條件且將大盤點位寫成「目標價」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "臺積電跌破月線和季線 [9:04]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:04] S2 說「臺積電今天當然一口氣就跌破了月線跟基線了哈」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "過去兩個月跌破移動均線的次日幾乎立刻漲回 [9:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:22] S2 指出「在過去這兩個月哈，它只要是疊破了這個這些所有的移動均線的話，第二天幾乎都立刻就漲回去」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "PCB 相關股如八苑營收創新高，但尚未過高，是潛在機會 [1:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[1:40] S1 忠於 ASR 提到「看到像 PCB 八苑營收創新高的幾乎全部清一色排出來哦。可是股價卻都還沒有過高，這就是機會啦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "雲翔哥觀察到外資連續降頻和集疊醞釀 V 轉 [3:00]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[3:00] S1 忠於 ASR 說「於翔哥觀察轉機快來嘍，連續外資的降頻連續的集疊往往醞釀著就是後面的 V 轉」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**臺積電**：雖然技術面轉弱，但八月營收年增百分之五十三、月賺百分之十，連續四個月創歷史新高 [9:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[9:40]-[10:00] S2 忠於 ASR 提到臺積電「八月份的營收年賺百分之五十三哦，月賺百分之十，他是連續四個月創歷史新高...技術面雖然有出現轉弱的疑慮」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "預估本益比不到十七倍，長期看仍值得買入，可分批定時定額 [10:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:00]-[10:20] S2 說「現在預估本一比還不到十七倍哦...以長期考量的話...就定時定額分批買就對了啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**聯發科**：目前處於第四波，不排除再拉回測試三千五到四千元的可能性 [10:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[10:22]-[10:40] S2 提到聯發科「目前為止還是在第四波里面，所以我們不排除呢它還有再拉回來測試這個三千五到四千的這個可能性啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "不急於追高，拉回尋找買點較佳 [11:22]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[11:22] S2 表示「就不用急著去追高了，就拉回來的話再再來找買點就好了啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**金車**：已收復所有移動均線，技術面可注意 [14:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[14:21]-[14:40] S2 忠於 ASR 說「像金車哈...已經這個又收復了所有的移動均線...這一隻股票技術面上可以注意」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "上半年 EPS 4.22 元，年 EPS 達兩百四十六％，值得關注 [15:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[14:40]-[15:00] S2 原話為「上半年的 E P S 四點二二元哈，年終於（年增率）百分之兩百四十六哈」，並非「年 EPS 達兩百四十六％」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**見頂**：整理中，保持強勢股特性 [15:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:02]-[15:40] S2 忠於 ASR 提到「再過來是見頂...盤了一個月了...技術面來講的話，它是強勢股啊」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "有量突破高點挑戰五百九十八塊目標 [15:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[15:44]-[16:00] S2 說「只要有量的話，突破這邊的高點哈...那他來挑戰五百九十八塊應該不會有太大問題」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**連帽**：技術面略有麻煩，創高後拉回是常態 [16:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[16:02]-[16:22] S2 忠於 ASR 提到「連帽就比較這個技術面上來講比較有一點麻煩...你現在創高的股票幾乎都拉回了哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "不跌破四百七十八塊有機會反轉，跌破四百一十五塊則需注意下探季線風險 [17:00]。",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[16:40]-[17:00] S2 說「萬一跌回四百七十八塊就要注意它可能會下探季線哦...季線的位置呢大概在四百一十五塊這個附近」，並非「跌破四百一十五塊則需注意下探季線風險」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "PCB 幾乎每一檔營收創新高，多頭形態下有機會率先拉出漲勢 [18:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[17:40]-[18:00] S1 總結「PCB 剛剛講的幾乎每一檔都在創新高的路上...又是一個多頭形態的狀態的話，它就很有機會在後續率先拉出一波漲勢」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "AI 錯殺股（散熱或機體）有商機可尋 [18:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[18:20] S1 說「今天被錯殺的 AI 股等下幫你清點，不管是散熱或機體都大有商機在裡面哦」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**航運股**：受紅海亂局影響運價上漲 [2:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[2:20]-[2:40] S1 提到「油價往上漲，紅海的亂吼還在亂，運價也在往上衝」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "馬士機創下 2022 年新高 [30:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[29:41]-[30:00] S1 與 S3 說「馬士機，股價到今天下午盤是創下二零二二年來新高」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "建議資金分散，不應全壓航運股 [30:41]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[30:41] S3 建議「你要做資金的分散，你不能全壓航運股」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "萬海試圖回到月線以上，若突破高點有機會挑戰波段高點 [31:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[31:20] S3 提到「萬海...今天看起來試圖要轉回到月線以上。如果回到月線再突破這高點...可能就有機會重新挑戰這個波段的一個高點」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**行星**：受遊輪運輸船隻減少影響，具後續想像空間 [32:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[31:41]-[32:00] S3 忠於 ASR 說「星星...有很多掛這個伊朗級的遊輪被集成了。所以全球能夠坐遊輪運輸的船隻大大幅減少...對新英來講，它反而就有後續的想象空間」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "萎縮回月線合理，大戶和外資皆在買方 [32:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[32:20] S3 提到「亮人這邊萎縮回到月線我覺得是合理的，大戶重新再再買發，外資在買方」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "**臺機電**：業績強勁，Q1/Q2 成長率約七十八％ [43:20]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[43:02]-[43:20] S4 明確指出「以亞翔來講就是說以 Q one 跟 Q two 來比來講，哎它的成長率大概有七十八」，並非「臺機電（台積電）」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "今年預估六十五塊，本益比約十一倍 [43:22]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[43:22] S4 說「今年大概估到六十五塊了...它的今年的本意比大概十一倍」主詞仍是亞翔，承接前句誤指為台積電。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "雅祥在手訂單四千四百億，分散性佳，明年成長性可能超三四十％ [45:20]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[44:02] 與 [45:20]-[45:40] S4 提到「雅祥在手訂單是四千四百億哦...它分散性其實還不錯...明年的成長性可能會呃超過百分之三四十都有可能嘛」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "操作上建議在區間內等待入場點 [46:40]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[46:22]-[46:40] S4 建議「設定一個自己可以接受的一個入場券的位置點...就可以設一個所謂的區間操作」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "目前市場量能萎縮，入場多停滯，待市場量能放大後跟進 [47:04]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[47:04]-[47:21] S4 指出「整體的一個市場的量全部萎縮掉了...入場來講就有一種就是停滯的一個狀況。所以只要這個市場的亮起來，自然這輛當然它會跟上來」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "大力光在級別之下有止跌反彈契機 [34:00]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[34:00] S1 忠於 ASR 說「但是級別之下就有機會」，救救大力光。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "國鼎在五百二到五百三左右為箱型低點 [38:42]；",
+   "verdict": "contradicted",
+   "raw_verdict": "contradicted",
+   "anchor_ok": true,
+   "why": "[38:42] S4 講的是「國劇（國巨）...大概在五百二五百三左右，我認為是一個這個箱型的一個一個低點了底部」，誤植為「國鼎」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "日月光在六百五到六百七八的箱型整理中，可觀望箱型突破 [40:40]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[40:40]-[40:42] S4 提到日月光「大概六百六百七六百八左右到六百五剛好是一個箱型一樣...如果你要等到箱型突破當然也可以了」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "中小型股如德維鎖漲停、強貿強勁 [41:02]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[41:02]-[41:20] S4 說「像這個德維啊是直接鎖漲停。那強貿基礎上也非常強」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "功率元件箱型已突破，機會點仍大 [42:00]；",
+   "verdict": "supported",
+   "raw_verdict": "minor",
+   "anchor_ok": true,
+   "why": "[41:42]-[42:00] S4 講的是上游磊晶的「嘉晶」箱型已突破，「如果整個這個所謂的呃功率元件有整個拉起來」，並非「功率元件箱型已突破」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "臺機電雖軟，但業績好，產能擴張目標達九萬片至十一萬片 [42:44]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[42:22]-[42:44] S4 提到「臺積電最近是比較比較軟一點...兩米九萬片要到十十一萬片，哎這其實是是增加蠻多的」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "雅祥 Q1/Q2 成長率七十八％，今年估值約十一倍，本益比偏低 [43:20]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[43:20]-[43:23] S4 指出「以亞翔來講就是說以 Q one 跟 Q two 來比來講，哎它的成長率大概有七十八...它今年的本意比大概十一倍」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "其分散性高，佔比多在東協新加坡等 [45:02]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[45:01]-[45:20] S4 說「這三千億裡面他有講這個百分之九十左右呢，大概是在東協，所以東協就是新加坡...它分散性其實還不錯」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "雲翔哥認為短線操作可在區間內進行，不需急於追高 [39:21]；",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[39:21]-[39:40] S4 表示「現在箱形來講，那你就貼一個箱形來做也可以...做一個箱型的一個整理」。",
+   "q38": null
+  },
+  {
+   "id": "moneyshow_20260914",
+   "sentence": "若破關鍵支撐點則不建議操作 [38:06]。",
+   "verdict": "supported",
+   "raw_verdict": "supported",
+   "anchor_ok": true,
+   "why": "[38:03]-[38:06] S1 與 S4 提醒「如果破還是要注意...破基本上就不要不要去做了」。",
+   "q38": null
+  }
+ ]
+}
