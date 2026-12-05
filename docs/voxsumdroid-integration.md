@@ -332,7 +332,7 @@ Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `do
 
 ### Q1. Artifacts
 
-No HF repo yet: Prime6 is not published. Files are handed over directly; pin by SHA-256.
+Prime6 is published on Hugging Face (repos, revisions and sizes in §13). Pin by revision and by SHA-256 (reports/v6_release_manifest.md).
 
 | File | Bytes | SHA-256 |
 |---|---|---|
@@ -406,7 +406,7 @@ Per part, while it has more than 6 `## ` sections: merge the adjacent pair with 
 
 ### Q10. Ask
 
-Keep the Gemma E2B/E4B card for Ask. Prime6 was neither trained nor evaluated on RAG.
+Decision 2026-12-05: Prime6 is meant to answer Ask in the next release, replacing the Gemma E2B/E4B card. Prime6 was neither trained nor evaluated on RAG, so Ask quality is not validated yet: run the Ask acceptance tests (answer within 20 s, citations) before removing the Gemma card. If zero-shot Ask fails, a small format-adapter fine-tune is the planned fallback.
 
 ### RAM
 

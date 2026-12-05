@@ -1,78 +1,34 @@
-# Meeting Summarizer — Prime6（過渡出貨）與 Prime8 / v8（研發中）
+# Meeting Summarizer — Prime Minutes 端側會議摘要模型
 
-> **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`).
-> - **Shipping in the next Prime Minutes version:** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model that replaces all older summary models; AI notes are removed and Prime6 is also meant to answer **Ask**. Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
-> - **In progress, one app version later:** `Prime8` / v8 (the actual fix). **No release gate is fully green yet** (see Status below).
+> **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV).
+> - **Ships in the next Prime Minutes version:** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models, AI notes are removed, and Prime6 is also meant to answer **Ask** (not yet trained or evaluated on RAG). Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
+> - **In progress, one app version later:** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code currently lives on branch `v8/day1-eval-scrubber`.
 > - **Languages:** trained and evaluated on **Traditional Chinese (zh-TW) only**. English and Simplified Chinese are **untrained and unmeasured** ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)); the `-zh-` in the Hugging Face repo names means exactly that.
-> - **Speed/RAM reference device:** since 2026-12-05 the **Galaxy Note 10+ (SM-N9750, Snapdragon 855, 12 GB)** replaces the Galaxy A53 (no longer accessible). First clean `Prime6-2GB` run there (4 threads, `MFA_PREFILL=128`): 4k prefill ≈ 36 tok/s, decode ≈ 5.3 tok/s; 32k prefill ≈ 21 tok/s (≈ 25 min), decode ≈ 2.1 tok/s; peak process RSS ≈ 2.0 GB. Older A53 figures below are historical and not comparable; thresholds set on the A53 must be re-calibrated on the Note 10+.
+> - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) since 2026-12-05. The Galaxy A53 is no longer accessible, so A53 figures are historical.
+> - **Where to click:** [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
 
-> **方向（2026-12-05，owner 決策）：Prime6（Prime6-3.5GB / Prime6-2GB）是過渡模型：覆蓋率較高、摘要比所有舊模型更易讀，雖未完全解決摘要品質問題（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)），仍隨 Prime Minutes 下一版出貨並取代所有舊摘要模型；英文與簡體中文尚未訓練亦未量測（已知問題，[#11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。v8（Prime8）持續改進至達到出貨門檻，於再下一版出貨。**
-> 新一代摘要器 **v8 / Prime8**：單一共用 `Bolt-E4B` `.litertlm`，32k 上下文三模式——
-> `SUMMARY_BRIEF_500`（≤500 字執行摘要＋Audio-Map）、`TITLE`（全場標題）、
-> `RAG_QA`（會議資料集問答，校準棄答、零 `##` 污染）——執行於手機 LiteRT
->（`libLiteRt.so`＋分叉 `mfa::Engine`＋per-token INT8 KV）。排程見 `v8_Master_Plan_v1.4`
->（Fast-Track D1–D6、`Bolt-E4B` 唯一、零 `agy` Gemini Task）。v6 的實驗歷史與比較範例在
-> [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)；Prime6 的整合文件見 [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§12、§13）。
+## 現況一覽（2026-12-05）
 
-## 狀態（Day 4d，2026-12-05）
+| 項目 | 狀態 | 說明 |
+|---|---|---|
+| **Prime6-3.5GB / Prime6-2GB** | **下一版 App 出貨（過渡模型）** | 取代所有舊摘要模型、移除 AI 筆記，並規劃同時負責 **Ask**（尚未針對 RAG 訓練或評估，待驗證）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
+| **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
+| **語言** | **僅繁體中文（zh-TW）** | **英文與簡體中文尚未訓練、尚未量測**（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
+| **速度／記憶體基準** | **Galaxy Note 10+** | 2026-12-05 起取代 Galaxy A53（A53 目前無法存取）。Prime6-2GB 已有首次乾淨量測（見下）；Prime6-3.5GB 與 Prime8 在 Note 10+ 的量測排程中 |
+| **iOS** | 引擎尚未建置 | 需要 macOS；步驟見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine) |
 
-- **選定 `end` arm（Day 4d；dev N=16；主機端 `.tflite` 伺服器評估，**非**手機實機）：**
-  RAG 均分 **0.9167**（`_mid` 0.7917）、Brief 合規 **87.5%**（`_mid` 68.75%）、
-  `TITLE` **15/16**、`CheckB_20` 精確 **85.7%**（12/14；`_mid` 78.6%）。
-  主機速度：預填約 120 tok/s、解碼約 4.44 tok/s。
-  前一輪 Day 4c（較舊評分器）：Brief 0.75、`TITLE` 1.00、RAG 0.7167。
-- **數值的限制：** dev N=16 每題約 6 pt，95% 誤差約 ±0.14；`_mid` 的 `CheckB_20` 兩次執行結果不同（12/14 與 11/14），
-  評估伺服器的確定性修正與新評分器（RAG 評分改版）正在進行，因此以上數字僅供參考，不是定案。
-- **已知缺口（尚不可出貨，目前沒有任何門檻全綠）：** `TITLE` 15/16 < 100%；Brief 合規 87.5%
-  （缺口為相鄰時間碼間隔 < 60 秒）；`CheckB_20` 85.7% < 90%；RAG 均分雖高於 0.85，
-  但評分器改版中，須於封測確認；封測 `data/v8test/`、Day-5 盲測人評
-  （Ŵ >= 72%、LCB95 >= 62%、E_sev/段 <= 0.25、TITLE >= 4.3/5.0）與 Note 10+ 浸泡（原 A53 浸泡，2026-12-05 改以 Note 10+ 為速度／記憶體基準）皆待執行。
-- **下一步：** 評分器確定性與改版 -> Brief 後處理（時間碼間隔）與 `TITLE` 規則修正 -> RAG 後綴候選驗證
-  -> 封存 `data/v8test/` -> Note 10+ 浸泡（摘要 <= 28 秒、標題 < 5 秒、RSS <= 3.418 GB；此門檻原以 A53 訂，待於 Note 10+ 重新標定）-> 盲測人評 A/B ->
-  Stage-4B 精簡 `<= 2.50 bpw`（`~1.98 GB`、`qdu8`+HR+OCTAV+RCO、全局 donor k/v 用 `QC8W`）。
+## 下載與整合（Prime6）
 
-## 產品合約（三模式、單一共用 `.litertlm`、後綴熱 KV）
+- **模型與引擎（Hugging Face）：**
+  - [Prime6-3.5GB（`33c5483`）](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)：品質優先版
+  - [Prime6-2GB（`c740721`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)：輕量版（主圖 1.65 GB）
+  - [mfa 引擎（`0218b13`）](https://huggingface.co/Luigi/Prime6-mfa-engine)：Android arm64-v8a；執行於手機 `libLiteRt.so`＋分叉 `mfa::Engine`
+- **檔案大小與 SHA-256：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
+- **App 整合規格與檢查表：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§11–§13）
 
-`[共用逐字稿 0..N]` 只預填一次，再依後綴範圍順序解碼，不重複佔用逐字稿 KV 記憶體：
+## Prime6 的品質與效能
 
-| # | 模式 | 提示詞順序 | 輸出合約 |
-|---|---|---|---|
-| 1 | `TITLE`（先行，≤35 toks、<5 秒） | `[逐字稿]`＋標題後綴 | 單行、≤20 中文字（英文未訓練／未驗證，見 [#11](https://github.com/vieenrose/PrimeMinutes/issues/11)），0 `##`、0 時間碼；隨後 `kv_pos → N` 回捲 |
-| 2 | `SUMMARY_BRIEF_500` | `[逐字稿]`（超 32k 加 `L_k` 備忘）＋摘要後綴 | 1–2 個 `##`、每句 30–37 字、去引用後 ≤500 字、≤6 個 `[mm:ss]`（間隔 ≥60 秒） |
-| 3 | `RAG_QA` | `[Query]`＋倒 U 形片段 `[R1,R3,…,R4,R2]`（K ≤ 8、≤14k toks、`[M1 \| 日期 \| mm:ss]`）＋`[Query＋棄答後綴]` | 有據引用 `[M1 \| mm:ss]` 或校準棄答，0 `##` 污染 |
-
-C++ 守衛按模式隔離：`[446, 488]` 句號 EOS 加成＋≤6 時間戳狀態機**只跑摘要模式**；
-`[` 與 `|` 列為 `DRY` 斷詞符以保住引用；Python 與 C++ 兩端鎖定 `enable_thinking=false`。
-超 32k 時以滾動 `L_0 → L_1 → L_2` 備忘（≤220 tok）延續上下文。
-
-## 出貨門檻（全綠才出貨）
-
-- **摘要：** 封測盲測 Ŵ ≥ 72% 且 LCB₉₅ ≥ 62%（對 v6/mobile-v2）、E_sev/段 ≤ 0.25、crit2 ≥ 95.4%。
-- **`TITLE`：** 100% 單行 ≤20 字（英文詞數門檻待英文支援後訂）、相關度 ≥ 4.3/5.0、0% 無中生有。
-- **`RAG_QA`：** 引用 ≥ 85%、幻覺 ≤ 基礎 Bolt＋1 pt、棄答 F1 ≥ 0.85、0% `##` 污染。
-- 教師／評審**只走 Gemini Task 網頁＋Drive**（Carbon/Neon 教、Hydrogen/Neon 判、零 `agy`）；
-  RTX 5090＋DGX Spark 只在 `Dr. GRPO` 內圈當快速校準代理。
-
-## 快速排程（D1–D6）
-
-1. **D1：** 封存 `data/v8test/`、清除 Track-B-v2 迴圈片段、落地 C++ 熱 KV 回捲＋守衛、打包 Gemini Task。
-2. **D2：** 1.5 epoch 32k 多任務 SFT（65/12/23）＋`Context-DPO`、零 LLM 哨兵檢查。
-3. **D3：** 多任務 `Dr. GRPO`（80/14/6 分組、βKL 0.06 RAG／0.025 摘要）＋`SLERP` 回 DPO。
-4. **D4：** `D2_S12`（~5 bpw）QAT-KD → `inject_litertlm` → 主機對齊＋Note 10+ 浸泡（原 A53）
-  （摘要 ≤28 秒、標題 <5 秒、RSS ≤ 3.418 GB）。
-5. **D5：** 封測 `v8test`＋盲測人評 A/B → 通過全部出貨門檻後才發佈 v8.0。
-6. **D6：** 解耦 ≤2.50 bpw 精簡版（`qdu8`＋HR＋RCO、全局 donor k/v 用 `QC8W`）、Note 10+ 浸泡（原 A53）＋封測門檻。
-
-## 即時化路徑（Prime Minutes）
-
-後綴熱 KV（TITLE 先解 ≤35 toks、回捲、再解 BRIEF）＋增量預填 KV 複用＋`Partial(reset)`
-串流，目標對接 Prime Minutes 串流合約（`Utterance` 增量附加／`UtteranceSnapshot`
-穩定區分／`Partial`／`SummaryComplete`）與增量串流 ASR。待辦：`mfa5` 前綴複用修正
-（CPU 實測皆 `reused 0`、預填 141–342 秒）＋上述 Note 10+ 浸泡，之後直播摘要才省得下轉寫等待時間。
-
-## v6 雷達圖 2（Radar 2）：Prime Minutes 下一版出貨 `Prime6-3.5GB` 與 `Prime6-2GB`
-
-下一個 Prime Minutes 版本以 **Prime6-3.5GB 與 Prime6-2GB** 取代所有舊摘要模型（Prime8 於再下一版）。
+### 品質（Radar 2）
 
 ![Radar 2：Prime6-3.5GB、Prime6-2GB、e4b mobile ft v2](docs/img/radar2.svg)
 
@@ -83,16 +39,97 @@ C++ 守衛按模式隔離：`[446, 488]` 句號 EOS 加成＋≤6 時間戳狀�
 | e4b mobile ft v2 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
-- **Prime6-2GB** 尚未完成 Hydrogen 評審的彙整，且速度／記憶體量測改以 Note 10+ 為基準（A53 無法存取；32k 實測峰值 `VmHWM` ≈ 1.98 GB、預填 ≈ 21 tok/s、解碼 ≈ 2.1 tok/s，見上方說明），其餘 crit 1/3/4/6 在此表仍標 **未測**（crit 3/6 的門檻以 A53 訂，待重新標定），雷達圖僅畫已測軸（crit 2、crit 5）。
-- 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；腳本 `scripts/radar2*.py`。
+- **Prime6-2GB** 的 Hydrogen 評審尚未彙整，因此 crit 1/3/4/6 在表中仍標「未測」，雷達圖只畫已測軸（crit 2、crit 5）。
+- 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
-### v6 for Prime Minutes — 發佈連結
+### 速度與記憶體（Galaxy Note 10+，Prime6-2GB）
 
-- [Prime6-3.5GB（HF，`33c5483`）](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)、[Prime6-2GB（HF，`c740721`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)、[mfa 引擎（HF，`0218b13`；Android arm64-v8a，iOS 步驟見卡片）](https://huggingface.co/Luigi/Prime6-mfa-engine)。
-- 檔案大小與 SHA-256：[reports/v6_release_manifest.md](reports/v6_release_manifest.md)；App 整合：[docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§11–§13）。
+Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_PREFILL=128`、2026-12-05 乾淨量測：
 
-## 連結
+| 情境 | 預填 | 解碼 | 處理程序記憶體峰值（`VmHWM`） |
+|---|---|---|---|
+| 4k（3,600 tokens） | 約 36 tok/s（約 98 秒） | 約 5.3 tok/s | 約 1.96 GB |
+| 32k（31,900 tokens） | 約 21 tok/s（約 25 分鐘） | 約 2.1 tok/s | 約 1.98 GB |
 
-- 主計畫：`v8_Master_Plan_v1.4_FastTrack_Bolt4GB_MultiFunc_2026-12-03.md`（scratch 存檔）。
-- v6 歷史（已凍結）：[docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)。
-- App 整合：`docs/voxsumdroid-integration.md`（maintainer 維護；Prime8 brief 待補）。
+- 32k 期間裝置可用記憶體最低約 7.4 GB。
+- 32k 冷預填約需 25 分鐘，所以長會議必須靠增量預填與前綴 KV 複用，不能整段重算。
+- 「4k 冷／熱」兩次預填相同，因為都從頭預填，並未測試前綴複用。
+- **歷史資料（不可與上表比較）：** Prime6-3.5GB 在 Galaxy A53 的 32k 實測 `VmHWM` 3.407 GB、預填 14.8 tok/s、解碼 1.69 tok/s（見 [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)）。
+
+## Prime8（v8）：研發中，尚未達標
+
+### 目前進度（Day 4d，2026-12-05）
+
+- 選定 `end` 分支，在主機端 `.tflite` 伺服器上評估（dev N=16，**非手機實機**）：`RAG_QA` 均分 0.9167、`SUMMARY_BRIEF_500` 合規 87.5%、`TITLE` 15/16、`CheckB_20` 精確 85.7%（12/14）。
+- **這些數字僅供參考，不是定案：** dev 只有 16 題，95% 誤差約 ±0.14；評分器正在改版，新評分器在 `CheckB_20` 給 `end` 的 RAG 分數為 0.760（可答題 0.66），閘門仍未達標。
+- 已做：評估伺服器確定性修正；摘要與標題的後處理在離線評估達到 16/16（尚未移植到 C++ 引擎）。
+- **缺口：** `TITLE` 15/16 < 100%；摘要合規 87.5%（缺口為相鄰時間碼間隔 < 60 秒）；`CheckB_20` 85.7% < 90%；封測 `data/v8test/`、盲測人評與手機浸泡皆尚未執行。
+- 細節見本頁最下方「訓練與評估細節」。
+
+### 產品合約（三模式，單一模型，後綴熱 KV）
+
+`[共用逐字稿 0..N]` 只預填一次，再依後綴範圍順序解碼，不重複佔用逐字稿 KV 記憶體。目前以 split-graph `.tflite`（與 Prime6 相同的 mfa 引擎）評估；最終封裝格式待定。
+
+| # | 模式 | 輸入 | 輸出合約 |
+|---|---|---|---|
+| 1 | `TITLE`（先行解碼，目標 ≤35 toks、< 5 秒） | 逐字稿 ≤ 32k：`[逐字稿]`＋標題後綴；> 32k：去除標題與時間碼的 `[L_final＋Briefs]` 彙整＋標題後綴 | 單行；≤ 20 中文字或 ≤ 10 英文詞（程式已實作，但英文尚未訓練、尚未驗證，見 [#11](https://github.com/vieenrose/PrimeMinutes/issues/11)）；0 個 `##`、0 個時間碼；隨後 `kv_pos → N` 回捲 |
+| 2 | `SUMMARY_BRIEF_500` | `[逐字稿]`（超過 32k 加滾動備忘 `L_k`，≤ 220 tok）＋摘要後綴 | 1–2 個 `##`、每句 30–37 字、去引用後 ≤ 500 字、≤ 6 個 `[mm:ss]`（相鄰間隔 ≥ 60 秒） |
+| 3 | `RAG_QA`（跨會議問答） | `[Query]`＋倒 U 形片段 `[R1,R3,…,R4,R2]`（K ≤ 8、≤ 14k toks、片段標記 `[M1 \| YYYY-MM-DD \| mm:ss]`）＋`[Query＋棄答後綴]` | 每項陳述附來源引用 `[M編號 \| YYYY-MM-DD \| mm:ss]`；片段未提及、資訊不足、無法確認或矛盾時校準棄答；0 個 `##` 污染 |
+
+- 推論守衛按模式隔離：`[446, 488]` 句號 EOS 加成與 ≤ 6 個 `[mm:ss]` 狀態機**只在 `SUMMARY_BRIEF_500` 啟用**；`[`、`]`、`|` 列為 `DRY` 斷詞符以保住引用；Python 與 C++ 兩端鎖定 `enable_thinking=false`。
+- 超過 32k 時以滾動備忘 `L_0 → L_1 → L_2`（≤ 220 tok）延續上下文。
+
+### 出貨門檻（全綠才出貨，目前沒有任何一項全綠）
+
+- **摘要：** 封測盲測 Ŵ ≥ 72% 且 LCB₉₅ ≥ 62%（對 v6／mobile-v2）、E_sev／段 ≤ 0.25、crit2 ≥ 95.4%。
+- **`TITLE`：** 100% 單行且 ≤ 20 字（英文 ≤ 10 詞）、相關度 ≥ 4.3／5.0、0% 無中生有。
+- **`RAG_QA`：** 引用 ≥ 85%、幻覺 ≤ 基礎 Bolt＋1 pt、棄答 F1 ≥ 0.85、0% `##` 污染。
+- **手機浸泡：** 摘要 ≤ 28 秒、標題 < 5 秒、RSS ≤ 3.418 GB。**這組數字原以 Galaxy A53 訂定，改用 Note 10+ 後須重新標定**（Note 10+ 與 A53 的數字不可直接比較）。
+
+### 即時化路徑（Prime Minutes）
+
+目標：後綴熱 KV（標題先解、回捲、再解摘要）＋增量預填與 KV 複用＋`Partial(reset)` 串流，對接 Prime Minutes 的串流合約（`Utterance` 增量附加、`UtteranceSnapshot` 穩定區分、`Partial`、`SummaryComplete`）與增量串流 ASR。前綴複用先前實測為 `reused 0`（預填 141–342 秒）；Prime6 的 mfa 引擎已含前綴複用修正，Prime8 路徑尚未重新量測。
+
+## 文件、歷史與授權
+
+- **App 整合指南：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（Prime6 見 §11–§13；Prime8 部分待補）
+- **Prime6 檔案校驗：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
+- **Prime6 評估報告：** [reports/radar2_report.md](reports/radar2_report.md)
+- **v6 實驗歷史與比較範例（已凍結）：** [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)
+- **Prime8 程式碼：** 分支 `v8/day1-eval-scrubber`（`eval/title_rag_v8.py`、`eval/rag_prompt_v8.py`、`scripts/lt_server_v8.py` 等）
+- **授權：** 本倉庫目前尚未指定授權條款（待 owner 決定）。
+
+<details>
+<summary>訓練與評估細節（內部研發紀錄）</summary>
+
+### Day 4d 主機端評估
+
+| 指標 | `_mid` | `end`（選定） |
+|---|---|---|
+| `RAG_QA` 均分 | 0.7917 | 0.9167 |
+| `SUMMARY_BRIEF_500` 合規 | 68.75% | 87.5% |
+| `TITLE` | 15/16 | 15/16 |
+| `CheckB_20` 精確 | 78.6%（兩次執行出現 12/14 與 11/14） | 85.7%（12/14） |
+| 主機速度（預填／解碼） | 138／5.12 tok/s | 120／4.44 tok/s |
+
+- 前一輪 Day 4c（較舊評分器）：Brief 0.75、`TITLE` 1.00、RAG 0.7167。
+- 確定性修正後，`end` 在 `CheckB_20` 三次執行輸出一致（12/14）。
+- 新評分器 `hybrid_rag_gate_v2` 在 `CheckB_20` 上重算 `end`：0.760（棄答 1.0，可答題 0.66，主要受事實召回限制）；這是另一個資料集與評分方式，不能與上表的 dev-16 均分直接比較。
+- 摘要與標題的後處理在離線評估：摘要 14 → 16/16、標題 15 → 16/16（C++ 引擎尚未移植）。
+- 候選 RAG 後綴 S2 在 `CheckB_20` 為 13/14，但 dev-16 下降約 0.02，且有引用錯誤，因此未採用。
+- 以上皆為 dev N=16，僅供趨勢參考。
+
+### 研發排程與訓練配方（Fast-Track D1–D6）
+
+教師與評審只走 Gemini Task 網頁＋Google Drive；RTX 5090＋DGX Spark 只在 `Dr. GRPO` 內圈作為快速校準代理。
+
+1. **D1：** 封存 `data/v8test/`、清除 Track-B-v2 迴圈片段、落地 C++ 熱 KV 回捲與守衛、打包 Gemini Task。
+2. **D2：** 1.5 epoch 32k 多任務 SFT（65/12/23）＋`Context-DPO`、零 LLM 哨兵檢查。
+3. **D3：** 多任務 `Dr. GRPO`（80/14/6 分組、βKL 0.06 RAG／0.025 摘要）＋`SLERP` 回 DPO。
+4. **D4：** `D2_S12`（約 5 bpw）QAT-KD → 注入打包 → 主機對齊＋手機浸泡。
+5. **D5：** 封測 `v8test`＋盲測人評 A/B → 通過全部出貨門檻後才發佈 v8.0。
+6. **D6：** 解耦 ≤ 2.50 bpw 精簡版（約 1.98 GB、`qdu8`＋HR＋OCTAV＋RCO、全局 donor k/v 用 `QC8W`）、手機浸泡＋封測門檻。
+
+主計畫存於內部，未隨本倉庫公開。
+
+</details>
