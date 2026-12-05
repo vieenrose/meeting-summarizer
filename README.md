@@ -57,7 +57,15 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 - 32k 期間裝置可用記憶體最低約 7.4 GB。
 - 32k 冷預填約需 25 分鐘，所以長會議必須靠增量預填與前綴 KV 複用，不能整段重算。
 - 「4k 冷／熱」兩次預填相同，因為都從頭預填，並未測試前綴複用。
-- **參照模型的 Note 10+ 速度（e4b mobile-v2、Bolt 4GB，LiteRT-LM CPU，4k／32k）：** 量測中，數據補上後更新此表。
+**各模型並排（同一支 Note 10+、同一天量測；預填／解碼單位 tok/s）：**
+
+| 模型 | 預填 4k／32k | 解碼 4k／32k | `VmHWM` | 備註 |
+|---|---|---|---|---|
+| Prime6-2GB | 36／21 | 5.3／2.1 | 約 1.98 GB | mfa 引擎 |
+| Prime6-3.5GB | 39.1／19.3 | 4.67／1.83 | 3.32–3.33 GB | mfa 引擎 |
+| Prime8（d4d） | 44.2／21.6 | 4.95／1.83 | 3.30–3.32 GB | mfa 引擎；品質未過關（見上） |
+| e4b mobile-v2（Gemma-4 E4B 官方，參照） | 31.2／未測 | 4.52／未測 | 約 7.0 GB | LiteRT-LM 原版 CPU，僅 4k |
+| Bolt 4GB 官方（參照） | 37.3（866 tokens） | 4.32 | 約 3.73 GB | 官方 `.litertlm` 圖形的上下文上限只有 2048 tokens：4k、32k 會報 `Exceeding the maximum number of tokens allowed`，**無法讀整場會議** |
 - **歷史資料（不可與上表比較）：** Prime6-3.5GB 在 Galaxy A53 的 32k 實測 `VmHWM` 3.407 GB、預填 14.8 tok/s、解碼 1.69 tok/s（見 [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)）。
 
 ## Prime8（v8）：研發中，尚未達標
