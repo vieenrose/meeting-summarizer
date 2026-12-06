@@ -19,7 +19,11 @@
 - Numeric guards abandoned (engine: no chunk info; caller: 0 corrections, p95 4.82 → 9.82 s).
 - Mobile RAM/speed for Prime8 `day4e` unmeasured.
 
-## Open owner decisions
-1. Strict vs tolerant correctness rule. 2. Fate of `dev20_zh_2h_01`. 3. Adopt `dev_rag_20.corrected.json` as official gold. 4. HF publication + sha256 manifest.
+## Owner decisions (2026-12-06, item 90)
+- **Factuality rule: Mixed** — strict on numbers and units, tolerant on phrasing/synonyms (Hydrogen judge rubric). The proxy is still not a gate.
+- **Corrected dev20 gold adopted as official** (`eval/v8_day4/dev_rag_20.json`; only value change `dev20_zh_s_02` 6310 → 6301; previous gold kept as `dev_rag_20.original.json`). Numbers quoted before this date used the original gold.
+- **HF publication of `day4e`: later** (no upload, no sha256 manifest now).
+- **PR #6 stays open** until the Prime6-2GB Radar 2 update is folded in.
+- Still open: fate of `dev20_zh_2h_01` (currently flagged `exclude_from_rank`, diagnostic only).
 
 Details: `eval/v8_day4/` (harness, genealogy, labels, notes).
