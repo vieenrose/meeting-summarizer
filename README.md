@@ -2,7 +2,7 @@
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV).
 > - **Ships in the next Prime Minutes version:** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models, AI notes are removed, and Prime6 is also meant to answer **Ask** (not yet trained or evaluated on RAG). Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
-> - **In progress, one app version later:** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code currently lives on branch `v8/day1-eval-scrubber`.
+> - **In progress, one app version later:** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code currently lives on branch `v8/day1-eval-scrubber`. Candidate `day4e` was **frozen on 2026-12-06 by owner decision (an arbitrage, not a passed gate)**: 12/14 exact citations on `dev20` answerable items; see the Day 4e section.
 > - **Languages:** trained and evaluated on **Traditional Chinese (zh-TW) only**. English and Simplified Chinese are **untrained and unmeasured** ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)); the `-zh-` in the Hugging Face repo names means exactly that.
 > - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) since 2026-12-05. The Galaxy A53 is no longer accessible, so A53 figures are historical.
 > - **Where to click:** [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
@@ -12,7 +12,7 @@
 | 項目 | 狀態 | 說明 |
 |---|---|---|
 | **Prime6-3.5GB / Prime6-2GB** | **下一版 App 出貨（過渡模型）** | 取代所有舊摘要模型、移除 AI 筆記，並規劃同時負責 **Ask**（尚未針對 RAG 訓練或評估，待驗證）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
-| **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
+| **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（見下方 Day 4e）。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
 | **語言** | **僅繁體中文（zh-TW）** | **英文與簡體中文尚未訓練、尚未量測**（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
 | **速度／記憶體基準** | **Galaxy Note 10+** | 2026-12-05 起取代 Galaxy A53（A53 目前無法存取）。Prime6-2GB 已有首次乾淨量測（見下）；Prime6-3.5GB 與 Prime8 在 Note 10+ 的量測排程中 |
 | **iOS** | 引擎尚未建置 | 需要 macOS；步驟見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine) |
@@ -70,6 +70,31 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 
 ## Prime8（v8）：研發中，尚未達標
 
+### 凍結候選：`day4e`（2026-12-06，owner 裁定）
+
+**這是 owner 的仲裁，不是通過出貨門檻。** 決定原文：「On gèle `day4e` et on rend la main au Mainteneur」。
+
+- **檔案：** `model_split_lm_v8_d4e.tflite`，2,661,121,280 B，sha256 `35a131e2c45cb58566105af89bf2728ecb68fe3a96ec688322e7fce43016fe67`（2026-12-06 重新校驗相符）。base 為 Bolt bf16 ＋ DPO LoRA（13 對、6 步）。**權重尚未發布到 Hugging Face**（待 owner 同意）。
+- **評分：** 單一官方尺度，Gemini 4 Hydrogen 12 次判分（168 個判斷），`dev20` 14 個可答題，主機端 `.tflite`，**非手機實機**：
+
+| 指標 | `day4e` |
+|---|---|
+| `[[k]]` 引用精確 | 12/14 = 85.7%（排除壞金標 `dev20_en_ans_01`：12/13 = 92.3%，高於產品守線 90%） |
+| 事實正確 | **12/14**（見下方金標更正；評審原判 11/14） |
+| Check A（標題，7 場多視窗會議） | 7/7 單行、0 bleed |
+| Check B-11 | 引用 7/7、正確 7/7、棄答 4/4，英文 2/2 |
+| 棄答（`dev20`） | 6/6；誤棄答 4.8%；乾淨棄答 10/10 |
+| 迴圈／時間碼洩漏／格式錯誤引用 | 0／0／0 |
+
+- **`dev20` 金標瑕疵：** `dev20_zh_s_02` 金標寫 `6310`，但引用片段 `[[5]]` 逐字為「六千三百一」＝6301，所以「唯一的數字錯誤」是金標錯，**六個候選皆被同一錯誤扣分**；`dev20_zh_s_06` 的 `gold_facts` 不完整；`dev20_en_ans_01` 答案在檢索視窗外，所有候選皆失敗，不具鑑別力。官方金標保持不變，更正副本見 `eval/v8_day4/dev_rag_20.corrected.json`（是否採為官方待 owner 決定）。`dev20_zh_2h_01` 的處置亦待決。
+- **尚未驗證，請勿當成已達成：**
+  - Lock-128（128 個 RAG 案例、25 場未見會議）從未建立，Carbon 的停止判準因此**未能評估**。
+  - 自動「正確性」代理**不是門檻**：修復後與人工標籤一致 86.8%、Cohen κ 0.649，門檻為 92% 與 κ ≥ 0.85；剩餘分歧是「嚴格或寬鬆」的定義問題。
+  - 評審是 Gemini 4 Hydrogen，不是人；它沒有複審上述金標。
+  - 兩種數字守衛皆已放棄（引擎端無 chunk 資訊；呼叫端實測 0 次修正、p95 4.82 s → 9.82 s、誤重試 9.7%）。
+  - Prime8 在手機上的 RAM 與速度**尚未量測**（上表 d4d 數字不代表 `day4e`）。
+- **紀錄與腳本：** [eval/v8_day4/](eval/v8_day4/)（harness、系譜腳本、105 個人工標籤案例、各實驗報告）。
+
 ### 目前進度（Day 4d，2026-12-05）
 
 - 選定 `end` 分支，在主機端 `.tflite` 伺服器上評估（dev N=16，**非手機實機**）：`RAG_QA` 均分 0.9167、`SUMMARY_BRIEF_500` 合規 87.5%、`TITLE` 15/16、`CheckB_20` 精確 85.7%（12/14）。
@@ -108,6 +133,7 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 - **Prime6 檔案校驗：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
 - **Prime6 評估報告：** [reports/radar2_report.md](reports/radar2_report.md)
 - **v6 實驗歷史與比較範例（已凍結）：** [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)
+- **Prime8 Day 4 harness 與凍結紀錄：** [eval/v8_day4/](eval/v8_day4/)
 - **Prime8 程式碼：** 分支 `v8/day1-eval-scrubber`（`eval/title_rag_v8.py`、`eval/rag_prompt_v8.py`、`scripts/lt_server_v8.py` 等）
 - **授權：** 本倉庫目前尚未指定授權條款（待 owner 決定）。
 
