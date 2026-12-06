@@ -67,5 +67,5 @@ Note: the engine card now has iOS build steps and a rebuild note.
 | Repo | Card revision | Change |
 |---|---|---|
 | Prime6-3.5GB | `991d9312e12907ee65b160a870cda2c6913a7468` | README + manifest.json: Note 10+ numbers, direct links, d3 0.698, softcap by app |
-| Prime6-2GB | `9999e97ef65f007e2e85a8b2535084dbd5cafb74` | README + manifest.json: Note 10+ numbers replace stale A53 line, manifest README sha re-aligned |
+| Prime6-2GB | `f92e179f67ab15a47f6ab30ce41bd13a799f11a1` | README + manifest.json: Note 10+ numbers, final Hydrogen Crit 1/4 (67/67), manifest README sha re-aligned (previous card rev `9999e97e`) |
 | Engine | `d8b0d9a83a206a7a088d9412ec1402d7e52d38c5` | README: softcap fix, Note 10+ numbers; `SHA256SUMS` verified OK against `dist/android-arm64-v8a/` |
