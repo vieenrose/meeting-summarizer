@@ -55,7 +55,7 @@ Reste à arbitrer par le Mainteneur : **`dev20_zh_2h_01`** (les six candidats é
 - Exp-2b étiquetage des 105 cas : `~/.cache/v8_exp2b/{cases_labeled.csv,ARBITRAGE.html,DAY4I_PROXY_SHEET.md,proxy_calibration_v2.json}`.
 - Exp-3 réparation de la règle : `~/.cache/v8_exp3/{DAY4J_RULE_FIX.md,cases_reranked.csv,proxy_calibration_v3.json,harness/proxy_fixed.py,harness/tests_proxy.py}` (24 tests unitaires).
 - Rapports candidats : `DAY4E_REPORT.md`, `DAY4F_REPORT.md`, `DAY4G_REPORT.md`, `v8_day4d/day4_mid_vs_end_report.md`. `day4c` (hors pool) n'en a pas.
-- Diagnostic Carbon (1 unité, Gemini Task, sortie brute Drive `1jJIGa1_1DUoUNOk8CiZk1KIwsT9c_OFH`) : recommande Exp-1 sans ré-entraînement avant toute nouvelle manche DPO — chemin suivi.
+- Diagnostic Carbon (1 unité, Gemini Task, sortie brute Drive du diagnostic Carbon, dossier v8_day4_sorties_2026-12-05) : recommande Exp-1 sans ré-entraînement avant toute nouvelle manche DPO — chemin suivi.
 
 ## 6. Ce que le Mainteneur a maintenant à décider
 
