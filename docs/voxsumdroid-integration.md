@@ -418,9 +418,9 @@ The next Prime Minutes version ships **Prime6-3.5GB** and **Prime6-2GB** and rep
 
 | Item | Link | Pinned revision |
 |---|---|---|
-| Prime6-3.5GB (quality) | [HF](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` |
-| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` | Card revision a9bd7a9c (README only; weight files unchanged at c740721f).
-| mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` |
+| Prime6-3.5GB (quality) | [HF](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` | Card revision `991d9312` (README + manifest only; weight files unchanged at `33c54830`; pin the app on `33c54830`). |
+| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` | Card revision `9999e97e` (README + manifest only; weight files unchanged at `c740721f`; pin the app on `c740721f`). |
+| mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` | Card revision `d8b0d9a8` (README only: softcap fix, Note 10+ numbers; binaries unchanged at `0218b137`; pin on `0218b137`). |
 | Sizes and SHA-256 of every file | `reports/v6_release_manifest.md` | — |
 
 Prime6-2GB uses the same graph layout, signatures, embedders, prompts, sampler profile and engine as Prime6-3.5GB; §12 applies unchanged except Q1 (files: use the 2GB repo) and RAM (host RSS 2.25 GB at 32k; A53: not measured, and no longer a reference device since 2026-12-05 because the phone is inaccessible; speed/RAM reference is now the Galaxy Note 10+ SM-N9750, Snapdragon 855, 12 GB, 4 threads, MFA_PREFILL=128, clean run 2026-12-05: 4k prefill 36.4-36.6 tok/s and decode 5.3-5.4 tok/s; 32k prefill 21.4 tok/s (1,493 s) and decode 2.07 tok/s; peak process VmHWM 1.98 GB at 32k, minimum device MemAvailable 7.4 GB; these Note 10+ numbers are not comparable with the A53 figures quoted for Prime6-3.5GB above). Quality: d3 0.6145 (3.5GB: 0.6980), crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7. iOS: engine not built yet (needs macOS; steps in the engine card).
