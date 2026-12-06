@@ -14,7 +14,7 @@
 | **Prime6-3.5GB / Prime6-2GB** | **下一版 App 出貨（過渡模型）** | 取代所有舊摘要模型、移除 AI 筆記，並規劃同時負責 **Ask**（尚未針對 RAG 訓練或評估，待驗證）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
 | **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（見下方 Day 4e）。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
 | **語言** | **僅繁體中文（zh-TW）** | **英文與簡體中文尚未訓練、尚未量測**（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
-| **速度／記憶體基準** | **Galaxy Note 10+** | 2026-12-05 起取代 Galaxy A53（A53 目前無法存取）。Prime6-2GB 已有首次乾淨量測（見下）；Prime6-3.5GB 與 Prime8 在 Note 10+ 的量測排程中 |
+| **速度／記憶體基準** | **Galaxy Note 10+** | 2026-12-05 起取代 Galaxy A53（A53 目前無法存取）。Prime6-2GB、Prime6-3.5GB 與 Prime8（d4d）在 Note 10+ 均已有量測（見下） |
 | **iOS** | 引擎尚未建置 | 需要 macOS；步驟見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine) |
 
 ## 下載與整合（Prime6）
@@ -35,14 +35,14 @@
 | 模型 | 單元數 | 矛盾率 % | 每矛盾字數（↑佳） | 每千字矛盾 | 無依據 % | d3（3 集均值） |
 |---|---|---|---|---|---|---|
 | Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 |
-| Prime6-2GB | 未測 | 未測 | 未測 | 未測 | 未測 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
+| Prime6-2GB | 3268 | 14.37 | 225 | 4.44 | 0.56 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
 | e4b mobile ft v2 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
 | e4b mobile（Gemma-4 E4B 官方，未微調；參照） | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 |
 | Bolt 4GB（v5 架構，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
-- **參照模型：** e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆；雷達圖仍只畫 Prime6 與 e4b mobile ft v2，待 Note 10+ 速度數據齊全後再重畫含參照模型的版本。
-- **Prime6-2GB** 的 Hydrogen 評審尚未彙整，因此 crit 1/3/4/6 在表中仍標「未測」，雷達圖只畫已測軸（crit 2、crit 5）。
+- **參照模型：** e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆；雷達圖只畫 Prime6-3.5GB、Prime6-2GB 與 e4b mobile ft v2，記憶體與預填速度（crit 3/6）已改用 Galaxy Note 10+ 數據，六軸皆有量測值。
+- **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
 ### 速度與記憶體（Galaxy Note 10+，Prime6-2GB）

@@ -201,6 +201,46 @@
    "d3_mean3": 0.593
   },
   "Prime6-2GB": {
+   "sets": {
+    "msdev": {
+     "units": 644,
+     "chars": 20244,
+     "contradicted": 109,
+     "unsupported": 5,
+     "unparsed": 0,
+     "contr_per_1000_chars": 5.384311400908912,
+     "chars_per_contr": 185.72477064220183,
+     "contr_rate_pct": 16.925465838509318,
+     "unsup_pct": 0.7763975155279503
+    },
+    "q12": {
+     "units": 1318,
+     "chars": 49274,
+     "contradicted": 210,
+     "unsupported": 8,
+     "unparsed": 0,
+     "contr_per_1000_chars": 4.26188253439948,
+     "chars_per_contr": 234.63809523809525,
+     "contr_rate_pct": 15.933232169954476,
+     "unsup_pct": 0.6069802731411229
+    },
+    "ali20": {
+     "units": 1306,
+     "chars": 36550,
+     "contradicted": 134,
+     "unsupported": 4,
+     "unparsed": 0,
+     "contr_per_1000_chars": 3.6662106703146375,
+     "chars_per_contr": 272.76119402985074,
+     "contr_rate_pct": 10.260336906584993,
+     "unsup_pct": 0.30627871362940273
+    }
+   },
+   "contr_per_1000_chars_mean3": 4.437468201874343,
+   "chars_per_contr_mean3": 225.3537275101171,
+   "contr_rate_pct_mean3": 14.373011638349595,
+   "unsup_pct_mean3": 0.563218834099492,
+   "unparsed_units": 0,
    "d3": {
     "msdev": 0.599,
     "q12": 0.5417,
@@ -208,8 +248,7 @@
    },
    "d3_mean3": 0.6145,
    "crit2": "53/54",
-   "crit7": "54/54",
-   "note": "Hydrogen judging skipped (Gemini quota 8%): no contradiction/unsupported numbers"
+   "crit7": "54/54"
   }
  }
 }

@@ -41,8 +41,23 @@ for arm, pat in ARMS.items():
     o["unparsed_units"] = sum(x["unparsed"] for x in S)
     o["d3"] = dict(zip(SETS, D3[arm])); o["d3_mean3"] = sum(D3[arm]) / 3
     out["arms"][arm] = o
-out["arms"]["Prime6-2GB"] = {"d3": dict(zip(SETS, D3["Prime6-2GB"])), "d3_mean3": 0.6145, "crit2": "53/54", "crit7": "54/54",
-                             "note": "Hydrogen judging skipped (Gemini quota 8%): no contradiction/unsupported numbers"}
+# Prime6-2GB: 67 Gemini-Web Hydrogen lots (p62gb_judge, synced from AIW ~/.cache/v6_p62gb_judge/verdicts.json); same rule as eval/judge_hydrogen.py: minor -> supported
+rows_all = json.load(open(W + "p62gb_verdicts.json", encoding="utf-8"))
+o = {"sets": {}}
+for s_ in SETS:
+    rows = [dict(r, verdict="supported" if r["raw_verdict"] == "minor" else r["raw_verdict"]) for r in rows_all if r["set"] == s_]
+    n = len(rows); ch = sum(len(r["sentence"]) for r in rows)
+    c = sum(r["verdict"] == "contradicted" for r in rows); u = sum(r["verdict"] == "unsupported" for r in rows)
+    o["sets"][s_] = dict(units=n, chars=ch, contradicted=c, unsupported=u, unparsed=0, contr_per_1000_chars=1000 * c / ch,
+                         chars_per_contr=ch / max(c, 1), contr_rate_pct=100 * c / n, unsup_pct=100 * u / n)
+S = o["sets"].values()
+o["contr_per_1000_chars_mean3"] = sum(x["contr_per_1000_chars"] for x in S) / 3
+o["chars_per_contr_mean3"] = 1000 / o["contr_per_1000_chars_mean3"]
+o["contr_rate_pct_mean3"] = sum(x["contr_rate_pct"] for x in S) / 3
+o["unsup_pct_mean3"] = sum(x["unsup_pct"] for x in S) / 3
+o["unparsed_units"] = 0
+o["d3"] = dict(zip(SETS, D3["Prime6-2GB"])); o["d3_mean3"] = 0.6145; o["crit2"] = "53/54"; o["crit7"] = "54/54"
+out["arms"]["Prime6-2GB"] = o
 json.dump(out, open(W + "radar2_metrics.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"replies {len(rep)} unparsed {len(bad)} {bad} per arm {per_arm}")
 print("| arm | units | contr % | chars/contr (3-set) | contr/1000ch | unsupported % | d3 | unparsed |\n|---|---|---|---|---|---|---|---|")
