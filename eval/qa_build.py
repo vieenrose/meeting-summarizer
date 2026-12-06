@@ -5,8 +5,9 @@ questions the model answers correctly without any text (guessable). Usage: qa_bu
 import argparse, json, os, re, requests
 from concurrent.futures import ThreadPoolExecutor
 ap = argparse.ArgumentParser(); ap.add_argument("split"); ap.add_argument("tr"); ap.add_argument("out"); ap.add_argument("--slices", type=int, default=8); ap.add_argument("--per", type=int, default=4)
-ap.add_argument("--url", default="http://127.0.0.1:8791/v1"); ap.add_argument("--model", default="q38"); ap.add_argument("--parallel", type=int, default=3)
+ap.add_argument("--url", default="http://127.0.0.1:8791/v1"); ap.add_argument("--model", default="q38"); ap.add_argument("--parallel", type=int, default=3); ap.add_argument("--reverse", action="store_true"); ap.add_argument("--limit", type=int, default=0)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+import threading; LOCK = threading.Lock()
 sec = lambda t: sum(int(x) * 60 ** i for i, x in enumerate(reversed(t.split(":")))); TS = re.compile(r"^\[(\d+(?::\d+)+)\]")
 nz = lambda s: re.sub(r"\s", "", s)
 PQ = """下面是一場會議逐字稿的一個片段（語音辨識結果，可能有錯字）。請出 {k} 個問題，用來檢驗一份會議摘要是否涵蓋這個片段的重要內容。
@@ -28,8 +29,22 @@ PJ = """比對每一題的標準答案與作答。作答與標準答案意思相
 
 
 def ask(p, mt=3000):
-    r = requests.post(a.url + "/chat/completions", json={"model": a.model, "messages": [{"role": "user", "content": p}], "temperature": 0, "max_tokens": mt, "chat_template_kwargs": {"enable_thinking": False}}, timeout=3600).json()
-    t = r["choices"][0]["message"].get("content") or "" if "choices" in r else ""
+    if a.url == "go":   # 2026-11-11 user approved OpenCode Go for the pool questionnaires; chat-completions models with reasoning off, usage logged
+        import time; t = ""
+        for k in range(5):
+            try:
+                r = requests.post("https://opencode.ai/inference/go/openai/v1/chat/completions", json={"model": a.model, "messages": [{"role": "user", "content": p}], "temperature": 0, "max_tokens": mt, "reasoning_effort": "none"},
+                                  headers={"Authorization": "Bearer " + open(os.path.expanduser("~/.secrets/opencode_key")).read().strip(), "User-Agent": "qa-build/1.0", "x-opencode-session": f"qa-build-{os.getpid()}"}, timeout=900)
+                if r.status_code == 200:
+                    r = r.json(); t = r["choices"][0]["message"].get("content") or ""
+                    with LOCK: open(a.out.rstrip("/") + ".usage.jsonl", "a").write(json.dumps(r.get("usage", {})) + "\n")
+                    break
+                if r.status_code not in (429, 500, 502, 503, 504): print("go error", r.status_code, r.text[:200], flush=True); break
+            except requests.RequestException: pass
+            time.sleep(min(60, 5 * 2 ** k))
+    else:
+        r = requests.post(a.url + "/chat/completions", json={"model": a.model, "messages": [{"role": "user", "content": p}], "temperature": 0, "max_tokens": mt, "chat_template_kwargs": {"enable_thinking": False}}, timeout=3600).json()
+        t = r["choices"][0]["message"].get("content") or "" if "choices" in r else ""
     m = re.search(r"\[.*\]", t, re.S)
     try: return json.loads(m.group(0)) if m else []
     except Exception: return []
@@ -57,5 +72,6 @@ def one(sid):
 
 
 with ThreadPoolExecutor(a.parallel) as ex:
-    r = [x for x in ex.map(one, json.load(open(a.split))["heldout"])]
+    ids = [x for x in json.load(open(a.split))["heldout"] if x != "usage"]; ids = ids[::-1] if a.reverse else ids
+    r = [x for x in ex.map(one, ids[:a.limit] if a.limit else ids)]
 print(a.out, "sessions", len(r), "questions/session", [n for _, n in r])

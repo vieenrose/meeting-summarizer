@@ -85,10 +85,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=BASE)
     ap.add_argument("--lora", help="qat_lora.safetensors from distill/sft_mobile_qat.py")
+    ap.add_argument("--scales", help="qat_scales.safetensors from distill/qat_long.py: learned weight-row and activation scales, "
+                                     "written after the LoRA is merged on the ORIGINAL grid")
     ap.add_argument("--mobile-out")
     ap.add_argument("--gguf-out")
     ap.add_argument("--tmp", default="/dev/shm")
     ap.add_argument("--hf-out", help="keep the dequantized float checkpoint here (for litert-torch export_hf)")
+    ap.add_argument("--ref-config", default=REF_CONFIG, help="HF repo whose config/tokenizer the float checkpoint takes "
+                    "(google/gemma-4-E4B-it for E4B)")
     ap.add_argument("--float-merge", action="store_true",
                     help="--hf-out holds base + LoRA delta in float, NOT rounded on Google's grid (a delta below half a "
                          "2/4-bit step is erased by that rounding); for evaluation and for re-quantization")
@@ -130,6 +134,13 @@ def main():
             tensors[wkey] = pack_int(q, bits)
         print(f"merged LoRA: {changed}/{total} integers changed ({changed / total:.3%})")
 
+    if a.scales:
+        n = 0
+        for k, v in load_file(a.scales).items():
+            key = next(c for c in ("model." + k, k, k.replace("model.", "", 1)) if c in tensors)
+            assert tensors[key].shape == v.shape, key
+            tensors[key] = v.to(tensors[key].dtype); n += 1
+        print(f"scales replaced: {n}")
     # 2. the mobile checkpoint
     if a.mobile_out:
         os.makedirs(a.mobile_out, exist_ok=True)
@@ -174,7 +185,7 @@ def main():
         else:
             out[k] = t
     save_file(out, os.path.join(hf, "model.safetensors"), metadata={"format": "pt"})
-    ref = snapshot_download(REF_CONFIG, allow_patterns=["*.json", "*.jinja", "tokenizer*"])
+    ref = a.ref_config if os.path.isdir(a.ref_config) else snapshot_download(a.ref_config, allow_patterns=["*.json", "*.jinja", "tokenizer*"])
     for x in os.listdir(ref):
         if os.path.isfile(os.path.join(ref, x)) and not x.startswith("model"):
             shutil.copy(os.path.join(ref, x), hf)

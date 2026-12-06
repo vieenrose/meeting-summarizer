@@ -60,7 +60,7 @@ CUDA_VISIBLE_DEVICES=0 $PY distill/merge_agent_lora.py --adapter runs/sft/agent/
 # 4. conversions by the students (v5 zero-shot, v6) on the held-out journals, one server per GPU
 for spec in "v5|$PWD/runs/sft/agent/ft-v5-q4_0.gguf|0|8150" "v6|$PWD/runs/sft/agent/ft-v6-q4_0.gguf|1|8151"; do
   IFS='|' read -r tag m g port <<< "$spec"
-  CUDA_VISIBLE_DEVICES=$g ~/llama.cpp/build-cuda/bin/llama-server -m $m -ngl 99 -c 32768 -np 4 --jinja --port $port --alias rt \
+  CUDA_VISIBLE_DEVICES=$g ~/llama.cpp/build-cuda/bin/llama-server -m $m -ngl 99 -c 65536 -np 4 --jinja --port $port --alias rt \
     > logs/convert_$tag.srv.log 2>&1 &
   echo $! > logs/convert_$tag.pid
 done
@@ -80,7 +80,7 @@ done; done
 kill $JU; sleep 20
 # titles by v6 (v5's are in reports/title_eval.txt), and v6 still reading as well as v5
 judge_up 0.72
-CUDA_VISIBLE_DEVICES=1 ~/llama.cpp/build-cuda/bin/llama-server -m $PWD/runs/sft/agent/ft-v6-q4_0.gguf -ngl 99 -c 16384 -np 4 \
+CUDA_VISIBLE_DEVICES=1 ~/llama.cpp/build-cuda/bin/llama-server -m $PWD/runs/sft/agent/ft-v6-q4_0.gguf -ngl 99 -c 65536 -np 4 \
   --jinja --port 8140 --alias rt > logs/title_v6.srv.log 2>&1 &
 ST=$!
 until curl -sf localhost:8140/health >/dev/null; do sleep 3; done

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# 2026-10-30 base arm (user): same rows/eval as sft1/sft2, but from LiquidAI/LFM3-1.7B-Base (same tokenizer + chat template),
+# so no instruct/thinking post-training to fight. r32 all-Linear, lr 2e-4, 2 epochs (base needs more steps than instruct).
+set -uo pipefail
+cd /home/luigi/meeting-summarizer; R=reports/lfm3.txt; O=runs/lfm3; PY=~/.venvs/lfm3/bin/python
+B=/media/big-disk-2/lfm3/LFM3-1.7B-Base; W=/media/big-disk-2/lfm3; LC=/home/luigi/llama.cpp-lfm3; BIN=$LC/build-cuda/bin
+JG=/media/big-disk-2/lfm3_screen_judge/gemma-4-31B_q4_0-it.gguf
+export CUDA_VISIBLE_DEVICES=0 PYTORCH_ALLOC_CONF=expandable_segments:True VIBEVOICE_PLUGIN=$HOME/.cache/ms-tools/stub PYTHONPATH=$HOME/.cache/ms-tools/stub
+log() { echo "$(date +%m-%d\ %H:%M) $*" | tee -a $R; }
+export_() { # tag lora-dir
+  local T=$1
+  $PY distill/lfm3_merge.py $B $2 $W/merged-$T > $O/logs/merge_$T.log 2>&1 || { log "$T merge failed"; return 1; }
+  $PY $LC/convert_hf_to_gguf.py $W/merged-$T --outtype bf16 --outfile $W/$T-bf16.gguf > $O/logs/conv_$T.log 2>&1 || { log "$T convert failed"; return 1; }
+  $BIN/llama-imatrix -m $W/$T-bf16.gguf -f $O/calib.txt -c 2048 --chunks 60 -ngl 99 -o $W/$T.imatrix > $O/logs/imat_$T.log 2>&1
+  $BIN/llama-quantize --imatrix $W/$T.imatrix $W/$T-bf16.gguf $O/$T-Q4_0.gguf Q4_0 > $O/logs/quant_$T.log 2>&1 || { log "$T quant failed"; return 1; }
+  $BIN/llama-perplexity -m $W/$T-bf16.gguf -f $O/kl.txt -c 2048 --chunks 30 -ngl 99 --kl-divergence-base $W/$T.kld > $O/logs/klb_$T.log 2>&1
+  $BIN/llama-perplexity -m $O/$T-Q4_0.gguf -c 2048 --kl-divergence-base $W/$T.kld --kl-divergence -ngl 99 > $O/logs/kl_$T.log 2>&1
+  log "$T imatrix Q4_0 written; KL vs own bf16 $(grep -E 'Mean    KLD' $O/logs/kl_$T.log | awk '{print $3}'), same top1 $(grep 'Same top' $O/logs/kl_$T.log | awk '{print $4}')%"
+  rm -f $W/$T.kld; }
+T=sftb; log "$T export epoch0 (val 0.678 < epoch1 0.731)"
+export_ $T $O/$T/epoch0 || exit 1
+bash scripts/lfm3_eval.sh $T $O/$T-Q4_0.gguf
+log "SFTB DONE"

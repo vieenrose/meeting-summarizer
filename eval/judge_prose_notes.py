@@ -41,7 +41,7 @@ PROMPT = """以下是一場會議的筆記，以及根據筆記寫成的摘要�
 
 
 def sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[。！？])", text.replace("\n", "")) if len(CITE.sub("", s).strip()) >= 6]
+    return [s.strip() for s in re.split(r"(?<=[。！？])|\n", text) if len(CITE.sub("", s).strip()) >= 6]
 
 
 def main():

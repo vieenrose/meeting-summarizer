@@ -28,3 +28,6 @@ site/dist/
 unsloth_compiled_cache/
 .agents/
 site/dist_v2/
+
+# LiteRT C++ build tree (CMake artefacts)
+tools/litert_fused/cpp/build/

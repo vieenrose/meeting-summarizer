@@ -31,8 +31,7 @@ def budget(pdir, tdir, out):
     print(f"{len(res)} parts, mean {sum(res.values()) / len(res):.0f} chars")
 
 
-# 2026-11-24 review r3: '#' required — body sentences starting with 決定… (7/900 r2 outputs) were cut as list headers
-HEAD = re.compile(r"^\s*#+\s*(決定|待辦)[^\n]*$", re.M)
+HEAD = re.compile(r"^\s*(?:#+\s*)?(決定|待辦)[^\n]*$", re.M)
 
 
 def split_lists(prose):

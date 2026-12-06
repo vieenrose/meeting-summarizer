@@ -47,9 +47,21 @@ PROMPT = """你是嚴格的事實查核員。以下是會議逐字稿的片段�
 只輸出 JSON：{{"verdict": "supported|contradicted|unsupported", "why": "簡短理由"}}"""
 
 
-def sentences(prose):
-    """Split on 。！？ keeping each sentence's citations with it."""
-    parts = re.split(r"(?<=[。！？])", prose.replace("\n", ""))
+def sentences(prose, strip_titles=False):
+    """Split on 。！？ keeping each sentence's citations with it.
+    strip_titles = line-bounded units (2026-11-16, review of round 5). Without it the line breaks are removed first, so
+      - a "## title" is glued to the first sentence of its topic and judged against the excerpt of that sentence alone;
+      - list lines without a final 。 (決定 / 待辦 items of the compact format, some lines of the mobile-v2 dense list) are glued
+        into one unit of up to 7 claims, together with the next title and its first sentence.
+    With it: a unit never crosses a line, title lines (#...) and the list header are not judged, the list marker is removed."""
+    if strip_titles:
+        parts = []
+        for l in prose.split("\n"):
+            l = re.sub(r"^[-*•]\s+", "", l.strip())
+            if l and not l.startswith("#") and l != "重點清單":
+                parts += re.split(r"(?<=[。！？])", l)
+    else:
+        parts = re.split(r"(?<=[。！？])", prose.replace("\n", ""))
     return [p.strip() for p in parts if len(re.sub(CITE, "", p).strip()) >= 8]
 
 
@@ -99,7 +111,13 @@ def main():
     ap.add_argument("--retrieve-uncited", action="store_true",
                     help="judge uncited sentences too: excerpt = windows around the best char-bigram matching lines")
     ap.add_argument("--think", action="store_true", help="let the judge think (model default template)")
+    ap.add_argument("--strip-titles", action="store_true", help="title lines (#...) are not part of the judged unit")
+    ap.add_argument("--reuse", nargs="*", default=[], help="earlier reports of the same candidate: the verdict of an identical (id, sentence) unit is copied, only the other units are judged")
     args = ap.parse_args()
+    old = {}
+    for f in args.reuse:
+        old.update({(r["id"], r["sentence"]): r for r in json.load(open(f, encoding="utf-8"))["rows"]
+                    if r["verdict"] in ("supported", "contradicted", "unsupported")})
     chat = (ChatClient(args.judge_url, args.judge_model, max_tokens=8000, temperature=None, no_chat_template_kwargs=True) if args.think
             else client(args.judge_url, args.judge_model, 300))
     jobs = []
@@ -110,11 +128,13 @@ def main():
         prose = json.load(open(p, encoding="utf-8")).get("prose", "")
         lines = [parse_line(l) for l in open(os.path.join(args.transcripts, sid + ".txt"),
                                               encoding="utf-8").read().splitlines() if l.strip()]
-        for s in sentences(prose):
+        for s in sentences(prose, args.strip_titles):
             jobs.append((sid, s, excerpt(s, lines) or (retrieve(s, lines) if args.retrieve_uncited else None)))
 
     def one(job):
         sid, s, ex = job
+        if (sid, s) in old:
+            return dict(old[(sid, s)])
         if ex is None:
             return {"id": sid, "sentence": s, "verdict": "uncited"}
         for _ in range(3):
@@ -137,7 +157,8 @@ def main():
     print(f"{args.candidate}: n={len(sess)} sentences {len(rows)} judged {len(judged)} "
           f"supported {c['supported']/n:.0%} contradicted {c['contradicted']/n:.0%} unsupported {c['unsupported']/n:.0%} "
           f"| contradicted/session {c['contradicted']/len(sess):.2f} unsupported/session {c['unsupported']/len(sess):.2f} "
-          f"| uncited {sum(r['verdict'] == 'uncited' for r in rows)/max(1, len(rows)):.0%}")
+          f"| uncited {sum(r['verdict'] == 'uncited' for r in rows)/max(1, len(rows)):.0%}"
+          + (f" | reused {sum((r['id'], r['sentence']) in old for r in rows)}" if args.reuse else ""))
     json.dump({"candidate": args.candidate, "rows": rows}, open(args.out, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 

@@ -37,6 +37,7 @@ class GPTQLinear(QATLoRA):
     def setup(self):
         self.H, self.n, self.collect, self.qint = None, 0, False, None
         self.rq_scale = None          # set when the layer is re-quantized to fewer bits on a new grid
+        self.wd = None                # --dense: the float target weight (e.g. a post-trained model), replaces base + LoRA
 
     def scale(self):
         return self.rq_scale if self.rq_scale is not None else self.base.weight_scale.float()
@@ -44,7 +45,7 @@ class GPTQLinear(QATLoRA):
     def requantize(self, bits, alphas=torch.linspace(0.3, 1.0, 15)):
         """Move this layer to a `bits`-bit grid with new per-row scales, chosen to minimize the rounding MSE
         of the fine-tuned float weight (GPTQ then rounds on that grid)."""
-        w = self.target() * self.base.weight_scale.float()
+        w = self.wd.float() if self.wd is not None else self.target() * self.base.weight_scale.float()
         qmin, qmax = -(2 ** (bits - 1)), 2 ** (bits - 1) - 1
         amax = w.abs().amax(1, keepdim=True).clamp_min(1e-12)
         best, best_s = None, None
@@ -71,6 +72,8 @@ class GPTQLinear(QATLoRA):
         s = b.weight_scale.to(x.dtype)
         if self.qint is not None:
             w = self.qint.to(x.dtype) * self.scale().to(x.dtype)
+        elif self.wd is not None:
+            w = self.wd.to(x.dtype)
         else:
             w = (self.int_weights().to(x.dtype) + (self.scaling * self.lora_B.to(x.dtype) @ self.lora_A.to(x.dtype)) / s) * s
         out = torch.nn.functional.linear(xq, w, b.bias)
@@ -79,8 +82,10 @@ class GPTQLinear(QATLoRA):
     def target(self):
         """The fine-tuned float weight, in units of the row's scale (the new scale after requantize())."""
         if self.rq_scale is not None:
-            return self.wf / self.rq_scale
+            return self.wf.to(self.rq_scale.device) / self.rq_scale   # wf is parked on the CPU after GPTQ
         s = self.base.weight_scale.float()
+        if self.wd is not None:
+            return self.wd.float() / s
         return self.int_weights().float() + (self.scaling * self.lora_B.float() @ self.lora_A.float()) / s
 
 
@@ -127,7 +132,8 @@ def gptq(W, H, qmin, qmax, block=128, damp=0.01, act_order=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="unsloth/gemma-4-E2B-it-qat-mobile")
-    ap.add_argument("--lora", required=True)
+    ap.add_argument("--lora", default="")
+    ap.add_argument("--dense", default="", help="dir of float safetensors whose linears are the GPTQ target (no LoRA)")
     ap.add_argument("--rows", default="data/train/agent_sft_rows_v6.jsonl")
     ap.add_argument("--out", required=True, help="packed mobile checkpoint (for inject_litertlm.py)")
     ap.add_argument("--calib", type=int, default=96, help="training segments used as calibration")
@@ -139,6 +145,7 @@ def main():
                     help="re-quantize the MLP of --requant-layers to this many bits on new per-row scales "
                          "(E4B mobile ships int4 MLP everywhere; E2B uses int2 in layers 15-34)")
     ap.add_argument("--requant-layers", default="0-999", help="inclusive layer range, e.g. 14-41")
+    ap.add_argument("--targets", default="", help="regex of linears to wrap (default: sft_mobile_qat.TARGETS)")
     a = ap.parse_args()
     if not os.path.isdir(a.base):
         from huggingface_hub import snapshot_download
@@ -155,15 +162,32 @@ def main():
     calib = [i[:a.max_len] for i, _ in random.Random(1).sample(train, min(a.calib, len(train)))]
 
     model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16).cuda().eval()
-    meta = safe_open(a.lora, "pt").metadata()
-    rank, alpha = int(meta["rank"]), int(float(meta["alpha"]))
-    wrapped = wrap(model, rank, alpha)
-    lo = load_file(a.lora)
-    for n, q in wrapped.items():
-        q.__class__ = GPTQLinear
-        q.setup()
-        q.lora_A.data.copy_(lo[n + ".lora_A"])
-        q.lora_B.data.copy_(lo[n + ".lora_B"])
+    if a.targets:
+        import distill.sft_mobile_qat as smq
+        smq.TARGETS = a.targets
+    if a.dense:
+        import glob
+        dense = {}
+        for fn in sorted((glob.glob(os.path.join(a.dense, "model-0*.safetensors")) or [os.path.join(a.dense, "model.safetensors")])):
+            h = safe_open(fn, "pt")
+            dense.update({k: h.get_tensor(k) for k in h.keys() if k.startswith("model.language_model.layers.")})
+        wrapped = wrap(model, 1, 1)
+        for n, q in wrapped.items():
+            q.__class__ = GPTQLinear
+            q.setup()
+            q.lora_B.data.zero_()
+            q.wd = dense["model." + n + ".weight" if not n.startswith("model.") else n + ".weight"].to(torch.bfloat16).cuda()
+        del dense
+    else:
+        meta = safe_open(a.lora, "pt").metadata()
+        rank, alpha = int(meta["rank"]), int(float(meta["alpha"]))
+        wrapped = wrap(model, rank, alpha)
+        lo = load_file(a.lora)
+        for n, q in wrapped.items():
+            q.__class__ = GPTQLinear
+            q.setup()
+            q.lora_A.data.copy_(lo[n + ".lora_A"])
+            q.lora_B.data.copy_(lo[n + ".lora_B"])
 
     def val_loss():
         tot = n = 0
@@ -196,6 +220,9 @@ def main():
             Q = gptq(q.target(), H, q.qmin, q.qmax, damp=a.damp)
             q.qint = Q.to(torch.int8)
             q.H = None
+            q.wd = None
+            if q.rq_scale is not None:                # the float32 copy of every re-quantized MLP stayed on the GPU: OOM at layer ~20 of 42 (2026-11-16)
+                q.wf = q.wf.cpu()
             if n not in requant:
                 base = q.int_weights().to(torch.int8)
                 changed += int((q.qint != base).sum())

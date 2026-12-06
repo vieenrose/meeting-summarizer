@@ -48,8 +48,8 @@ NEXT —— 本片段處理完畢。
 只寫逐字稿中有的內容，不要推測。沒有重點就只輸出 NEXT。最後一行必須是 NEXT 或 LOOKBACK。
 
 範例輸出：
-NOTE [1:02:15] (NUMBER) 某部資訊系統預算 1200 萬元，較去年增 300 萬元，主要用於系統汰換
-NOTE [1:05:40] (OPEN-ISSUE) 一位委員質疑補助遭刪減，部長稱將另案說明
+NOTE [1:02:15] (NUMBER) 行政院資訊管理預算 7299 萬元，較去年增 1403 萬元，主要用於 AI 應用
+NOTE [1:05:40] (OPEN-ISSUE) 許委員質疑原民會文化基金會補助遭刪減，主委稱將另案說明
 NEXT"""
 
 # Tuned harness for Gemma-4-E2B (--harness v1): fewer notes, a verbatim quote per note that the
@@ -153,7 +153,7 @@ CHECK = """逐條核對你剛寫的筆記與本片段原文（數字、對象、
 有錯就輸出 FIX #編號 [時間] 改正後內容；原文找不到依據就輸出 DROP #編號；全部正確就只輸出 OK。"""
 
 # Small models often drop the brackets around the time: accept "NOTE 24:35 (TYPE) text" too.
-NOTE = re.compile(r"^\s*\[?(\d+:\d{2}(?::\d{2})?)\]?\s*(?:\((\w[\w-]*)\)\s*)?(.+)$")
+NOTE = re.compile(r"^\s*\[?(\d+:\d{2}(?::\d{2})?)\]?\s*(?:\((\w[\w-]*|-)\)\s*)?(.+)$")
 OVERVIEW = """以下是一場會議的筆記：
 
 {journal}
@@ -176,6 +176,9 @@ def render(e):
     return f"#{e['id']} [{e['ts']}] " + (f"({e['tag']}) " if e["tag"] else "") + e["text"]
 
 
+DUMP_PROMPTS = False
+
+
 class Session:
     """One growing conversation on one server slot; restarts from the journal when too long."""
 
@@ -183,6 +186,7 @@ class Session:
         self.url, self.model, self.slot, self.count = url.rstrip("/"), model, slot, count
         self.msgs, self.ctx_used = [], 0
         self.calls, self.restarts, self.prefill, self.decode, self.max_ctx = 0, 0, 0, 0, 0
+        self.sort_notes = False
         self.phone_pp, self.phone_tg = PHONE_PP, PHONE_TG
         self.nothink = False
         self.system, self.quote, self.max_actions = SYSTEM, False, MAX_ACTIONS
@@ -190,6 +194,7 @@ class Session:
         self.consensus, self.consensus_temp, self.consensus_sim = 1, 0.6, 0.3
         self.ctx = CTX
         self.logprobs, self.last_lp = False, None   # per-token log-probs of each reply (eval/abstain.py)
+        self.opencc = None                          # (to_model, from_model) converters, e.g. tw2s / s2tw
 
     def chat(self, content, max_tokens=OUTPUT_TOKENS, keep=True, stop_next=False, temperature=None):
         msgs = self.msgs + [{"role": "user", "content": content}]
@@ -200,7 +205,8 @@ class Session:
         kwargs = {"enable_thinking": False, **({"preserve_thinking": True} if self.nothink else {})}
         for attempt in range(3):
             r = requests.post(self.url + "/chat/completions", timeout=1800, json={
-                "model": self.model, "messages": msgs + prefix,
+                "model": self.model, "messages": [{**x, "content": self.opencc[0].convert(x["content"])} for x in msgs + prefix]
+                if self.opencc else msgs + prefix,
                 "temperature": (temperature if temperature is not None else 0.2) + 0.3 * attempt,
                 "max_tokens": max_tokens, "id_slot": self.slot, "cache_prompt": True,
                 # Stop a reading turn at NEXT: small models ramble on to max_tokens otherwise.
@@ -212,6 +218,8 @@ class Session:
         if "choices" not in r:
             raise RuntimeError(f"server error: {str(r)[:300]}")
         m = r["choices"][0]["message"]
+        if self.opencc and m.get("content"):
+            m["content"] = self.opencc[1].convert(m["content"])
         if not self.nothink and not (m.get("content") or "").strip() and m.get("reasoning_content"):
             self.nothink = True                     # the model thinks regardless: prefill from now on
             return self.chat(content, max_tokens, keep, stop_next)
@@ -260,6 +268,12 @@ class Session:
         self.ctx_used = self.count(json.dumps(self.msgs, ensure_ascii=False))
 
 
+def notes_cap(system, n):
+    """The protocol text with another per-window note cap (deployment flag --notes-per-window)."""
+    assert "每段最多 5 則" in system
+    return system.replace("每段最多 5 則", f"每段最多 {n} 則")
+
+
 def _secs(t):
     p = [int(x) for x in t.split(":")]
     return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
@@ -305,6 +319,19 @@ def windows_of(lines, count):
     return out + ([cur] if cur else [])
 
 
+def sort_notes(reply):
+    """Put a reply's NOTE lines in time order (other lines keep their place): a small model (K2) writes a
+    window's notes out of order although each time is right."""
+    L = reply.splitlines()
+    idx = [i for i, x in enumerate(L) if (m := ACT.match(x)) and m.group(1) == "NOTE"]
+    def key(i):
+        t = re.search(r"\d+:\d{2}(?::\d{2})?", L[i])
+        return sum(int(v) * 60 ** j for j, v in enumerate(reversed(t.group(0).split(":")))) if t else -1
+    for i, j in zip(idx, sorted(idx, key=key)):
+        L[i] = reply.splitlines()[j]
+    return "\n".join(L)
+
+
 def run_session(s, text, check=True, overview_mode="llm", number_section=False):
     lines = [parse_line(l) for l in text.splitlines() if l.strip()]
     journal, trace, clock, worst_lag = [], [], 0.0, 0.0
@@ -332,7 +359,7 @@ def run_session(s, text, check=True, overview_mode="llm", number_section=False):
         block = "\n".join(l.render() for l in win)
         arrive = win[-1].start_s + 5                # the window's last line has been spoken
         clock = max(clock, arrive)
-        need = s.count(block) + OUTPUT_TOKENS * 2 + 600
+        need = s.count(block) + s.read_max_tokens * 2 + 600
         if s.ctx_used + need > s.ctx:
             s.restart(journal)
         user, n_lb, before = f"## 逐字稿片段 {k}\n{block}", 0, len(journal)
@@ -350,14 +377,16 @@ def run_session(s, text, check=True, overview_mode="llm", number_section=False):
                 reply = consensus_filter(samples, s.consensus_sim, proto)
                 s.msgs = s.msgs + [{"role": "user", "content": user}, {"role": "assistant", "content": reply}]
             else:
+                pre = s.msgs + [{"role": "user", "content": user}]
                 reply, pp, tg = s.chat(user, max_tokens=s.read_max_tokens, stop_next=True)
             clock += cost(pp, tg)
             trace.append({"window": k, "arrive": arrive, "pp": pp, "tg": tg, "reply": reply,
-                          **({"lp": s.last_lp} if s.logprobs else {})})
+                          **({"lp": s.last_lp} if s.logprobs else {}),
+                          **({"prompt": pre} if DUMP_PROMPTS and s.consensus <= 1 else {})})
             proto["lines"] += sum(1 for x in reply.splitlines() if x.strip())
             proto["actions"] += sum(1 for x in reply.splitlines() if ACT.match(x))
             want_lb, n_act = None, 0
-            for line in reply.splitlines():
+            for line in (sort_notes(reply) if s.sort_notes else reply).splitlines():
                 m = ACT.match(line)
                 if m and m.group(1) in ("NOTE", "REVISE"):
                     n_act += 1
@@ -408,12 +437,12 @@ def run_session(s, text, check=True, overview_mode="llm", number_section=False):
     kept = [e for e in journal if not e.get("dropped")]
     # A small model merges and invents at the reduce step, so the minutes are assembled from the
     # checked notes by type; the model only writes the overview.
-    if s.system in (SYSTEM_V5, SYSTEM_V7):
+    if s.system[:200] in (SYSTEM_V5[:200], SYSTEM_V7[:200]):
         for e in kept:
             if reclassify_proposals(e):
                 proto["reclassified"] = proto.get("reclassified", 0) + 1
     sections = {"決議事項": ["DECISION"], "待辦與負責人": ["ACTION"], "保留與未決": ["OPEN-ISSUE"],
-                **({"討論要點": ["PROPOSAL"]} if s.system in (SYSTEM_V5, SYSTEM_V7) else {}),
+                **({"討論要點": ["PROPOSAL", "-"]} if s.system[:200] in (SYSTEM_V5[:200], SYSTEM_V7[:200]) else {}),
                 **({"重要數字": ["NUMBER"]} if number_section else {})}
     out = []
     for title, tags in sections.items():
@@ -454,6 +483,8 @@ def main():
     ap.add_argument("--nothink-prefill", action="store_true", help="for models that always think")
     ap.add_argument("--window-tokens", type=int, default=0, help="override the window size (default WINDOW_TOKENS)")
     ap.add_argument("--logprobs", action="store_true", help="store each reading reply's token log-probs in the trace")
+    ap.add_argument("--dump-prompts", action="store_true", help="store each reading call's exact prompt messages in the trace "
+                    "(on-policy distillation rows, distill/opd_rows.py)")
     ap.add_argument("--harness", default="v0", choices=["v0", "v1", "v2", "v3", "v4", "v5", "v7"],
                     help="v0: bake-off protocol; v1: tuned for Gemma-4-E2B (3 notes/window, verbatim quote required "
                          "and checked); v2: 5 notes/window, a quote is checked when given, a note without one is kept; "
@@ -469,6 +500,10 @@ def main():
     ap.add_argument("--consensus-sim", type=float, default=0.3)
     ap.add_argument("--restart-journal-tokens", type=int, default=0,
                     help="compact the journal to this many tokens at a restart (0: whole journal)")
+    ap.add_argument("--notes-per-window", type=int, default=0,
+                    help="replace the protocol's 5 notes per window by this many (prompt text and harness cap)")
+    ap.add_argument("--sort-notes", action="store_true", help="time-order each reply's NOTE lines before use")
+    ap.add_argument("--opencc", default="", help="talk to the model in another script, e.g. tw2s:s2tw")
     ap.add_argument("--phone-pp", type=float, default=PHONE_PP, help="phone prefill tok/s for the timing model")
     ap.add_argument("--phone-tg", type=float, default=PHONE_TG, help="phone decode tok/s for the timing model")
     a = ap.parse_args()
@@ -496,6 +531,12 @@ def main():
         s.phone_pp, s.phone_tg = a.phone_pp, a.phone_tg
         s.nothink = a.nothink_prefill
         s.logprobs = a.logprobs
+        global DUMP_PROMPTS
+        DUMP_PROMPTS = a.dump_prompts
+        s.sort_notes = a.sort_notes
+        if a.opencc:
+            import opencc
+            s.opencc = tuple(opencc.OpenCC(c) for c in a.opencc.split(":"))
         if a.window_tokens:
             globals()["WINDOW_TOKENS"] = a.window_tokens
         s.restart_budget, s.read_max_tokens = a.restart_journal_tokens, a.read_max_tokens
@@ -513,6 +554,9 @@ def main():
             s.system, s.quote, s.max_actions = SYSTEM_V5, False, 6
         elif a.harness == "v7":
             s.system, s.quote, s.max_actions = SYSTEM_V7, False, 6
+        if a.notes_per_window:
+            s.system = notes_cap(s.system, a.notes_per_window)
+            s.max_actions = a.notes_per_window + 1
         path = next((os.path.join(d, sid + ".txt") for d in a.transcripts.split(",")
                      if os.path.exists(os.path.join(d, sid + ".txt"))), None)
         text = open(path, encoding="utf-8").read()

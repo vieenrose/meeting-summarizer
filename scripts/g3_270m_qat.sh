@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Gemma-3-270M deliverable: int4 QAT (LiteRT block-32 grid) from arm a, export to LiteRT q4, q12 eval at 4k.
+set -uo pipefail
+cd /home/luigi/meeting-summarizer
+R=reports/g3_270m.txt; PY=~/.venvs/vllm/bin/python; out=runs/sft/g3-270m-aq; mkdir -p $out
+S=/home/luigi/.claude/jobs/6312b033/tmp/tfshim
+while pgrep -f "scripts/g3_270m.sh" >/dev/null; do sleep 60; done
+for p in $(pgrep -f '^/home/luigi/.venvs/cu13/bin/python -m vllm'); do kill $p; done; sleep 30
+echo "== aq: int4 QAT from a/epoch1 $(date)" | tee -a $R
+[ -d $out/lora/epoch1 ] || PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY -m torch.distributed.run --nproc_per_node 2 \
+  --master_port 29572 distill/sft_agent.py --base runs/sft/g3-270m-a/lora/epoch1 --full --qat4 --lr 2e-5 --epochs 2 --accum 8 \
+  --rows data/train/agent_sft_rows_v8strict.jsonl --out $out/lora \
+  > logs/sft_g3-270m-aq.log 2>&1 || { echo "aq qat failed" | tee -a $R; exit 1; }
+grep -E "val loss" logs/sft_g3-270m-aq.log | tee -a $R
+best=$(grep -E "^epoch . val loss" logs/sft_g3-270m-aq.log | sort -k5 -n | head -1 | cut -d' ' -f2)
+echo "best epoch $best" | tee -a $R
+ck=$out/lora/epoch$best; lt=runs/lt/g3-270m-aq; mkdir -p $lt
+PYTHONPATH=$S /dev/shm/ltvenv/bin/python distill/export_g3_litert.py --checkpoint_path $ck --output_path $lt \
+  --output_name_prefix g3-270m-aq --quantize dynamic_int4_block32 --kv_cache_max_len 4096 \
+  --prefill_seq_lens 128 --prefill_seq_lens 1024 > logs/export_g3-270m-aq.log 2>&1 || { echo "aq export failed" | tee -a $R; exit 1; }
+tfl=$(ls -S $lt/*.tflite | head -1); ls -la $tfl | tee -a $R
+bash /home/luigi/.claude/jobs/6312b033/tmp/pack.sh g3aq $tfl $ck || { echo "aq pack failed" | tee -a $R; exit 1; }
+ls -la /dev/shm/g3pack-g3aq/m.litertlm | tee -a $R
+nohup ~/.venvs/litertlm/bin/litert-lm serve --port 9379 > logs/lt_serve_g3aq.log 2>&1 & SP=$!
+until curl -sf localhost:9379/v1/models >/dev/null; do sleep 5; kill -0 $SP || { echo "serve died" | tee -a $R; exit 1; }; done
+curl -s localhost:9379/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"g3aq,cpu,4096","max_tokens":80,"messages":[{"role":"user","content":"用一句話說明會議紀錄的用途。"}]}' \
+  | python3 -c 'import json,sys; print("smoke:", json.load(sys.stdin)["choices"][0]["message"]["content"][:200])' | tee -a $R
+sed -e 's#^SPLIT=.*#SPLIT=data/split_rt_quick12.json; TRANSCRIPTS=data/v2/transcripts; GOLD=runs/v2/w4000; PREFIX=q12#' \
+  scripts/lt_eval_ctx.sh > logs/lt_eval_q12.sh
+DEPLOY="--harness v5 --no-check --overview none --number-section --read-max-tokens 400 --window-tokens 1500 --restart-journal-tokens 1200 --ctx 4096" \
+  PARALLEL=4 bash logs/lt_eval_q12.sh g3-270m-aq-lt "g3aq,cpu,4096" 2>&1 | tee -a $R
+kill $SP
+echo "G3 QAT DONE $(date)" | tee -a $R
