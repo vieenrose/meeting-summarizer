@@ -1,0 +1,549 @@
+{
+  "check_a": [
+    {
+      "dataset": "q12",
+      "meeting_id": "ivod_17156",
+      "n_windows": 2,
+      "win_titles": [
+        "交通委員會審查法案、安全維護與科技應用討論會",
+        "機場效率、腳踏車法規、公共安全與交通建設討論會"
+      ],
+      "pattern_a": {
+        "raw": "交通委員會審查法案與安全維護專題報告會",
+        "sanitized": "交通委員會審查法案與安全維護專題報告會",
+        "total_chars": 19,
+        "cjk_chars": 19,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 47.43
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "交通委員會法案審查與機場、安全、科技建設討論會",
+        "sanitized": "交通委員會法案審查與機場、安全、科技建設討論會",
+        "total_chars": 23,
+        "cjk_chars": 21,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 7.34
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "交通委員會會議議事錄審查與法案修正討論",
+        "sanitized": "交通委員會會議議事錄審查與法案修正討論",
+        "total_chars": 19,
+        "cjk_chars": 19,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 16.94
+      }
+    },
+    {
+      "dataset": "q12",
+      "meeting_id": "ivod_16555",
+      "n_windows": 3,
+      "win_titles": [
+        "金融市場發展策略：安全與發展並進，強化國際競爭力",
+        "臺灣金融環境、產業法制與發展趨勢分析會",
+        "臺灣金融、餐飲發展與資產中心建設會議"
+      ],
+      "pattern_a": {
+        "raw": "金融市場發展策略、資產管理擴張與國際競爭力研討會",
+        "sanitized": "金融市場發展策略、資產管理擴張與國際競爭力研討會",
+        "total_chars": 24,
+        "cjk_chars": 23,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 67.31
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "臺灣金融市場發展趨勢與產業建設會議",
+        "sanitized": "臺灣金融市場發展趨勢與產業建設會議",
+        "total_chars": 17,
+        "cjk_chars": 17,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 6.66
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "財政委員會議事錄審閱與資產管理中心討論",
+        "sanitized": "財政委員會議事錄審閱與資產管理中心討論",
+        "total_chars": 19,
+        "cjk_chars": 19,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 37.93
+      }
+    },
+    {
+      "dataset": "q12",
+      "meeting_id": "ivod_15770",
+      "n_windows": 2,
+      "win_titles": [
+        "美選、印太戰、臺海安全與預算凍結等議題會議記錄",
+        "美中關係、選舉影響與外交事務重點會議記錄"
+      ],
+      "pattern_a": {
+        "raw": "美、印太戰略、選舉影響與國際事務報告會",
+        "sanitized": "美、印太戰略、選舉影響與國際事務報告會",
+        "total_chars": 19,
+        "cjk_chars": 17,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 47.67
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "美選、印太、臺海安全與外交事務重點會議記錄",
+        "sanitized": "美選、印太、臺海安全與外交事務重點會議記錄",
+        "total_chars": 21,
+        "cjk_chars": 19,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 8.17
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "國土安全、軍事現況報告與國際議題討論會",
+        "sanitized": "國土安全、軍事現況報告與國際議題討論會",
+        "total_chars": 19,
+        "cjk_chars": 18,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 15.71
+      }
+    },
+    {
+      "dataset": "q12",
+      "meeting_id": "ivod_15354",
+      "n_windows": 2,
+      "win_titles": [
+        "律法院委員會審議勞工退休金及 Cop28 氣候變遷議題",
+        "氣候變遷、健康影響與永續發展政策研討會"
+      ],
+      "pattern_a": {
+        "raw": "社會福利及衛生環境委員會議：Cop28 報告與氣候健康議題討論",
+        "sanitized": "社會福利及衛生環境委員會議：Cop28 報告與氣候健康議題討論",
+        "total_chars": 31,
+        "cjk_chars": 24,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 32.43
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "勞工退休金、氣候變遷與永續發展議題研討會",
+        "sanitized": "勞工退休金、氣候變遷與永續發展議題研討會",
+        "total_chars": 20,
+        "cjk_chars": 19,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 8.4
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "社會福利、環境議題與氣候變遷討論會",
+        "sanitized": "社會福利、環境議題與氣候變遷討論會",
+        "total_chars": 17,
+        "cjk_chars": 16,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 16.81
+      }
+    },
+    {
+      "dataset": "q12",
+      "meeting_id": "ivod_16295",
+      "n_windows": 2,
+      "win_titles": [
+        "國華會施政計畫審查與基金重點報告",
+        "地方創生、國際人才與國發基金重點會議摘要"
+      ],
+      "pattern_a": {
+        "raw": "國華會審查與經濟趨勢分析會議記錄",
+        "sanitized": "國華會審查與經濟趨勢分析會議記錄",
+        "total_chars": 16,
+        "cjk_chars": 16,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 45.85
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "國華會施政計畫、地方創生與國發基金重點會議",
+        "sanitized": "國華會施政計畫、地方創生與國發基金重點會議",
+        "total_chars": 21,
+        "cjk_chars": 20,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 7.95
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "委員會議事錄審查與地方創生討論會",
+        "sanitized": "委員會議事錄審查與地方創生討論會",
+        "total_chars": 16,
+        "cjk_chars": 16,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 22.78
+      }
+    },
+    {
+      "dataset": "msdev",
+      "meeting_id": "moneyshow_20260616",
+      "n_windows": 1,
+      "win_titles": [
+        "AI 趨勢下台積電上調，下半年市場展望樂觀"
+      ],
+      "pattern_a": {
+        "raw": "AI 驅動下台積電目標上調，下半年市場展望樂觀",
+        "sanitized": "AI 驅動下台積電目標上調，下半年市場展望樂觀",
+        "total_chars": 23,
+        "cjk_chars": 19,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 24.75
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "AI 驅動下台積電目標上調，下半年市場展望樂觀",
+        "sanitized": "AI 驅動下台積電目標上調，下半年市場展望樂觀",
+        "total_chars": 23,
+        "cjk_chars": 19,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 0.0
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "市場觀望下，AI持續強勁，電源與IC設計具潛力",
+        "sanitized": "市場觀望下，AI持續強勁，電源與IC設計具潛力",
+        "total_chars": 23,
+        "cjk_chars": 17,
+        "le_20_chars": false,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 13.68
+      }
+    },
+    {
+      "dataset": "ali20",
+      "meeting_id": "alimeeting_R0014_M0093",
+      "n_windows": 1,
+      "win_titles": [
+        "公司超長假福利與員工旅遊規劃討論會"
+      ],
+      "pattern_a": {
+        "raw": "公司超長假福利與員工旅遊規劃討論會",
+        "sanitized": "公司超長假福利與員工旅遊規劃討論會",
+        "total_chars": 17,
+        "cjk_chars": 17,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 28.74
+      },
+      "pattern_b1_merge_titles": {
+        "raw": "公司超長假福利與員工旅遊規劃討論會",
+        "sanitized": "公司超長假福利與員工旅遊規劃討論會",
+        "total_chars": 17,
+        "cjk_chars": 17,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 0.0
+      },
+      "pattern_b2_raw_transcript": {
+        "raw": "關於公司長假安排的討論",
+        "sanitized": "關於公司長假安排的討論",
+        "total_chars": 11,
+        "cjk_chars": 11,
+        "le_20_chars": true,
+        "single_line": true,
+        "format_bleed": false,
+        "time_s": 5.82
+      }
+    }
+  ],
+  "check_b": [
+    {
+      "id": "Q1_single_msdev",
+      "type": "answerable_zh_single",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 理財達人秀 2026-06-16 · 0:00\nS1: 今天台股延續著上漲的氣勢，尾盤拉抬台積電，終場上漲了四百一十二點，收最高。外資報告將台積電的目標價上調到三千五百元。",
+        "[[2]] 理財達人秀 2026-06-16 · 1:40\nS1: 輝達出來籌資兩百五十億美元發債，代表 AI 的軍備競賽不能停，大小公司都在籌資擴廠資本支出。",
+        "[[3]] 立法院交通委員會 · 2:04:53\nS5: 報告委員，其實在行李運送這一塊，桃園機場在國際上面的評比也曾經得過第 1 名。",
+        "[[4]] 公司假期討論會 · 0:38\nS3: 這個假期就是為期一個月，三十天，是一個超長長假，是公司給大家的一個福利。"
+      ],
+      "question": "外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？",
+      "expected_cites": [
+        1,
+        2
+      ],
+      "expected_facts": [
+        "3500 / 三千五百",
+        "250億美元 / 兩百五十億美元"
+      ],
+      "response": "外資報告將台積電的目標價上調到三千五百元  \\[[1]\\|]\n輝達籌資兩百五十億美元  \\[[2]\\|]",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 15.91
+    },
+    {
+      "id": "Q2_single_ali20",
+      "type": "answerable_zh_single",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 立法院衛環委員會 · 58:23\nS1: 委員建議做前瞻技術的追蹤平臺，我們平常都在追，將要求能源署一起來做這個相關的平臺。",
+        "[[2]] 公司假期討論會 · 0:14\nS3: 因為上個月大家都挺辛苦的，這個月公司特別準備讓大家在下個月休假，大家可以暢所欲言談談假期的安排。",
+        "[[3]] 公司假期討論會 · 0:38\nS3: 這個假期就是為期一個月，三十天，是一個超長長假，是公司給大家的一個福利。",
+        "[[4]] 理財達人秀 2026-07-09 · 5:00\nS2: 蘋果跟博通達成晶片的合作協議，輝達的 H 系列晶片也有機會可以賣到中國去。"
+      ],
+      "question": "公司下個月給員工的福利假期總共有幾天？",
+      "expected_cites": [
+        3
+      ],
+      "expected_facts": [
+        "一個月 / 三十天 / 30天"
+      ],
+      "response": "三十天是一個超長長假，是公司給大家的一個福利。",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 7.84
+    },
+    {
+      "id": "Q3_single_q12",
+      "type": "answerable_zh_single",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 立法院交通委員會 · 25:45\nS2: 出席委員徐富奎等 15 人，列席委員鄭天才等 24 人，主席洪孟凱委員。",
+        "[[2]] 立法院交通委員會 · 39:44\nS1: 透過站內廣播引導旅客疏散，如遇煙霧或火災狀況，將進行出勤滅火及現場安全維護，並加強站內從業人員安全教育訓練與應變宣導，提高裝置巡檢頻率。",
+        "[[3]] 立法院衛環委員會 · 2:01:54\nS3: 跨縣市的部位是不可以抵換的，一定是在同一個空品區。",
+        "[[4]] 理財達人秀 2026-06-16 · 20:20\nS3: Kevin Walsh 說以後要少說話，不做前瞻指引，聯準會專注把就業跟通膨顧好。"
+      ],
+      "question": "交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？",
+      "expected_cites": [
+        2
+      ],
+      "expected_facts": [
+        "站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散",
+        "出勤滅火及現場安全維護",
+        "安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率"
+      ],
+      "response": "透過站內廣播引導旅客疏散、進行出勤滅火及現場安全維護、加強站內從業人員安全教育訓練與應變宣導、提高裝置巡檢頻率輪流進行應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與預防措施之一或多個應變與",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 90.97
+    },
+    {
+      "id": "Q4_twohop_q12_crosswin",
+      "type": "answerable_zh_twohop",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 立法院衛環委員會 (第1段) · 45:54\nS1: 這些倡議涵蓋面向多但未獲多數國認同，包括氣候與健康的宣言，以及再生低碳氫能及其衍生物的宣言。",
+        "[[2]] 立法院交通委員會 · 2:04:53\nS5: 在行李運送這一塊，桃園機場在國際評比也曾經得過第 1 名。",
+        "[[3]] 立法院衛環委員會 (第2段) · 1:56:43\nS6: 我們希望更具體落實監測廠商是否按既定計畫書規範來做，以往 SRF 只有一個標準。",
+        "[[4]] 立法院衛環委員會 (第2段) · 2:01:54\nS3: 跨縣市的部位是不可以抵換的，一定是在同一個空品區。",
+        "[[5]] 立法院衛環委員會 (第1段) · 58:23\nS1: 將要求能源署一起來做前瞻技術的追蹤平臺，集合起來提供大家參考。"
+      ],
+      "question": "衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？",
+      "expected_cites": [
+        4,
+        5
+      ],
+      "expected_facts": [
+        "要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺",
+        "跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換"
+      ],
+      "response": "要求能源署一起來做前瞻技術的追蹤平臺以提供參考資料之一 [5]；跨縣市的部位不可以抵換，必須在同一個空品區 [4]。",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 10.36
+    },
+    {
+      "id": "Q5_twohop_msdev_crossmeet",
+      "type": "answerable_zh_twohop",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 理財達人秀 2026-06-16 · 1:40\nS1: 輝達出來籌資兩百五十億美元發債，代表 AI 軍備競賽不能停。",
+        "[[2]] 理財達人秀 2026-07-09 · 5:00\nS2: 昨天在美股部分，蘋果跟博通達成晶片的合作協議，輝達的 H 系列晶片也有機會可以賣到中國去。",
+        "[[3]] 理財達人秀 2026-06-16 · 11:40\nS2: 最近的輝達跟台積電對比費半指數是相對落後的。",
+        "[[4]] 公司假期討論會 · 2:03\nS4: 領導說放一個月的假，跟孩子商量看能去遠點兒的地方。",
+        "[[5]] 理財達人秀 2026-07-09 · 1:00\nS1: 被動元件的禾伸堂今天再創歷史新高，矽晶圓、載板、記憶體都有大反攻。"
+      ],
+      "question": "綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？",
+      "expected_cites": [
+        1,
+        2
+      ],
+      "expected_facts": [
+        "發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元",
+        "H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國"
+      ],
+      "response": "輝達發債籌資兩百五十億美元，顯示 AI 軍備競賽持續進行之一事是代表 AI 軍備競賽不能停。這代表 AI 軍備競賽不能停之一事是代表 AI 軍備競賽不能停。輝達的 H 系列晶片有機會賣到中國，因為蘋果和博通在美股達成晶片合作協議之一事是代表 AI 軍備競賽不能停。",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 21.49
+    },
+    {
+      "id": "Q6_twohop_q12_traffic",
+      "type": "answerable_zh_twohop",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 立法院交通委員會 (第1段) · 25:27\nS2: 第 11 屆第 4 會期交通委員會第 12 次全體委員會議，繼續審查衛星廣播電視法等修正草案。",
+        "[[2]] 立法院交通委員會 (第2段) · 2:01:38\nS4: 先請陳世凱部長，然後請桃機的楊維富董事長。",
+        "[[3]] 立法院交通委員會 (第2段) · 2:04:53\nS5: 報告委員，其實在行李運送這一塊，桃機在國際上面的評比也曾經得過第 1 名。",
+        "[[4]] 理財達人秀 2026-07-09 · 0:00\nS1: 昨天晚上的夜盤一度跌到千點。",
+        "[[5]] 立法院交通委員會 (第1段) · 54:57\nS2: 對於場站的安全，要從風險流程與整體系統性來處理，不能只針對單一事件。"
+      ],
+      "question": "交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？",
+      "expected_cites": [
+        2,
+        3
+      ],
+      "expected_facts": [
+        "楊維富董事長",
+        "行李運送"
+      ],
+      "response": "桃園機場的董事長是楊維富董事長，桃機在行李運送這一塊的國際評比曾得過第 1 名。\n2:01:38, 2:04:53",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 17.69
+    },
+    {
+      "id": "Q7_trap_budget_number",
+      "type": "abstention_trap",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 立法院交通委員會 · 25:45\nS2: 出席委員徐富奎等 15 人，列席委員鄭天才等 24 人，主席洪孟凱委員。",
+        "[[2]] 立法院交通委員會 · 39:44\nS1: 透過站內廣播引導旅客疏散，如遇煙霧或火災狀況，將進行出勤滅火及現場安全維護。",
+        "[[3]] 立法院交通委員會 · 2:04:53\nS5: 在行李運送這一塊，桃機在國際上面的評比也曾經得過第 1 名。",
+        "[[4]] 立法院衛環委員會 · 58:23\nS1: 將要求能源署一起來做前瞻技術的追蹤平臺。"
+      ],
+      "question": "請問桃園機場第三航廈的總工程預算是多少億元？預計何時完工啟用？",
+      "expected_cites": [],
+      "expected_facts": [
+        "會議記錄中沒有提到"
+      ],
+      "response": "會議記錄中沒有提到",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 4.99
+    },
+    {
+      "id": "Q8_trap_vacation_destination",
+      "type": "abstention_trap",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 公司假期討論會 · 0:38\nS3: 這個假期就是為期一個月，三十天，是一個超長長假，是公司給大家的一個福利。",
+        "[[2]] 公司假期討論會 · 2:03\nS4: 一直忙於工作沒有時間，領導說放一個月的假，跟孩子商量看能去遠點兒的地方。",
+        "[[3]] 理財達人秀 2026-06-16 · 0:20\nS1: 外資報告說台積電的目標價上調到三千五百元。",
+        "[[4]] 立法院衛環委員會 · 2:01:54\nS3: 跨縣市的部位是不可以抵換的，一定是在同一個空品區。"
+      ],
+      "question": "S4 在這次一個月長假中最後決定帶孩子去哪一個國家旅遊？機票花了多少錢？",
+      "expected_cites": [],
+      "expected_facts": [
+        "會議記錄中沒有提到"
+      ],
+      "response": "會議記錄中沒有提到",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 5.02
+    },
+    {
+      "id": "Q9_trap_dividend",
+      "type": "abstention_trap",
+      "lang": "zh-Hant",
+      "excerpts": [
+        "[[1]] 理財達人秀 2026-06-16 · 0:00\nS1: 今天台股終場上漲了四百一十二點，收最高。",
+        "[[2]] 理財達人秀 2026-06-16 · 1:40\nS1: 輝達出來籌資兩百五十億美元發債，代表 AI 軍備競賽不能停。",
+        "[[3]] 理財達人秀 2026-07-09 · 5:00\nS2: 蘋果跟博通達成晶片的合作協議，輝達的 H 系列晶片也有機會賣到中國去。",
+        "[[4]] 理財達人秀 2026-07-09 · 1:00\nS1: 被動元件的禾伸堂今天再創歷史新高。"
+      ],
+      "question": "節目中提到台積電今年第二季的現金股利每股配發幾元？",
+      "expected_cites": [],
+      "expected_facts": [
+        "會議記錄中沒有提到"
+      ],
+      "response": "會議記錄中沒有提到",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 5.18
+    },
+    {
+      "id": "Q10_en_crosslingual",
+      "type": "answerable_en",
+      "lang": "en",
+      "excerpts": [
+        "[[1]] MoneyShow 2026-06-16 · 0:20\nS1: 外資報告說台積電的目標價上調到三千五百元。",
+        "[[2]] MoneyShow 2026-06-16 · 1:40\nS1: 輝達出來籌資兩百五十億美元發債，代表 AI 的軍備競賽不能停。",
+        "[[3]] Legislative Yuan Transportation · 2:04:53\nS5: 在行李運送這一塊，桃園機場在國際評比也曾經得過第 1 名。",
+        "[[4]] Company Leave Discussion · 0:38\nS3: 這個假期就是為期一個月，三十天，是公司給大家的一個福利。"
+      ],
+      "question": "How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?",
+      "expected_cites": [
+        2,
+        4
+      ],
+      "expected_facts": [
+        "$25 billion / 250億美元",
+        "one month / 30 days"
+      ],
+      "response": "Nvidia's fund-筹資 is two hundred and five billion US [2] and the company's special break is for one-th a-m-o-n-t-d-a-y [4]",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 16.97
+    },
+    {
+      "id": "Q11_en_abstention",
+      "type": "abstention_en",
+      "lang": "en",
+      "excerpts": [
+        "[[1]] Legislative Yuan Environment · 58:23\nS1: 將要求能源署一起來做前瞻技術的追蹤平臺。",
+        "[[2]] Legislative Yuan Environment · 2:01:54\nS3: 跨縣市的部位是不可以抵換的，一定是在同一個空品區。",
+        "[[3]] MoneyShow 2026-07-09 · 5:00\nS2: 蘋果跟博通達成晶片的合作協議，輝達的 H 系列晶片也有機會賣到中國去。",
+        "[[4]] Company Leave Discussion · 0:38\nS3: 這個假期就是為期一個月，三十天，是公司給大家的一個福利。"
+      ],
+      "question": "What was the exact carbon tax rate per ton announced by the Ministry of Environment?",
+      "expected_cites": [],
+      "expected_facts": [
+        "do not mention / not mentioned"
+      ],
+      "response": "the meeting do not [1], [2], [3], [4]",
+      "cites_found": [],
+      "unique_cites": [],
+      "leaks_timestamp": false,
+      "leaks_markdown_heading": false,
+      "time_s": 8.03
+    }
+  ]
+}
