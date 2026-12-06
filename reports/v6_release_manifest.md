@@ -61,3 +61,11 @@ Metrics: LiteRT d3 0.6145, crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/
 KL check (`~/.cache/prime6_mobile/scripts/kl_dump.py` + `kl_cmp.py`, 4 prompts of 2k–8k tokens, 64 positions each): 2GB split graph vs the 3.5GB split graph, KL mean 0.839, median 0.284, max 9.16 (different models, not a fidelity figure). Fidelity vs reference (Arm B, `p5_kl_2prompt.log`): ivod KL mean 0.361 / median 0.015 / top-1 0.832; ali KL mean 0.544 / median 0.058 / top-1 0.750. The 3.5GB "mobile fused" layout was not built for 2GB: it already loses too much for 3.5GB (KL 3.53), and the 2.5-bpw weights have no mapping in that layout, so the split graph is the shipped layout.
 
 Note: the engine card now has iOS build steps and a rebuild note.
+
+## Card revisions after 2026-12-06 (weights unchanged — pin on the revisions above)
+
+| Repo | Card revision | Change |
+|---|---|---|
+| Prime6-3.5GB | `991d9312e12907ee65b160a870cda2c6913a7468` | README + manifest.json: Note 10+ numbers, direct links, d3 0.698, softcap by app |
+| Prime6-2GB | `f92e179f67ab15a47f6ab30ce41bd13a799f11a1` | README + manifest.json: Note 10+ numbers, final Hydrogen Crit 1/4 (67/67), manifest README sha re-aligned (previous card rev `9999e97e`) |
+| Engine | `d8b0d9a83a206a7a088d9412ec1402d7e52d38c5` | README: softcap fix, Note 10+ numbers; `SHA256SUMS` verified OK against `dist/android-arm64-v8a/` |

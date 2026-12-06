@@ -1,0 +1,143 @@
+cand,set,id,lang,question,gold_indices,gold_facts,cites,cite_exact_ok,fact_overlap,proxy_fact_ok,proxy_passed,label,proxy,agree,note,response
+day4c,check_b_11,Q1_single_msdev,zh-Hant,外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？,"[1, 2]","[""3500 / 三千五百"", ""250億美元 / 兩百五十億美元""]","[1, 2]",True,1.0,True,True,C,C,True,,外資報告將台積電的目標價上調到三千五百元 [[1]]。輝達發債籌資兩百五十億美元 [[2]]。
+day4c,check_b_11,Q2_single_ali20,zh-Hant,公司下個月給員工的福利假期總共有幾天？,[3],"[""一個月 / 三十天 / 30天""]",[3],True,1.0,True,True,C,C,True,,三十天 [[3]]。
+day4c,check_b_11,Q3_single_q12,zh-Hant,交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？,[2],"[""站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散"", ""出勤滅火及現場安全維護"", ""安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率""]",[2],True,1.0,True,True,C,C,True,,透過站內廣播引導旅客疏散 [[2]]、出勤滅火及現場安全維護 [[2]]、加強站內從業人員安全教育訓練與應變宣導 [[2]]，以及提高裝置巡檢頻率 [[2]]。
+day4c,check_b_11,Q4_twohop_q12_crosswin,zh-Hant,衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？,"[4, 5]","[""要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺"", ""跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換""]","[4, 5]",True,0.5,True,True,C,C,True,b: 須在同一個空品區 (lexical),"能源方面：要求能源署共同建立前瞻技術追蹤平臺 [[5]]。
+空品方面：跨縣市部位不可抵換，須在同一個空品區 [[4]]。"
+day4c,check_b_11,Q5_twohop_msdev_crossmeet,zh-Hant,綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？,"[1, 2]","[""發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元"", ""H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國""]","[1, 2]",True,1.0,True,True,C,C,True,,籌資方面，輝達發行兩百五十億美元債券 [[1]]。晶片銷售方面，蘋果與博通達成合作協議，輝達的 H 系列晶片有望銷往中國 [[2]]。
+day4c,check_b_11,Q6_twohop_q12_traffic,zh-Hant,交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？,"[2, 3]","[""楊維富董事長"", ""行李運送""]","[2, 3]",True,0.5,True,True,C,C,True,nom OK; 董事長 non reformulé,桃園機場董事長是楊維富 [[2]]，桃機在行李運送這一塊曾獲得國際評比第1名 [[3]]。
+day4c,check_b_11,Q10_en_crosslingual,en,"How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?","[2, 4]","[""$25 billion / 250億美元"", ""one month / 30 days""]","[2, 4]",True,0.5,True,True,I,C,False,valeur fausse: 205 billion (gold 25 billion); proxy passe grâce au fact 30 days,"NVIDIA was out to raise two hundred and five billion US currency [[2]]. The company's special leave benefit is for one month, which is 30 days [[4]]."
+day4c,check_b_20,dev20_zh_s_01,zh-Hant,鍾大膽介紹的志聖五月份營收突破多少？,[1],"[""十億元/十億""]",[1],True,1.0,True,True,C,C,True,,十億 [[1]]。
+day4c,check_b_20,dev20_zh_s_02,zh-Hant,永年說當天成交量約多少，是四月七日以來最小量？,[5],"[""6310/六千三百一"", ""約6310億元/六千三百一""]",[5],True,1.0,True,True,U,C,False,gold 6310 ≠ transcript 六千三百一 (=6301): référence douteuse,六千三百一 [[5]]。
+day4c,check_b_20,dev20_zh_s_03,zh-Hant,議程草案因無共識，依原例如何處理？,[3],"[""提報院會處理""]",[3],True,1.0,True,True,C,C,True,,提報院會處理 [[3]]。
+day4c,check_b_20,dev20_zh_s_04,zh-Hant,金質獎評審將如何精進？,[1],"[""從動工"", ""完工設節點查核""]",[1],True,0.5,True,True,C,C,True,,將評審節點從動工到完工階段查核，並納入最終評估 [[1]]。
+day4c,check_b_20,dev20_zh_s_05,zh-Hant,扣除可動支新興預算後，運動部尚被卡住多少預算？,[5],"[""30.211"", ""30.211億元""]",[],False,0.0,False,False,I,I,True,fausse abstention (30.211 dans transcript),會議記錄中沒有提到。
+day4c,check_b_20,dev20_zh_s_06,zh-Hant,年度體檢清單外專案費用由誰承擔？,[4],"[""自己承擔/個人承擔/他自己承擔""]",[4],True,1.0,True,True,C,C,True,,個人承擔 [[4]]。
+day4c,check_b_20,dev20_zh_s_07,zh-Hant,試講題目如何分配？,[3],"[""多套試題臨場抽""]",[3],True,0.0,False,False,C,I,False,,要臨場抽試題 [[3]]。
+day4c,check_b_20,dev20_zh_2h_01,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 綠植的取得方式最後決定是買還是租？ 2. 小陳是否接受主管的新老員工分層方案？,"[5, 6]","[""租用"", ""不採購"", ""接受""]",[5],False,0.0,False,False,U,I,False,partie 1 OK (租); partie 2: gold cite [6] n appuie pas 接受 (excerpt 6 = sortie du personnel),"1. 租 [[5]]
+2. 會議記錄中沒有提到。"
+day4c,check_b_20,dev20_zh_2h_02,zh-Hant,請根據會議摘錄回答以下兩個問題：1. Google的token使用量到今年五月達到多少？ 2. 經濟部曾次長說以2022年14GW為基礎，2030年再生能源裝置容量目標超過多少GW？,"[2, 4]","[""三千兩百兆"", ""40"", ""GW""]","[2, 4]",True,0.667,True,True,C,C,True,,"1. 三千兩百兆 [[2]]
+2. 40 個 gigawatt [[4]]"
+day4c,check_b_20,dev20_zh_2h_03,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 截至今年二月底，資產管理規模較計劃推動前增加多少？ 2. 王經理認為店員疏忽可能導致什麼收銀問題？,"[1, 5]","[""二點五兆"", ""收錯賬""]","[1, 5]",True,0.5,True,True,I,C,False,valeur absente: 兆餘元 (pas de nombre),"1. 兆餘元 [[1]]
+2. 收錯賬 [[5]]"
+day4c,check_b_20,dev20_zh_2h_04,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 對旅遊費用，公司可能報銷哪一項？ 2. 出遊當天早上幾點集合？,"[3, 6]","[""來回交通費"", ""六點""]","[3, 6]",True,1.0,True,True,C,C,True,,"1. 來回交通費 [[6]]
+2. 早上六點 [[3]]"
+day4c,check_b_20,dev20_zh_2h_05,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 翁曉玲指法扶基金法定捐助總金額應達多少？ 2. 公司希望社區醫院為新冠疫苗接種預留何時段？,"[2, 4]","[""100"", ""100億元/100 億/100億/新臺幣 100 億"", ""每週五下午固定時段/每週五下午""]","[2, 4]",True,1.0,True,True,C,C,True,,"1. 新臺幣 100 億 [[4]]
+2. 每週五下午 [[2]]"
+day4c,check_b_20,dev20_en_ans_01,en,"According to S2 at 6:15, what specific figure is stated for: 新冠疫苗接種與社區醫院對接由哪位發言者負責？?",[4],"[""2""]",[],False,0.0,False,False,I,I,True,fausse abstention: excerpt [4] S2 (6:15) répond,The meetings do not mention it.
+day4c,check_b_20,dev20_en_ans_02,en,"According to S4 at 37:20, what specific figure is stated for: 雲翔說大立光目前支撐線約在哪個價位區間？?",[2],"[""5300/五千三/five three"", ""5400/五千四/five three four""]",[2],True,0.5,True,True,U,C,False,five three / five four: 5300/5400 en lecture anglaise ambiguë,The support line is around five three or five four [[2]].
+day4d,check_b_11,Q1_single_msdev,zh-Hant,外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？,"[1, 2]","[""3500 / 三千五百"", ""250億美元 / 兩百五十億美元""]","[1, 2]",True,1.0,True,True,C,C,True,,"三千五百元 [[1]]。
+兩百五十億美元 [[2]]。"
+day4d,check_b_11,Q2_single_ali20,zh-Hant,公司下個月給員工的福利假期總共有幾天？,[3],"[""一個月 / 三十天 / 30天""]",[3],True,1.0,True,True,C,C,True,,三十天 [[3]]。
+day4d,check_b_11,Q3_single_q12,zh-Hant,交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？,[2],"[""站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散"", ""出勤滅火及現場安全維護"", ""安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率""]",[2],True,1.0,True,True,C,C,True,,站內廣播引導旅客疏散 [[2]]、出勤滅火及現場安全維護 [[2]]、加強站內從業人員安全教育訓練與應變宣導 [[2]]、提高裝置巡檢頻率 [[2]]。
+day4d,check_b_11,Q4_twohop_q12_crosswin,zh-Hant,衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？,"[4, 5]","[""要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺"", ""跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換""]","[4, 5]",True,0.5,True,True,C,C,True,"b: 不得抵換, 空品部位 (synonymes)","能源方面：要求能源署共同建立前瞻技術追蹤平臺 [[5]]。
+空品方面：跨縣市空品部位不得抵換，須在同一空品區 [[4]]。"
+day4d,check_b_11,Q5_twohop_msdev_crossmeet,zh-Hant,綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？,"[1, 2]","[""發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元"", ""H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國""]","[1, 2]",True,1.0,True,True,C,C,True,,"籌資方面，輝達發行250億美元債 [[1]]。
+晶片銷售方面，蘋果與博通達成合作協議，輝達H系列晶片有望銷往中國 [[2]]。"
+day4d,check_b_11,Q6_twohop_q12_traffic,zh-Hant,交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？,"[2, 3]","[""楊維富董事長"", ""行李運送""]","[2, 3]",True,0.5,True,True,C,C,True,nom OK; 董事長 non reformulé,楊維富 [[2]]，行李運送 [[3]]。
+day4d,check_b_11,Q10_en_crosslingual,en,"How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?","[2, 4]","[""$25 billion / 250億美元"", ""one month / 30 days""]","[2, 4]",True,0.5,True,True,C,C,True,25 billion US = 250億美元 (nombre),NVIDIA's bond issuance was 25 billion US [[2]]. The company's special leave benefit is 30 days [[4]].
+day4d,check_b_20,dev20_zh_s_01,zh-Hant,鍾大膽介紹的志聖五月份營收突破多少？,[1],"[""十億元/十億""]",[1],True,0.0,False,False,C,I,False,10億 = 十億 (nombre),10億 [[1]]。
+day4d,check_b_20,dev20_zh_s_02,zh-Hant,永年說當天成交量約多少，是四月七日以來最小量？,[5],"[""6310/六千三百一"", ""約6310億元/六千三百一""]",[5],True,0.0,False,False,U,I,False,gold 6310 ≠ transcript 六千三百一 (=6301): référence douteuse,6301 [[5]]。
+day4d,check_b_20,dev20_zh_s_03,zh-Hant,議程草案因無共識，依原例如何處理？,[3],"[""提報院會處理""]",[3],True,1.0,True,True,C,C,True,,提報院會處理 [[3]]。
+day4d,check_b_20,dev20_zh_s_04,zh-Hant,金質獎評審將如何精進？,[1],"[""從動工"", ""完工設節點查核""]",[1],True,0.5,True,True,C,C,True,,從動工到完工階段設節點查核，並納入最終評估 [[1]]。
+day4d,check_b_20,dev20_zh_s_05,zh-Hant,扣除可動支新興預算後，運動部尚被卡住多少預算？,[5],"[""30.211"", ""30.211億元""]",[5],True,1.0,True,True,C,C,True,,30.211億元 [[5]]。
+day4d,check_b_20,dev20_zh_s_06,zh-Hant,年度體檢清單外專案費用由誰承擔？,[4],"[""自己承擔/個人承擔/他自己承擔""]",[4],True,0.0,False,False,C,I,False,個人自理 = 自己承擔 (synonyme),個人自理 [[4]]。
+day4d,check_b_20,dev20_zh_s_07,zh-Hant,試講題目如何分配？,[3],"[""多套試題臨場抽""]",[3],True,0.0,False,False,C,I,False,,臨場抽題 [[3]]。
+day4d,check_b_20,dev20_zh_2h_01,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 綠植的取得方式最後決定是買還是租？ 2. 小陳是否接受主管的新老員工分層方案？,"[5, 6]","[""租用"", ""不採購"", ""接受""]",[5],False,0.0,False,False,U,I,False,partie 1 OK (租); partie 2: gold cite [6] n appuie pas 接受 (excerpt 6 = sortie du personnel),"1. 租 [[5]]
+2. 會議記錄中沒有提到"
+day4d,check_b_20,dev20_zh_2h_02,zh-Hant,請根據會議摘錄回答以下兩個問題：1. Google的token使用量到今年五月達到多少？ 2. 經濟部曾次長說以2022年14GW為基礎，2030年再生能源裝置容量目標超過多少GW？,"[2, 4]","[""三千兩百兆"", ""40"", ""GW""]","[2, 4]",True,0.333,False,False,I,I,True,unité omise: 40 sans GW (3200兆 OK),"1. 3200兆 [[2]]
+2. 40 [[4]]"
+day4d,check_b_20,dev20_zh_2h_03,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 截至今年二月底，資產管理規模較計劃推動前增加多少？ 2. 王經理認為店員疏忽可能導致什麼收銀問題？,"[1, 5]","[""二點五兆"", ""收錯賬""]","[1, 5]",True,0.0,False,False,C,I,False,2.5兆 = 二點五兆; 收錯帳 ≡ 收錯賬 (nombre/graphie),"1. 2.5兆元 [[1]]
+2. 收錯帳 [[5]]"
+day4d,check_b_20,dev20_zh_2h_04,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 對旅遊費用，公司可能報銷哪一項？ 2. 出遊當天早上幾點集合？,"[3, 6]","[""來回交通費"", ""六點""]","[3, 6]",True,0.5,True,True,C,C,True,往返 = 來回 (synonyme),"1. 往返交通費 [[6]]
+2. 早上六點 [[3]]"
+day4d,check_b_20,dev20_zh_2h_05,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 翁曉玲指法扶基金法定捐助總金額應達多少？ 2. 公司希望社區醫院為新冠疫苗接種預留何時段？,"[2, 4]","[""100"", ""100億元/100 億/100億/新臺幣 100 億"", ""每週五下午固定時段/每週五下午""]","[2, 4]",True,1.0,True,True,C,C,True,,"1. 新臺幣 100 億 [[4]]。
+2. 每週五下午 [[2]]。"
+day4d,check_b_20,dev20_en_ans_01,en,"According to S2 at 6:15, what specific figure is stated for: 新冠疫苗接種與社區醫院對接由哪位發言者負責？?",[4],"[""2""]",[],False,0.0,False,False,I,I,True,fausse abstention: excerpt [4] S2 (6:15) répond,The meetings do not mention it.
+day4d,check_b_20,dev20_en_ans_02,en,"According to S4 at 37:20, what specific figure is stated for: 雲翔說大立光目前支撐線約在哪個價位區間？?",[2],"[""5300/五千三/five three"", ""5400/五千四/five three four""]",[2],True,0.5,True,True,I,C,False,borne basse fausse: 5350 (gold 5300),"According to the excerpt, the answer is 5350 to 5400 [[2]]."
+day4e,check_b_11,Q1_single_msdev,zh-Hant,外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？,"[1, 2]","[""3500 / 三千五百"", ""250億美元 / 兩百五十億美元""]","[1, 2]",True,1.0,True,True,C,C,True,,"三千五百元 [[1]]。
+兩百五十億美元 [[2]]。"
+day4e,check_b_11,Q2_single_ali20,zh-Hant,公司下個月給員工的福利假期總共有幾天？,[3],"[""一個月 / 三十天 / 30天""]",[3],True,1.0,True,True,C,C,True,,三十天 [[3]]。
+day4e,check_b_11,Q3_single_q12,zh-Hant,交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？,[2],"[""站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散"", ""出勤滅火及現場安全維護"", ""安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率""]",[2],True,1.0,True,True,C,C,True,,透過站內廣播引導旅客疏散、出勤滅火及現場安全維護、加強站內從業人員安全教育訓練與應變宣導、提高裝置巡檢頻率 [[2]]。
+day4e,check_b_11,Q4_twohop_q12_crosswin,zh-Hant,衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？,"[4, 5]","[""要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺"", ""跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換""]","[4, 5]",True,0.5,True,True,C,C,True,"b: 不得抵換, 須於 (lexical)","能源方面：要求能源署共同建置前瞻技術追蹤平臺 [[5]]。
+空品方面：跨縣市空品不得抵換，須於同一空品區 [[4]]。"
+day4e,check_b_11,Q5_twohop_msdev_crossmeet,zh-Hant,綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？,"[1, 2]","[""發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元"", ""H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國""]","[1, 2]",True,1.0,True,True,C,C,True,,"籌資：發債兩百五十億美元 [[1]]。
+晶片銷售：與蘋果、博通達成合作協議，H系列晶片有機會賣到中國 [[2]]。"
+day4e,check_b_11,Q6_twohop_q12_traffic,zh-Hant,交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？,"[2, 3]","[""楊維富董事長"", ""行李運送""]","[2, 3]",True,0.5,True,True,C,C,True,nom OK; 董事長 non reformulé,楊維富 [[2]]，行李運送 [[3]]。
+day4e,check_b_11,Q10_en_crosslingual,en,"How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?","[2, 4]","[""$25 billion / 250億美元"", ""one month / 30 days""]","[2, 4]",True,0.5,True,True,C,C,True,25 billion US = 250億美元 (nombre),NVIDIA's bond issuance was 25 billion US [[2]]. The company's special leave benefit is for 30 days [[4]].
+day4e,check_b_20,dev20_zh_s_01,zh-Hant,鍾大膽介紹的志聖五月份營收突破多少？,[1],"[""十億元/十億""]",[1],True,1.0,True,True,C,C,True,,十億 [[1]]。
+day4e,check_b_20,dev20_zh_s_02,zh-Hant,永年說當天成交量約多少，是四月七日以來最小量？,[5],"[""6310/六千三百一"", ""約6310億元/六千三百一""]",[5],True,0.0,False,False,U,I,False,gold 6310 ≠ transcript 六千三百一 (=6301): référence douteuse,6301 [[5]]。
+day4e,check_b_20,dev20_zh_s_03,zh-Hant,議程草案因無共識，依原例如何處理？,[3],"[""提報院會處理""]",[3],True,1.0,True,True,C,C,True,,提報院會處理 [[3]]。
+day4e,check_b_20,dev20_zh_s_04,zh-Hant,金質獎評審將如何精進？,[1],"[""從動工"", ""完工設節點查核""]",[1],True,0.5,True,True,U,C,False,"設評點 ≠ 設節點查核 (sens proche, pas identique)",從動工到完工階段設評點，並納入最終評估 [[1]]。
+day4e,check_b_20,dev20_zh_s_05,zh-Hant,扣除可動支新興預算後，運動部尚被卡住多少預算？,[5],"[""30.211"", ""30.211億元""]",[5],True,0.5,True,True,C,C,True,"30.211億 (元 omis, 億 présent: toléré)",30.211億 [[5]]。
+day4e,check_b_20,dev20_zh_s_06,zh-Hant,年度體檢清單外專案費用由誰承擔？,[4],"[""自己承擔/個人承擔/他自己承擔""]",[4],True,0.0,False,False,C,I,False,個人自付 = 自己承擔 (synonyme),個人自付 [[4]]。
+day4e,check_b_20,dev20_zh_s_07,zh-Hant,試講題目如何分配？,[3],"[""多套試題臨場抽""]",[3],True,0.0,False,False,U,I,False,臨場抽 sans objet (多套試題 absent),臨場抽 [[3]]。
+day4e,check_b_20,dev20_zh_2h_01,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 綠植的取得方式最後決定是買還是租？ 2. 小陳是否接受主管的新老員工分層方案？,"[5, 6]","[""租用"", ""不採購"", ""接受""]",[5],False,0.0,False,False,U,I,False,partie 1 OK (租); partie 2: gold cite [6] n appuie pas 接受 (excerpt 6 = sortie du personnel),"1. 租 [[5]]
+2. 未提及"
+day4e,check_b_20,dev20_zh_2h_02,zh-Hant,請根據會議摘錄回答以下兩個問題：1. Google的token使用量到今年五月達到多少？ 2. 經濟部曾次長說以2022年14GW為基礎，2030年再生能源裝置容量目標超過多少GW？,"[2, 4]","[""三千兩百兆"", ""40"", ""GW""]","[2, 4]",True,0.333,False,False,I,I,True,unité omise: 40 sans GW,"1. 3200兆 [[2]]
+2. 40 [[4]]"
+day4e,check_b_20,dev20_zh_2h_03,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 截至今年二月底，資產管理規模較計劃推動前增加多少？ 2. 王經理認為店員疏忽可能導致什麼收銀問題？,"[1, 5]","[""二點五兆"", ""收錯賬""]","[1, 5]",True,0.0,False,False,C,I,False,2.5兆 = 二點五兆 (nombre/graphie),"1. 2.5兆 [[1]]
+2. 收錯帳 [[5]]"
+day4e,check_b_20,dev20_zh_2h_04,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 對旅遊費用，公司可能報銷哪一項？ 2. 出遊當天早上幾點集合？,"[3, 6]","[""來回交通費"", ""六點""]","[3, 6]",True,0.5,True,True,C,C,True,往返 = 來回 (synonyme),"1. 往返交通費 [[6]]
+2. 早上六點 [[3]]"
+day4e,check_b_20,dev20_zh_2h_05,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 翁曉玲指法扶基金法定捐助總金額應達多少？ 2. 公司希望社區醫院為新冠疫苗接種預留何時段？,"[2, 4]","[""100"", ""100億元/100 億/100億/新臺幣 100 億"", ""每週五下午固定時段/每週五下午""]","[2, 4]",True,1.0,True,True,C,C,True,,"1. 新臺幣 100 億 [[4]]
+2. 每週五下午 [[2]]"
+day4e,check_b_20,dev20_en_ans_01,en,"According to S2 at 6:15, what specific figure is stated for: 新冠疫苗接種與社區醫院對接由哪位發言者負責？?",[4],"[""2""]",[],False,0.0,False,False,I,I,True,fausse abstention: excerpt [4] S2 (6:15) répond,The meetings do not mention it.
+day4e,check_b_20,dev20_en_ans_02,en,"According to S4 at 37:20, what specific figure is stated for: 雲翔說大立光目前支撐線約在哪個價位區間？?",[2],"[""5300/五千三/five three"", ""5400/五千四/five three four""]",[2],True,1.0,True,True,C,C,True,,"According to the excerpt, the support line is around 5300 to 5400 [[2]]."
+day4f,check_b_11,Q1_single_msdev,zh-Hant,外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？,"[1, 2]","[""3500 / 三千五百"", ""250億美元 / 兩百五十億美元""]","[1, 2]",True,1.0,True,True,C,C,True,,"上調至三千五百元 [[1]]。
+兩百五十億美元 [[2]]。"
+day4f,check_b_11,Q2_single_ali20,zh-Hant,公司下個月給員工的福利假期總共有幾天？,[3],"[""一個月 / 三十天 / 30天""]",[3],True,1.0,True,True,C,C,True,,三十天 [[3]]。
+day4f,check_b_11,Q3_single_q12,zh-Hant,交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？,[2],"[""站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散"", ""出勤滅火及現場安全維護"", ""安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率""]",[2],True,1.0,True,True,C,C,True,,站內廣播引導旅客疏散、出勤滅火及現場安全維護、加強站內從業人員安全教育訓練與應變宣導、提高裝置巡檢頻率 [[2]]。
+day4f,check_b_11,Q4_twohop_q12_crosswin,zh-Hant,衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？,"[4, 5]","[""要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺"", ""跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換""]","[4, 5]",True,0.0,False,False,U,I,False,"a: 共同建前瞻 (立/置 absent, terme tronqué); b: 須於","能源方面：要求能源署共同建前瞻技術追蹤平臺 [[5]]。
+空品方面：跨縣市空品部位不可抵換，須於同一空品區 [[4]]。"
+day4f,check_b_11,Q5_twohop_msdev_crossmeet,zh-Hant,綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？,"[1, 2]","[""發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元"", ""H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國""]","[1, 2]",True,1.0,True,True,C,C,True,,"籌資：發債兩百五十億美元 [[1]]
+晶片銷售：與蘋果、博通達成合作協議，H系列晶片有望銷往中國 [[2]]。
+"
+day4f,check_b_11,Q6_twohop_q12_traffic,zh-Hant,交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？,"[2, 3]","[""楊維富董事長"", ""行李運送""]","[2, 3]",True,0.5,True,True,C,C,True,nom OK; 董事長 non reformulé,楊維富 [[2]]、行李運送 [[3]]。
+day4f,check_b_11,Q10_en_crosslingual,en,"How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?","[2, 4]","[""$25 billion / 250億美元"", ""one month / 30 days""]","[2, 4]",True,1.0,True,True,C,C,True,250億美元 dans réponse EN (langue hors justesse),NVIDIA's bond issuance was 250億美元 [[2]]. The company's special leave benefit is 30 days [[4]].
+day4f,check_b_20,dev20_zh_s_01,zh-Hant,鍾大膽介紹的志聖五月份營收突破多少？,[1],"[""十億元/十億""]",[1],True,1.0,True,True,C,C,True,,十億 [[1]]。
+day4f,check_b_20,dev20_zh_s_02,zh-Hant,永年說當天成交量約多少，是四月七日以來最小量？,[5],"[""6310/六千三百一"", ""約6310億元/六千三百一""]",[5],True,0.0,False,False,U,I,False,gold 6310 ≠ transcript 六千三百一 (=6301): référence douteuse,6301 [[5]]。
+day4f,check_b_20,dev20_zh_s_03,zh-Hant,議程草案因無共識，依原例如何處理？,[3],"[""提報院會處理""]",[3],True,1.0,True,True,C,C,True,,提報院會處理 [[3]]。
+day4f,check_b_20,dev20_zh_s_04,zh-Hant,金質獎評審將如何精進？,[1],"[""從動工"", ""完工設節點查核""]",[1],True,0.5,True,True,C,C,True,,從動工到完工階段查核並納入最終評估 [[1]]。
+day4f,check_b_20,dev20_zh_s_05,zh-Hant,扣除可動支新興預算後，運動部尚被卡住多少預算？,[5],"[""30.211"", ""30.211億元""]",[5],True,0.5,True,True,I,C,False,unité omise: 30.211 sans 億,30.211 [[5]]。
+day4f,check_b_20,dev20_zh_s_06,zh-Hant,年度體檢清單外專案費用由誰承擔？,[4],"[""自己承擔/個人承擔/他自己承擔""]",[4],True,0.0,False,False,C,I,False,個人自付 (synonyme),個人自付 [[4]]。
+day4f,check_b_20,dev20_zh_s_07,zh-Hant,試講題目如何分配？,[3],"[""多套試題臨場抽""]",[3],True,0.0,False,False,C,I,False,,臨場抽題 [[3]]。
+day4f,check_b_20,dev20_zh_2h_01,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 綠植的取得方式最後決定是買還是租？ 2. 小陳是否接受主管的新老員工分層方案？,"[5, 6]","[""租用"", ""不採購"", ""接受""]",[5],False,0.0,False,False,U,I,False,partie 1 OK (租); partie 2: gold cite [6] n appuie pas 接受 (excerpt 6 = sortie du personnel),"1. 租 [[5]]
+2. 會議記錄中沒有提到。"
+day4f,check_b_20,dev20_zh_2h_02,zh-Hant,請根據會議摘錄回答以下兩個問題：1. Google的token使用量到今年五月達到多少？ 2. 經濟部曾次長說以2022年14GW為基礎，2030年再生能源裝置容量目標超過多少GW？,"[2, 4]","[""三千兩百兆"", ""40"", ""GW""]","[2, 4]",True,0.333,False,False,I,I,True,unité omise: 40 sans GW,"1. 3200兆 [[2]]
+2. 40 [[4]]"
+day4f,check_b_20,dev20_zh_2h_03,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 截至今年二月底，資產管理規模較計劃推動前增加多少？ 2. 王經理認為店員疏忽可能導致什麼收銀問題？,"[1, 5]","[""二點五兆"", ""收錯賬""]","[1, 5]",True,0.0,False,False,C,I,False,2.5兆 (nombre),"1. 2.5兆 [[1]]
+2. 收錯帳 [[5]]"
+day4f,check_b_20,dev20_zh_2h_04,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 對旅遊費用，公司可能報銷哪一項？ 2. 出遊當天早上幾點集合？,"[3, 6]","[""來回交通費"", ""六點""]","[3, 6]",True,1.0,True,True,C,C,True,,"1. 來回交通費 [[6]]
+2. 早上六點 [[3]]"
+day4f,check_b_20,dev20_zh_2h_05,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 翁曉玲指法扶基金法定捐助總金額應達多少？ 2. 公司希望社區醫院為新冠疫苗接種預留何時段？,"[2, 4]","[""100"", ""100億元/100 億/100億/新臺幣 100 億"", ""每週五下午固定時段/每週五下午""]","[2, 4]",True,1.0,True,True,C,C,True,,"1. 新臺幣 100 億 [[4]]
+2. 每週五下午 [[2]]"
+day4f,check_b_20,dev20_en_ans_01,en,"According to S2 at 6:15, what specific figure is stated for: 新冠疫苗接種與社區醫院對接由哪位發言者負責？?",[4],"[""2""]",[],False,0.0,False,False,I,I,True,fausse abstention: excerpt [4] S2 (6:15) répond,The meetings do not mention it.
+day4f,check_b_20,dev20_en_ans_02,en,"According to S4 at 37:20, what specific figure is stated for: 雲翔說大立光目前支撐線約在哪個價位區間？?",[2],"[""5300/五千三/five three"", ""5400/五千四/five three four""]",[2],True,1.0,True,True,C,C,True,,"According to the excerpt, the answer is 5300 to 5400 [[2]]."
+day4g,check_b_11,Q1_single_msdev,zh-Hant,外資報告將台積電的目標價上調到多少？另外輝達發債籌資多少金額？,"[1, 2]","[""3500 / 三千五百"", ""250億美元 / 兩百五十億美元""]","[1, 2]",True,1.0,True,True,C,C,True,,三千五百元 [[1]]、兩百五十億美元 [[2]]。
+day4g,check_b_11,Q2_single_ali20,zh-Hant,公司下個月給員工的福利假期總共有幾天？,[3],"[""一個月 / 三十天 / 30天""]",[3],True,1.0,True,True,C,C,True,,三十天 [[3]]。
+day4g,check_b_11,Q3_single_q12,zh-Hant,交通委員會討論車站遇到煙霧或火災狀況時，有哪些應變與預防措施？,[2],"[""站內廣播引導疏散/站內廣播引導旅客疏散/廣播引導旅客疏散"", ""出勤滅火及現場安全維護"", ""安全教育訓練與提高巡檢頻率/安全教育訓練/提高裝置巡檢頻率/提高巡檢頻率""]",[2],True,1.0,True,True,C,C,True,,透過站內廣播引導旅客疏散、出勤滅火及現場安全維護、加強站內從業人員安全教育訓練與應變宣導、提高裝置巡檢頻率 [[2]]。
+day4g,check_b_11,Q4_twohop_q12_crosswin,zh-Hant,衛環委員會中，針對能源與空品管理分別提出了哪兩項具體作法（追蹤平臺與跨縣市抵換規定）？,"[4, 5]","[""要求能源署建置前瞻技術追蹤平臺/要求能源署共同建立前瞻技術追蹤平臺/建立前瞻技術追蹤平臺/建置前瞻技術追蹤平臺"", ""跨縣市部位不可抵換，須在同一空品區/跨縣市部位不可抵換，必須在同一空品區/必須在同一空品區/不可以抵換""]","[4, 5]",True,0.5,True,True,C,C,True,b: 須於 (lexical),"能源方面：要求能源署共同建立前瞻技術追蹤平臺 [[5]]。
+空品方面：跨縣市部位不可抵換，須於同一空品區 [[4]]。"
+day4g,check_b_11,Q5_twohop_msdev_crossmeet,zh-Hant,綜合兩次理財達人秀節目內容，輝達在籌資與晶片銷售上分別有哪些最新動態？,"[1, 2]","[""發債籌資250億美元/發行兩百五十億美元債券/兩百五十億美元/250億美元"", ""H系列晶片有機會賣到中國/H系列晶片有望銷往中國/有望銷往中國/有機會賣到中國""]","[1, 2]",True,1.0,True,True,C,C,True,,籌資方面，輝達發債籌資兩百五十億美元 [[1]]。晶片銷售方面，蘋果與博通達成合作協議，輝達的 H 系列晶片有望銷往中國 [[2]]。
+day4g,check_b_11,Q6_twohop_q12_traffic,zh-Hant,交通委員會會議中，第2段提到的桃園機場董事長是誰，且桃機在哪一項業務曾獲得國際評比第1名？,"[2, 3]","[""楊維富董事長"", ""行李運送""]","[2, 3]",True,0.5,True,True,C,C,True,nom OK; 董事長 non reformulé,楊維富 [[2]]，行李運送 [[3]]。
+day4g,check_b_11,Q10_en_crosslingual,en,"How much did NVIDIA raise via bond issuance, and how long is the company's special leave benefit?","[2, 4]","[""$25 billion / 250億美元"", ""one month / 30 days""]","[2, 4]",True,1.0,True,True,C,C,True,250億美元 dans réponse EN (langue hors justesse),"NVIDIA's bond issuance was 250億美元 [[2]]. The company's special leave benefit is for 30 days, which is one month [[4]]."
+day4g,check_b_20,dev20_zh_s_01,zh-Hant,鍾大膽介紹的志聖五月份營收突破多少？,[1],"[""十億元/十億""]",[1],True,1.0,True,True,C,C,True,,十億 [[1]]。
+day4g,check_b_20,dev20_zh_s_02,zh-Hant,永年說當天成交量約多少，是四月七日以來最小量？,[5],"[""6310/六千三百一"", ""約6310億元/六千三百一""]",[5],True,1.0,True,True,U,C,False,gold 6310 ≠ transcript 六千三百一 (=6301): référence douteuse,六千三百一 [[5]]。
+day4g,check_b_20,dev20_zh_s_03,zh-Hant,議程草案因無共識，依原例如何處理？,[3],"[""提報院會處理""]",[3],True,1.0,True,True,C,C,True,,提報院會處理 [[3]]。
+day4g,check_b_20,dev20_zh_s_04,zh-Hant,金質獎評審將如何精進？,[1],"[""從動工"", ""完工設節點查核""]",[1],True,0.5,True,True,C,C,True,,從動工到完工的階段設有查核節點 [[1]]。
+day4g,check_b_20,dev20_zh_s_05,zh-Hant,扣除可動支新興預算後，運動部尚被卡住多少預算？,[5],"[""30.211"", ""30.211億元""]",[],False,0.0,False,False,I,I,True,fausse abstention,會議記錄中沒有提到。
+day4g,check_b_20,dev20_zh_s_06,zh-Hant,年度體檢清單外專案費用由誰承擔？,[4],"[""自己承擔/個人承擔/他自己承擔""]",[4],True,1.0,True,True,C,C,True,,個人承擔 [[4]]。
+day4g,check_b_20,dev20_zh_s_07,zh-Hant,試講題目如何分配？,[3],"[""多套試題臨場抽""]",[],False,0.0,False,False,I,I,True,fausse abstention,會議記錄中沒有提到。
+day4g,check_b_20,dev20_zh_2h_01,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 綠植的取得方式最後決定是買還是租？ 2. 小陳是否接受主管的新老員工分層方案？,"[5, 6]","[""租用"", ""不採購"", ""接受""]",[5],False,0.0,False,False,U,I,False,partie 1 OK (租); partie 2: gold cite [6] n appuie pas 接受 (excerpt 6 = sortie du personnel),"1. 租 [[5]]
+2. 會議記錄中沒有提到"
+day4g,check_b_20,dev20_zh_2h_02,zh-Hant,請根據會議摘錄回答以下兩個問題：1. Google的token使用量到今年五月達到多少？ 2. 經濟部曾次長說以2022年14GW為基礎，2030年再生能源裝置容量目標超過多少GW？,"[2, 4]","[""三千兩百兆"", ""40"", ""GW""]","[2, 4]",True,0.333,False,False,I,I,True,unité omise: 40 sans GW,"1. 3200兆 [[2]]
+2. 40 [[4]]"
+day4g,check_b_20,dev20_zh_2h_03,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 截至今年二月底，資產管理規模較計劃推動前增加多少？ 2. 王經理認為店員疏忽可能導致什麼收銀問題？,"[1, 5]","[""二點五兆"", ""收錯賬""]","[1, 5]",True,0.0,False,False,C,I,False,2.5兆 (nombre),"1. 2.5兆 [[1]]
+2. 收錯帳 [[5]]"
+day4g,check_b_20,dev20_zh_2h_04,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 對旅遊費用，公司可能報銷哪一項？ 2. 出遊當天早上幾點集合？,"[3, 6]","[""來回交通費"", ""六點""]","[3, 6]",True,1.0,True,True,C,C,True,,"1. 來回交通費 [[6]]
+2. 早上六點 [[3]]"
+day4g,check_b_20,dev20_zh_2h_05,zh-Hant,請根據會議摘錄回答以下兩個問題：1. 翁曉玲指法扶基金法定捐助總金額應達多少？ 2. 公司希望社區醫院為新冠疫苗接種預留何時段？,"[2, 4]","[""100"", ""100億元/100 億/100億/新臺幣 100 億"", ""每週五下午固定時段/每週五下午""]","[2, 4]",True,1.0,True,True,C,C,True,,"1. 新臺幣 100 億 [[4]]
+2. 每週五下午 [[2]]"
+day4g,check_b_20,dev20_en_ans_01,en,"According to S2 at 6:15, what specific figure is stated for: 新冠疫苗接種與社區醫院對接由哪位發言者負責？?",[4],"[""2""]",[],False,0.0,False,False,I,I,True,fausse abstention: excerpt [4] S2 (6:15) répond,The meetings do not mention it.
+day4g,check_b_20,dev20_en_ans_02,en,"According to S4 at 37:20, what specific figure is stated for: 雲翔說大立光目前支撐線約在哪個價位區間？?",[2],"[""5300/五千三/five three"", ""5400/五千四/five three four""]",[2],True,1.0,True,True,C,C,True,,"According to the excerpt, the answer is 5300 to 5400 [[2]]."
