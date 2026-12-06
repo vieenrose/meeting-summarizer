@@ -5,6 +5,10 @@
 set -uo pipefail
 cd /home/luigi/meeting-summarizer
 PY=~/.venvs/vllm/bin/python
+# after the r2 GPTQ and after the judging of the first two LiteRT evals; then free the GPUs from the judge
+until [ -f runs/kd/v11_top32.pt ] && grep -q wrote logs/gptq_mobile_r2.log 2>/dev/null && grep -q "LT NIGHT DONE" logs/lt_night.log && grep -q "MOBILE R2 DONE" logs/mobile_r2.log \
+  && ! pgrep -f "sft_mobile_qat|gptq_mobile|kd_teacher_logits" >/dev/null; do sleep 60; done
+[ -f logs/judge_dev.pid ] && kill $(cat logs/judge_dev.pid) 2>/dev/null; sleep 30
 CUDA_VISIBLE_DEVICES=0,1 $PY -m torch.distributed.run --nproc_per_node 2 --master_port 29534 distill/sft_mobile_qat.py --base /dev/shm/mobile-tf \
   --rows data/train/agent_sft_rows_v6.jsonl --epochs 1 --weight-fq off --kd runs/kd/v11_top32.pt --kd-weight 0.7 \
   --out runs/sft/mobile/lora-kd11 > logs/sft_mobile_kd11.log 2>&1 || { echo "kd training failed"; exit 1; }

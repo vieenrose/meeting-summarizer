@@ -61,7 +61,7 @@ def main():
     for d in sorted(glob.glob(f"runs/student/{pattern}")):
         name = os.path.basename(d)
         tag = name[3:] if name.startswith("rt-") else name
-        recs = [json.load(open(f, encoding="utf-8")) for f in glob.glob(f"{d}/ivod_*.json")]
+        recs = [json.load(open(f, encoding="utf-8")) for f in glob.glob(f"{d}/ivod_*.json") + glob.glob(f"{d}/alimeeting_*.json")]
         if not recs:
             continue
         notes = sum(len(r["notes"]) for r in recs) / len(recs)
@@ -71,8 +71,8 @@ def main():
         cov_p = f"reports/judge_prose_{name}.json"
         cov = json.load(open(cov_p))["coverage"] if os.path.exists(cov_p) else None
         lag = after = lagc = afterc = ""
-        speed = PHONE.get(tag, PHONE["q35-2b"] if tag == "q38-27b" else
-                          PHONE["gemma4-e2b"] if tag.startswith(("dev-", "gemma4-e2b", "h38-")) else None)  # 27B: its token volume at 2B speed
+        speed = PHONE.get(tag, PHONE["q35-2b"] if tag in ("q38-27b", "ali-q38-27b") else
+                          PHONE["gemma4-e2b"] if tag.startswith(("dev-", "gemma4-e2b", "h38-", "ali-gemma4")) else None)  # 27B: its token volume at 2B speed
         if speed:
             ts = [timing(r["trace"], r["timing"]["meeting_s"], *speed) for r in recs]
             tc = [timing_chunked(r["trace"], r["timing"]["meeting_s"], *speed) for r in recs]

@@ -20,6 +20,7 @@ Shape:
      with at least one point from each third of the meeting.
 """
 import json
+import os
 import re
 import time
 import urllib.error
@@ -28,6 +29,8 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Tuple
 
 from summarizer.ingest import Line, extract_citations, format_ts, parse_line, resolve_citation
+
+JUDGE_PAUSED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "logs", "judge_paused")
 
 TAGS = ("DECISION", "ACTION", "NUMBER", "OPEN-ISSUE")
 
@@ -178,12 +181,18 @@ class ChatClient:
     def __call__(self, messages: List[Dict[str, str]]) -> str:
         payload = {
             "model": self.model, "messages": messages, "max_tokens": self.max_tokens,
-            "temperature": self.temperature,
         }
+        if self.temperature is not None:     # None = let the server use the model card (thinking models loop when greedy)
+            payload["temperature"] = self.temperature
         if not self.no_chat_template_kwargs:
             payload["chat_template_kwargs"] = {"enable_thinking": False}
+        if os.environ.get("CHAT_EXTRA"):     # e.g. '{"presence_penalty": 1.0}' merged into the request
+            payload.update(json.loads(os.environ["CHAT_EXTRA"]))
         body = json.dumps(payload).encode()
-        req = urllib.request.Request(self.url, data=body, headers={"Content-Type": "application/json"})
+        headers = {"Content-Type": "application/json"}
+        if os.environ.get("CHAT_API_KEY"):   # e.g. a Strata server with "api_key" set
+            headers["Authorization"] = "Bearer " + os.environ["CHAT_API_KEY"]
+        req = urllib.request.Request(self.url, data=body, headers=headers)
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(req, timeout=600) as resp:
@@ -195,7 +204,10 @@ class ChatClient:
                 if attempt == 2 or e.code != 400:
                     print(f"  chat call failed ({e.code}): {detail}", flush=True)
                     return ""
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                # A night script that pauses the judge for a GPU window touches logs/judge_paused: wait it out.
+                while os.path.exists(JUDGE_PAUSED):
+                    time.sleep(30)
                 if attempt == 2:
                     print(f"  chat call failed ({type(e).__name__})", flush=True)
                     return ""

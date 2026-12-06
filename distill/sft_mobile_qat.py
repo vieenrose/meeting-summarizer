@@ -144,6 +144,11 @@ def main():
     ap.add_argument("--init-lora", help="start from a qat_lora.safetensors (stage 2)")
     ap.add_argument("--kd", help="teacher top-k file from distill/kd_teacher_logits.py (same rows)")
     ap.add_argument("--kd-weight", type=float, default=0.7)
+    ap.add_argument("--dpo", action="store_true", help="--rows are preference pairs from distill/build_dpo_pairs.py; "
+                    "the reference is the starting LoRA (--init-lora)")
+    ap.add_argument("--beta", type=float, default=0.1)
+    ap.add_argument("--nll", type=float, default=0.2, help="weight of the chosen reply's NLL (RPO)")
+    ap.add_argument("--label-smooth", type=float, default=0.0, help="conservative DPO: assumed rate of flipped preference labels (noisy judge)")
     a = ap.parse_args()
     import json
     import torch.distributed as dist
@@ -161,8 +166,16 @@ def main():
     kd = None
     if a.kd:
         kd = torch.load(a.kd)["items"]
-        assert len(kd) >= len(rows)
-    data = [(r["session"], *encode(tok, r), j) for j, r in enumerate(rows)]
+        assert len(kd) == len(rows), (len(kd), len(rows))
+    if a.dpo:                         # each pair: (chosen ids, labels, rejected ids, labels, weight)
+        def enc(r, reply):
+            return encode(tok, {"messages": r["prompt"] + [{"role": "assistant", "content": reply}],
+                                "loss_turns": [len(r["prompt"])]})
+        data = [(r["session"], (*enc(r, r["chosen"]), *enc(r, r["rejected"]), r.get("weight", 1.0)), j)
+                for j, r in enumerate(rows)]
+        data = [(s, x, None, j) for s, x, j in data]
+    else:
+        data = [(r["session"], *encode(tok, r), j) for j, r in enumerate(rows)]
     train = [(i, l, j) for s, i, l, j in data if s not in val_s]
     val = [(i, l) for s, i, l, j in data if s in val_s]
     model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16).cuda()
@@ -186,7 +199,48 @@ def main():
     steps = math.ceil(len(train) / a.accum) * a.epochs if a.max_steps < 0 else a.max_steps
     sched = get_cosine_schedule_with_warmup(opt, min(20, max(1, steps // 10)), steps)
 
+    def seq_logp(ids, labels):
+        l, k = loss_of(model, ids, labels)
+        return -l, k
+
+    ref = {}
+    if a.dpo:                         # reference log-probs: the starting LoRA, computed once
+        model.eval()
+        with torch.no_grad():
+            for j, (s_, x, _, _) in enumerate(data):
+                if j % world == rank:
+                    ref[j] = (seq_logp(x[0], x[1])[0].item(), seq_logp(x[2], x[3])[0].item())
+        model.train()
+        if world > 1:
+            allref = [None] * world
+            dist.all_gather_object(allref, ref)
+            ref = {k: v for d in allref for k, v in d.items()}
+        val = [(x, j) for s_, x, _, j in data if s_ in val_s]
+        train = [(x, None, j) for s_, x, _, j in data if s_ not in val_s]
+
+    def dpo_terms(x, j):
+        pc, kc = seq_logp(x[0], x[1])
+        pr, _ = seq_logp(x[2], x[3])
+        margin = (pc - ref[j][0]) - (pr - ref[j][1])
+        ls = torch.nn.functional.logsigmoid
+        loss = -((1 - a.label_smooth) * ls(a.beta * margin) + a.label_smooth * ls(-a.beta * margin)) * x[4] + a.nll * (-pc) / max(1, kc)
+        return loss, margin
+
     def evaluate():
+        if a.dpo:                     # mean implicit-reward margin and preference accuracy on held-out pairs
+            model.eval()
+            m = acc = 0.0
+            with torch.no_grad():
+                for x, j in val[rank::world]:
+                    mg = dpo_terms(x, j)[1].item()
+                    m, acc = m + mg, acc + (mg > 0)
+            t = torch.tensor([m, acc, len(val[rank::world])], device="cuda", dtype=torch.float64)
+            if world > 1:
+                dist.all_reduce(t)
+            model.train()
+            if rank == 0:
+                print(f"  dpo val margin {t[0].item() / max(1, t[2].item()):.3f} acc {t[1].item() / max(1, t[2].item()):.3f}", flush=True)
+            return t[0].item() / max(1, t[2].item())
         model.eval()
         tot = n = 0
         with torch.no_grad():
@@ -210,16 +264,22 @@ def main():
         random.shuffle(order)
         for b in range(0, len(order), a.accum):
             batch = [train[j] for j in order[b:b + a.accum]]
-            denom = sum((l != -100).sum().item() for _, l, _ in batch)
+            denom = len(batch) if a.dpo else sum((l != -100).sum().item() for _, l, _ in batch)
             run = 0.0
             for ids, labels, j in batch[rank::world]:
+                if a.dpo:
+                    l, _ = dpo_terms(ids, j)
+                    (l / denom).backward()
+                    run += l.item()
+                    continue
                 l, _ = kd_loss_of(model, ids, labels, kd[j], a.kd_weight) if kd else loss_of(model, ids, labels)
                 (l / denom).backward()
                 run += l.item()
             if world > 1:
-                for p in params:
-                    if p.grad is not None:
-                        dist.all_reduce(p.grad)
+                for p in params:              # a rank with no item in a short last batch still joins
+                    if p.grad is None:
+                        p.grad = torch.zeros_like(p)
+                    dist.all_reduce(p.grad)
                 t = torch.tensor([run], device="cuda", dtype=torch.float64)
                 dist.all_reduce(t)
                 run = t.item()

@@ -54,7 +54,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     rejected_path = os.path.join(os.path.dirname(args.out.rstrip("/")), "asr_rejected.json")
     rejected_lock = threading.Lock()
-    sessions = [f"ivod_{s['ivod_id']}" for s in json.load(open(args.manifest, encoding="utf-8"))["sessions"]]
+    sessions = [s.get("session_id") or f"ivod_{s['ivod_id']}"
+                for s in json.load(open(args.manifest, encoding="utf-8"))["sessions"]]
 
     def one(sid):
         dest = os.path.join(args.out, sid + ".json")

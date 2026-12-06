@@ -11,11 +11,12 @@ import collections
 import glob
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from eval.conversion_prompts import clean_title, form, prose_prompt, title_prompt  # noqa: E402
+from eval.conversion_prompts import CITE, clean_title, form, prose_prompt, title_prompt  # noqa: E402
 
 
 def main():
@@ -41,14 +42,20 @@ def main():
             else:
                 stats["title_dropped"] += 1
             v = judged.get(key, {})
-            fm = form(r["prose_raw"], notes)
+            # The teacher cites a time the journal does not hold in ~46 % of its summaries (usually
+            # once). VoxSumDroid strips such citations at runtime; strip them from the target too, so
+            # the student learns to cite journal times only, instead of dropping those summaries.
+            known = {n["ts"] for n in notes}
+            target = CITE.sub(lambda m: m.group(0) if m.group(1) in known else "", r["prose_raw"].split("<turn|>")[0]).strip()
+            target = re.sub(r"\s+([。，；])", r"\1", target)
+            fm = form(target, notes)
             ok = (v.get("contradicted", 0) == 0 and v.get("unsupported", 0) <= 1 and v.get("supported", 0) > 0
                   and fm["bullets"] == 0 and fm["headers"] == 0 and fm["bad_citations"] == 0
                   and fm["cited_sentences"] >= 0.7 * max(1, fm["sentences"]) and 150 <= fm["chars"] <= 1000)
             if ok:
                 fo.write(json.dumps({"session": sid, "kind": "prose", "loss_turns": [1], "messages": [
                     {"role": "user", "content": prose_prompt(notes)},
-                    {"role": "assistant", "content": r["prose_raw"].split("<turn|>")[0].strip()}]},
+                    {"role": "assistant", "content": target}]},
                     ensure_ascii=False) + "\n")
                 stats["prose_kept"] += 1
             else:

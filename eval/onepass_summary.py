@@ -120,34 +120,12 @@ if os.environ.get("RD_ARM3"):  # 2026-11-16 v5 next-round Arm 3: one fact per se
     PROMPT_PROSE_RD = PROMPT_PROSE_RD.replace("- 句子要通順完整，一句可以包含同一段討論中相關的兩個事實，但不要堆砌細節；",
         "- 每一句只寫一個事實，並明確寫出是誰、對什麼（主詞與對象都要寫清楚，不用代名詞，不省略主詞；主詞必須是逐字稿中明確說出的講者、部門或職稱，不確定是誰就寫「與會者」）；")
     assert "每一句只寫一個事實" in PROMPT_PROSE_RD
-if os.environ.get("RD_INLINE_DEC"):  # 2026-11-25 user: one pass, no lists; decisions/actions written into the topic paragraphs (what fold did in a 2nd turn)
-    PROMPT_PROSE_RD = PROMPT_PROSE_RD.replace("- 最後加上「## 決定」與「## 待辦」兩節，各用「- 」條列；逐字稿中沒有明確的決定或待辦，就只寫「- 無」。\n",
-        "- 不要另立「決定」或「待辦」小節，也不要條列；會議中的決定、待辦事項、負責人與期限，都要寫進相關主題的段落中。\n").replace("（含條列）", "")
-    assert "寫進相關主題的段落中" in PROMPT_PROSE_RD
-if os.environ.get("RD_SFT_NL"):  # 2026-11-25 SFT distillation prompt (distill/sft build_rows.py prompt_nl): no list line, 1500-1900 chars
-    PROMPT_PROSE_RD = PROMPT_PROSE_RD.replace("- 最後加上「## 決定」與「## 待辦」兩節，各用「- 」條列；逐字稿中沒有明確的決定或待辦，就只寫「- 無」。\n", "").replace("每一句（含條列）", "每一句")
-    assert "## 決定" not in PROMPT_PROSE_RD
-if os.environ.get("RD_SFT_NL") == "2":  # 2026-11-25 sft4 arm SP: prompt describes the targets ("；"-chained facts, one anchor per fact), eval/rd_sp_pairs.py
-    from rd_sp_pairs import apply_sp
-    PROMPT_PROSE_RD = apply_sp(PROMPT_PROSE_RD)
-if os.environ.get("RD_SFT_M"):  # 2026-11-25 D1 (user): only the max M per pass, no target/floor; same text as the sft4 rows (eval/rd_sp_pairs.apply_m)
-    from rd_sp_pairs import apply_m
-    PROMPT_PROSE_RD = apply_m(PROMPT_PROSE_RD)
-if os.environ.get("RD_SFT_L"):  # 2026-11-26 sft4 round B: a-posteriori length label L + max M (user 2026-11-25 exception to D1); same text as the rows (rd_sp_pairs.apply_l)
-    assert not os.environ.get("RD_SFT_M"), "RD_SFT_L and RD_SFT_M are exclusive"
-    from rd_sp_pairs import apply_l
-    PROMPT_PROSE_RD = apply_l(PROMPT_PROSE_RD, int(os.environ["RD_SFT_L"]))
 RD_PLAN_LINE = "- 動筆前先寫一行計畫，列出各主題及其在逐字稿中的時間範圍，格式為「# 計畫：主題一（起–迄）；主題二（起–迄）」，空一行後再寫摘要。"
 if os.environ.get("RD_PLAN_RANGE"):   # 2026-11-16 front-loading: time range first (fixed by code), then the topic the model sees in that range
     RD_PLAN_LINE = ("- 動筆前先寫一行計畫：逐字稿已依時間分成幾段，每段的時間範圍已給定，請在每個時間範圍後寫出該段實際討論的主題名稱。"
                     "摘要的各主題依序對應計畫的各段，只寫該時間範圍內的內容" + ("，每個主題標題以該段的時間範圍開頭" if os.environ.get("RD_HEAD_RANGE") else "") + "。空一行後再寫摘要。")
 PROMPT_PROSE_RD_PLAN = PROMPT_PROSE_RD.replace("\n\n逐字稿：", "\n" + RD_PLAN_LINE + "\n\n逐字稿：")   # 2026-11-10 plan-before-summary SFT arm (user request)
-RD_EX = "，例如「外資調升台積電目標價至 3500 元 [0:20]。」"
-if os.environ.get("RD_NOEX"):   # 2026-11-29 drop the concrete anchor example (leaks into summaries / meta-notes)
-    PROMPT_PROSE_RD = PROMPT_PROSE_RD.replace(RD_EX, ""); PROMPT_PROSE_RD_PLAN = PROMPT_PROSE_RD_PLAN.replace(RD_EX, "")
 
-
-MINLEN_META = re.compile(r"備註|字數|句數|符合要求|依要求|根據要求|格式與內容|已嚴格遵守|時間錨點均|\*\*[（(]|^\s*[（(]|^\s*\[[\d:–\-, ]+\][；。]?\s*$", re.M)   # 2026-11-28 min-length meta guard (RD_MIN_META)
 
 def rd_plan(y):
     """Plan line built by code from a sectioned summary: each topic title with the first–last time it cites."""
@@ -198,7 +176,6 @@ def rd_len(tx):
     L = round(L * float(os.environ.get("RD_LEN_SCALE", 1)) / 100) * 100   # 2026-11-10 user: longer allowed for dense meetings if readable
     if os.environ.get("RD_LEN_FILE"):   # 2026-11-13 v5 parts: per-part budget {part id: chars} (meeting budget shared by tokens, floor 400)
         L = json.load(open(os.environ["RD_LEN_FILE"])).get(CUR_SID, L)
-    if os.environ.get("RD_SFT_NL"): return "1500 至 1900"
     return f"{L - 100} 至 {L + 100}"
 
 
@@ -374,9 +351,6 @@ for sid in json.load(open(a.split))["heldout"]:
         "model": a.model, "messages": [{"role": "user", "content": msg}],
         "temperature": a.temperature, "seed": a.seed, "max_tokens": a.max_tokens, "dry_multiplier": 0.8, "dry_penalty_last_n": 512, "repeat_penalty": 1.05, "repeat_last_n": 256,
         "chat_template_kwargs": {"enable_thinking": a.think}}
-    if os.environ.get("PLAIN_SAMPLER"):   # 2026-11-22 GRPO rollouts: pure temperature sampling = the policy pi (no dry/repeat penalties)
-        for k in ("dry_multiplier", "dry_penalty_last_n", "repeat_penalty", "repeat_last_n"): body.pop(k)
-        body.update(top_k=0, top_p=1.0, min_p=0.0)
     if a.rd_grammar:
         body["grammar"] = rd_grammar(tx, a.rd_spread)
         if a.rd_plan:
@@ -407,34 +381,6 @@ for sid in json.load(open(a.split))["heldout"]:
     if "choices" not in r:
         print(sid, "ERROR", str(r)[:500], flush=True); continue
     m = r["choices"][0]["message"]; prose = (m.get("content") or "").strip()
-    if os.environ.get("RD_MIN_CHARS") and prose:   # 2026-11-28 min-length decoding: EOS banned until the body reaches min(RD_MIN_CHARS, RD_MIN_FRAC * transcript chars)
-        nch = lambda t: len(re.sub(r"\s*\[[\d:, ]+\]", "", (split_plan(t)[1] if a.rd_plan else t) or ""))   # same count as criterion 2 (anchors excluded)
-        minc = min(int(os.environ["RD_MIN_CHARS"]), int(float(os.environ.get("RD_MIN_FRAC", "0.04")) * len(tx)))
-        raw, fin, ext = m.get("content") or "", r["choices"][0].get("finish_reason"), 0
-        if os.environ.get("RD_MIN_DEBUG"): print(sid, "minlen", fin, nch(raw), minc, len(tx), flush=True)
-        if fin == "stop" and nch(raw) < minc:
-            tmpl = requests.post(a.url.rsplit("/v1", 1)[0] + "/apply-template", json={"messages": body["messages"], "chat_template_kwargs": body["chat_template_kwargs"]}).json()["prompt"]
-            samp = {k: body[k] for k in ("temperature", "dry_multiplier", "dry_penalty_last_n", "repeat_penalty", "repeat_last_n") if k in body}
-            mm = None
-            for it in range(3):
-                if fin != "stop" or nch(raw) >= minc: break
-                for ban in (True, False):
-                    q = dict(samp, prompt=tmpl + raw, seed=a.seed + 1000 * it + ban, n_predict=max(48, int(1.1 * (minc - nch(raw)))) if ban else 300, cache_prompt=True)
-                    pl = split_plan(raw)[0] if a.rd_plan else None
-                    full = len(re.findall(r"^##\s", split_plan(raw)[1] if a.rd_plan else raw, re.M)) >= ((pl.count("；") + 1) if pl else 6)
-                    q["logit_bias"] = ([[106, False], [1, False]] if ban else []) + ([[1408, False], [11722, False]] if full else [])   # no new section once the plan's topics are all written (else it restarts the summary)   # <turn|>, <eos> of the Bolt/Gemma-4 template
-                    c = requests.post(a.url.rsplit("/v1", 1)[0] + "/completion", json=q, timeout=36000).json()
-                    new = c.get("content", ""); ext += c.get("tokens_predicted", 0)
-                    mm = MINLEN_META.search(new) if os.environ.get("RD_MIN_META") else None
-                    if mm:   # 2026-11-28 meta guard: with EOS banned the model appends self-notes (備註, 字數, orphan anchors); cut at that line and stop
-                        raw += new[:new.rfind("\n", 0, mm.start()) + 1].rstrip() if "\n" in new[:mm.start()] else ""
-                        raw = re.sub(r"(?:\n\s*(?:-{3,}|\*{3,}|_{3,})\s*)+$", "", raw.rstrip())   # Sloth 2026-11-28: drop trailing markdown dividers left by the cut
-                        fin = "stop"; r.setdefault("usage", {})["min_len_meta_cut"] = 1; break
-                    raw += new
-                    fin = "stop" if (not ban and c.get("stop_type") in ("eos", "word")) else "length"
-                if mm: break
-            m = dict(m, content=raw); prose = raw.strip(); r["choices"][0]["finish_reason"] = fin
-            r.setdefault("usage", {})["min_len_extra_tokens"] = ext
     if not prose:
         print(sid, "EMPTY", r["choices"][0].get("finish_reason"), r.get("usage"), flush=True); continue
     plan, prose = split_plan(prose) if a.rd_plan else (None, prose)
@@ -442,5 +388,5 @@ for sid in json.load(open(a.split))["heldout"]:
     if os.environ.get("RD_NO_OVERWRITE") and os.path.exists(o):   # 2026-11-17 helper client sharing the output dir of another client: the first writer's file stays
         print(sid, "DUP kept the existing file", flush=True); continue
     json.dump({"prose": prose, "plan": plan, "usage": r.get("usage"), "timings": r.get("timings"),
-               "raw": m.get("content"), "finish_reason": r["choices"][0].get("finish_reason"), "wall": time.time() - t0}, open(o, "w"), ensure_ascii=False)
+               "wall": time.time() - t0}, open(o, "w"), ensure_ascii=False)
     print(sid, r.get("usage"), f"{time.time()-t0:.0f}s", flush=True)

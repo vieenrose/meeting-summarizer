@@ -5,7 +5,7 @@ import argparse, json, os, re, requests
 from concurrent.futures import ThreadPoolExecutor
 ap = argparse.ArgumentParser(); ap.add_argument("qa"); ap.add_argument("cand"); ap.add_argument("out"); ap.add_argument("--cut", type=int, default=0)
 ap.add_argument("--url", default="http://127.0.0.1:8791/v1"); ap.add_argument("--model", default="q38"); ap.add_argument("--parallel", type=int, default=3)
-a = ap.parse_args()
+a = ap.parse_args(); B = 20
 PA = """下面是一份會議摘要與一組問題。請只根據摘要回答每一題，答案要簡短。摘要沒有提供足以回答的資訊時，必須寫「無法回答」，不可用常識或猜測補上。
 只輸出 JSON 陣列，每題一個字串，順序相同。
 
@@ -23,9 +23,15 @@ PJ = """比對每一題的標準答案與作答，輸出評分：
 {q}"""
 
 
+THINK = os.environ.get("QA_THINK") == "1"   # 2026-11-11 user: answerer thinking at max
+def GEN(t, mt):
+    if THINK: return {"temperature": 0.6, "top_p": 0.95, "max_tokens": 32768, "reasoning_effort": "xhigh", "chat_template_kwargs": {"enable_thinking": True}}
+    return {"temperature": t, "max_tokens": mt, "chat_template_kwargs": {"enable_thinking": False}}
+
+
 def ask(p, mt):
-    r = requests.post(a.url + "/chat/completions", json={"model": a.model, "messages": [{"role": "user", "content": p}], "temperature": 0, "max_tokens": mt, "chat_template_kwargs": {"enable_thinking": False}}, timeout=3600).json()
-    t = r["choices"][0]["message"].get("content") or "" if "choices" in r else ""
+    r = requests.post(a.url + "/chat/completions", json={"model": a.model, "messages": [{"role": "user", "content": p}], **GEN(0, mt)}, timeout=3600).json()
+    t = (r["choices"][0]["message"].get("content") or "").split("</think>")[-1] if "choices" in r else ""
     m = re.search(r"\[.*\]", t, re.S)
     try: return json.loads(m.group(0)) if m else []
     except Exception: return []
@@ -37,12 +43,16 @@ def one(f):
     if not os.path.exists(c): return {"id": d["id"], "missing": True, "n": len(qs), "v": [0] * len(qs), "slice": [x["slice"] for x in qs], "slices": d["slices"], "chars": 0}
     s = json.load(open(c, encoding="utf-8")); s = s.get("prose") or s.get("display") or s.get("raw") or ""
     if a.cut: s = s[:a.cut]
-    n = len(re.sub(r"\[\d+(?::\d+)+\]|\s|#|-", "", s)); v = None
-    for _ in range(2):
-        ans = ask(PA.format(s=s, q="\n".join(f"{i + 1}. {x['q']}" for i, x in enumerate(qs))), 5000)
-        if len(ans) != len(qs): continue
-        j = ask(PJ.format(q="\n".join(f"{i + 1}. 標準答案：{x['a']}｜作答：{y}" for i, (x, y) in enumerate(zip(qs, ans)))), 2000)
-        if len(j) == len(qs): v = [1 if x == 1 else -1 if x == -1 else 0 for x in j]; v = [0 if re.search("無法回答", str(y)) else x for x, y in zip(v, ans)]; break
+    n = len(re.sub(r"\[\d+(?::\d+)+\]|\s|#|-", "", s)); v = []; ans = []
+    for k in range(0, len(qs), B):   # batches: ~90 questions in one call overflowed max_tokens and left whole sessions unparsed
+        qb = qs[k:k + B]; vb = None
+        for _ in range(2):
+            ab = ask(PA.format(s=s, q="\n".join(f"{i + 1}. {x['q']}" for i, x in enumerate(qb))), 3000)
+            if len(ab) != len(qb): continue
+            j = ask(PJ.format(q="\n".join(f"{i + 1}. 標準答案：{x['a']}｜作答：{y}" for i, (x, y) in enumerate(zip(qb, ab)))), 1000)
+            if len(j) == len(qb): vb = [0 if re.search("無法回答", str(y)) else 1 if x == 1 else -1 if x == -1 else 0 for x, y in zip(j, ab)]; break
+        if vb is None: v = None; break
+        v += vb; ans += ab
     if v is None: return {"id": d["id"], "unparsed": True}
     return {"id": d["id"], "n": len(qs), "v": v, "answers": ans, "slice": [x["slice"] for x in qs], "slices": d["slices"], "chars": n}
 

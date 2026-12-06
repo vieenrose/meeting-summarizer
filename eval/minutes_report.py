@@ -36,7 +36,7 @@ def main():
     stats = collections.defaultdict(collections.Counter)
     hit = total = 0
     for f in sorted(os.listdir(d)):
-        if not f.startswith("ivod_"):
+        if not f.startswith(("ivod_", "alimeeting_")):
             continue
         sid = f[:-5]
         run = json.load(open(os.path.join(d, f), encoding="utf-8"))

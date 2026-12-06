@@ -36,7 +36,7 @@ def hf_name(tfl_name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--unpacked", default=os.environ.get("LITERT_UNPACKED"), required="LITERT_UNPACKED" not in os.environ, help="`litert-lm unpack` of litert-community/gemma-4-E2B-it-litert-lm")
+    ap.add_argument("--unpacked", default=os.environ.get("LITERT_UNPACKED", "/dev/shm/ltunpack/google"), help="`litert-lm unpack` of litert-community/gemma-4-E2B-it-litert-lm")
     ap.add_argument("--mobile", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--litert-lm", default="litert-lm")
@@ -45,6 +45,7 @@ def main():
     ap.add_argument("--no-prefill-1024", action="store_true",
                     help="disable the prefill_1024 signature (renamed in place): the runtime then prefills in blocks "
                          "of 128, whose attention buffers are 8x smaller; peak memory at a 4k context 1.8 -> 1.1 GB")
+    ap.add_argument("--tflite-out", help="also write the patched prefill_decode graph here (for the fused CPU engine)")
     a = ap.parse_args()
     from transformers.integrations import gemma_quant as gq
     src = os.path.join(a.unpacked, "Section10_TFLiteModel_tf_lite_prefill_decode.tflite")
@@ -124,6 +125,8 @@ def main():
             n += 1
         print(f"prefill_1024 disabled ({n} names)")
     open(os.path.join(work, os.path.basename(src)), "wb").write(bytes(data))
+    if a.tflite_out:
+        open(a.tflite_out, "wb").write(bytes(data))
     toml = os.path.join(work, "model.toml")
     t = open(toml).read()
     head, sep, tail = t.partition('model_type = "prefill_decode"')
