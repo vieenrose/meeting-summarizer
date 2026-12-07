@@ -4,14 +4,13 @@ Every axis higher = better. Outer ring = best, inner = worst (per axis, min-max 
 Axis sources
   crit 1  chars per contradiction: reports/v5_contr_hydroW/radar2_metrics.json (Gemini Web Hydrogen, 3-set mean).
   crit 2  % units <= 2000 chars per 32k part: scripts/radar2_crit2.py (formula reproduced bit-for-bit on the runs/ directories).
-  crit 3  RAM headroom under the 3.5 GB cap = 3.5 - VmHWM GB @4k, Galaxy Note 10+ (SM-N9750, 4 threads).
-          e4b mobile (original) and Prime4: 7.0 GB (Gemma-4 E4B official, measured on Note 10+; Prime4 NOT re-measured separately).
-          Prime6-3.5GB 3.33 GB, Prime6-2GB 1.96 GB. Nvidia Nemotron 3.5 Bolt 4GB: not measured at 4k (official graph capped at 2048 tokens) -> omitted.
+  crit 3  RAM headroom under the 3.5 GB cap = 3.5 - VmHWM GB @4k cold, Galaxy A53 (SM_A5360, 8 GB, 4 threads), results_a53_5models.json.
+          Prime4 (mfa_engine e4b_fused_m65537.tflite): VmHWM 2.598 GB. Prime6-3.5GB 3.234 GB, Prime6-2GB 1.913 GB.
+          e4b mobile (original, stock LiteRT-LM gemma-4-E4B-it.litertlm): OOM reboot at 4k -> None. Nvidia Nemotron 3.5 Bolt 4GB -> None.
   crit 4  supported sentences % = 100 - unsupported %, reports/v5_contr_hydroW/radar2_metrics.json.
   crit 5  d3 coverage, 3-set mean, reports/v5_contr_hydroW/radar2_metrics.json.
-  crit 6  prefill tok/s @4k, Note 10+: Prime6-3.5GB 39.1, Prime6-2GB 36.5; e4b (original) 31.2 measured;
-          Prime4 = 31.2 borrowed from the Gemma-4 E4B official measurement (NOT re-measured on Prime4).
-          Nvidia Nemotron 3.5 Bolt 4GB: not measured at 4k (2048-token cap) -> omitted (866-token prefill is 37.3 tok/s, not comparable).
+  crit 6  prefill tok/s @4k cold, Galaxy A53: Prime4 (mfa_engine) 27.3, Prime6-3.5GB 18.6, Prime6-2GB 30.4.
+          e4b (original) OOM at 4k -> None. Nvidia Nemotron 3.5 Bolt 4GB: not measured at 4k (2048-token cap) -> None.
 
 Usage: RADAR_DATA_ROOT=/path/with/runs_and_data python3 scripts/radar2.py docs/img/radar2.svg
 """
@@ -48,10 +47,10 @@ COLORS = ("#6c757d", "#d98a2f", "#2a9d8f", "#2f6fdb", "#d6336c")
 AX = [
     ("標準 1 · 每次矛盾的字數", [FT["chars_per_contr_mean3"], E4B["chars_per_contr_mean3"], BOLT["chars_per_contr_mean3"], P35["chars_per_contr_mean3"], P2["chars_per_contr_mean3"]], True),
     ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [C2["e4b mobile ft v2"][0], C2["e4b mobile"][0], C2["Bolt 4GB"][0], C2["Prime6-3.5GB"][0], C2_P2], False),
-    ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，Note 10+）", [CAP - 7.0, CAP - 7.0, None, CAP - 3.33, CAP - 1.96], False),
+    ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，Galaxy A53，4k 冷預填）", [CAP - 2.598, None, None, CAP - 3.234, CAP - 1.913], False),
     ("標準 4 · 有依據句 %", [100 - FT["unsup_pct_mean3"], 100 - E4B["unsup_pct_mean3"], 100 - BOLT["unsup_pct_mean3"], 100 - P35["unsup_pct_mean3"], 100 - P2["unsup_pct_mean3"]], False),
     ("標準 5 · 覆蓋率 d3", [FT["d3_mean3"], E4B["d3_mean3"], BOLT["d3_mean3"], P35["d3_mean3"], P2["d3_mean3"]], False),
-    ("標準 6 · 預填速度 tok/s（4k，Note 10+）", [31.2, 31.2, None, 39.1, 36.5], False),
+    ("標準 6 · 預填速度 tok/s（4k，Galaxy A53）", [27.3, None, None, 18.6, 30.4], False),
 ]
 LO = 0.25
 def scale(v, lg):
@@ -84,7 +83,8 @@ ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "�
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
 ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：Prime4 / e4b 原版 / Nvidia Nemotron 3.5 Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
-fig.text(0.5, 0.02, "註：Prime4 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 Prime4 重測。Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
+fig.text(0.5, 0.02, "註：標準 3、6 為 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測。Prime4 以 mfa_engine 量測（非官方 LiteRT-LM 執行環境）。\n"
+         "Google Gemma 4 E4B 原版（stock LiteRT-LM）於 A53 的 4k 測試發生 OOM 重啟，標記未測。Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
          ha="center", fontsize=8, color="#555")
 fig.subplots_adjust(top=0.80, bottom=0.20, left=0.20, right=0.80)
 out = sys.argv[1]
