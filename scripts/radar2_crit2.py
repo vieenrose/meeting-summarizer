@@ -19,7 +19,7 @@ ARMS = {
     "e4b mobile ft v2": ("runs/student/s5-{ds}-e4bOPD", "meeting"),
     "e4b mobile": ("runs/student/s5-{ds}-e4bStock", "meeting"),
     "Bolt 4GB": ("runs/student/boltBaseQ4ML07Gm6NL-n32k-{ds}-s1", "meeting"),
-    "Prime6-3.5GB": ("runs/student/ltD2S12G1F1SpRagRLK8ML07Gm6NL-n32k-{ds}-s1", "meeting"),
+    "Prime6-3.5GB": ("runs/student/ltD2S12K8ML07Gm6NL-n32k-{ds}-s1", "meeting"),
     "Prime6-2GB": ("runs/v5parts/ltP62GBML07G-n32k-{ds}-s1", "part"),
 }
 
@@ -37,7 +37,10 @@ def arm_counts(root, arm, ds):
     tmpl, unit = ARMS[arm]
     d = os.path.join(root, tmpl.format(ds=ds))
     ok = tot = 0
-    for f in sorted(glob.glob(os.path.join(d, "*.json"))):
+    files = sorted(glob.glob(os.path.join(d, "*.json")))
+    if not files:
+        raise FileNotFoundError(f"no units for {arm!r} in {d}: check --root / RADAR_DATA_ROOT (runs/ is not in git)")
+    for f in files:
         name = os.path.basename(f)[:-5]
         prose = json.load(open(f, encoding="utf-8"))["prose"]
         if unit == "part":
@@ -55,12 +58,16 @@ def main():
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     a = ap.parse_args()
     for arm in ARMS:
-        pcts, parts = [], []
+        pcts, parts, pooled = [], [], [0, 0]
         for ds in DS:
             ok, tot = arm_counts(a.root, arm, ds)
+            if tot == 0:
+                raise ValueError(f"{arm!r} {ds}: 0 units, check --root / RADAR_DATA_ROOT")
             parts.append(f"{ds} {ok}/{tot}")
-            pcts.append(100.0 * ok / tot if tot else float("nan"))
-        print(f"{arm}: " + ", ".join(parts) + f" → mean3 {sum(pcts)/3:.2f} %")
+            pcts.append(100.0 * ok / tot)
+            pooled[0] += ok; pooled[1] += tot
+        extra = f" (pooled {pooled[0]}/{pooled[1]} = {100.0*pooled[0]/pooled[1]:.2f} %)" if ARMS[arm][1] == "part" else ""
+        print(f"{arm}: " + ", ".join(parts) + f" → mean3 {sum(pcts)/3:.2f} %" + extra)
 
 
 if __name__ == "__main__":

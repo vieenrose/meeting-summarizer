@@ -4,7 +4,7 @@
 > - **Ships in the next Prime Minutes version:** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models, AI notes are removed, and Prime6 is also meant to answer **Ask** (not yet trained or evaluated on RAG). Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
 > - **In progress, one app version later:** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code currently lives on branch `v8/day1-eval-scrubber`. Candidate `day4e` was **frozen on 2026-12-06 by owner decision (an arbitrage, not a passed gate)**: 12/14 exact citations on `dev20` answerable items; see the Day 4e section.
 > - **Languages:** trained and evaluated on **Traditional Chinese (zh-TW) only**. English and Simplified Chinese are **untrained and unmeasured** ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)); the `-zh-` in the Hugging Face repo names means exactly that.
-> - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) since 2026-12-05. The Galaxy A53 is no longer accessible, so A53 figures are historical.
+> - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) is the main reference for the Prime6/Prime8 tables since 2026-12-05. The Galaxy A53 (8 GB) was re-measured on 2026-12-07 for all five Radar 2 models and supplies Radar 2 standards 3 and 6; its older 2026-12-01 figures remain historical (see the note below the A53 table).
 > - **Where to click:** [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
 
 ## 現況一覽（2026-12-05）
@@ -14,7 +14,7 @@
 | **Prime6-3.5GB / Prime6-2GB** | **下一版 App 出貨（過渡模型）** | 取代所有舊摘要模型、移除 AI 筆記，並規劃同時負責 **Ask**（尚未針對 RAG 訓練或評估，待驗證）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
 | **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（見下方 Day 4e）。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
 | **語言** | **僅繁體中文（zh-TW）** | **英文與簡體中文尚未訓練、尚未量測**（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
-| **速度／記憶體基準** | **Galaxy Note 10+** | 2026-12-05 起取代 Galaxy A53（A53 目前無法存取）。Prime6-2GB、Prime6-3.5GB 與 Prime8（d4d）在 Note 10+ 均已有量測（見下） |
+| **速度／記憶體基準** | **Galaxy Note 10+（主要）／ Galaxy A53（Radar 2）** | 2026-12-05 起以 Note 10+ 為主要基準；Galaxy A53（8 GB）於 2026-12-07 重新量測 5 個模型，供 Radar 2 的標準 3、6 使用（舊 A53 數據見下方歷史備註）。Prime6-2GB、Prime6-3.5GB 與 Prime8（d4d）在 Note 10+ 均已有量測（見下） |
 | **iOS** | 引擎尚未建置 | 需要 macOS；步驟見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine) |
 
 ## 下載與整合（Prime6）
@@ -42,10 +42,10 @@
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
 - **雷達圖（五模型）：** 畫 Prime6-3.5GB、Prime6-2GB、Prime4（原 e4b mobile ft v2）、Google Gemma 4 E4B Mobile（原版）與 Nvidia Nemotron 3.5 Bolt 4GB；Google Gemma 4 E4B Mobile 與 Nvidia Nemotron 3.5 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆。**標準 2** 依 `scripts/radar2_crit2.py` 由 `runs/` 重算（三集平均：Prime4 67.18 %、原版 38.46 %、Nvidia Nemotron 3.5 Bolt 97.44 %、Prime6-3.5GB 95.00 %；Prime6-2GB 以逐段 53/54 = 98.15 %）。**標準 3、6：** 改為 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測，冷預填 4k：Prime4 以 mfa_engine 量測（2.598 GB、27.3 tok/s）。Google Gemma 4 E4B 原版（stock LiteRT-LM）於 4k 發生 OOM 重啟，標記為 OOM（方形標記）；Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，4k 無法量測，標記為未測（菱形標記）；兩者僅畫 4 軸。
-- **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB。
+- **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB（Galaxy Note 10+，32k；Galaxy A53 為 1.91–1.93 GB）。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
-### 速度與記憶體（Galaxy Note 10+，Prime6-2GB）
+### 速度與記憶體（Galaxy Note 10+ 與 Galaxy A53）
 
 Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_PREFILL=128`、2026-12-05 乾淨量測：
 
@@ -78,6 +78,8 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 | Google Gemma 4 E4B Mobile（原版，`gemma-4-E4B-it.litertlm`，5,658 tokens） | — | — | OOM 重啟（5.40 GB，swap 3.88 GB） | — | — | — | 4k 測試即失敗 |
 | Nvidia Nemotron 3.5 Bolt 4GB（stock，`bolt_int4.litertlm`，866 tokens） | 19.22 | 1.85 | 3.97 GB | — | — | — | 實際 866 tokens，非名稱所示 1500 |
 | Nvidia Nemotron 3.5 Bolt 4GB（mfa_engine，`bolt_fused_m65537.tflite`，3,599 tokens） | 27.2 | 2.63 | 2.60 GB | — | — | — | 獨立實測（共用 m65537 融合圖形故記憶體一致），未列入雷達圖 |
+
+4k 解碼與 VmHWM 取冷預填（Prime6-2GB 熱預填解碼 4.12 tok/s），32k 取熱預填；stock LiteRT-LM 實測因官方套件分詞與提示格式差異為 5,658 tokens（mfa 引擎為 3,599–3,600 tokens）。
 
 - **歷史資料（不可與上表比較）：** Prime6-3.5GB 在 Galaxy A53 的 32k 實測 `VmHWM` 3.407 GB、預填 14.8 tok/s、解碼 1.69 tok/s（見 [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)）。
 
