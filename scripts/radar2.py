@@ -5,12 +5,12 @@ Axis sources
   crit 1  chars per contradiction: reports/v5_contr_hydroW/radar2_metrics.json (Gemini Web Hydrogen, 3-set mean).
   crit 2  % units <= 2000 chars per 32k part: scripts/radar2_crit2.py (formula reproduced bit-for-bit on the runs/ directories).
   crit 3  RAM headroom under the 3.5 GB cap = 3.5 - VmHWM GB @4k, Galaxy Note 10+ (SM-N9750, 4 threads).
-          e4b mobile (original) and Prime4: 7.0 GB (Gemma-4 E4B official, measured on Note 10+; ft v2 NOT re-measured separately).
+          e4b mobile (original) and Prime4: 7.0 GB (Gemma-4 E4B official, measured on Note 10+; Prime4 NOT re-measured separately).
           Prime6-3.5GB 3.33 GB, Prime6-2GB 1.96 GB. Bolt 4GB: not measured at 4k (official graph capped at 2048 tokens) -> omitted.
   crit 4  supported sentences % = 100 - unsupported %, reports/v5_contr_hydroW/radar2_metrics.json.
   crit 5  d3 coverage, 3-set mean, reports/v5_contr_hydroW/radar2_metrics.json.
   crit 6  prefill tok/s @4k, Note 10+: Prime6-3.5GB 39.1, Prime6-2GB 36.5; e4b (original) 31.2 measured;
-          Prime4 = 31.2 borrowed from the Gemma-4 E4B official measurement (NOT re-measured on ft v2).
+          Prime4 = 31.2 borrowed from the Gemma-4 E4B official measurement (NOT re-measured on Prime4).
           Bolt 4GB: not measured at 4k (2048-token cap) -> omitted (866-token prefill is 37.3 tok/s, not comparable).
 
 Usage: RADAR_DATA_ROOT=/path/with/runs_and_data python3 scripts/radar2.py docs/img/radar2.svg
@@ -84,7 +84,7 @@ ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "�
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
 ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：Prime4 / e4b 原版 / Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
-fig.text(0.5, 0.02, "註：Prime4 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 ft v2 重測。Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
+fig.text(0.5, 0.02, "註：Prime4 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 Prime4 重測。Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
          ha="center", fontsize=8, color="#555")
 fig.subplots_adjust(top=0.80, bottom=0.20, left=0.20, right=0.80)
 out = sys.argv[1]
