@@ -30,18 +30,18 @@
 
 ### 品質（Radar 2）
 
-![Radar 2：Prime6-3.5GB、Prime6-2GB、Prime4、e4b mobile（原版）、Bolt 4GB](docs/img/radar2.svg)
+![Radar 2：Prime6-3.5GB、Prime6-2GB、Prime4、Google Gemma 4 E4B Mobile（原版）、Nvidia Nemotron 3.5 Bolt 4GB](docs/img/radar2.svg)
 
 | 模型 | 單元數 | 矛盾率 % | 每矛盾字數（↑佳） | 每千字矛盾 | 無依據 % | d3（3 集均值） |
 |---|---|---|---|---|---|---|
 | Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 |
 | Prime6-2GB | 3268 | 14.37 | 225 | 4.44 | 0.56 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
 | Prime4 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
-| e4b mobile（Gemma-4 E4B 官方，未微調；參照） | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 |
-| Bolt 4GB（v5 架構，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
+| Google Gemma 4 E4B Mobile（官方，未微調；參照） | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 |
+| Nvidia Nemotron 3.5 Bolt 4GB（v5 架構，未微調官方基底，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
-- **雷達圖（五模型）：** 畫 Prime6-3.5GB、Prime6-2GB、Prime4（原 e4b mobile ft v2）、e4b mobile（原版）與 Bolt 4GB；e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆。**標準 2** 依 `scripts/radar2_crit2.py` 由 `runs/` 重算（三集平均：Prime4 67.18 %、原版 38.46 %、Bolt 97.44 %、Prime6-3.5GB 95.00 %；Prime6-2GB 以逐段 53/54 = 98.15 %）。**標準 3、6：** Prime4 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），**未單獨於 Prime4 重測**；Bolt 4GB 官方圖形上限 2048 tokens，4k 無法量測，故此兩軸以「未測」標示（僅畫 4 軸，菱形標記）。
+- **雷達圖（五模型）：** 畫 Prime6-3.5GB、Prime6-2GB、Prime4（原 e4b mobile ft v2）、Google Gemma 4 E4B Mobile（原版）與 Nvidia Nemotron 3.5 Bolt 4GB；Google Gemma 4 E4B Mobile 與 Nvidia Nemotron 3.5 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆。**標準 2** 依 `scripts/radar2_crit2.py` 由 `runs/` 重算（三集平均：Prime4 67.18 %、原版 38.46 %、Nvidia Nemotron 3.5 Bolt 97.44 %、Prime6-3.5GB 95.00 %；Prime6-2GB 以逐段 53/54 = 98.15 %）。**標準 3、6：** Prime4 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），**未單獨於 Prime4 重測**；Bolt 4GB 官方圖形上限 2048 tokens，4k 無法量測，故此兩軸以「未測」標示（僅畫 4 軸，菱形標記）。
 - **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
@@ -64,8 +64,8 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 | Prime6-2GB | 36／21 | 5.3／2.1 | 約 1.98 GB | mfa 引擎 |
 | Prime6-3.5GB | 39.1／19.3 | 4.67／1.83 | 3.32–3.33 GB | mfa 引擎 |
 | Prime8（d4d） | 44.2／21.6 | 4.95／1.83 | 3.30–3.32 GB | mfa 引擎；品質未過關（見上） |
-| e4b mobile（Gemma-4 E4B 官方，參照；Prime4 沿用同值） | 31.2／未測 | 4.52／未測 | 約 7.0 GB | LiteRT-LM 原版 CPU，僅 4k（未單獨於 Prime4 重測） |
-| Bolt 4GB 官方（參照） | 37.3（866 tokens） | 4.32 | 約 3.73 GB | 官方 `.litertlm` 圖形的上下文上限只有 2048 tokens：4k、32k 會報 `Exceeding the maximum number of tokens allowed`，**無法讀整場會議** |
+| Google Gemma 4 E4B Mobile（官方，參照；Prime4 沿用同值） | 31.2／未測 | 4.52／未測 | 約 7.0 GB | LiteRT-LM 原版 CPU，僅 4k（未單獨於 Prime4 重測） |
+| Nvidia Nemotron 3.5 Bolt 4GB官方（參照） | 37.3（866 tokens） | 4.32 | 約 3.73 GB | 官方 `.litertlm` 圖形的上下文上限只有 2048 tokens：4k、32k 會報 `Exceeding the maximum number of tokens allowed`，**無法讀整場會議** |
 - **歷史資料（不可與上表比較）：** Prime6-3.5GB 在 Galaxy A53 的 32k 實測 `VmHWM` 3.407 GB、預填 14.8 tok/s、解碼 1.69 tok/s（見 [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)）。
 
 ## 並排範例：三個模型在同一份真實逐字稿上的輸出

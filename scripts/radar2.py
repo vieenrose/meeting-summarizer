@@ -1,4 +1,4 @@
-"""Radar 2: five models — Prime6-3.5GB, Prime6-2GB, Prime4, e4b mobile (original Gemma-4 E4B), Bolt 4GB.
+"""Radar 2: five models — Prime6-3.5GB, Prime6-2GB, Prime4, e4b mobile (original Gemma-4 E4B), Nvidia Nemotron 3.5 Bolt 4GB.
 Every axis higher = better. Outer ring = best, inner = worst (per axis, min-max over measured values).
 
 Axis sources
@@ -6,12 +6,12 @@ Axis sources
   crit 2  % units <= 2000 chars per 32k part: scripts/radar2_crit2.py (formula reproduced bit-for-bit on the runs/ directories).
   crit 3  RAM headroom under the 3.5 GB cap = 3.5 - VmHWM GB @4k, Galaxy Note 10+ (SM-N9750, 4 threads).
           e4b mobile (original) and Prime4: 7.0 GB (Gemma-4 E4B official, measured on Note 10+; Prime4 NOT re-measured separately).
-          Prime6-3.5GB 3.33 GB, Prime6-2GB 1.96 GB. Bolt 4GB: not measured at 4k (official graph capped at 2048 tokens) -> omitted.
+          Prime6-3.5GB 3.33 GB, Prime6-2GB 1.96 GB. Nvidia Nemotron 3.5 Bolt 4GB: not measured at 4k (official graph capped at 2048 tokens) -> omitted.
   crit 4  supported sentences % = 100 - unsupported %, reports/v5_contr_hydroW/radar2_metrics.json.
   crit 5  d3 coverage, 3-set mean, reports/v5_contr_hydroW/radar2_metrics.json.
   crit 6  prefill tok/s @4k, Note 10+: Prime6-3.5GB 39.1, Prime6-2GB 36.5; e4b (original) 31.2 measured;
           Prime4 = 31.2 borrowed from the Gemma-4 E4B official measurement (NOT re-measured on Prime4).
-          Bolt 4GB: not measured at 4k (2048-token cap) -> omitted (866-token prefill is 37.3 tok/s, not comparable).
+          Nvidia Nemotron 3.5 Bolt 4GB: not measured at 4k (2048-token cap) -> omitted (866-token prefill is 37.3 tok/s, not comparable).
 
 Usage: RADAR_DATA_ROOT=/path/with/runs_and_data python3 scripts/radar2.py docs/img/radar2.svg
 """
@@ -42,9 +42,9 @@ for _ds in DS:
     _ok, _tot = arm_counts(DATA_ROOT, "Prime6-2GB", _ds); _p[0] += _ok; _p[1] += _tot
 C2_P2 = 100.0 * _p[0] / _p[1]  # Prime6-2GB per-part, pooled (53/54)
 
-NAMES = ("Prime4", "e4b mobile（原版）", "Bolt 4GB", "Prime6-3.5GB", "Prime6-2GB")
+NAMES = ("Prime4", "Google Gemma 4 E4B Mobile（原版）", "Nvidia Nemotron 3.5 Bolt 4GB", "Prime6-3.5GB", "Prime6-2GB")
 COLORS = ("#6c757d", "#d98a2f", "#2a9d8f", "#2f6fdb", "#d6336c")
-# per model order: ft v2, e4b original, Bolt 4GB, Prime6-3.5GB, Prime6-2GB  (None = not measured at 4k / not applicable)
+# per model order: ft v2, e4b original, Nvidia Nemotron 3.5 Bolt 4GB, Prime6-3.5GB, Prime6-2GB  (None = not measured at 4k / not applicable)
 AX = [
     ("標準 1 · 每次矛盾的字數", [FT["chars_per_contr_mean3"], E4B["chars_per_contr_mean3"], BOLT["chars_per_contr_mean3"], P35["chars_per_contr_mean3"], P2["chars_per_contr_mean3"]], True),
     ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [C2["e4b mobile ft v2"][0], C2["e4b mobile"][0], C2["Bolt 4GB"][0], C2["Prime6-3.5GB"][0], C2_P2], False),
@@ -82,9 +82,9 @@ for i, (name, r, c) in enumerate(zip(NAMES, rows, COLORS)):
 ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=9); ax.tick_params(axis="x", pad=42)
 ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "最佳"], fontsize=7, color="#888")
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
-ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：Prime4 / e4b 原版 / Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
+ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：Prime4 / e4b 原版 / Nvidia Nemotron 3.5 Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
-fig.text(0.5, 0.02, "註：Prime4 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 Prime4 重測。Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
+fig.text(0.5, 0.02, "註：Prime4 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 Prime4 重測。Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
          ha="center", fontsize=8, color="#555")
 fig.subplots_adjust(top=0.80, bottom=0.20, left=0.20, right=0.80)
 out = sys.argv[1]
