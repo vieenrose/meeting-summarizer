@@ -6,7 +6,7 @@ Earlier releases (mobile-v1, llama.cpp GGUFs): [integration-previous-versions.md
 
 ## 1. Choose a model
 
-| | E4B mobile-v2 | E2B mobile-v2 |
+| | Prime4 (E4B mobile-v2) | E2B mobile-v2 |
 |---|---|---|
 | notes contradicted by the transcript (§9) | **8–12 %** | 14–19 % |
 | peak RAM, Reno7, 4k context | 2.65 GB | **1.08 GB** |
