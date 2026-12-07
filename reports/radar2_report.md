@@ -2,13 +2,13 @@
 
 Judge: Gemini Web Task Hydrogen (`reports/v5_contr_hydroW`). Inputs: `~/.cache/v6_radar_replies/replies_251/` (251 files).
 **Parsed 251/251, unparsed replies 0, unparsed units 0** (12,220/12,220 reply units match cache.jsonl; per-run reports have 0 `unparsed` rows).
-Replies per arm: e4b mobile ft v2 67, e4b mobile 78, Prime6-3.5GB 61, Bolt 4GB 45.
+Replies per arm: Prime4 67, e4b mobile 78, Prime6-3.5GB 61, Bolt 4GB 45.
 
 ## 4-arm (+Prime6-2GB) comparison (3-set mean over msdev, q12, ali20)
 
 | arm | units | contr % | chars/contr (3-set) | contr/1000ch | unsupported % | d3 | unparsed |
 |---|---|---|---|---|---|---|---|
-| e4b mobile ft v2 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 | 0 |
+| Prime4 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 | 0 |
 | e4b mobile | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 | 0 |
 | Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 | 0 |
 | Bolt 4GB | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 | 0 |
@@ -22,4 +22,4 @@ Caveat: chars/contr uses this script's definition (judged sentence chars incl. c
 ## Files
 - Per-run verdicts: `reports/v5_contr_hydroW/*.json` (+ `cache.jsonl`), metrics `reports/v5_contr_hydroW/radar2_metrics.json`
 - Scripts: `scripts/radar2_metrics.py`, `scripts/radar2.py` (plus tooling copied untracked from master: `eval/judge_hydrogen.py`, `eval/gw_tool.py`, `scripts/readme_radar.py`)
-- Chart (Prime6-3.5GB, Prime6-2GB, e4b mobile ft v2; zh-TW): `docs/img/radar2.svg`, `docs/img/radar2.png`. Prime6-2GB is drawn as points on measured axes only (crit 2, crit 5).
+- Chart (Prime6-3.5GB, Prime6-2GB, Prime4; zh-TW): `docs/img/radar2.svg`, `docs/img/radar2.png`. Prime6-2GB is drawn as points on measured axes only (crit 2, crit 5).
