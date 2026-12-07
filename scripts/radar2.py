@@ -61,7 +61,8 @@ labels, rows = [], tuple([] for _ in NAMES)
 DEC = [0, 1, 2, 2, 3, 1]  # decimals per axis: 0 chars/contr, 1 crit2, 2 RAM, 2 supported, 3 d3, 1 prefill
 for lab, v, lg in AX:
     d = DEC[len(labels)]
-    labels.append(f"{lab} (越高越好)\n" + " / ".join("未測" if x is None else f"{x:.{d}f}" for x in v))
+    NONE_TXT = {1: "OOM", 2: "未測"}  # index 1 = Gemma-4 E4B 原版 (OOM at 4k), index 2 = Bolt (2k cap, not measured)
+    labels.append(f"{lab} (越高越好)\n" + " / ".join(NONE_TXT.get(j, "未測") if x is None else f"{x:.{d}f}" for j, x in enumerate(v)))
     for i, r in enumerate(scale(v, lg)): rows[i].append(r)
 n = len(AX); ang = [2 * math.pi * i / n for i in range(n)]; ang1 = ang + ang[:1]
 fig, ax = plt.subplots(figsize=(12.5, 11.5), subplot_kw={"polar": True})
@@ -76,15 +77,16 @@ for i, (name, r, c) in enumerate(zip(NAMES, rows, COLORS)):
         ax.fill(ang1, r + r[:1], color=c, alpha=fa)
     else:
         xs = [(a, x) for a, x in zip(ang, r) if x is not None]
-        ax.plot([a for a, _ in xs], [x for _, x in xs], ls="none", color=c, marker="D", ms=9,
-                label=name + "（僅標示 4 軸；官方圖形上限 2k）")
+        mk, ms, lbl = (("s", 8, name + "（僅標示 4 軸；8 GB A53 4k OOM 重啟）") if i == 1
+                       else ("D", 9, name + "（僅標示 4 軸；官方圖形上限 2k）"))
+        ax.plot([a for a, _ in xs], [x for _, x in xs], ls="none", color=c, marker=mk, ms=ms, label=lbl)
 ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=9); ax.tick_params(axis="x", pad=42)
 ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "最佳"], fontsize=7, color="#888")
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
 ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：Prime4 / e4b 原版 / Nvidia Nemotron 3.5 Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
 fig.text(0.5, 0.02, "註：標準 3、6 為 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測。Prime4 以 mfa_engine 量測（非官方 LiteRT-LM 執行環境）。\n"
-         "Google Gemma 4 E4B 原版（stock LiteRT-LM）於 A53 的 4k 測試發生 OOM 重啟，標記未測。Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
+         "Google Gemma 4 E4B 原版（stock LiteRT-LM）於 A53 的 4k 測試發生 OOM 重啟（標記 OOM）。Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
          ha="center", fontsize=8, color="#555")
 fig.subplots_adjust(top=0.80, bottom=0.20, left=0.20, right=0.80)
 out = sys.argv[1]
