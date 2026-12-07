@@ -30,7 +30,7 @@
 
 ### 品質（Radar 2）
 
-![Radar 2：Prime6-3.5GB、Prime6-2GB、e4b mobile ft v2](docs/img/radar2.svg)
+![Radar 2：Prime6-3.5GB、Prime6-2GB、e4b mobile ft v2、e4b mobile（原版）、Bolt 4GB](docs/img/radar2.svg)
 
 | 模型 | 單元數 | 矛盾率 % | 每矛盾字數（↑佳） | 每千字矛盾 | 無依據 % | d3（3 集均值） |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@
 | Bolt 4GB（v5 架構，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
 
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
-- **參照模型：** e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆；雷達圖只畫 Prime6-3.5GB、Prime6-2GB 與 e4b mobile ft v2，記憶體與預填速度（crit 3/6）已改用 Galaxy Note 10+ 數據，六軸皆有量測值。
+- **雷達圖（五模型）：** 畫 Prime6-3.5GB、Prime6-2GB、e4b mobile ft v2、e4b mobile（原版）與 Bolt 4GB；e4b mobile 與 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆。**標準 2** 依 `scripts/radar2_crit2.py` 由 `runs/` 重算（三集平均：ft v2 67.18 %、原版 38.46 %、Bolt 97.44 %、Prime6-3.5GB 95.00 %；Prime6-2GB 以逐段 53/54 = 98.15 %）。**標準 3、6：** e4b mobile ft v2 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），**未單獨於 ft v2 重測**；Bolt 4GB 官方圖形上限 2048 tokens，4k 無法量測，故此兩軸以「未測」標示（僅畫 4 軸，losange 標記）。
 - **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 

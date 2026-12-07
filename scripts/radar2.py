@@ -1,28 +1,57 @@
-"""Radar 2: Prime6-3.5GB, Prime6-2GB, e4b mobile ft v2. Same style/axes as scripts/readme_radar.py; every axis higher = better.
-crit 1/4 from reports/v5_contr_hydroW/radar2_metrics.json (Gemini Web judge, run scripts/radar2_metrics.py first);
-crit 2, 3, 6 constants as in readme_radar.py; Prime6-2GB crit 2 = 53/54, d3 = 0.6145. Prime6-2GB crit 1/4 from the 67 Hydrogen lots (p62gb_judge).
-crit 3/6 on the Galaxy Note 10+ (SM-N9750, 4 threads, 2026-12-05): VmHWM e4b mobile-v2 ~7.0 GB (LiteRT-LM, 4k), Prime6-3.5GB 3.33 GB (upper bound of 3.32-3.33),
-Prime6-2GB 1.96 GB at 4k; 4k prefill 31.2 / 39.1 / 36.5 tok/s (2GB: midpoint of 36.4-36.6). All six axes measured.
-Usage: python3 scripts/radar2.py docs/img/radar2.svg"""
-import json, math, sys
+"""Radar 2: five models — Prime6-3.5GB, Prime6-2GB, e4b mobile ft v2, e4b mobile (original Gemma-4 E4B), Bolt 4GB.
+Every axis higher = better. Outer ring = best, inner = worst (per axis, min-max over measured values).
+
+Axis sources
+  crit 1  chars per contradiction: reports/v5_contr_hydroW/radar2_metrics.json (Gemini Web Hydrogen, 3-set mean).
+  crit 2  % units <= 2000 chars per 32k part: scripts/radar2_crit2.py (formula reproduced bit-for-bit on the runs/ directories).
+  crit 3  RAM headroom under the 3.5 GB cap = 3.5 - VmHWM GB @4k, Galaxy Note 10+ (SM-N9750, 4 threads).
+          e4b mobile (original) and e4b mobile ft v2: 7.0 GB (Gemma-4 E4B official, measured on Note 10+; ft v2 NOT re-measured separately).
+          Prime6-3.5GB 3.33 GB, Prime6-2GB 1.96 GB. Bolt 4GB: not measured at 4k (official graph capped at 2048 tokens) -> omitted.
+  crit 4  supported sentences % = 100 - unsupported %, reports/v5_contr_hydroW/radar2_metrics.json.
+  crit 5  d3 coverage, 3-set mean, reports/v5_contr_hydroW/radar2_metrics.json.
+  crit 6  prefill tok/s @4k, Note 10+: Prime6-3.5GB 39.1, Prime6-2GB 36.5; e4b (original) 31.2 measured;
+          e4b mobile ft v2 = 31.2 borrowed from the Gemma-4 E4B official measurement (NOT re-measured on ft v2).
+          Bolt 4GB: not measured at 4k (2048-token cap) -> omitted (866-token prefill is 37.3 tok/s, not comparable).
+
+Usage: RADAR_DATA_ROOT=/path/with/runs_and_data python3 scripts/radar2.py docs/img/radar2.svg
+"""
+import json, math, os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from radar2_crit2 import DS, arm_counts  # noqa: E402
+
 plt.rcParams["font.family"] = ["DejaVu Sans", "Droid Sans Fallback"]
-M = json.load(open("reports/v5_contr_hydroW/radar2_metrics.json"))["arms"]
-FT, P35, P2 = M["e4b mobile ft v2"], M["Prime6-3.5GB"], M["Prime6-2GB"]
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_ROOT = os.environ.get("RADAR_DATA_ROOT", ROOT)  # dir holding runs/ and data/ (untracked in git)
+M = json.load(open(os.path.join(ROOT, "reports/v5_contr_hydroW/radar2_metrics.json")))["arms"]
+FT, E4B, BOLT, P35, P2 = (M[k] for k in ("e4b mobile ft v2", "e4b mobile", "Bolt 4GB", "Prime6-3.5GB", "Prime6-2GB"))
 CAP = 3.5
-NAMES = ("e4b mobile ft v2", "Prime6-3.5GB", "Prime6-2GB")
-COLORS = ("#8a8f98", "#2f6fdb", "#d6336c")
-N = None
-# per model order: ft v2, Prime6-3.5GB, Prime6-2GB (None = not measured)
+# crit 2 computed from the runs (not hard-coded)
+def crit2(arm):
+    pcts, pooled = [], [0, 0]
+    for ds in DS:
+        ok, tot = arm_counts(DATA_ROOT, arm, ds)
+        pcts.append(100.0 * ok / tot)
+        pooled[0] += ok; pooled[1] += tot
+    return sum(pcts) / 3, pooled
+C2 = {a: crit2(a) for a in ("e4b mobile ft v2", "e4b mobile", "Bolt 4GB", "Prime6-3.5GB")}
+_p = [0, 0]
+for _ds in DS:
+    _ok, _tot = arm_counts(DATA_ROOT, "Prime6-2GB", _ds); _p[0] += _ok; _p[1] += _tot
+C2_P2 = 100.0 * _p[0] / _p[1]  # Prime6-2GB per-part, pooled (53/54)
+
+NAMES = ("e4b mobile ft v2", "e4b mobile（原版）", "Bolt 4GB", "Prime6-3.5GB", "Prime6-2GB")
+COLORS = ("#6c757d", "#d98a2f", "#2a9d8f", "#2f6fdb", "#d6336c")
+# per model order: ft v2, e4b original, Bolt 4GB, Prime6-3.5GB, Prime6-2GB  (None = not measured at 4k / not applicable)
 AX = [
-    ("標準 1 · 每次矛盾的字數", [FT["chars_per_contr_mean3"], P35["chars_per_contr_mean3"], P2["chars_per_contr_mean3"]], True),
-    ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [(40.0 + 61.5 + 100.0) / 3, (90.0 + 100.0 + 95.0) / 3, 100 * 53 / 54], False),
-    ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，Note 10+）", [CAP - 7.0, CAP - 3.33, CAP - 1.96], False),
-    ("標準 4 · 有依據句 %", [100 - FT["unsup_pct_mean3"], 100 - P35["unsup_pct_mean3"], 100 - P2["unsup_pct_mean3"]], False),
-    ("標準 5 · 覆蓋率 d3", [FT["d3_mean3"], P35["d3_mean3"], M["Prime6-2GB"]["d3_mean3"]], False),
-    ("標準 6 · 預填速度 tok/s（4k，Note 10+）", [31.2, 39.1, 36.5], False),
+    ("標準 1 · 每次矛盾的字數", [FT["chars_per_contr_mean3"], E4B["chars_per_contr_mean3"], BOLT["chars_per_contr_mean3"], P35["chars_per_contr_mean3"], P2["chars_per_contr_mean3"]], True),
+    ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [C2["e4b mobile ft v2"][0], C2["e4b mobile"][0], C2["Bolt 4GB"][0], C2["Prime6-3.5GB"][0], C2_P2], False),
+    ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，Note 10+）", [CAP - 7.0, CAP - 7.0, None, CAP - 3.33, CAP - 1.96], False),
+    ("標準 4 · 有依據句 %", [100 - FT["unsup_pct_mean3"], 100 - E4B["unsup_pct_mean3"], 100 - BOLT["unsup_pct_mean3"], 100 - P35["unsup_pct_mean3"], 100 - P2["unsup_pct_mean3"]], False),
+    ("標準 5 · 覆蓋率 d3", [FT["d3_mean3"], E4B["d3_mean3"], BOLT["d3_mean3"], P35["d3_mean3"], P2["d3_mean3"]], False),
+    ("標準 6 · 預填速度 tok/s（4k，Note 10+）", [31.2, 31.2, None, 39.1, 36.5], False),
 ]
 LO = 0.25
 def scale(v, lg):
@@ -35,18 +64,28 @@ for lab, v, lg in AX:
     labels.append(f"{lab} (越高越好)\n" + " / ".join(fmt(x) for x in v))
     for i, r in enumerate(scale(v, lg)): rows[i].append(r)
 n = len(AX); ang = [2 * math.pi * i / n for i in range(n)]; ang1 = ang + ang[:1]
-fig, ax = plt.subplots(figsize=(11, 11.5), subplot_kw={"polar": True})
+fig, ax = plt.subplots(figsize=(11, 12), subplot_kw={"polar": True})
 ax.set_theta_offset(math.pi / 2); ax.set_theta_direction(-1)
-for name, r, c in zip(NAMES, rows, COLORS):
+STYLE = {  # name index -> (lw, fill alpha, linestyle)
+    0: (1.8, 0.06, "-"), 1: (1.8, 0.06, "--"), 2: (0, 0, "none"), 3: (3, 0.16, "-"), 4: (2.2, 0.10, "-"),
+}
+for i, (name, r, c) in enumerate(zip(NAMES, rows, COLORS)):
+    lw, fa, ls = STYLE[i]
     if None not in r:
-        ax.plot(ang1, r + r[:1], color=c, lw=3 if name == "Prime6-3.5GB" else 1.8, label=name, marker="o", ms=5)
-        ax.fill(ang1, r + r[:1], color=c, alpha=0.18 if name == "Prime6-3.5GB" else 0.08)
+        ax.plot(ang1, r + r[:1], color=c, lw=lw, ls=ls, label=name, marker="o", ms=5)
+        ax.fill(ang1, r + r[:1], color=c, alpha=fa)
     else:
-        ax.plot([a for a, x in zip(ang, r) if x is not None], [x for x in r if x is not None], ls="none", color=c, marker="D", ms=9, label=name + "（僅標示已測軸）")
+        xs = [(a, x) for a, x in zip(ang, r) if x is not None]
+        ax.plot([a for a, _ in xs], [x for _, x in xs], ls="none", color=c, marker="D", ms=9,
+                label=name + "（僅標示 4 軸；官方圖形上限 2k）")
 ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=9); ax.tick_params(axis="x", pad=30)
 ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "最佳"], fontsize=7, color="#888")
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
-ax.set_title("Radar 2：Prime6-3.5GB、Prime6-2GB 與 e4b mobile ft v2：每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：e4b mobile ft v2 / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False, fontsize=9)
-fig.subplots_adjust(top=0.80, bottom=0.17, left=0.14, right=0.86)
-fig.savefig(sys.argv[1], format="svg" if sys.argv[1].endswith(".svg") else None); print("wrote", sys.argv[1])
+ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：e4b mobile ft v2 / e4b 原版 / Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
+fig.text(0.5, 0.02, "註：e4b mobile ft v2 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 ft v2 重測。Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
+         ha="center", fontsize=8, color="#555")
+fig.subplots_adjust(top=0.80, bottom=0.20, left=0.14, right=0.86)
+out = sys.argv[1]
+fig.savefig(out, format="svg" if out.endswith(".svg") else None); print("wrote", out)
+print("crit2:", {k: round(v[0], 2) for k, v in C2.items()}, "P2", round(C2_P2, 2))
