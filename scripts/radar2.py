@@ -59,12 +59,13 @@ def scale(v, lg):
     pts = [f(x) for x in v if x is not None]; lo, hi = min(pts), max(pts)
     return [None if x is None else LO + (1 - LO) * (((f(x) - lo) / (hi - lo)) if hi > lo else 1.0) for x in v]
 labels, rows = [], tuple([] for _ in NAMES)
+DEC = [0, 1, 2, 2, 3, 1]  # decimals per axis: 0 chars/contr, 1 crit2, 2 RAM, 2 supported, 3 d3, 1 prefill
 for lab, v, lg in AX:
-    fmt = lambda x: "未測" if x is None else (f"{x:.2f}" if x < 20 or 90 <= x <= 100 else f"{x:.0f}")
-    labels.append(f"{lab} (越高越好)\n" + " / ".join(fmt(x) for x in v))
+    d = DEC[len(labels)]
+    labels.append(f"{lab} (越高越好)\n" + " / ".join("未測" if x is None else f"{x:.{d}f}" for x in v))
     for i, r in enumerate(scale(v, lg)): rows[i].append(r)
 n = len(AX); ang = [2 * math.pi * i / n for i in range(n)]; ang1 = ang + ang[:1]
-fig, ax = plt.subplots(figsize=(11, 12), subplot_kw={"polar": True})
+fig, ax = plt.subplots(figsize=(12.5, 11.5), subplot_kw={"polar": True})
 ax.set_theta_offset(math.pi / 2); ax.set_theta_direction(-1)
 STYLE = {  # name index -> (lw, fill alpha, linestyle)
     0: (1.8, 0.06, "-"), 1: (1.8, 0.06, "--"), 2: (0, 0, "none"), 3: (3, 0.16, "-"), 4: (2.2, 0.10, "-"),
@@ -78,14 +79,14 @@ for i, (name, r, c) in enumerate(zip(NAMES, rows, COLORS)):
         xs = [(a, x) for a, x in zip(ang, r) if x is not None]
         ax.plot([a for a, _ in xs], [x for _, x in xs], ls="none", color=c, marker="D", ms=9,
                 label=name + "（僅標示 4 軸；官方圖形上限 2k）")
-ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=9); ax.tick_params(axis="x", pad=30)
+ax.set_xticks(ang); ax.set_xticklabels(labels, fontsize=9); ax.tick_params(axis="x", pad=42)
 ax.set_ylim(0, 1.05); ax.set_yticks([LO, 1.0]); ax.set_yticklabels(["最差", "最佳"], fontsize=7, color="#888")
 ax.grid(color="#ccc", lw=0.6); ax.spines["polar"].set_visible(False)
 ax.set_title("Radar 2：五模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；三個開發集平均，Gemini Web Hydrogen 評審）\n軸標下方數值依序為：e4b mobile ft v2 / e4b 原版 / Bolt 4GB / Prime6-3.5GB / Prime6-2GB", fontsize=10, pad=34)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.27), ncol=2, frameon=False, fontsize=9)
 fig.text(0.5, 0.02, "註：e4b mobile ft v2 的標準 3、6 沿用 Gemma-4 E4B 官方實測值（7.0 GB、31.2 tok/s），未單獨於 ft v2 重測。Bolt 4GB 官方圖形上限 2048 tokens，標準 3、6 未測。",
          ha="center", fontsize=8, color="#555")
-fig.subplots_adjust(top=0.80, bottom=0.20, left=0.14, right=0.86)
+fig.subplots_adjust(top=0.80, bottom=0.20, left=0.20, right=0.80)
 out = sys.argv[1]
 fig.savefig(out, format="svg" if out.endswith(".svg") else None); print("wrote", out)
 print("crit2:", {k: round(v[0], 2) for k, v in C2.items()}, "P2", round(C2_P2, 2))
