@@ -45,6 +45,19 @@
 - **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB（Galaxy Note 10+，32k；Galaxy A53 為 1.91–1.93 GB）。
 - 完整報告：[reports/radar2_report.md](reports/radar2_report.md)；指標 JSON：`reports/v5_contr_hydroW/radar2_metrics.json`；繪圖腳本：`scripts/radar2*.py`。
 
+### 外部參照模型基準（`MiniCPM5-15B-A2.5B`、`Olala-v1.0-summarise` vs `Prime6-3.5GB`，2026-12-09）
+
+同一批 54 段／43 場會議（msdev、q12、ali20）、同一套 Radar 2 評審（Gemini 4 Hydrogen；d3 以 `eval/qa_score_d3.py --pe 0.3`）。兩個外參模型在 Google Colab L4 上以 llama.cpp 執行，**不是**端側部署模型；`data/v6test/` 未動用。
+
+| 模型（設定） | 矛盾率 % | 每千字矛盾 | 每矛盾字數（↑佳） | 無依據 % | d3（3 集均值） | 備註 |
+|---|---|---|---|---|---|---|
+| Prime6-3.5GB | 7.64 | 2.23 | 449 | 0.14 | 0.6980 | 基準 |
+| MiniCPM5-15B-A2.5B（GGUF Q8_0，`no_thinking`，Colab L4） | 21.46 | 3.08 | 324 | 0.05 | 0.6956 | 覆蓋率持平，但單元矛盾率約為 Prime6-3.5GB 的 2.8 倍；摘要偏長（平均 1,898 字／段）；ali20 時間戳記格式漂移（`[m_ss]`／`[m.ss]`）；`thinking` 模式在 4k／8k 上限內仍未產出最終答案 |
+| Olala-v1.0-summarise（BF16，`disabled`，Colab L4） | 22.43 | 5.61 | 178 | 24.97 | 0.0828 | 8／43 場僅輸出標題空殼（無可評審單元）；結構性重複迴圈；官方 `medium` 推理模式 4／6 試跑段無最終輸出 |
+
+- 完整表格、分集數據、格式／錨點分析與定性錯誤分析：[docs/minicpm5-olala-benchmark-2026-12-09.md](docs/minicpm5-olala-benchmark-2026-12-09.md)；指標 JSON：[reports/minicpm5_olala_benchmark/](reports/minicpm5_olala_benchmark/)。
+- Olala 的 Hydrogen 指標僅涵蓋 35／43 場（其餘 8 場為空殼），故其矛盾率與每千字矛盾不可直接與其他臂比較；d3 則含全部 43 場。
+
 ### 速度與記憶體（Galaxy Note 10+ 與 Galaxy A53）
 
 Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_PREFILL=128`、2026-12-05 乾淨量測：
