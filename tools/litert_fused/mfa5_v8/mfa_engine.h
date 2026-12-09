@@ -55,6 +55,12 @@ public:
     // character-budget c_live ramp, TITLE '\n' stop, and DRY sequence-breakers.
     void set_vocab_pieces(std::vector<std::string> pieces);
 
+    // Optional (needed only by the v3 brief guard, see make_brief500_v3_config): per-token text
+    // contribution rebuilding tokenizer.decode(ids, skip_special_tokens=True). flags bit0 = special
+    // token (skipped), bit1 = byte-fallback token (text = the single raw byte). Call after
+    // set_vocab_pieces.
+    void set_vocab_text_pieces(std::vector<std::string> text, std::vector<uint8_t> flags);
+
     // Suffix-scoped Hot-KV Rewind & Fork API (0 kB extra KV RAM):
     // Prefill [Shared Transcript 0..N] once, checkpoint N = fork_kv_pos(), decode TITLE (<=35 tok),
     // then rewind_kv_pos(N) to restore both SWA-512 ring pointers/masks and global KV bounds to N.

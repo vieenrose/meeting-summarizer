@@ -1836,12 +1836,232 @@ void test_swa512_prefix_reuse_and_snapshots() {
 
 }  // namespace
 
+// =============================================================================
+// dry_mfa_v3 parity unit tests: statutory DRY breakers + BriefStructGuard v3
+// (heading cap, frame-clone stop, [446, 488] stripped-char EOS ramp / hard stop, 5-CJK blocker).
+// Bit-exact parity against the Python reference is checked by parity/guard_v3_parity.py.
+// =============================================================================
+namespace v3t {
+enum : int {
+    PAD = 0, EOS = 1, PERIOD = 2, NL = 3, H2SP = 4, H2 = 5, HASH = 6, SPHASH = 7, NLHASH = 8,
+    DI = 9, TIAO = 10, ZHI = 11, YI = 12, ER = 13, GONG = 14, SI = 15, FA = 16, XIU = 17, ZHENG = 18,
+    CAO = 19, AN = 20, LONG7 = 21, TONG4 = 22, COMMA = 23, TITLE_T = 24, CITE = 25,
+    B0 = 26, B1 = 27, B2 = 28, CJK10 = 29, CJK1 = 30, ASCII_A = 31, N = 32
+};
+
+struct Vocab {
+    mfa::VocabTable vt;
+    Vocab() {
+        std::vector<std::string> p(N), t(N);
+        std::vector<uint8_t> f(N, 0);
+        auto set = [&](int id, const char* piece) { p[id] = piece; t[id] = piece; };
+        set(PAD, "<pad>"); f[PAD] = 1; t[PAD] = "";
+        set(EOS, "<eos>"); f[EOS] = 1; t[EOS] = "";
+        set(PERIOD, "。"); set(NL, "\n"); set(H2SP, "## "); set(H2, "##"); set(HASH, "#"); set(SPHASH, " #");
+        set(NLHASH, "\n#"); set(DI, "第"); set(TIAO, "條"); set(ZHI, "之"); set(YI, "一"); set(ER, "二");
+        set(GONG, "公"); set(SI, "司"); set(FA, "法"); set(XIU, "修"); set(ZHENG, "正"); set(CAO, "草");
+        set(AN, "案"); set(LONG7, "公司法修正草案"); set(TONG4, "審查通過"); set(COMMA, "，");
+        set(TITLE_T, "標題"); set(CITE, "[12:34]");
+        const char* bytes[3] = {"\xE5", "\x85", "\xAC"};  // "公" = E5 85 AC
+        for (int i = 0; i < 3; ++i) {
+            p[B0 + i] = "\xEF\xBF\xBD";  // single-token decode of a lone byte
+            t[B0 + i] = bytes[i];
+            f[B0 + i] = 2;
+        }
+        set(CJK10, "天地玄黃宇宙洪荒日月"); set(CJK1, "天"); set(ASCII_A, "a");
+        vt.set_pieces(p);
+        vt.set_text_pieces(t, f);
+    }
+};
+
+mfa::GenerateConfig cfg_for(mfa::TaskMode mode, bool dry_on = true) {
+    mfa::GenerateConfig c = mfa::make_brief500_v3_config(EOS);
+    c.mode = mode;
+    if (!dry_on) c.dry.multiplier = 0.0;
+    return c;
+}
+
+std::vector<float> run(const mfa::GenerateConfig& cfg, const mfa::VocabTable& vt, const std::vector<int>& hist) {
+    mfa::OutputGuard g;
+    g.reset(cfg, vt);
+    for (int id : hist) g.on_token(id, vt);
+    std::vector<float> lg(N, 1.0f);
+    g.apply_logits(lg.data(), N, vt);
+    return lg;
+}
+
+void rep(std::vector<int>& h, int tok, int n) { for (int i = 0; i < n; ++i) h.push_back(tok); }
+
+bool unchanged(const std::vector<float>& lg) {
+    for (float v : lg) if (v != 1.0f) return false;
+    return true;
+}
+bool all_blocked_except_eos(const std::vector<float>& lg, float eos_val) {
+    for (int i = 0; i < N; ++i) {
+        if (i == EOS ? lg[i] != eos_val : lg[i] != -1e9f) return false;
+    }
+    return true;
+}
+}  // namespace v3t
+
+void test_brief_v3_guards() {
+    printf("[TEST] dry_mfa_v3 port: statutory DRY breakers, heading cap, frame-clone, EOS ramp, 5-CJK blocker\n");
+    using namespace v3t;
+    const Vocab V;
+    const mfa::VocabTable& vt = V.vt;
+    const auto BR = mfa::TaskMode::SUMMARY_BRIEF_500;
+
+    // ---- text model + stripped length (strip_citations_and_format) ----------------------------
+    CHECK(mfa::decode_token_text({B0, B1, B2}, vt) == U"公");
+    CHECK(mfa::decode_token_text({B0, PAD, B1, EOS, B2}, vt) == U"公");  // specials dropped before byte runs fuse
+    CHECK(mfa::decode_token_text({B0, B1}, vt) == std::u32string(2, U'�'));  // 1 U+FFFD per invalid byte
+    CHECK(mfa::decode_token_text({GONG, PAD, SI}, vt) == U"公司");
+    CHECK(mfa::strip_citations_len(U"## 標題 [12:34]\n正文 內容") == 6);
+    CHECK(mfa::strip_citations_len(U"審查［1:02, 3:04］完成 [1:05:09]") == 4);
+    CHECK(mfa::strip_citations_len(U"[abc] [12:3]") == 11);   // not citations -> kept (whitespace removed)
+    CHECK(mfa::strip_citations_len(U"第　一　條") == 3);
+    CHECK(mfa::strip_citations_len(U"x [١:٠٢] y") == 2);  // Arabic-Indic digits are \d
+    CHECK(mfa::strip_citations_len(U"### 三級\n## 二級 內文") == 9);  // only '## ' headings lose their marker
+    CHECK(mfa::strip_citations_len(U"") == 0);
+
+    // ---- 1. [446, 488] stripped-char EOS ramp, +18 tail, >= 496 hard stop -----------------------
+    {
+        std::vector<int> h;
+        rep(h, CJK10, 44); rep(h, CJK1, 4); h.push_back(PERIOD);  // 445
+        auto lg = run(cfg_for(BR), vt, h);
+        CHECK(lg[EOS] == 1.0f);                                    // < 446: nothing
+        rep(h, CJK1, 1); h.push_back(PERIOD);                      // 447
+        lg = run(cfg_for(BR), vt, h);
+        CHECK(lg[EOS] == 1.0f + static_cast<float>(14.0 * (447 - 446) / 42.0));
+        rep(h, CJK10, 2); h.push_back(PERIOD);                     // 468
+        lg = run(cfg_for(BR), vt, h);
+        CHECK(lg[EOS] == 1.0f + static_cast<float>(14.0 * (468 - 446) / 42.0));
+        rep(h, CJK10, 1); rep(h, CJK1, 9); h.push_back(PERIOD);    // 488
+        lg = run(cfg_for(BR), vt, h);
+        CHECK(lg[EOS] == 1.0f + 14.0f);
+        rep(h, CJK1, 3); h.push_back(PERIOD);                      // 492 -> +18
+        lg = run(cfg_for(BR), vt, h);
+        CHECK(lg[EOS] == 1.0f + 18.0f);
+        rep(h, CJK1, 3); h.push_back(PERIOD);                      // 496 -> forced EOS
+        lg = run(cfg_for(BR), vt, h);
+        CHECK(all_blocked_except_eos(lg, 1e4f));
+
+        // Mid-sentence (no boundary): no boost, even inside the window.
+        std::vector<int> m; rep(m, CJK10, 44); rep(m, CJK1, 6);    // 446 chars, ends mid-sentence
+        CHECK(run(cfg_for(BR), vt, m)[EOS] == 1.0f);
+        // Newline counts as a boundary (460 stripped chars + '\n').
+        std::vector<int> n; rep(n, CJK10, 46); n.push_back(NL);
+        CHECK(run(cfg_for(BR), vt, n)[EOS] == 1.0f + static_cast<float>(14.0 * (460 - 446) / 42.0));
+        // Citations are stripped from the budget: 460 chars + a timestamp bracket token stay at 460.
+        std::vector<int> c; rep(c, CJK10, 46); c.push_back(CITE); c.push_back(PERIOD);  // 461
+        CHECK(run(cfg_for(BR), vt, c)[EOS] == 1.0f + static_cast<float>(14.0 * (461 - 446) / 42.0));
+        // Legacy ramp / FSM are OFF in the v3 preset (reference has neither): pure v3 numbers above.
+        CHECK(!cfg_for(BR).brief_guard.enable_period_eos_ramp && !cfg_for(BR).brief_guard.enable_timestamp_fsm);
+    }
+
+    // ---- 2. BriefStructGuard heading cap (max_h2 = 3) -----------------------------------------
+    {
+        std::vector<int> h2 = {H2SP, TITLE_T, NL, GONG, NL, H2SP, TITLE_T, NL, GONG, NL};  // 2 headings
+        auto lg = run(cfg_for(BR, false), vt, h2);
+        CHECK(unchanged(lg));
+        std::vector<int> h3 = h2;
+        for (int t : {H2SP, TITLE_T, NL}) h3.push_back(t);                                   // 3rd heading + '\n'
+        lg = run(cfg_for(BR, false), vt, h3);
+        CHECK(lg[H2SP] == -1e9f && lg[H2] == -1e9f && lg[NLHASH] == -1e9f);                // unconditional
+        CHECK(lg[HASH] == -1e9f && lg[SPHASH] == -1e9f);                                   // line start ('\n' last)
+        CHECK(lg[GONG] == 1.0f && lg[TITLE_T] == 1.0f && lg[EOS] == 1.0f);                 // others untouched
+        h3.push_back(GONG);                                                                  // mid-line
+        lg = run(cfg_for(BR, false), vt, h3);
+        CHECK(lg[H2SP] == -1e9f && lg[H2] == -1e9f && lg[NLHASH] == -1e9f);
+        CHECK(lg[HASH] == 1.0f && lg[SPHASH] == 1.0f);                                     // '#' alone is fine mid-line
+    }
+
+    // ---- 3. Frame-clone EOS stop ----------------------------------------------------------------
+    {
+        const std::vector<int> line = {LONG7, TONG4, PERIOD, NL};
+        std::vector<int> h = {H2SP, TITLE_T, NL};
+        for (int k = 0; k < 2; ++k) h.insert(h.end(), line.begin(), line.end());
+        CHECK(unchanged(run(cfg_for(BR, false), vt, h)));                                    // only 2 clones
+        h.insert(h.end(), line.begin(), line.end());
+        CHECK(all_blocked_except_eos(run(cfg_for(BR, false), vt, h), 0.0f));                 // 3 -> EOS only
+        std::vector<int> d = {H2SP, TITLE_T, NL, LONG7, TONG4, PERIOD, NL, LONG7, TONG4, PERIOD, NL,
+                              LONG7, AN, PERIOD, NL};                                         // 3rd differs
+        CHECK(!all_blocked_except_eos(run(cfg_for(BR, false), vt, d), 0.0f));
+        // A '## ' heading resets the open section.
+        std::vector<int> r = {LONG7, TONG4, PERIOD, NL, LONG7, TONG4, PERIOD, NL, H2SP, TITLE_T, NL,
+                              LONG7, TONG4, PERIOD, NL};
+        CHECK(!all_blocked_except_eos(run(cfg_for(BR, false), vt, r), 0.0f));
+    }
+
+    // ---- 4. Statutory-numeral DRY breakers (BRIEF_500 only) -----------------------------------
+    {
+        const std::vector<int> h = {ZHI, YI, GONG, ZHI, YI};   // "之一 公 之一": legacy DRY penalizes 公
+        mfa::GenerateConfig legacy = cfg_for(BR);
+        legacy.dry.brief_v3_breakers = false;
+        legacy.brief_guard.v3.enabled = false;
+        CHECK(run(legacy, vt, h)[GONG] == 1.0f - static_cast<float>(0.8 * std::pow(1.75, 0.0)));
+        CHECK(run(cfg_for(BR), vt, h)[GONG] == 1.0f);          // v3 breakers: 之 / 一 reset the match
+        // Non-numeral repetition is still penalized (exponent grows with the match length).
+        const std::vector<int> r = {GONG, SI, FA, XIU, GONG, SI, FA};
+        mfa::GenerateConfig d = cfg_for(BR); d.brief_guard.v3.enabled = false;
+        CHECK(run(d, vt, r)[XIU] == 1.0f - static_cast<float>(0.8 * std::pow(1.75, 3 - 2)));
+        // TITLE / RAG_QA keep their own breaker list even when the v3 flag is set.
+        for (auto m : {mfa::TaskMode::TITLE, mfa::TaskMode::RAG_QA}) {
+            CHECK(run(cfg_for(m), vt, h)[GONG] == 1.0f - static_cast<float>(0.8 * std::pow(1.75, 0.0)));
+        }
+    }
+
+    // ---- 5. Intra-sentence duplicate 5-CJK blocker ---------------------------------------------
+    {
+        // 公司法修正草案 ， 公司法修  -> next '正' / the 7-CJK token would repeat "公司法修正".
+        const std::vector<int> h = {GONG, SI, FA, XIU, ZHENG, CAO, AN, COMMA, GONG, SI, FA, XIU};
+        auto lg = run(cfg_for(BR, false), vt, h);
+        CHECK(lg[ZHENG] == 1.0f - 15.0f);
+        CHECK(lg[LONG7] == 1.0f - 15.0f);                       // contains a seen 5-gram internally
+        CHECK(lg[XIU] == 1.0f && lg[CJK10] == 1.0f && lg[EOS] == 1.0f);
+        // Sentence boundary resets the window: "...案。公司法修" has < 5 CJK in the open sentence.
+        std::vector<int> b = {GONG, SI, FA, XIU, ZHENG, CAO, AN, PERIOD, GONG, SI, FA, XIU};
+        CHECK(unchanged(run(cfg_for(BR, false), vt, b)));
+        // Statutory spans are exempt: "第二條之一 第二條之" repeats nothing penalizable.
+        const std::vector<int> s = {DI, ER, TIAO, ZHI, YI, DI, ER, TIAO, ZHI};
+        CHECK(unchanged(run(cfg_for(BR, false), vt, s)));
+        // ... and a trailing partial statute "第三百" (here 第 二) is exempt as well.
+        const std::vector<int> p = {XIU, ZHENG, CAO, AN, DI, ER};
+        CHECK(unchanged(run(cfg_for(BR, false), vt, p)));
+    }
+
+    // ---- 6. Strict mode isolation: TITLE and RAG_QA see none of the v3 behaviours --------------
+    {
+        std::vector<int> ramp; rep(ramp, CJK10, 44); rep(ramp, CJK1, 4); ramp.push_back(PERIOD);
+        rep(ramp, CJK1, 1); ramp.push_back(PERIOD);
+        std::vector<int> fl = ramp; rep(fl, CJK10, 5);                                       // >= 496
+        std::vector<int> hd = {H2SP, TITLE_T, NL, H2SP, TITLE_T, NL, H2SP, TITLE_T, NL};
+        std::vector<int> cl = {LONG7, TONG4, PERIOD, NL, LONG7, TONG4, PERIOD, NL, LONG7, TONG4, PERIOD, NL};
+        std::vector<int> du = {GONG, SI, FA, XIU, ZHENG, CAO, AN, COMMA, GONG, SI, FA, XIU};
+        for (auto m : {mfa::TaskMode::TITLE, mfa::TaskMode::RAG_QA}) {
+            for (const auto* hist : {&ramp, &fl, &hd, &cl, &du}) {
+                // DRY off: the only remaining candidate for a logit change is the v3 guard.
+                CHECK(unchanged(run(cfg_for(m, false), vt, *hist)));
+            }
+        }
+        // Same histories in BRIEF_500 do trigger the guard (sanity: the isolation test is not vacuous).
+        CHECK(!unchanged(run(cfg_for(BR, false), vt, ramp)));
+        CHECK(all_blocked_except_eos(run(cfg_for(BR, false), vt, fl), 1e4f));
+        CHECK(!unchanged(run(cfg_for(BR, false), vt, hd)));
+        CHECK(!unchanged(run(cfg_for(BR, false), vt, du)));
+        // Default-constructed config (legacy behaviour): v3 OFF => untouched in BRIEF_500 too.
+        mfa::GenerateConfig legacy; legacy.mode = BR; legacy.eos_token_id = EOS;
+        CHECK(unchanged(run(legacy, vt, fl)));
+    }
+}
+
 int main() {
     test_kv_cache_state_and_swa_ring();
     test_engine_hot_kv_rewind_e2e();
     test_mode_scoped_brief_guards();
     test_dry_citation_sequence_breakers();
     test_swa512_prefix_reuse_and_snapshots();
+    test_brief_v3_guards();
 
     printf("\nSummary: %d assertions, %d failures\n", g_assertions, g_failures);
     return g_failures == 0 ? 0 : 1;

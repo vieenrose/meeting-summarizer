@@ -4,7 +4,9 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace mfa {
@@ -96,6 +98,23 @@ private:
     std::vector<int> swa_slot_pos_;
 };
 
+// dry_mfa_v3 BriefStructGuard (bit-exact port of BriefStructGuardV3 in dry_mfa_v3.py).
+// OFF by default so existing callers keep the legacy ramp/FSM behaviour; use
+// make_brief500_v3_config() for the verified Prime8 setup. Strictly SUMMARY_BRIEF_500-only.
+struct BriefStructV3Config {
+    bool enabled = false;
+    int max_h2 = 3;                // heading cap: suppress '##' / '\n#' / line-start '#' at >= max_h2 '## ' lines
+    bool frame_clone_stop = true;  // >= 3 identical (4-head, 6-tail) CJK frames in the open section -> force EOS
+    int ramp_start = 446;          // stripped-char EOS ramp [446, 488] at sentence boundaries
+    int ramp_end = 488;
+    double ramp_gain = 14.0;       // +14.0 * (stripped - 446) / 42.0
+    double ramp_tail = 18.0;       // +18.0 for 488 < stripped < hard_stop
+    int hard_stop = 496;           // stripped >= 496: only EOS stays finite
+    float hard_stop_logit = 1e4f;
+    float dup_penalty = 15.0f;     // -15.0 on tokens completing a duplicate 5-CJK n-gram
+    int dup_ngram = 5;
+};
+
 // Brief-500 output guard configuration (ONLY active when mode == TaskMode::SUMMARY_BRIEF_500).
 struct BriefGuardConfig {
     // Character-budget c_live [446, 488] period-EOS logit ramp.
@@ -111,12 +130,14 @@ struct BriefGuardConfig {
     int max_min_digits = 3;        // Supports [0:20], [12:34], [120:05]
     bool enable_period_eos_ramp = true;
     bool enable_timestamp_fsm = true;
+
+    BriefStructV3Config v3{};
 };
 
 // DRY repetition penalty configuration with sequence breakers.
 struct DryConfig {
-    float multiplier = 0.0f;       // 0.0 = disabled; typical 0.8
-    float base = 1.75f;            // Exponential growth base (> 1.0)
+    double multiplier = 0.0;       // 0.0 = disabled; typical 0.8 (double: bit-exact vs dry_mfa_v3.py)
+    double base = 1.75;            // Exponential growth base (> 1.0)
     int allowed_length = 2;        // Minimum repeat match length before penalizing
     int penalty_last_n = 0;        // 0 = inspect entire generated history
 
@@ -129,7 +150,14 @@ struct DryConfig {
     // In TaskMode::RAG_QA, guarantee '[' and '|' are included as sequence breakers even if a
     // caller customized sequence_breakers without them (can be disabled explicitly).
     bool ensure_citation_breakers_in_rag = true;
+    // SUMMARY_BRIEF_500 only: replace sequence_breakers with kBriefBreakersV3 (statutory numerals
+    // 第 條 之 項 款, ASCII 0-9, CJK 零一..千, '##', '[', ']') so legal article lists such as
+    // 第二十二條之一 / 之三 never accumulate DRY penalties. Ignored in TITLE and RAG_QA.
+    bool brief_v3_breakers = false;
 };
+
+// BRIEF_BREAKERS_V3 from dry_mfa_v3.py (substring match on the decoded single-token piece).
+extern const std::vector<std::string> kBriefBreakersV3;
 
 // Unified request/decode configuration for mfa::Engine::generate / generate_suffix.
 struct GenerateConfig {
@@ -177,7 +205,31 @@ public:
     const std::vector<int>& bracket_body_tokens() const { return bracket_body_tokens_; }
     bool has_newline(int id) const;
 
+    // Optional per-token *text contribution* used by the v3 guard to rebuild the decoded text
+    // (== tokenizer.decode(ids, skip_special_tokens=True)). `pieces` (set_pieces) stay the
+    // single-token decode(skip_special_tokens=False) strings used for classification.
+    //   flags bit0 = special token (skipped in the text), bit1 = byte-fallback token (text = 1 raw byte).
+    // When never called, text_piece(id) == piece(id) and no token is special / byte.
+    void set_text_pieces(std::vector<std::string> text, std::vector<uint8_t> flags);
+    const std::string& text_piece(int id) const;
+    bool is_special_text(int id) const;
+    bool is_byte_token(int id) const;
+
+    // Lazily built (first SUMMARY_BRIEF_500 v3 request) token classification of the brief v3 guard.
+    // Not thread-safe: Engine::generate calls are serialized.
+    struct CjkTok { int id; std::u32string cjk; };
+    struct BriefV3Index {
+        std::vector<int> uncond_h2;        // piece contains "##" or "\n#"
+        std::vector<int> linestart_h2;     // else piece.lstrip().startswith("#")
+        std::unordered_map<char32_t, std::vector<CjkTok>> by_first_cjk;
+        std::vector<CjkTok> long_cjk;      // >= 5 CJK chars before the first sentence boundary
+    };
+    const BriefV3Index& brief_v3_index() const;
+
 private:
+    std::vector<std::string> text_pieces_;
+    std::vector<uint8_t> text_flags_;
+    mutable std::unique_ptr<BriefV3Index> brief_v3_;
     std::vector<std::string> pieces_;
     std::vector<int> open_bracket_tokens_;
     std::vector<int> bracket_body_tokens_;
@@ -274,6 +326,9 @@ public:
     const std::vector<int>& history() const { return history_; }
     int effective_max_new() const;
 
+    // Decoded text so far under the v3 text model (tokenizer.decode(skip_special_tokens=True)).
+    std::u32string decoded_text(const VocabTable& vt) const;
+
 private:
     GenerateConfig cfg_{};
     TimestampFsm fsm_{};
@@ -282,5 +337,33 @@ private:
     std::vector<int> history_;
     int c_live_ = 0;
 };
+
+// -----------------------------------------------------------------------------
+// dry_mfa_v3 / BriefStructGuardV3 helpers (exposed for unit tests and the parity harness).
+// -----------------------------------------------------------------------------
+bool py_isspace(char32_t c);   // str.isspace() (regex \s, str.strip())
+bool py_isdigit(char32_t c);   // unicodedata.category == "Nd" (regex \d)
+bool is_cjk_unified(char32_t c);  // [\u4e00-\u9fff]
+std::u32string utf8_to_u32(const std::string& s);   // invalid bytes -> U+FFFD (1 per byte)
+std::string u32_to_utf8(const std::u32string& s);
+
+// len(strip_citations_and_format(text)) of eval/qa_score_v8.py (code points).
+int strip_citations_len(const std::u32string& text);
+
+// Rebuild tokenizer.decode(ids, skip_special_tokens=True) from VocabTable text pieces
+// (HF ByteFallback semantics: a run of byte tokens that is not valid UTF-8 -> 1 U+FFFD per byte).
+std::u32string decode_token_text(const std::vector<int>& ids, const VocabTable& vt);
+
+// SUMMARY_BRIEF_500 v3 struct guard: heading cap, frame-clone EOS stop, stripped-char EOS ramp /
+// hard stop, intra-sentence duplicate 5-CJK blocker. Mutates `logits[0..vocab)` in place.
+// `eos_ids[0]` is the primary EOS; the others (if any) receive the same value.
+void apply_brief_struct_v3(const BriefStructV3Config& cfg, const std::vector<int>& history,
+                           const std::vector<int>& eos_ids, const VocabTable& vt, float* logits,
+                           int vocab);
+
+// Verified Prime8 SUMMARY_BRIEF_500 decoding config (dry_mfa_v3.py: DRY 0.8 / 1.75 / allowed 2 /
+// last_n 128 with statutory breakers + BriefStructGuardV3 max_h2=3). Legacy c_live ramp and
+// timestamp FSM are switched OFF (the Python reference has neither).
+GenerateConfig make_brief500_v3_config(int eos_token_id = 1);
 
 }  // namespace mfa

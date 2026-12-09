@@ -246,6 +246,7 @@ VocabTable::VocabTable(std::vector<std::string> pieces) {
 
 void VocabTable::set_pieces(std::vector<std::string> pieces) {
     pieces_ = std::move(pieces);
+    brief_v3_.reset();
     open_bracket_tokens_.clear();
     bracket_body_tokens_.clear();
     newline_flags_.assign(pieces_.size(), 0);
@@ -416,6 +417,8 @@ void DryPenalty::configure(const DryConfig& cfg, const VocabTable& vt, TaskMode 
 
     // Build effective sequence-breaker list.
     std::vector<std::string> breakers = cfg_.sequence_breakers;
+    // v3 statutory-numeral breakers replace the list in SUMMARY_BRIEF_500 only (TITLE / RAG untouched).
+    if (mode == TaskMode::SUMMARY_BRIEF_500 && cfg_.brief_v3_breakers) breakers = kBriefBreakersV3;
     if (mode == TaskMode::RAG_QA && cfg_.ensure_citation_breakers_in_rag) {
         if (std::find(breakers.begin(), breakers.end(), "[") == breakers.end()) {
             breakers.emplace_back("[");
@@ -503,8 +506,9 @@ int DryPenalty::apply(float* logits, int vocab, const std::vector<int>& history)
     for (const auto& kv : max_match) {
         const int tok = kv.first;
         const int mlen = kv.second;
-        const float pen = cfg_.multiplier * std::pow(cfg_.base, static_cast<float>(mlen - allowed_len));
-        logits[tok] -= pen;
+        // double math then a single float cast == torch float32 `scores -= py_float` (dry_mfa_v3.py).
+        const double pen = cfg_.multiplier * std::pow(cfg_.base, static_cast<double>(mlen - allowed_len));
+        logits[tok] -= static_cast<float>(pen);
         ++penalized;
     }
     return penalized;
@@ -586,6 +590,17 @@ void OutputGuard::apply_logits(float* logits, int vocab, const VocabTable& vt) c
     // 3. DRY repetition penalty (with '[' and '|' sequence breakers).
     if (dry_.enabled()) {
         dry_.apply(logits, vocab, history_);
+    }
+
+    // 4. dry_mfa_v3 BriefStructGuard (after DRY, as LogitsProcessorList([dry, guard]) in the reference).
+    //    STRICTLY SUMMARY_BRIEF_500; TITLE and RAG_QA never reach it.
+    if (cfg_.mode == TaskMode::SUMMARY_BRIEF_500 && cfg_.brief_guard.v3.enabled && !history_.empty()) {
+        std::vector<int> eos_ids;
+        if (cfg_.eos_token_id >= 0) eos_ids.push_back(cfg_.eos_token_id);
+        for (int id : cfg_.eos_boost_token_ids) {
+            if (std::find(eos_ids.begin(), eos_ids.end(), id) == eos_ids.end()) eos_ids.push_back(id);
+        }
+        apply_brief_struct_v3(cfg_.brief_guard.v3, history_, eos_ids, vt, logits, vocab);
     }
 }
 

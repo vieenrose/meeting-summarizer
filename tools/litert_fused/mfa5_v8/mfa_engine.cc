@@ -932,6 +932,10 @@ size_t Engine::swa_snap_bytes() const {
     return total;
 }
 
+void Engine::set_vocab_text_pieces(std::vector<std::string> text, std::vector<uint8_t> flags) {
+    impl_->vocab_table.set_text_pieces(std::move(text), std::move(flags));
+}
+
 void Engine::set_vocab_pieces(std::vector<std::string> pieces) {
     impl_->vocab_table.set_pieces(std::move(pieces));
 }
