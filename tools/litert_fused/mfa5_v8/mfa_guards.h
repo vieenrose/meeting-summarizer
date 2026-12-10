@@ -188,6 +188,7 @@ struct GenerateConfig {
 
     // EOS / stop configuration.
     int eos_token_id = 1;
+    float final_logit_softcap = 0.0f;  // 0=off; 30 for un-softcapped Prime8 .tflite
     std::vector<int> eos_boost_token_ids; // Extra EOS/turn-end ids boosted alongside eos_token_id
     std::vector<int> stop_token_ids;      // If empty, Engine uses its configured stops_
 };
@@ -290,7 +291,7 @@ private:
 class DryPenalty {
 public:
     void configure(const DryConfig& cfg, const VocabTable& vt, TaskMode mode);
-    bool enabled() const { return cfg_.multiplier > 0.0f && cfg_.base > 1.0f; }
+    bool enabled() const { return cfg_.multiplier > 0.0f && cfg_.base >= 1.0f; }
     bool is_breaker(int tok) const;
 
     // Apply DRY penalties in-place to `logits[0..vocab)` given recent token `history`.

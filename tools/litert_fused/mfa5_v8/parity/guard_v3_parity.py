@@ -56,6 +56,15 @@ def text_hash(s):
 
 def load_ref(path):
     import importlib.util
+    # Pre-import eval.qa_score_v8 from this checkout so dry_mfa_v3.py's hardcoded
+    # developer path cannot shadow it / fail on clean hosts. dry_mfa_v3.py stays untouched (PINNED_REF_SHA256).
+    try:
+        _root = os.path.abspath(os.path.join(HERE, "../../../.."))
+        if _root not in sys.path:
+            sys.path.insert(0, _root)
+        import eval.qa_score_v8  # noqa: F401
+    except Exception:
+        pass
 
     spec = importlib.util.spec_from_file_location("dry_mfa_v3_ref", path)
     mod = importlib.util.module_from_spec(spec)

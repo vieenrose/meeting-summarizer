@@ -270,7 +270,7 @@ const VocabTable::BriefV3Index& VocabTable::brief_v3_index() const {
         while (cut < u.size() && !is_boundary(u[cut])) ++cut;  // re.split(r"[。！？\n]", s, 1)[0]
         std::u32string cjk_pre = cjk_only(u.substr(0, cut));
         if (cjk_pre.empty()) continue;
-        const bool is_long = cjk_pre.size() >= 5;
+        const bool is_long = cjk_pre.size() >= 2;  // indexed for any dup_ngram>=2; lookup filters by N
         const char32_t ch0 = cjk_pre[0];
         idx->by_first_cjk[ch0].push_back({id, cjk_pre});
         if (is_long) idx->long_cjk.push_back({id, std::move(cjk_pre)});
@@ -326,6 +326,7 @@ void apply_brief_struct_v3(const BriefStructV3Config& cfg, const std::vector<int
                            const std::vector<int>& eos_ids, const VocabTable& vt, float* logits,
                            int vocab) {
     if (!cfg.enabled || history.empty() || !logits || vocab <= 0 || eos_ids.empty()) return;
+    { bool any_eos=false; for(int e:eos_ids) if(e>=0 && e<vocab) any_eos=true; if(!any_eos) return; }
 
     const std::u32string txt = decode_token_text(history, vt);
     const bool ends_nl = !txt.empty() && txt.back() == U'\n';
@@ -392,7 +393,7 @@ void apply_brief_struct_v3(const BriefStructV3Config& cfg, const std::vector<int
         bool apply = false;
         if (stripped >= cfg.ramp_start && stripped <= cfg.ramp_end) {
             delta = static_cast<float>(cfg.ramp_gain * (stripped - cfg.ramp_start) /
-                                       static_cast<double>(cfg.ramp_end - cfg.ramp_start));
+                                       static_cast<double>(std::max(1, cfg.ramp_end - cfg.ramp_start)));
             apply = true;
         } else if (stripped > cfg.ramp_end && stripped < cfg.hard_stop) {
             delta = static_cast<float>(cfg.ramp_tail);
@@ -492,6 +493,7 @@ GenerateConfig make_brief500_v3_config(int eos_token_id) {
     c.top_k = 1;
     c.enable_thinking = false;
     c.eos_token_id = eos_token_id;
+    if (eos_token_id >= 0) c.stop_token_ids = {eos_token_id};  // effective stops also unions eos in Engine::generate
     c.brief_guard.enable_period_eos_ramp = false;
     c.brief_guard.enable_timestamp_fsm = false;
     c.brief_guard.v3.enabled = true;

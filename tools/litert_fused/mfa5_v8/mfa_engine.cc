@@ -23,6 +23,7 @@
 #include <dirent.h>
 
 #include <algorithm>
+#include <cmath>
 #include <map>
 #include <random>
 #include <stdexcept>
@@ -485,7 +486,7 @@ struct Engine::Impl {
     }
     void init_swa_snaps(int full_C) {
         const char* ev = getenv("MFA_SWA_SNAPS");
-        swa_snaps_cap = ev ? std::max(0, std::min(16, atoi(ev))) : 0;
+        swa_snaps_cap = ev ? std::max(0, std::min(16, atoi(ev))) : 0;  // 0 periodic; fork_kv_pos allocates on-demand at pos>C_swa
         for (const auto& w : sp.kvw) {
             if (w.C > 0 && w.C < full_C && (C_swa == 0 || w.C < C_swa)) C_swa = w.C;
         }
@@ -497,6 +498,18 @@ struct Engine::Impl {
             }
         }
         if (C_swa <= 0 || swa_snaps_cap <= 0) return;
+        // upd!=nullptr split graphs: sp.kvw is empty; discover SWA kv buffers from kv map.
+        // Snapshotting all kv_cache_/kv_scale_ buffers is consistent (restore restores them all).
+        if (sp.kvw.empty()) {
+            for (auto& [name, base] : kv) {
+                if (name.rfind("kv_cache_",0)==0 || name.rfind("kv_scale_",0)==0)
+                    swa_bufs.push_back({base, bytes_of(base)});
+            }
+            for (const auto& b : swa_bufs) swa_blob_bytes += b.bytes;
+            if (!swa_bufs.empty())
+                fprintf(stderr, "split: SWA-%d snapshots enabled via kv discovery (cap=%d, %.2f MB/snap, %zu buffers)\n", C_swa, swa_snaps_cap, swa_blob_bytes/(1024.0*1024.0), swa_bufs.size());
+            return;
+        }
         for (const auto& w : sp.kvw) {
             if (w.C != C_swa) continue;
             swa_bufs.push_back({w.cache, bytes_of(w.cache)});
@@ -766,16 +779,21 @@ struct Engine::Impl {
     }
 
     int sample(const float* L, float temp, int top_k, float top_p, std::mt19937& rng) {
-        if (temp <= 0.f || top_k == 1) return (int)(std::max_element(L, L + vocab) - L);
+        if (temp <= 0.f || top_k == 1) {
+            int best = 0; float bestv = -1e30f;
+            for (size_t i = 0; i < vocab; ++i) { float v = std::isfinite(L[i]) ? L[i] : -1e30f; if (v > bestv) { bestv = v; best = (int)i; } }
+            return best;
+        }
         const int k = std::min<int>(top_k > 0 ? top_k : 64, (int)vocab);
         cand.resize(vocab);
-        for (size_t i = 0; i < vocab; ++i) cand[i] = {L[i], (int)i};
+        for (size_t i = 0; i < vocab; ++i) cand[i] = {std::isfinite(L[i]) ? L[i] : -1e30f, (int)i};
         std::partial_sort(cand.begin(), cand.begin() + k, cand.end(), [](auto& a, auto& b) { return a.first > b.first; });
         double sum = 0; std::vector<double> p(k);
         for (int i = 0; i < k; ++i) sum += p[i] = exp((cand[i].first - cand[0].first) / temp);
         int keep = k; double acc = 0;
         for (int i = 0; i < k; ++i) { acc += p[i] / sum; if (acc >= top_p) { keep = i + 1; break; } }
         double tot = 0; for (int i = 0; i < keep; ++i) tot += p[i];
+        if (!(tot > 0.0) || !std::isfinite(tot) || !std::isfinite(sum) || !(sum > 0.0)) return cand[0].second;
         double r = std::uniform_real_distribution<double>(0, tot)(rng);
         for (int i = 0; i < keep; ++i) { r -= p[i]; if (r <= 0) return cand[i].second; }
         return cand[keep - 1].second;
@@ -947,7 +965,20 @@ void Engine::set_vocab_pieces(std::vector<std::string> pieces) {
 int Engine::fork_kv_pos() const {
     Impl& m = *impl_;
     const int pos = m.kv_state.kv_pos();
-    if (m.split && m.C_swa > 0 && m.swa_snaps_cap > 0 && pos > 0) {
+    if (m.split && m.C_swa > 0 && pos > 0 && pos > m.C_swa) {
+        if (m.swa_snaps_cap <= 0) m.swa_snaps_cap = 1;  // allocate on-demand even if MFA_SWA_SNAPS unset/0
+        if (m.swa_bufs.empty()) {  // lazily discover SWA buffers (split8 sp.kvw)
+            for (const auto& w : m.sp.kvw) {
+                if (w.C != m.C_swa) continue;
+                m.swa_bufs.push_back({w.cache, bytes_of(w.cache)});
+                m.swa_bufs.push_back({w.scale, bytes_of(w.scale)});
+            }
+            if (m.swa_bufs.empty()) {
+                for (auto& [name, base] : m.kv) if (name.rfind("kv_cache_",0)==0 || name.rfind("kv_scale_",0)==0) m.swa_bufs.push_back({base, bytes_of(base)});
+            }
+            m.swa_blob_bytes = 0;
+            for (const auto& b : m.swa_bufs) m.swa_blob_bytes += b.bytes;
+        }
         m.save_swa_snap(pos);
     }
     return pos;
@@ -971,6 +1002,10 @@ bool Engine::rewind_kv_pos(int pos, std::string* err) {
         m.fed.resize(static_cast<size_t>(pos));
         m.invalidate_swa_snaps_after(pos);
         return true;
+    }
+    if (m.split && m.C_swa > 0 && pos > m.C_swa && m.kv_state.kv_pos() > pos) {
+        if (err) *err = "rewind_kv_pos: split engine at pos (" + std::to_string(pos) + ") > swa_window (" + std::to_string(m.C_swa) + ") has no SWA snapshot; mask-only rewind would lose live local-window tokens";
+        return false;
     }
     if (!m.kv_state.rewind(pos, err)) return false;
     m.fed.resize(static_cast<size_t>(pos));
@@ -1055,7 +1090,9 @@ std::vector<int> Engine::generate(const std::vector<int>& ids, const GenerateCon
     const char* reason = "length";
     if (!prefilled) reason = "cancel";
     if (eff_max_new > 0 && prefilled) {
-        const std::vector<int>& stops = cfg.stop_token_ids.empty() ? stops_ : cfg.stop_token_ids;
+        std::vector<int> stops = cfg.stop_token_ids.empty() ? stops_ : cfg.stop_token_ids;
+        if (cfg.eos_token_id >= 0 && std::find(stops.begin(), stops.end(), cfg.eos_token_id) == stops.end()) stops.push_back(cfg.eos_token_id);
+        for (int eid : cfg.eos_boost_token_ids) if (eid >= 0 && std::find(stops.begin(), stops.end(), eid) == stops.end()) stops.push_back(eid);
         m.work_logits.resize(m.vocab);
         std::mt19937 rng(cfg.seed);
         int tok = ids.back(), pos = n - 1;
@@ -1064,6 +1101,7 @@ std::vector<int> Engine::generate(const std::vector<int>& ids, const GenerateCon
             if (cancel_) { reason = "cancel"; break; }
             const float* raw_L = m.step(tok, pos);
             memcpy(m.work_logits.data(), raw_L, m.vocab * sizeof(float));
+            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
             guard.apply_logits(m.work_logits.data(), (int)m.vocab, m.vocab_table);
             tok = m.sample(m.work_logits.data(), cfg.temp, cfg.top_k, cfg.top_p, rng);
             out.push_back(tok);
@@ -1106,7 +1144,9 @@ std::vector<int> Engine::generate_suffix(const std::vector<int>& suffix_ids, con
     const char* reason = "length";
     if (!prefilled) reason = "cancel";
     if (eff_max_new > 0 && prefilled) {
-        const std::vector<int>& stops = cfg.stop_token_ids.empty() ? stops_ : cfg.stop_token_ids;
+        std::vector<int> stops = cfg.stop_token_ids.empty() ? stops_ : cfg.stop_token_ids;
+        if (cfg.eos_token_id >= 0 && std::find(stops.begin(), stops.end(), cfg.eos_token_id) == stops.end()) stops.push_back(cfg.eos_token_id);
+        for (int eid : cfg.eos_boost_token_ids) if (eid >= 0 && std::find(stops.begin(), stops.end(), eid) == stops.end()) stops.push_back(eid);
         m.work_logits.resize(m.vocab);
         std::mt19937 rng(cfg.seed);
         int tok = ids.back(), pos = n - 1;
@@ -1115,6 +1155,7 @@ std::vector<int> Engine::generate_suffix(const std::vector<int>& suffix_ids, con
             if (cancel_) { reason = "cancel"; break; }
             const float* raw_L = m.step(tok, pos);
             memcpy(m.work_logits.data(), raw_L, m.vocab * sizeof(float));
+            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
             guard.apply_logits(m.work_logits.data(), (int)m.vocab, m.vocab_table);
             tok = m.sample(m.work_logits.data(), cfg.temp, cfg.top_k, cfg.top_p, rng);
             out.push_back(tok);
@@ -1144,6 +1185,7 @@ int Engine::prefill_prefix(const std::vector<int>& ids) {
 
 const float* Engine::step(int tok, int pos) {
     Impl& m = *impl_;
+    if (pos < 0 || pos > m.kv_state.kv_pos()) fail("step pos out of range: pos=" + std::to_string(pos) + " kv_pos=" + std::to_string(m.kv_state.kv_pos()));
     if (pos >= (int)m.C) fail("step past the cache");
     return m.step(tok, pos);
 }
@@ -1152,8 +1194,9 @@ const float* Engine::step(int tok, int pos) {
 
 extern "C" {
 void* mfa_open(const char* dir, const char* main, int ctx, int threads, const char* cache) {
+    if (!dir || !main) { fprintf(stderr, "mfa_open: null dir/main\n"); return nullptr; }
     try { return new mfa::Engine(dir, main, ctx, threads, cache ? cache : "", 0); }
-    catch (std::exception& e) { fprintf(stderr, "mfa_open: %s\n", e.what()); return nullptr; }
+    catch (std::exception& e) { fprintf(stderr, "mfa_open: %s\n", e.what()); return nullptr; } catch (...) { fprintf(stderr, "mfa_open: unknown exception\n"); return nullptr; }
 }
 int mfa_vocab(void* h) { return ((mfa::Engine*)h)->vocab(); }
 int mfa_context(void* h) { return ((mfa::Engine*)h)->context(); }
@@ -1168,6 +1211,7 @@ int mfa_rewind_kv_pos(void* h, int pos) {
     return 1;
 }
 int mfa_prefill(void* h, const int* ids, int n) {
+    if (!h || n < 0 || (n > 0 && !ids)) { fprintf(stderr, "mfa_prefill: bad args\n"); return -1; }
     try { return ((mfa::Engine*)h)->prefill_prefix(std::vector<int>(ids, ids + n)); }
     catch (std::exception& e) { fprintf(stderr, "mfa_prefill: %s\n", e.what()); return -1; }
 }

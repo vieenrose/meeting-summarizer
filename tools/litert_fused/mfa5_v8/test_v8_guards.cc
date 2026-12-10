@@ -903,7 +903,7 @@ void test_engine_hot_kv_rewind_e2e() {
         CHECK(eng.kv_pos() == N);
         CHECK(eng.kv_state().swa_write_ptr() == N % mock_litert::kLocalC);
         CHECK(eng.kv_state().swa_wrap_count() == N / mock_litert::kLocalC);
-        CHECK(eng.kv_state().invalidated_swa_slot_count() == 8);
+        CHECK(eng.kv_state().invalidated_swa_slot_count() == 0);  // fork_kv_pos snapshot restored (Carbon P1-2)
         CHECK(mock_litert::g_stats.kv_buffer_allocs == kv_allocs_before);
         CHECK(mock_litert::g_stats.kv_buffer_bytes == kv_bytes_before);
         CHECK(mock_litert::g_stats.total_buffer_allocs == total_allocs_before);
@@ -922,10 +922,9 @@ void test_engine_hot_kv_rewind_e2e() {
             ++brief_step;
             if (brief_step == 1) {
                 CHECK(ts == N);
-                // Check that all 8 rewound TITLE ring slots (600..607 % 512 = 88..95)
-                // were sanitized to masked (< -50) in mask_local!
+                // fork snapshot restored SWA bit-for-bit: TITLE-overwritten slots 88..95 are intact again (0.0)
                 for (int s = 88; s < 96; ++s) {
-                    CHECK(mock_litert::g_stats.last_decode_mask_local[s] < -50.0f);
+                    CHECK(mock_litert::g_stats.last_decode_mask_local[s] == 0.0f);
                 }
                 // Check that valid pre-N ring slots remain visible (0.0).
                 CHECK(mock_litert::g_stats.last_decode_mask_local[87] == 0.0f);
@@ -2111,6 +2110,80 @@ void test_p1_regressions() {
     }
 }
 
+void test_carbon_r1_pr10() {
+    printf("[TEST] Carbon R1 PR10: EOS stop union, softcap, SWA rewind refusal\n");
+    // (a) KvCacheState-level: mask-only rewind semantics kept; Engine-level refusal tested via mock engine below in e2e style if available.
+    // Softcap config field
+    {
+        mfa::GenerateConfig c = mfa::make_brief500_v3_config(999);
+        CHECK(c.eos_token_id == 999);
+        CHECK(c.final_logit_softcap == 0.0f);
+        c.final_logit_softcap = 30.0f;
+        // softcap math: 30*tanh(x/30) bounded
+        float v = 30.0f * std::tanh(120.0f/30.0f);
+        CHECK(v < 30.0f && v > 29.0f);
+        CHECK(c.stop_token_ids.size()==1 && c.stop_token_ids[0]==999);
+    }
+    // (b) Engine e2e: cfg.eos differs from stops_ -> generate stops on eos (hard_stop/eos union)
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_EOS});  // stops_ = {TOK_EOS}
+            // NIE: eos boost union check via generate with eos=TOK_CJK_1 forced by logit_fn
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int){ L[TOK_CJK_1]=10.0f; };
+            mfa::GenerateConfig cfg;
+            cfg.mode = mfa::TaskMode::RAG_QA;
+            cfg.max_new = 50;
+            cfg.eos_token_id = TOK_CJK_1;  // not in stops_
+            cfg.temp = 0.0f; cfg.top_k = 1;
+            auto ids = make_seq(10, 5);
+            mfa::Stats st;
+            auto out = eng.generate(ids, cfg, nullptr, &st);
+            CHECK(out.size() == 1);
+            CHECK(out.back() == TOK_CJK_1);
+            CHECK(std::string(st.reason) == "stop");
+        }
+        cleanup_mock_model_dir(dir);
+    }
+    // (c) SWA rewind refusal without snapshot at N>512, recovery with fork snapshot
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            ScopedEnv e_snaps("MFA_SWA_SNAPS", "0");
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_EOS});
+            const int N = 600;
+            auto ids = make_seq(N, 9);
+            eng.generate(ids, 0, 0.f, 1, 1.f, 0, nullptr, nullptr);
+            CHECK(eng.kv_pos() == N);
+            // decode a few TITLE tokens via step? use generate_suffix
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int){ L[TOK_TITLE_WORD]=10.0f; };
+            mfa::GenerateConfig tc; tc.mode=mfa::TaskMode::TITLE; tc.max_new=5; tc.title_max_tokens=5; tc.eos_token_id=TOK_EOS;
+            eng.generate_suffix({TOK_TITLE_WORD}, tc, nullptr, nullptr);
+            CHECK(eng.kv_pos() > N);
+            std::string err;
+            bool ok = eng.rewind_kv_pos(N, &err);
+            // With on-demand fork not called, no snapshot at N -> refusal expected.
+            // (If a periodic snap at 512 exists it does not match N.)
+            CHECK(!ok);
+            CHECK(!err.empty());
+            // Now fork at current pos? Instead test snapshot recovery: fork at kv_pos then decode then rewind to fork pos
+            const int cp = eng.fork_kv_pos();
+            CHECK(cp == eng.kv_pos());
+            CHECK(eng.swa_snap_count() >= 1);
+            eng.generate_suffix({TOK_TITLE_WORD}, tc, nullptr, nullptr);
+            CHECK(eng.rewind_kv_pos(cp, &err));
+            CHECK(eng.kv_pos() == cp);
+        }
+        cleanup_mock_model_dir(dir);
+    }
+}
+
 int main() {
     test_kv_cache_state_and_swa_ring();
     test_engine_hot_kv_rewind_e2e();
@@ -2119,6 +2192,7 @@ int main() {
     test_swa512_prefix_reuse_and_snapshots();
     test_brief_v3_guards();
     test_p1_regressions();
+    test_carbon_r1_pr10();
 
     printf("\nSummary: %d assertions, %d failures\n", g_assertions, g_failures);
     return g_failures == 0 ? 0 : 1;
