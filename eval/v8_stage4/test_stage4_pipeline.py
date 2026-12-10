@@ -58,7 +58,7 @@ class TestDifflibAlignment(unittest.TestCase):
         self.assertEqual(w.tolist(), [1.0, 5.0, 5.0, 1.0, 1.0])
 
     def test_build_weights_requires_real_edits(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             tr.build_weights("brief_repair", [1, 2, 3], [1, 2, 3])
         wts = tr.build_weights("brief_repair", [1, 2, 3], [1, 9, 3])
         self.assertAlmostEqual(wts["lam"], 0.30)
@@ -108,7 +108,7 @@ class TestStratifiedSampler(unittest.TestCase):
         self.assertEqual(len(seen), 288)
 
     def test_quota_larger_than_stratum_is_rejected(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             tr.stratified_batches({**self.by, "rag_abs": ["only_one"]}, steps=2)
 
 
@@ -132,7 +132,7 @@ class TestAntiBareCite(unittest.TestCase):
         self.assertEqual({"plain", "bracket"}, {"bracket" if p["rejected"].startswith("[") else "plain" for p in pairs})
 
     def test_rows_without_prose_are_not_used(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             mine.synth_bare_cite_pairs(self.rows(short=True), n=12)
 
     def test_bare_cite_detector(self):
@@ -274,7 +274,7 @@ class TestSchedulesAndFreeze(unittest.TestCase):
                 self.lora = torch.nn.ParameterList([torch.nn.Parameter(torch.zeros(1)) for _ in range(516)])
                 self.per_layer_embed = torch.nn.Parameter(torch.zeros(1), requires_grad=extra)
         self.assertEqual(tr.assert_ple_frozen(M(False)), 516)
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(ValueError):
             tr.assert_ple_frozen(M(True))
 
     def test_constants_match_the_spec(self):
@@ -381,8 +381,8 @@ class TestMiningHelpers(unittest.TestCase):
         self.assertEqual(len(final), 12)
         self.assertEqual(seen, [12])
         self.assertEqual(len({p["id"] for p in final}), 12)
-        with self.assertRaises(AssertionError):
-            mine.assemble_pairs({**cands, "title": []}, counts, quotas, seed=1)
+        with self.assertRaises(ValueError):
+            mine.assemble_pairs({**cands, "title": []}, counts, quotas, seed=1, overlap_check=lambda rows: None)
 
     def test_production_composition(self):
         self.assertEqual(sum(mine.COUNTS.values()), 288)
@@ -396,12 +396,37 @@ class TestSevenGates(unittest.TestCase):
     def test_gate_logic_winner_and_hydrogen_pack(self):
         ev.dry_run()
 
+    def test_g6_fact_is_advisory_not_fail_open(self):
+        base = {"gate1": {"comp": 16, "le500": 16, "loop_pass": 16, "ivod_out_of_transcript_statutes": 0}, "kl": 0.01,
+                "checkb20": {"ans_exact_cite_ok": 13, "abs_ok": 6},
+                "dev_rag": {"answerable_cite_rate": 1.0, "abstention_zero_cite_rate": 1.0, "bare_cite_answers": 0},
+                "spark_audit": {"spark_bad_total": 0, "bad_by_dom": {"ivod": 0}}}
+        rec = json.loads(json.dumps(base))
+        self.assertTrue(ev.evaluate_gates(rec)["G6_rag"])  # cite+abs hard gates pass
+        self.assertEqual(ev.g6_fact_advisory(rec), "missing")  # missing fact != pass, reported only
+        rec["checkb20"]["ans_fact_ok"] = 0
+        self.assertTrue(ev.evaluate_gates(rec)["G6_rag"])  # advisory below-min does not veto
+        self.assertEqual(ev.g6_fact_advisory(rec), "below-min")
+        rec["checkb20"]["ans_fact_ok"] = 14
+        self.assertEqual(ev.g6_fact_advisory(rec), "pass")
+
+    def test_overlap_scrubber_rejects_empty_exclusions(self):
+        import overlap_scrubber as ov
+        empty = {k: set() for k in ov.REQUIRED_EXCLUSION_KEYS}
+        with self.assertRaises(ValueError):
+            ov.assert_strict_zero_overlap([{"id": "x", "sids": ["s1"]}], empty)
+        excl = {k: {"zzz"} for k in ov.REQUIRED_EXCLUSION_KEYS}
+        self.assertEqual(ov.assert_strict_zero_overlap([{"id": "x", "sids": ["s1"]}], excl)["qid_ov"], 0)
+        excl["v8_sids"] = {"s1"}
+        with self.assertRaises(ValueError):
+            ov.assert_strict_zero_overlap([{"id": "x", "sids": ["s1"]}], excl)
+
     def test_thresholds(self):
         self.assertEqual((ev.KL_MAX, ev.SPARK_TOTAL_MAX, ev.SPARK_IVOD_MAX), (0.080, 5, 2))
         self.assertEqual((ev.RAG_CITE_MIN, ev.RAG_ABS_MIN), (0.95, 0.75))
 
     def test_hydrogen_pack_requires_16_pids(self):
-        with tempfile.TemporaryDirectory() as d, self.assertRaises(AssertionError):
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
             ev.pack_hydrogen_prompts("s", {"a": "x"}, {"a": "t"}, ["a"], d)
 
 

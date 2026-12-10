@@ -36,6 +36,7 @@ import difflib
 import json
 import math
 import os
+import pathlib
 import random
 import sys
 import time
@@ -149,8 +150,10 @@ def stratified_batches(by_stratum, quotas=None, steps=STEPS, seed=42):
     pos = {}
     for s in sorted(quotas):
         items = list(by_stratum[s])
-        assert len(set(items)) == len(items), f"duplicate ids in stratum {s}"
-        assert len(items) >= quotas[s], f"stratum {s}: {len(items)} pairs < quota {quotas[s]}"
+        if not (len(set(items)) == len(items)):
+            raise ValueError(f'duplicate ids in stratum {s}')
+        if not (len(items) >= quotas[s]):
+            raise ValueError(f'stratum {s}: {len(items)} pairs < quota {quotas[s]}')
         order[s] = []
         pos[s] = 0
     batches = []
@@ -186,7 +189,9 @@ def lr_at(step0, lr=LR, min_lr=MIN_LR, warmup=WARMUP, total=STEPS):
 
 
 def kl_k3(lp_theta, lp_g1):
-    """Mean k3 estimator of KL(theta || g1_v4) over tokens: r - 1 - log r with r = pi_g1 / pi_theta."""
+    """Mean k3 estimator of the REVERSE KL(student || g1_v4) over pair tokens: r - 1 - log r, r = pi_g1/pi_theta.
+    Training-side barrier proxy only; Gate G5 measures the FORWARD KL(g1_v4 || student) on greedy
+    g1_v4 continuations (eval_stage4_7gates.py). The two bound different divergences/token sets."""
     log_r = lp_g1 - lp_theta
     return (torch.exp(log_r) - 1.0 - log_r).mean()
 
@@ -263,13 +268,16 @@ def build_weights(stratum, w_resp_ids, l_resp_ids, l_offsets=None, l_spans=None,
     nw, nl = len(w_resp_ids), len(l_resp_ids)
     if cfg["mode"] == "span_repair":
         ww, wl, wm, lm = diff_token_weights(w_resp_ids, l_resp_ids, w_edit, w_clean)
-        assert bool(wm.any()) and bool(lm.any()), "span_repair pair without any difflib edit"
+        if not (bool(wm.any()) and bool(lm.any())):
+            raise ValueError('span_repair pair without any difflib edit')
         uw = torch.where(wm, torch.tensor(U_EDIT), torch.tensor(U_OTHER))
     elif cfg["mode"] == "span_spark":
         ww = torch.ones(nw)
-        assert l_offsets is not None and l_spans, "span_spark pair needs token offsets and bad spans"
+        if not (l_offsets is not None and l_spans):
+            raise ValueError('span_spark pair needs token offsets and bad spans')
         wl, lm = char_spans_to_token_weights(l_offsets, l_spans, w_edit, w_clean)
-        assert bool(lm.any()), "span_spark pair: no rejected token overlaps a flagged span"
+        if not (bool(lm.any())):
+            raise ValueError('span_spark pair: no rejected token overlaps a flagged span')
         uw = torch.ones(nw)
     elif cfg["mode"] == "prefix":
         ww, wl = prefix_weights(nw), prefix_weights(nl)
@@ -293,9 +301,11 @@ def response_logprobs(model, ids, p_len, device):
 
 def assert_ple_frozen(model, expected=EXPECTED_LORA_TENSORS):
     trainable = [n for n, p in model.named_parameters() if p.requires_grad]
-    assert len(trainable) == expected, f"expected {expected} trainable tensors, got {len(trainable)}"
+    if not (len(trainable) == expected):
+        raise ValueError(f'expected {expected} trainable tensors, got {len(trainable)}')
     bad = [n for n in trainable if "per_layer" in n or "embed" in n.lower()]
-    assert not bad, f"PLE/embedding tensors are trainable: {bad[:3]}"
+    if not (not bad):
+        raise ValueError(f'PLE/embedding tensors are trainable: {bad[:3]}')
     return len(trainable)
 
 
@@ -350,13 +360,16 @@ def prepare_data(rows, tok, ref, g1, w_edit=W_EDIT, w_clean=W_CLEAN, encode=None
         e = encode(tok, r["messages"], r["chosen"], r["rejected"])
         pid = r["id"]
         rd, gd = ref["items"][pid], g1["items"][pid]
-        assert torch.equal(rd["w_ids"], e["w_ids"]) and torch.equal(rd["l_ids"], e["l_ids"]), \
-            f"{pid}: token ids differ from ref_logprobs.pt (tokenizer/template drift)"
-        assert gd["ids_sha"] == rd["ids_sha"], f"{pid}: g1_v4 log-probs were computed on other ids"
+        if not (torch.equal(rd['w_ids'], e['w_ids']) and torch.equal(rd['l_ids'], e['l_ids'])):
+            raise ValueError(f'{pid}: token ids differ from ref_logprobs.pt (tokenizer/template drift)')
+        if not (gd['ids_sha'] == rd['ids_sha']):
+            raise ValueError(f'{pid}: g1_v4 log-probs were computed on other ids')
         p = e["p_len"]
         w_resp, l_resp = e["w_ids"][p:], e["l_ids"][p:]
-        assert rd["w_lp"].numel() == w_resp.numel() and gd["w_lp"].numel() == w_resp.numel()
-        assert rd["l_lp"].numel() == l_resp.numel() and gd["l_lp"].numel() == l_resp.numel()
+        if not (rd['w_lp'].numel() == w_resp.numel() and gd['w_lp'].numel() == w_resp.numel()):
+            raise ValueError("validation failed: rd['w_lp'].numel() == w_resp.numel() and gd['w_lp'].numel() == w_resp.numel()")
+        if not (rd['l_lp'].numel() == l_resp.numel() and gd['l_lp'].numel() == l_resp.numel()):
+            raise ValueError("validation failed: rd['l_lp'].numel() == l_resp.numel() and gd['l_lp'].numel() == l_resp.numel()")
         wts = build_weights(r["stratum"], w_resp.tolist(), l_resp.tolist(),
                             l_offsets=e.get("l_offsets"), l_spans=r.get("l_bad_spans"),
                             w_edit=w_edit, w_clean=w_clean)
@@ -433,21 +446,27 @@ def dry_run():
 
     torch.manual_seed(0)
     rows = synthetic_pairs()
-    assert len(rows) == 288
+    if not (len(rows) == 288):
+        raise ValueError("validation failed: len(rows) == 288")
     by = {}
     for r in rows:
         by.setdefault(r["stratum"], []).append(r["id"])
     batches = stratified_batches(by, steps=STEPS, seed=101)
-    assert len(batches) == 36
+    if not (len(batches) == 36):
+        raise ValueError("validation failed: len(batches) == 36")
     for b in batches:
         counts = {}
         for s, _ in b:
             counts[s] = counts.get(s, 0) + 1
-        assert counts == STRATUM_QUOTAS, counts
-        assert len(b) == BATCH
+        if not (counts == STRATUM_QUOTAS):
+            raise ValueError(counts)
+        if not (len(b) == BATCH):
+            raise ValueError("validation failed: len(b) == BATCH")
         brief = counts["brief_repair"] + counts["brief_spark"]
-        assert (brief, counts["rag_abs"], counts["rag_ans_cite"], counts["title"]) == (12, 2, 1, 1)
-    assert sum(len(b) for b in batches) == 576  # 2.0 epochs of 288 pairs
+        if not ((brief, counts['rag_abs'], counts['rag_ans_cite'], counts['title']) == (12, 2, 1, 1)):
+            raise ValueError("validation failed: (brief, counts['rag_abs'], counts['rag_ans_cite'], counts['title']) == (12, 2, 1, 1)")
+    if not (sum((len(b) for b in batches)) == 576):
+        raise ValueError("validation failed: sum((len(b) for b in batches)) == 576")
 
     tok = CharTokenizerStub()
     model = ToyLM()
@@ -471,15 +490,20 @@ def dry_run():
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     hist = train_loop(model, "cpu", batches, data, opt, 6, log=lambda s: None,
                       kl_threshold=0.0, kl_coef=KL_COEF)
-    assert all(math.isfinite(h["loss"]) for h in hist)
-    assert all(h["barrier_active"] for h in hist), "barrier should be active with threshold 0"
-    assert all(h["grad_norm"] > 0 for h in hist), "zero gradient"
+    if not (all((math.isfinite(h['loss']) for h in hist))):
+        raise ValueError("validation failed: all((math.isfinite(h['loss']) for h in hist))")
+    if not (all((h['barrier_active'] for h in hist))):
+        raise ValueError('barrier should be active with threshold 0')
+    if not (all((h['grad_norm'] > 0 for h in hist))):
+        raise ValueError('zero gradient')
     model2 = ToyLM()
     opt2 = torch.optim.AdamW(model2.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
     hist2 = train_loop(model2, "cpu", batches, data, opt2, 2, log=lambda s: None, kl_threshold=10.0)
-    assert not any(h["barrier_active"] for h in hist2)
+    if not (not any((h['barrier_active'] for h in hist2))):
+        raise ValueError("validation failed: not any((h['barrier_active'] for h in hist2))")
     lrs = [lr_at(s) for s in range(STEPS)]
-    assert abs(lrs[0] - LR / WARMUP) < 1e-12 and abs(lrs[WARMUP - 1] - LR) < 1e-12 and lrs[-1] > MIN_LR
+    if not (abs(lrs[0] - LR / WARMUP) < 1e-12 and abs(lrs[WARMUP - 1] - LR) < 1e-12 and (lrs[-1] > MIN_LR)):
+        raise ValueError("validation failed: abs(lrs[0] - LR / WARMUP) < 1e-12 and abs(lrs[WARMUP - 1] - LR) < 1e-12 and (lrs[-1] > MIN_LR)")
     print(f"DRY_RUN_OK: pairs={len(rows)} steps={len(batches)} batch={BATCH} quotas={STRATUM_QUOTAS} "
           f"lr={LR:.1e} beta={BETA} kl_thr={KL_THRESHOLD} save_steps={SAVE_STEPS} "
           f"loss0={hist[0]['loss']:.4f} gnorm0={hist[0]['grad_norm']:.3f}", flush=True)
@@ -503,18 +527,23 @@ def main():
         dry_run()
         return
 
-    sys.path.insert(0, "/media/big-disk-2/bolt/tmp/v8_brief_v4_32k")
+    for _p in [os.environ.get("DRY_MFA_V3_DIR"), str(pathlib.Path(HERE).resolve().parents[2] / "tools/litert_fused/mfa5_v8/parity/reference")] + [x for x in os.environ.get("STAGE4_SCRATCH_PATHS", "").split(os.pathsep) if x]:
+        if _p:
+            sys.path.insert(0, _p)
     from load_day4e_32k import load_day4e_32k
     from peft import PeftModel
 
-    assert torch.cuda.device_count() == 1, f"expected exactly 1 visible GPU, got {torch.cuda.device_count()}"
+    if not (torch.cuda.device_count() == 1):
+        raise ValueError(f'expected exactly 1 visible GPU, got {torch.cuda.device_count()}')
     rows = [json.loads(line) for line in open(args.pairs, encoding="utf-8")]
-    assert len(rows) == 288, f"expected 288 pairs, got {len(rows)}"
+    if not (len(rows) == 288):
+        raise ValueError(f'expected 288 pairs, got {len(rows)}')
     from precompute_stage4_logprobs import pairs_sha256
-    ref = torch.load(args.ref, weights_only=False)
-    g1 = torch.load(args.g1, weights_only=False)
+    ref = torch.load(args.ref, weights_only=True)
+    g1 = torch.load(args.g1, weights_only=True)
     sha = pairs_sha256(rows)
-    assert ref["meta"]["pairs_sha256"] == sha and g1["meta"]["pairs_sha256"] == sha, "log-prob files are stale"
+    if not (ref['meta']['pairs_sha256'] == sha and g1['meta']['pairs_sha256'] == sha):
+        raise ValueError('log-prob files are stale')
 
     base, tok = load_day4e_32k(weight=1.0, device="cuda:0")
     data = prepare_data(rows, tok, ref, g1, w_clean=args.clean_weight)

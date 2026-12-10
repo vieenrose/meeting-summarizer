@@ -8,8 +8,11 @@ the 16 official dev documents and applies:
   G2 le500         == 16/16          (stripped chars <= 500)
   G3 loop          == 16/16          (no true loop)
   G4 statutes      ivod_out_of_transcript_statutes == 0   (audit_statute_grounding)
-  G5 KL            <= 0.080 nats/token vs g1_v4 (greedy g1_v4 continuations on 10 msdev/ali docs)
-  G6 rag           CheckB_20 (cite >= 12/14, fact >= 11/14, abs_ok == 6)  AND
+  G5 KL            <= 0.080 nats/token: KL(g1_v4 || student) FORWARD KL on greedy g1_v4
+                   continuations (10 msdev/ali docs). Distinct from the training barrier, which
+                   uses the reverse-KL k3 proxy KL(student || g1_v4) on pair tokens (see train_span_lndpo_v4.kl_k3).
+  G6 rag           CheckB_20 (cite >= 12/14, abs_ok == 6; ans_fact_ok ADVISORY only - repaired proxy,
+                   kappa 0.649 < 0.85, not a release gate per eval/v8_day4/README.md)  AND
                    dev_rag_qa (eval_fixed_rag): answerable_cite_rate >= 0.95, abstention_zero_cite_rate >= 0.75,
                    zero bare-cite answers
   G7 spark         Spark NO_THINK_COT (enable_thinking=False, max_tokens=3072): bad_total <= 5 and ivod <= 2
@@ -22,6 +25,7 @@ GPU: needs exactly one visible GPU (the operator chooses it). ``--dry-run`` is C
 import argparse
 import json
 import os
+import pathlib
 import re
 import sys
 
@@ -30,10 +34,22 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 STAGE4_DIR = "/media/big-disk-2/bolt/tmp/v8_brief_g2_stage4"
+
+
+def _scratch_paths():
+    """Repo-relative + env-override import paths for GPU-only helpers (dry_mfa_v3 now vendored
+    in PR #10 at tools/litert_fused/mfa5_v8/parity/reference). STAGE4_SCRATCH_PATHS (os.pathsep
+    separated) may add operator-host scratch dirs; no machine-local path is hardcoded."""
+    repo = pathlib.Path(HERE).resolve().parents[2]
+    cands = [os.environ.get("DRY_MFA_V3_DIR"), str(repo / "tools/litert_fused/mfa5_v8/parity/reference"),
+             str(repo / "eval/v8_day4"), HERE, STAGE4_DIR]
+    cands += [p for p in os.environ.get("STAGE4_SCRATCH_PATHS", "").split(os.pathsep) if p]
+    return [p for p in cands if p]
+
 STEP_DIR = os.path.join(STAGE4_DIR, "step44_45")
 CKPT_DIR = os.path.join(STAGE4_DIR, "g2_stage4_ckpts")
 G1_V4_CKPT = "/media/big-disk-2/bolt/tmp/v8_brief_v4/ckpts/step_end"
-DEV20_PATH = "/home/luigi/meeting-summarizer/eval/v8_day4/dev_rag_20.json"
+DEV20_PATH = str(pathlib.Path(HERE).resolve().parents[1] / "v8_day4" / "dev_rag_20.json")  # repo-relative (--dev20 overrides)
 FOREIGN_RE = re.compile(r"[Ă-ưẠ-ỹऀ-ॿ؀-ۿЀ-ӿ฀-๿가-힯぀-ヿ]")
 DEFAULT_CKPTS = ("step_18", "step_24", "step_30", "step_36")
 
@@ -87,7 +103,7 @@ def bare_cite_count(details):
 def evaluate_gates(rec):
     """rec: {gate1:{comp,le500,loop_pass,ivod_out_of_transcript_statutes}, kl, checkb20, dev_rag, spark_audit}."""
     g1, cb, dr, sp = rec["gate1"], rec["checkb20"], rec["dev_rag"], rec["spark_audit"]
-    fact = cb.get("ans_fact_ok")
+    fact = cb.get("ans_fact_ok")  # advisory only (kappa 0.649 < 0.85): reported, never hard-gates, never fails open
     gates = {
         "G1_comp": g1["comp"] == 16,
         "G2_le500": g1["le500"] == 16,
@@ -95,8 +111,7 @@ def evaluate_gates(rec):
         "G4_statutes": g1["ivod_out_of_transcript_statutes"] == 0,
         "G5_kl": rec["kl"] <= KL_MAX,
         "G6_rag": (cb.get("ans_exact_cite_ok", 0) >= CHECKB_CITE_MIN
-                   and (fact is None or fact >= CHECKB_FACT_MIN)
-                   and cb.get("abs_ok", 0) == CHECKB_ABS
+                   and cb.get("abs_ok", 0) == CHECKB_ABS  # ans_exact_cite_ok + abs_ok hard-gated; ans_fact_ok advisory
                    and dr["answerable_cite_rate"] >= RAG_CITE_MIN
                    and dr["abstention_zero_cite_rate"] >= RAG_ABS_MIN
                    and dr.get("bare_cite_answers", 0) == 0),
@@ -105,10 +120,20 @@ def evaluate_gates(rec):
     return gates
 
 
+def g6_fact_advisory(rec):
+    """Advisory (non-gating) ans_fact_ok status: 'pass' / 'below-min' / 'missing'.
+    Missing fact scores are reported as 'missing', never counted as a pass."""
+    fact = rec["checkb20"].get("ans_fact_ok")
+    if fact is None:
+        return "missing"
+    return "pass" if fact >= CHECKB_FACT_MIN else "below-min"
+
+
 def select_winner(recs):
     """Returns (winner_rec or None, ranked list of eligible recs). Eligible = all 7 gates pass."""
     for r in recs:
         r["gates"] = evaluate_gates(r)
+        r["g6_fact_advisory"] = g6_fact_advisory(r)  # reported only; excluded from all_gates
         r["all_gates"] = all(r["gates"].values())
     eligible = [r for r in recs if r["all_gates"]]
     eligible.sort(key=lambda r: (r["spark_audit"]["spark_bad_total"], r["kl"], r["ckpt"]))
@@ -121,8 +146,10 @@ def split_sentences(summary):
 
 def pack_hydrogen_prompts(winner_name, gens, transcripts, pids, out_dir):
     """Write the official 16 Hydrogen prompt files for the winner only. Asserts no Bridge dispatch."""
-    assert BRIDGE_DISPATCHES == 0, "this script must never dispatch to the Bridge"
-    assert len(pids) == 16, f"expected 16 official pids, got {len(pids)}"
+    if not (BRIDGE_DISPATCHES == 0):
+        raise ValueError('this script must never dispatch to the Bridge')
+    if not (len(pids) == 16):
+        raise ValueError(f'expected 16 official pids, got {len(pids)}')
     os.makedirs(out_dir, exist_ok=True)
     for fn in os.listdir(out_dir):
         if fn.endswith(".txt"):
@@ -132,18 +159,22 @@ def pack_hydrogen_prompts(winner_name, gens, transcripts, pids, out_dir):
         sents = split_sentences(gens[pid])
         expected += len(sents)
         tx = transcripts[pid].strip()
-        assert tx, f"empty transcript for {pid}"
+        if not (tx):
+            raise ValueError(f'empty transcript for {pid}')
         numbered = "\n".join(f"{i + 1}｜{s}" for i, s in enumerate(sents))
         content = HYDROGEN_HEADER + tx + "\n\n## 待查核句子（編號｜句子）\n" + numbered + HYDROGEN_FOOTER
         path = os.path.join(out_dir, f"prompt_g2__stage4_{winner_name}__{pid}.txt")
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
         for i, s in enumerate(sents, start=1):
-            assert f"{i}｜{s}" in content, f"missing sentence {i} in {path}"
+            if not (f'{i}｜{s}' in content):
+                raise ValueError(f'missing sentence {i} in {path}')
             units += 1
-        assert content.endswith(HYDROGEN_FOOTER)
+        if not (content.endswith(HYDROGEN_FOOTER)):
+            raise ValueError("validation failed: content.endswith(HYDROGEN_FOOTER)")
     files = [f for f in os.listdir(out_dir) if f.endswith(".txt")]
-    assert len(files) == 16 and units == expected
+    if not (len(files) == 16 and units == expected):
+        raise ValueError("validation failed: len(files) == 16 and units == expected")
     print(f"PACK_HYDROGEN_OK: files={len(files)} units={units} bridge_dispatches={BRIDGE_DISPATCHES}", flush=True)
     return {"dir": out_dir, "files": len(files), "units": units}
 
@@ -162,7 +193,7 @@ def format_report_line(r):
     g = r["gates"]
     return (f"[{r['ckpt']}] KL={r['kl']:.4f} comp={r['gate1']['comp']}/16 le500={r['gate1']['le500']}/16 "
             f"loop={r['gate1']['loop_pass']}/16 stat={r['gate1']['ivod_out_of_transcript_statutes']} "
-            f"spark_bad={r['spark_audit']['spark_bad_total']} gates="
+            f"spark_bad={r['spark_audit']['spark_bad_total']} fact_advisory={r.get('g6_fact_advisory', g6_fact_advisory(r))} gates="
             + "".join("P" if g[k] else "F" for k in sorted(g)))
 
 
@@ -180,12 +211,9 @@ def run(args):
     from peft import PeftModel
     from transformers import LogitsProcessorList
 
-    assert torch.cuda.device_count() == 1, f"expected exactly 1 visible GPU, got {torch.cuda.device_count()}"
-    for p in ("/media/big-disk-2/bolt/tmp/v8_brief_v4_32k", STAGE4_DIR,
-              "/media/big-disk-2/bolt/tmp/v8_brief_g2_lndpo_160_v3",
-              "/media/big-disk-2/bolt/tmp/v8_brief_g2_apo_v5c",
-              "/home/luigi/orca/workspaces/meeting-summarizer/v8-day1-eval-scrubber/scripts",
-              "/home/luigi/.cache/v8_exp1a/harness"):
+    if not (torch.cuda.device_count() == 1):
+        raise ValueError(f'expected exactly 1 visible GPU, got {torch.cuda.device_count()}')
+    for p in _scratch_paths():
         sys.path.insert(0, p)
     from load_day4e_32k import load_day4e_32k
     from dry_mfa_v3 import BriefStructGuardV3, DryMfaLogitsProcessorV3, audit_statute_grounding
@@ -259,7 +287,8 @@ def run(args):
     recs = []
     for name in args.ckpts:
         path = os.path.join(args.ckpt_dir, name)
-        assert os.path.isdir(path), f"missing checkpoint {path}"
+        if not (os.path.isdir(path)):
+            raise ValueError(f'missing checkpoint {path}')
         model = PeftModel.from_pretrained(base, path).eval()
         comp = le500 = loop_pass = empty_h = foreign = out_tx = 0
         gens = {}
@@ -287,9 +316,12 @@ def run(args):
         with torch.no_grad():
             for full, pos, p_ref in ref_items:
                 logits = model(full.to("cuda:0"), logits_to_keep=pos.to("cuda:0")).logits[0].float().cpu()
+                # G5 = KL(g1_v4 || student): F.kl_div(log q_student, p_ref=g1) = sum p_ref*(log p_ref - log q).
+                # Forward KL on greedy g1_v4 continuations; training barrier is reverse k3 KL(student||g1) on pair tokens.
                 kl_sum += F.kl_div(F.log_softmax(logits, dim=-1), p_ref, reduction="sum").item()
                 kl_toks += pos.numel()
-        kl = kl_sum / max(1, kl_toks)
+        kl = kl_sum / max(1, kl_toks)  # KL_fwd_g1_to_student (G5); reverse training proxy logged separately in trainer
+        print(f"[G5] {name}: KL(g1_v4||student)={kl:.5f} nats/token (fwd, greedy g1 continuations) vs KL_MAX={KL_MAX}", flush=True)
         base = model.unload()
         torch.cuda.empty_cache()
         per_doc = {}
@@ -338,13 +370,16 @@ def dry_run():
     recs = [mk("step_18"), mk("step_24", kl=0.081), mk("step_30", spark_audit={"spark_bad_total": 3, "bad_by_dom": {"ivod": 0, "msdev": 2, "ali20": 1}}),
             mk("step_36", dev_rag={"bare_cite_answers": 1})]
     winner, eligible = select_winner(recs)
-    assert winner["ckpt"] == "step_30" and [r["ckpt"] for r in eligible] == ["step_30", "step_18"]
-    assert not recs[1]["gates"]["G5_kl"] and not recs[3]["gates"]["G6_rag"]
+    if not (winner['ckpt'] == 'step_30' and [r['ckpt'] for r in eligible] == ['step_30', 'step_18']):
+        raise ValueError("validation failed: winner['ckpt'] == 'step_30' and [r['ckpt'] for r in eligible] == ['step_30', 'step_18']")
+    if not (not recs[1]['gates']['G5_kl'] and (not recs[3]['gates']['G6_rag'])):
+        raise ValueError("validation failed: not recs[1]['gates']['G5_kl'] and (not recs[3]['gates']['G6_rag'])")
     pids = [f"ivod_{i}__p0" for i in range(16)]
     gens = {p: "## 標題\n第一句。\n第二句。" for p in pids}
     with tempfile.TemporaryDirectory() as d:
         info = pack_hydrogen_prompts("step_30", gens, {p: "S1: 逐字稿" for p in pids}, pids, d)
-    assert info["files"] == 16 and info["units"] == 32
+    if not (info['files'] == 16 and info['units'] == 32):
+        raise ValueError("validation failed: info['files'] == 16 and info['units'] == 32")
     print("EVAL_DRY_RUN_OK: gates, winner selection, 16-file Hydrogen pack, 0 bridge dispatches", flush=True)
 
 

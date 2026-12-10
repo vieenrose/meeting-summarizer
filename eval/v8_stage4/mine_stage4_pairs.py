@@ -24,6 +24,7 @@ import difflib
 import hashlib
 import json
 import os
+import pathlib
 import random
 import re
 import sys
@@ -198,7 +199,8 @@ def check_title_fail(yl, chosen):
 def make_bare_rejected(chosen, variant):
     """Strip all prose from ``chosen`` and keep only its citation lines (the observed v3 failure)."""
     cites = CITE_RE.findall(chosen)
-    assert cites, "chosen answer has no citation"
+    if not (cites):
+        raise ValueError('chosen answer has no citation')
     seen, uniq = set(), []
     for c in cites:
         if c not in seen:
@@ -215,13 +217,15 @@ def synth_bare_cite_pairs(rows, n=N_BARE, seed=7):
              and len(CITE_RE.findall(r["completion"])) >= 1 and prose_chars(r["completion"]) >= 20
              and "##" not in r["completion"]]
     cands.sort(key=lambda r: r["id"])
-    assert len(cands) >= n, f"only {len(cands)} cited-answer rows for {n} anti-bare pairs"
+    if not (len(cands) >= n):
+        raise ValueError(f'only {len(cands)} cited-answer rows for {n} anti-bare pairs')
     random.Random(seed).shuffle(cands)
     pairs = []
     for i, r in enumerate(cands[:n]):
         chosen = r["completion"].strip()
         rejected = make_bare_rejected(chosen, "plain" if i % 2 == 0 else "bracket")
-        assert prose_chars(chosen) >= 20 and is_bare_cite(rejected) and chosen != rejected
+        if not (prose_chars(chosen) >= 20 and is_bare_cite(rejected) and (chosen != rejected)):
+            raise ValueError("validation failed: prose_chars(chosen) >= 20 and is_bare_cite(rejected) and (chosen != rejected)")
         pairs.append(make_pair("rag_ans_cite", f"bare_{r['id']}", r, chosen, rejected, bucket="anti_bare_cite"))
     return pairs
 
@@ -292,12 +296,15 @@ def pick_with_quotas(cands, quotas, seed):
             taken.append(c)
             if len(taken) == q:
                 break
-        assert len(taken) == q, f"domain {dom}: only {len(taken)} candidates for quota {q}"
+        if not (len(taken) == q):
+            raise ValueError(f'domain {dom}: only {len(taken)} candidates for quota {q}')
         out.extend(taken)
     return out
 
 
 def assemble_pairs(cands_by_stratum, counts=None, domain_quotas=None, seed=13, overlap_check=None):
+    # overlap_check=None -> mandatory strict_overlap_check (vendored overlap_scrubber).
+    # Tests pass an explicit mock; production callers get no way to skip the leakage gate.
     """Select + validate the final pair list. ``cands_by_stratum[s]`` is a list of pair dicts (with 'score')."""
     counts = counts or COUNTS
     domain_quotas = domain_quotas or DOMAIN_QUOTAS
@@ -305,7 +312,8 @@ def assemble_pairs(cands_by_stratum, counts=None, domain_quotas=None, seed=13, o
     for s, n in counts.items():
         cands = cands_by_stratum.get(s, [])
         if s in domain_quotas:
-            assert sum(domain_quotas[s].values()) == n, f"{s}: domain quotas != {n}"
+            if not (sum(domain_quotas[s].values()) == n):
+                raise ValueError(f'{s}: domain quotas != {n}')
             picked = pick_with_quotas([dict(c, src_id=c["src_id"]) for c in cands], domain_quotas[s], seed)
         else:
             picked = sorted(cands, key=lambda c: (-c.get("score", 0), c["id"]))
@@ -317,28 +325,31 @@ def assemble_pairs(cands_by_stratum, counts=None, domain_quotas=None, seed=13, o
                 seen.add(key)
                 uniq.append(c)
             picked = uniq[:n]
-        assert len(picked) == n, f"{s}: {len(picked)} pairs, need {n}"
+        if not (len(picked) == n):
+            raise ValueError(f'{s}: {len(picked)} pairs, need {n}')
         final.extend(picked)
     for p in final:
         p.pop("score", None)
     ids = [p["id"] for p in final]
-    assert len(set(ids)) == len(ids), "duplicate pair ids"
-    assert len(final) == sum(counts.values()), f"{len(final)} != {sum(counts.values())}"
+    if not (len(set(ids)) == len(ids)):
+        raise ValueError('duplicate pair ids')
+    if not (len(final) == sum(counts.values())):
+        raise ValueError(f'{len(final)} != {sum(counts.values())}')
     for p in final:
-        assert p["chosen"].strip() and p["rejected"].strip() and p["chosen"] != p["rejected"], p["id"]
-        assert p["stratum"] in COUNTS
+        if not (p['chosen'].strip() and p['rejected'].strip() and (p['chosen'] != p['rejected'])):
+            raise ValueError(p['id'])
+        if not (p['stratum'] in COUNTS):
+            raise ValueError("validation failed: p['stratum'] in COUNTS")
         if p["stratum"] == "brief_spark":
-            assert p.get("l_bad_spans"), f"{p['id']}: no bad spans"
-    if overlap_check is not None:
-        overlap_check(final)
+            if not (p.get('l_bad_spans')):
+                raise ValueError(f"{p['id']}: no bad spans")
+    (overlap_check or strict_overlap_check)(final)
     return final
 
 
 def strict_overlap_check(rows):
-    """Zero overlap vs dev / v8test / v6test / eval sets (lazy import of the day-1 scrubber helpers)."""
-    sys.path.insert(0, "/home/luigi/orca/workspaces/meeting-summarizer/v8-day1-eval-scrubber")
-    sys.path.insert(0, "/home/luigi/orca/workspaces/meeting-summarizer/v8-day1-eval-scrubber/scripts")
-    from stage4b_sft import assert_strict_zero_overlap, load_all_exclusions
+    """Zero overlap vs dev / v8test / v6test / eval sets via the vendored overlap_scrubber (same dir)."""
+    from overlap_scrubber import assert_strict_zero_overlap, load_all_exclusions
     shaped = []
     for r in rows:
         shaped.append({"id": r["id"], "sids": [s.split("__p")[0] for s in r.get("sids", [])]})
@@ -395,7 +406,8 @@ def parse_carbon_answer(raw):
     s = raw.strip()
     s = re.sub(r"^```(?:json)?\s*|\s*```$", "", s)
     obj = json.loads(s)
-    assert isinstance(obj, list)
+    if not (isinstance(obj, list)):
+        raise ValueError("validation failed: isinstance(obj, list)")
     return {str(o["id"]): o["summary"] for o in obj if isinstance(o, dict) and "id" in o and "summary" in o}
 
 
@@ -405,9 +417,10 @@ def parse_carbon_answer(raw):
 def cmd_rollout(args):
     import torch
     from transformers import LogitsProcessorList
-    assert torch.cuda.device_count() == 1, "expected exactly 1 visible GPU (set CUDA_VISIBLE_DEVICES)"
-    sys.path.insert(0, "/media/big-disk-2/bolt/tmp/v8_brief_v4_32k")
-    sys.path.insert(0, STAGE4_DIR)
+    if not (torch.cuda.device_count() == 1):
+        raise ValueError('expected exactly 1 visible GPU (set CUDA_VISIBLE_DEVICES)')
+    for _p in _scratch_paths():
+        sys.path.insert(0, _p)
     from load_day4e_32k import load_day4e_32k
     from dry_mfa_v3 import BriefStructGuardV3, DryMfaLogitsProcessorV3
     from peft import PeftModel
@@ -443,7 +456,8 @@ def cmd_rollout(args):
 
 
 def cmd_audit(args):
-    sys.path.insert(0, "/media/big-disk-2/bolt/tmp/v8_brief_g2_lndpo_160_v3")
+    for _p in _scratch_paths():
+        sys.path.insert(0, _p)
     from spark_adversarial_audit_v3 import audit_document
     pool = {r["id"]: r for r in load_jsonl(args.pool)}
     done = set()
@@ -497,7 +511,8 @@ def cmd_pack_carbon(args):
     for i, batch in enumerate(batches):
         body = PROMPT_HEADER_REPAIR + "".join(blk for _, blk in batch)
         data = body.encode("utf-8")
-        assert len(data) <= MAX_BYTES, f"batch {i} is {len(data)} bytes"
+        if not (len(data) <= MAX_BYTES):
+            raise ValueError(f'batch {i} is {len(data)} bytes')
         name = f"repair_batch_{i:03d}.txt"
         with open(os.path.join(args.carbon_dir, name), "wb") as f:
             f.write(data)
@@ -590,7 +605,8 @@ def cmd_assemble(args):
                 cands[stratum].append(c)
                 break
     cite_err = sorted(cands["rag_ans_cite"], key=lambda c: c["id"])[:N_CITE_ERROR]
-    assert len(cite_err) == N_CITE_ERROR, f"only {len(cite_err)} cite-error pairs"
+    if not (len(cite_err) == N_CITE_ERROR):
+        raise ValueError(f'only {len(cite_err)} cite-error pairs')
     cands["rag_ans_cite"] = cite_err + load_jsonl(args.bare)
     final = assemble_pairs(cands, seed=args.seed, overlap_check=strict_overlap_check)
     with open(args.out, "w", encoding="utf-8") as f:
@@ -605,7 +621,8 @@ def cmd_selftest(_):
              "messages": [{"role": "user", "content": "q"}],
              "completion": f"財政部表示稅收成長{i}成，主因是出口回升 [M1 | 2026-08-15 | 0:{i:02d}]"} for i in range(20)]
     pairs = synth_bare_cite_pairs(rows, n=12)
-    assert len(pairs) == 12 and all(is_bare_cite(p["rejected"]) and not is_bare_cite(p["chosen"]) for p in pairs)
+    if not (len(pairs) == 12 and all((is_bare_cite(p['rejected']) and (not is_bare_cite(p['chosen'])) for p in pairs))):
+        raise ValueError("validation failed: len(pairs) == 12 and all((is_bare_cite(p['rejected']) and (not is_bare_cite(p['chosen'])) for p in pairs))")
     print("MINE_SELFTEST_OK")
 
 

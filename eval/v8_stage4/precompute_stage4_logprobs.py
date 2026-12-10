@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import pathlib
 import sys
 
 import torch
@@ -86,16 +87,20 @@ def encode_pair(tok, messages, chosen, rejected):
                                     tokenize=False, add_generation_prompt=False, enable_thinking=False)
     l_str = tok.apply_chat_template(messages + [{"role": "assistant", "content": rejected}],
                                     tokenize=False, add_generation_prompt=False, enable_thinking=False)
-    assert w_str.startswith(p_str) and l_str.startswith(p_str), "chat template does not extend the prompt"
+    if not (w_str.startswith(p_str) and l_str.startswith(p_str)):
+        raise ValueError('chat template does not extend the prompt')
     w_ids = tok.encode(w_str, add_special_tokens=False)
     l_enc = tok(l_str, add_special_tokens=False, return_offsets_mapping=True)
     l_ids = list(l_enc["input_ids"])
-    assert l_ids == tok.encode(l_str, add_special_tokens=False)
+    if not (l_ids == tok.encode(l_str, add_special_tokens=False)):
+        raise ValueError("validation failed: l_ids == tok.encode(l_str, add_special_tokens=False)")
     p_len = len(p_ids)
-    assert w_ids[:p_len] == p_ids and l_ids[:p_len] == p_ids, "prompt prefix is not token-stable"
+    if not (w_ids[:p_len] == p_ids and l_ids[:p_len] == p_ids):
+        raise ValueError('prompt prefix is not token-stable')
     base = len(p_str)
     l_offsets = [(max(0, a - base), max(0, b - base)) for (a, b) in l_enc["offset_mapping"][p_len:]]
-    assert len(w_ids) > p_len and len(l_ids) > p_len
+    if not (len(w_ids) > p_len and len(l_ids) > p_len):
+        raise ValueError("validation failed: len(w_ids) > p_len and len(l_ids) > p_len")
     return {"p_len": p_len, "w_ids": torch.tensor(w_ids, dtype=torch.long),
             "l_ids": torch.tensor(l_ids, dtype=torch.long), "l_offsets": l_offsets}
 
@@ -132,13 +137,18 @@ def dry_run():
     for kind, seed in (("ref", 1), ("g1", 2)):
         items = compute_items(ToyLM(seed=seed), tok, rows, "cpu", log=lambda s: None)
         out[kind] = build_file(kind, f"toy{seed}", rows, items, len(tok))
-    assert out["ref"]["meta"]["pairs_sha256"] == out["g1"]["meta"]["pairs_sha256"]
+    if not (out['ref']['meta']['pairs_sha256'] == out['g1']['meta']['pairs_sha256']):
+        raise ValueError("validation failed: out['ref']['meta']['pairs_sha256'] == out['g1']['meta']['pairs_sha256']")
     for pid, it in out["ref"]["items"].items():
         g = out["g1"]["items"][pid]
-        assert it["ids_sha"] == g["ids_sha"]
-        assert it["w_lp"].numel() == it["w_ids"].numel() - it["p_len"]
-        assert it["l_lp"].numel() == it["l_ids"].numel() - it["p_len"]
-        assert bool((it["w_lp"] <= 0).all()) and bool((it["l_lp"] <= 0).all())
+        if not (it['ids_sha'] == g['ids_sha']):
+            raise ValueError("validation failed: it['ids_sha'] == g['ids_sha']")
+        if not (it['w_lp'].numel() == it['w_ids'].numel() - it['p_len']):
+            raise ValueError("validation failed: it['w_lp'].numel() == it['w_ids'].numel() - it['p_len']")
+        if not (it['l_lp'].numel() == it['l_ids'].numel() - it['p_len']):
+            raise ValueError("validation failed: it['l_lp'].numel() == it['l_ids'].numel() - it['p_len']")
+        if not (bool((it['w_lp'] <= 0).all()) and bool((it['l_lp'] <= 0).all())):
+            raise ValueError("validation failed: bool((it['w_lp'] <= 0).all()) and bool((it['l_lp'] <= 0).all())")
     print(f"PRECOMPUTE_DRY_RUN_OK: n={len(rows)} sha={out['ref']['meta']['pairs_sha256'][:12]}", flush=True)
 
 
@@ -153,15 +163,20 @@ def main():
     if args.dry_run:
         dry_run()
         return
-    assert args.kind, "--kind is required"
-    assert torch.cuda.device_count() == 1, f"expected exactly 1 visible GPU, got {torch.cuda.device_count()}"
-    sys.path.insert(0, "/media/big-disk-2/bolt/tmp/v8_brief_v4_32k")
+    if not (args.kind):
+        raise ValueError('--kind is required')
+    if not (torch.cuda.device_count() == 1):
+        raise ValueError(f'expected exactly 1 visible GPU, got {torch.cuda.device_count()}')
+    for _p in [os.environ.get("DRY_MFA_V3_DIR"), str(pathlib.Path(HERE).resolve().parents[2] / "tools/litert_fused/mfa5_v8/parity/reference")] + [x for x in os.environ.get("STAGE4_SCRATCH_PATHS", "").split(os.pathsep) if x]:
+        if _p:
+            sys.path.insert(0, _p)
     from load_day4e_32k import load_day4e_32k
     from peft import PeftModel
     ckpt = args.ckpt or CKPTS[args.kind]
     out = args.out or DEFAULT_OUT[args.kind]
     rows = [json.loads(l) for l in open(args.pairs, encoding="utf-8")]
-    assert len(rows) == 288, f"expected 288 pairs, got {len(rows)}"
+    if not (len(rows) == 288):
+        raise ValueError(f'expected 288 pairs, got {len(rows)}')
     base, tok = load_day4e_32k(weight=1.0, device="cuda:0")
     model = PeftModel.from_pretrained(base, ckpt, is_trainable=False)
     items = compute_items(model, tok, rows, "cuda:0")
