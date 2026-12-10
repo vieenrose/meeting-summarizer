@@ -2110,6 +2110,104 @@ void test_p1_regressions() {
     }
 }
 
+
+void test_carbon_r2_pr10() {
+    printf("[TEST] Carbon R2 PR10: stops_ retention, fork@505 crossing 512, softcap -inf\n");
+    // (a) make_brief500_v3_config: empty stop_token_ids; generate stops on stops_ token AND on cfg.eos
+    {
+        auto c106 = mfa::make_brief500_v3_config(106);
+        CHECK(c106.eos_token_id == 106);
+        CHECK(c106.stop_token_ids.empty());
+        auto c999 = mfa::make_brief500_v3_config(999);
+        CHECK(c999.eos_token_id == 999);
+        CHECK(c999.stop_token_ids.empty());
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_NL});  // stand-in for default stops_ {106,1,50} (106 not emittable in 40-token mock vocab)
+            // stops_ token emitted -> stop (cfg.stop_token_ids empty, from make_brief-style config)
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int){ L[TOK_NL]=10.0f; };
+            auto cfg1 = mfa::make_brief500_v3_config(TOK_CJK_1);
+            cfg1.mode = mfa::TaskMode::RAG_QA; cfg1.max_new = 50; cfg1.temp = 0.0f; cfg1.top_k = 1;
+            CHECK(cfg1.stop_token_ids.empty());
+            mfa::Stats st1;
+            auto out1 = eng.generate(make_seq(10,5), cfg1, nullptr, &st1);
+            CHECK(out1.size()==1 && out1.back()==TOK_NL && std::string(st1.reason)=="stop");
+            // cfg.eos_token_id (not in stops_) emitted -> stop via union
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int){ L[TOK_CJK_1]=10.0f; };
+            mfa::Stats st2;
+            auto out2 = eng.generate(make_seq(10,6), cfg1, nullptr, &st2);
+            CHECK(out2.size()==1 && out2.back()==TOK_CJK_1 && std::string(st2.reason)=="stop");
+        }
+        cleanup_mock_model_dir(dir);
+    }
+    // (b) fork at N=505 (<=512), decode 15 across 512 to 520, rewind cleanly; refusal without snapshot when kv_pos>512
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            ScopedEnv e_snaps("MFA_SWA_SNAPS", "0");
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_EOS});
+            const int N = 505;
+            eng.generate(make_seq(N, 11), 0, 0.f, 1, 1.f, 0, nullptr, nullptr);
+            CHECK(eng.kv_pos()==N);
+            const int cp = eng.fork_kv_pos();
+            CHECK(cp==N);
+            CHECK(eng.swa_snap_count()>=1);  // snapshot even though pos<=C_swa (R2-P1-2)
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int){ L[TOK_TITLE_WORD]=10.0f; };
+            mfa::GenerateConfig tc; tc.mode=mfa::TaskMode::TITLE; tc.max_new=15; tc.title_max_tokens=15; tc.eos_token_id=TOK_EOS;
+            eng.generate_suffix({TOK_TITLE_WORD}, tc, nullptr, nullptr);
+            CHECK(eng.kv_pos()==N+15);  // 520, crossed 512
+            std::string err;
+            CHECK(eng.rewind_kv_pos(cp, &err));
+            CHECK(eng.kv_pos()==cp);
+            CHECK(eng.swa_snap_count()>=1);  // fork snap not evicted by crossing
+        }
+        cleanup_mock_model_dir(dir);
+    }
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            ScopedEnv e_snaps("MFA_SWA_SNAPS", "0");
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_EOS});
+            eng.generate(make_seq(520, 12), 0, 0.f, 1, 1.f, 0, nullptr, nullptr);
+            CHECK(eng.kv_pos()==520);
+            std::string err;
+            CHECK(!eng.rewind_kv_pos(500, &err));  // kv_pos>512, pos<=512, no snapshot -> refuse (R2-P1-2)
+            CHECK(!err.empty());
+            CHECK(eng.kv_pos()==520);
+        }
+        cleanup_mock_model_dir(dir);
+    }
+    // (c) softcap preserves -INFINITY (reduced-vocab .ids excluded entries)
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            eng.set_stops({TOK_EOS});
+            mock_litert::g_stats.logit_fn = [](int,int,float* L,int V){
+                for (int i=0;i<V;++i) L[i] = -100.0f;
+                L[TOK_CJK_1] = -INFINITY;  // excluded token: buggy softcap would resurrect to -30 (argmax)
+            };
+            mfa::GenerateConfig cfg; cfg.mode=mfa::TaskMode::RAG_QA; cfg.max_new=1; cfg.temp=0.0f; cfg.top_k=1;
+            cfg.eos_token_id = 999; cfg.final_logit_softcap = 30.0f;
+            auto out = eng.generate(make_seq(10,7), cfg, nullptr, nullptr);
+            CHECK(out.size()==1);
+            CHECK(out.back()!=TOK_CJK_1);
+        }
+        cleanup_mock_model_dir(dir);
+    }
+}
+
 void test_carbon_r1_pr10() {
     printf("[TEST] Carbon R1 PR10: EOS stop union, softcap, SWA rewind refusal\n");
     // (a) KvCacheState-level: mask-only rewind semantics kept; Engine-level refusal tested via mock engine below in e2e style if available.
@@ -2122,7 +2220,7 @@ void test_carbon_r1_pr10() {
         // softcap math: 30*tanh(x/30) bounded
         float v = 30.0f * std::tanh(120.0f/30.0f);
         CHECK(v < 30.0f && v > 29.0f);
-        CHECK(c.stop_token_ids.size()==1 && c.stop_token_ids[0]==999);
+        CHECK(c.stop_token_ids.empty());  // R2-P1-1: empty so Engine stops_ {106,1,50} retained; eos unioned in generate
     }
     // (b) Engine e2e: cfg.eos differs from stops_ -> generate stops on eos (hard_stop/eos union)
     {
@@ -2193,6 +2291,7 @@ int main() {
     test_brief_v3_guards();
     test_p1_regressions();
     test_carbon_r1_pr10();
+    test_carbon_r2_pr10();
 
     printf("\nSummary: %d assertions, %d failures\n", g_assertions, g_failures);
     return g_failures == 0 ? 0 : 1;

@@ -493,7 +493,7 @@ GenerateConfig make_brief500_v3_config(int eos_token_id) {
     c.top_k = 1;
     c.enable_thinking = false;
     c.eos_token_id = eos_token_id;
-    if (eos_token_id >= 0) c.stop_token_ids = {eos_token_id};  // effective stops also unions eos in Engine::generate
+    // stop_token_ids stays EMPTY: Engine uses stops_ {106,1,50} and unions cfg.eos_token_id/eos_boost (R2-P1-1)
     c.brief_guard.enable_period_eos_ramp = false;
     c.brief_guard.enable_timestamp_fsm = false;
     c.brief_guard.v3.enabled = true;

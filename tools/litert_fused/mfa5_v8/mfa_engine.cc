@@ -436,6 +436,7 @@ struct Engine::Impl {
     Step sp{}, sd{};                              // prefill_TS, decode
     int C_swa = 0;                                // sliding-window cache size (0 if none / non-split)
     int swa_snaps_cap = 0;                        // MFA_SWA_SNAPS (default 0, clamped 0..16)
+    bool periodic_snaps_enabled = false;          // only when MFA_SWA_SNAPS>0; fork snapshots are separate (R2-P1-2)
     struct SwaBuf { LiteRtTensorBuffer buf; size_t bytes; };
     std::vector<SwaBuf> swa_bufs;                 // SWA kv_cache_{k,v}_* and kv_scale_{k,v}_*
     struct SwaSnap { int pos = 0; std::vector<uint8_t> blob; };
@@ -486,7 +487,8 @@ struct Engine::Impl {
     }
     void init_swa_snaps(int full_C) {
         const char* ev = getenv("MFA_SWA_SNAPS");
-        swa_snaps_cap = ev ? std::max(0, std::min(16, atoi(ev))) : 0;  // 0 periodic; fork_kv_pos allocates on-demand at pos>C_swa
+        swa_snaps_cap = ev ? std::max(0, std::min(16, atoi(ev))) : 0;
+        periodic_snaps_enabled = (ev && atoi(ev) > 0);  // periodic boundary snaps never evict fork snaps
         for (const auto& w : sp.kvw) {
             if (w.C > 0 && w.C < full_C && (C_swa == 0 || w.C < C_swa)) C_swa = w.C;
         }
@@ -621,7 +623,7 @@ struct Engine::Impl {
             kv_state.record_write(start, n);
             const int next_pos = start + n;
             fed.assign(ids.begin(), ids.begin() + next_pos);
-            if (C_swa > 0 && swa_snaps_cap > 0 && next_pos > 0 && next_pos % C_swa == 0)
+            if (periodic_snaps_enabled && C_swa > 0 && next_pos > 0 && next_pos % C_swa == 0)
                 save_swa_snap(next_pos);
         }
         fed.assign(ids.begin(), ids.begin() + to);
@@ -637,6 +639,10 @@ struct Engine::Impl {
                 kv_state.restore_snapshot(pos);
                 invalidate_swa_snaps_after(pos);
             } else {
+                if (split && C_swa > 0 && kv_state.kv_pos() > C_swa && kv_state.kv_pos() > pos)
+                    fail("step_split: mask-only rewind refused: kv_pos (" + std::to_string(kv_state.kv_pos()) +
+                         ") > C_swa (" + std::to_string(C_swa) + ") at pos " + std::to_string(pos) +
+                         " without an SWA snapshot; restore fork snapshot or full re-prefill");
                 std::string rerr;
                 if (!kv_state.rewind(pos, &rerr))
                     fail("step_split: kv_state.rewind refused: " + rerr);
@@ -648,7 +654,7 @@ struct Engine::Impl {
         kv_state.record_write(pos, 1);
         fed.resize(pos); fed.push_back(tok);
         const int next_pos = pos + 1;
-        if (C_swa > 0 && swa_snaps_cap > 0 && next_pos > 0 && next_pos % C_swa == 0)
+        if (periodic_snaps_enabled && C_swa > 0 && next_pos > 0 && next_pos % C_swa == 0)
             save_swa_snap(next_pos);
         const float* L = (const float*)lockr(sd.main->out[sd.logits]);
         if (!kidx.empty()) {
@@ -965,8 +971,8 @@ void Engine::set_vocab_pieces(std::vector<std::string> pieces) {
 int Engine::fork_kv_pos() const {
     Impl& m = *impl_;
     const int pos = m.kv_state.kv_pos();
-    if (m.split && m.C_swa > 0 && pos > 0 && pos > m.C_swa) {
-        if (m.swa_snaps_cap <= 0) m.swa_snaps_cap = 1;  // allocate on-demand even if MFA_SWA_SNAPS unset/0
+    if (m.split && m.C_swa > 0 && pos > 0) {
+        if (m.swa_snaps_cap < 2) m.swa_snaps_cap = 2;  // on-demand fork snap; cap>=2 so a periodic-boundary crossing cannot evict it
         if (m.swa_bufs.empty()) {  // lazily discover SWA buffers (split8 sp.kvw)
             for (const auto& w : m.sp.kvw) {
                 if (w.C != m.C_swa) continue;
@@ -1003,8 +1009,8 @@ bool Engine::rewind_kv_pos(int pos, std::string* err) {
         m.invalidate_swa_snaps_after(pos);
         return true;
     }
-    if (m.split && m.C_swa > 0 && pos > m.C_swa && m.kv_state.kv_pos() > pos) {
-        if (err) *err = "rewind_kv_pos: split engine at pos (" + std::to_string(pos) + ") > swa_window (" + std::to_string(m.C_swa) + ") has no SWA snapshot; mask-only rewind would lose live local-window tokens";
+    if (m.split && m.C_swa > 0 && m.kv_state.kv_pos() > m.C_swa && m.kv_state.kv_pos() > pos) {
+        if (err) *err = "rewind_kv_pos: split engine kv_pos (" + std::to_string(m.kv_state.kv_pos()) + ") > swa_window (" + std::to_string(m.C_swa) + ") has no SWA snapshot; mask-only rewind would lose live local-window tokens";
         return false;
     }
     if (!m.kv_state.rewind(pos, err)) return false;
@@ -1101,7 +1107,7 @@ std::vector<int> Engine::generate(const std::vector<int>& ids, const GenerateCon
             if (cancel_) { reason = "cancel"; break; }
             const float* raw_L = m.step(tok, pos);
             memcpy(m.work_logits.data(), raw_L, m.vocab * sizeof(float));
-            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
+            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) if (std::isfinite(m.work_logits[li])) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
             guard.apply_logits(m.work_logits.data(), (int)m.vocab, m.vocab_table);
             tok = m.sample(m.work_logits.data(), cfg.temp, cfg.top_k, cfg.top_p, rng);
             out.push_back(tok);
@@ -1155,7 +1161,7 @@ std::vector<int> Engine::generate_suffix(const std::vector<int>& suffix_ids, con
             if (cancel_) { reason = "cancel"; break; }
             const float* raw_L = m.step(tok, pos);
             memcpy(m.work_logits.data(), raw_L, m.vocab * sizeof(float));
-            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
+            if (cfg.final_logit_softcap > 0.0f) { float sc = cfg.final_logit_softcap; for (size_t li = 0; li < m.vocab; ++li) if (std::isfinite(m.work_logits[li])) m.work_logits[li] = sc * std::tanh(m.work_logits[li] / sc); }
             guard.apply_logits(m.work_logits.data(), (int)m.vocab, m.vocab_table);
             tok = m.sample(m.work_logits.data(), cfg.temp, cfg.top_k, cfg.top_p, rng);
             out.push_back(tok);
