@@ -2055,6 +2055,62 @@ void test_brief_v3_guards() {
     }
 }
 
+void test_p1_regressions() {
+    printf("[TEST] P1 regressions: step() rewind refusal (delta>=swa), v3 vocab precondition, record_write negatives\n");
+    // OutputGuard::reset must throw for v3 without text pieces / empty vocab, pass with both.
+    {
+        auto cfg = mfa::make_brief500_v3_config(1);
+        mfa::VocabTable pieces_only(std::vector<std::string>{"a", "b"});
+        CHECK(!pieces_only.has_text_pieces());
+        bool threw = false;
+        try { mfa::OutputGuard g; g.reset(cfg, pieces_only); } catch (const std::exception&) { threw = true; }
+        CHECK(threw);
+        mfa::VocabTable empty_vt;
+        threw = false;
+        try { mfa::OutputGuard g; g.reset(cfg, empty_vt); } catch (const std::exception&) { threw = true; }
+        CHECK(threw);
+        pieces_only.set_text_pieces({"a", "b"}, {0, 0});
+        CHECK(pieces_only.has_text_pieces());
+        threw = false;
+        try { mfa::OutputGuard g; g.reset(cfg, pieces_only); } catch (...) { threw = true; }
+        CHECK(!threw);
+        // Non-v3 modes unaffected by empty vocab.
+        auto cfg2 = cfg; cfg2.brief_guard.v3.enabled = false;
+        threw = false;
+        try { mfa::OutputGuard g; g.reset(cfg2, empty_vt); } catch (...) { threw = true; }
+        CHECK(!threw);
+    }
+    // record_write negatives throw instead of silently swallowing.
+    {
+        mfa::KvCacheState st(4096, 512);
+        bool threw = false;
+        try { st.record_write(-1, 1); } catch (const std::exception&) { threw = true; }
+        CHECK(threw);
+        threw = false;
+        try { st.record_write(0, -1); } catch (const std::exception&) { threw = true; }
+        CHECK(threw);
+    }
+    // Engine::step re-feed with delta >= swa_window must fail loudly, not decode stale.
+    {
+        const std::string dir = create_mock_model_dir();
+        mock_litert::g_stats = mock_litert::RuntimeStats{};
+        {
+            mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
+            eng.set_vocab_pieces(make_test_vocab());
+            const int N = 600;
+            std::vector<int> ids(N, TOK_CJK_1); ids[0] = 2;
+            mfa::Stats st;
+            eng.generate(ids, 0, 0.f, 1, 1.f, 0, nullptr, &st);
+            CHECK(eng.kv_pos() == N);
+            bool threw = false;
+            try { (void)eng.step(TOK_CJK_1, 10); } catch (const std::exception&) { threw = true; }
+            CHECK(threw);  // delta 590 >= 512 SWA window
+            CHECK(eng.kv_pos() == N);  // unchanged on refusal
+        }
+        cleanup_mock_model_dir(dir);
+    }
+}
+
 int main() {
     test_kv_cache_state_and_swa_ring();
     test_engine_hot_kv_rewind_e2e();
@@ -2062,6 +2118,7 @@ int main() {
     test_dry_citation_sequence_breakers();
     test_swa512_prefix_reuse_and_snapshots();
     test_brief_v3_guards();
+    test_p1_regressions();
 
     printf("\nSummary: %d assertions, %d failures\n", g_assertions, g_failures);
     return g_failures == 0 ? 0 : 1;

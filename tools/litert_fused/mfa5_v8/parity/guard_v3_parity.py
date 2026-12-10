@@ -30,7 +30,8 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_REF = "/media/big-disk-2/bolt/tmp/v8_brief_g2_stage4/dry_mfa_v3.py"
+DEFAULT_REF = os.path.join(HERE, "reference", "dry_mfa_v3.py")
+PINNED_REF_SHA256 = "0f3bf817a0802ede43ad38fb0ec741deec62c3a36d46663e7be81ff7f429782a"
 DEFAULT_TOKS = ["/dev/shm/g0m_rco", os.path.expanduser("~/models/v5g0m/hf")]
 FNV_OFF, FNV_PRIME, M64 = 0xCBF29CE484222325, 0x100000001B3, (1 << 64) - 1
 
@@ -138,6 +139,7 @@ def main():
     ap.add_argument("--cli", required=True)
     ap.add_argument("--tokenizer", default=None)
     ap.add_argument("--ref", default=DEFAULT_REF)
+    ap.add_argument("--allow-unpinned-ref", action="store_true", help="skip pinned sha256 check for the reference")
     ap.add_argument("--fixtures", default=os.path.join(HERE, "fixtures", "traces.json"))
     ap.add_argument("--only", default=None, help="comma separated case names")
     a = ap.parse_args()
@@ -145,9 +147,14 @@ def main():
     from transformers import AutoTokenizer
 
     tdir = a.tokenizer or next((p for p in DEFAULT_TOKS if os.path.isdir(p)), None)
-    assert tdir, "no tokenizer dir found"
+    if not tdir or not os.path.isdir(tdir):
+        raise SystemExit(f"tokenizer not found: {a.tokenizer or DEFAULT_TOKS} (pass --tokenizer DIR)")
+    if not os.path.isfile(a.ref):
+        raise SystemExit(f"reference not found: {a.ref}")
     tok = AutoTokenizer.from_pretrained(tdir)
     ref_sha = hashlib.sha256(open(a.ref, "rb").read()).hexdigest()
+    if ref_sha != PINNED_REF_SHA256 and not a.allow_unpinned_ref:
+        raise SystemExit(f"dry_mfa_v3.py sha256 mismatch: got {ref_sha} pinned {PINNED_REF_SHA256} (pass --allow-unpinned-ref to override)")
     print(f"reference : {a.ref}\n  sha256  : {ref_sha}\ntokenizer : {tdir}  (len={len(tok)}, eos={tok.eos_token_id})")
     ref = load_ref(a.ref)
     fixtures = json.load(open(a.fixtures, encoding="utf-8"))

@@ -15,17 +15,17 @@ else()
 endif()
 
 add_library(mfa_guards STATIC mfa_guards.cc mfa_brief_v3.cc)
-target_compile_options(mfa_guards PRIVATE ${MFA_ARCH_FLAGS} -fPIC)
+target_compile_options(mfa_guards PRIVATE ${MFA_ARCH_FLAGS} -fPIC -ffp-contract=off)
 
 add_library(mfa SHARED mfa_engine.cc mfa_guards.cc mfa_brief_v3.cc i8_attn.cc split_attn.cc)
 target_include_directories(mfa PRIVATE ${LITERT_INCLUDE})
-target_compile_options(mfa PRIVATE ${MFA_ARCH_FLAGS})
+target_compile_options(mfa PRIVATE ${MFA_ARCH_FLAGS} -ffp-contract=off)
 target_link_libraries(mfa PRIVATE ${LITERT_LIB} OpenMP::OpenMP_CXX pthread)
 
 if(LITERT_LIB)
   add_executable(mfa_host mfa_host.cc mfa_engine.cc mfa_guards.cc mfa_brief_v3.cc i8_attn.cc split_attn.cc)
   target_include_directories(mfa_host PRIVATE ${LITERT_INCLUDE})
-  target_compile_options(mfa_host PRIVATE ${MFA_ARCH_FLAGS})
+  target_compile_options(mfa_host PRIVATE ${MFA_ARCH_FLAGS} -ffp-contract=off)
   target_link_libraries(mfa_host PRIVATE ${LITERT_LIB} OpenMP::OpenMP_CXX pthread)
 endif()
 

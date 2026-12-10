@@ -559,12 +559,12 @@ struct Engine::Impl {
         return true;
     }
     int resolve_prefix_reuse(const int* ids, int upto, bool force_reuse = false) {
-        if (!force_reuse && getenv("MFA_NO_REUSE")) {
+        { const char* nr = getenv("MFA_NO_REUSE"); if (!force_reuse && nr && nr[0] && std::string(nr) != "0") {
             fed.clear();
             kv_state.reset();
             invalidate_swa_snaps_after(-1);
             return 0;
-        }
+        } }
         int reuse = 0;
         while (reuse < (int)fed.size() && reuse < upto && fed[reuse] == ids[reuse]) ++reuse;
         if (split && C_swa > 0 && (int)fed.size() > C_swa && reuse < (int)fed.size() - 1) {
@@ -624,7 +624,9 @@ struct Engine::Impl {
                 kv_state.restore_snapshot(pos);
                 invalidate_swa_snaps_after(pos);
             } else {
-                kv_state.rewind(pos);
+                std::string rerr;
+                if (!kv_state.rewind(pos, &rerr))
+                    fail("step_split: kv_state.rewind refused: " + rerr);
                 invalidate_swa_snaps_after(pos);
             }
         }
@@ -740,7 +742,9 @@ struct Engine::Impl {
                 kv_state.reset();
                 invalidate_swa_snaps_after(-1);
             } else {
-                kv_state.rewind(pos);
+                std::string rerr;
+                if (!kv_state.rewind(pos, &rerr))
+                    fail("step: kv_state.rewind refused: " + rerr);
                 invalidate_swa_snaps_after(pos);
             }
         }

@@ -117,7 +117,10 @@ struct BriefStructV3Config {
 
 // Brief-500 output guard configuration (ONLY active when mode == TaskMode::SUMMARY_BRIEF_500).
 struct BriefGuardConfig {
-    // Character-budget c_live [446, 488] period-EOS logit ramp.
+    // c_live_pieces [446, 488] period-EOS logit ramp: counts codepoints of raw single-token
+    // pieces (piece(), skip_special_tokens=False), NOT stripped/decoded chars, so a
+    // \u2581-prefixed piece counts 1 phantom char and a byte-fallback token counts 6 per byte;
+    // caps thus fire early vs the <=500 stripped-char gate, never late.
     int ramp_start_chars = 446;
     int ramp_end_chars = 488;
     float ramp_min_boost = 1.5f;   // EOS logit boost at c_live == ramp_start_chars after a period
@@ -211,6 +214,7 @@ public:
     //   flags bit0 = special token (skipped in the text), bit1 = byte-fallback token (text = 1 raw byte).
     // When never called, text_piece(id) == piece(id) and no token is special / byte.
     void set_text_pieces(std::vector<std::string> text, std::vector<uint8_t> flags);
+    bool has_text_pieces() const { return !text_pieces_.empty(); }
     const std::string& text_piece(int id) const;
     bool is_special_text(int id) const;
     bool is_byte_token(int id) const;

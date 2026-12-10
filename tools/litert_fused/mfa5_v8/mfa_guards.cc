@@ -5,6 +5,7 @@
 #include <cmath>
 #include <limits>
 #include <unordered_map>
+#include <stdexcept>
 
 namespace mfa {
 
@@ -110,7 +111,8 @@ void KvCacheState::reset() {
 }
 
 void KvCacheState::record_write(int start, int count) {
-    if (start < 0 || count < 0) return;
+    if (start < 0 || count < 0)
+        throw std::invalid_argument("KvCacheState::record_write: negative start/count");
     if (swa_window_ > 0) {
         const int prev_touched = std::min(high_water_pos_, swa_window_);
         for (int i = 0; i < count; ++i) {
@@ -519,6 +521,9 @@ int DryPenalty::apply(float* logits, int vocab, const std::vector<int>& history)
 // -----------------------------------------------------------------------------
 
 void OutputGuard::reset(const GenerateConfig& cfg, const VocabTable& vt) {
+    if (cfg.mode == TaskMode::SUMMARY_BRIEF_500 && cfg.brief_guard.v3.enabled &&
+        (vt.empty() || !vt.has_text_pieces()))
+        throw std::runtime_error("OutputGuard: SUMMARY_BRIEF_500 v3 guard requires non-empty VocabTable with text pieces (call set_pieces + set_text_pieces)");
     cfg_ = cfg;
     fsm_.reset(cfg_.brief_guard.max_stamps, cfg_.brief_guard.max_min_digits);
     dry_.configure(cfg_.dry, vt, cfg_.mode);
@@ -609,7 +614,7 @@ bool OutputGuard::on_token(int tok, const VocabTable& vt) {
     const std::string& piece = vt.piece(tok);
     if (!piece.empty()) {
         generated_text_ += piece;
-        c_live_ += utf8_codepoint_count(piece);
+        c_live_ += utf8_codepoint_count(piece);  // c_live_pieces: raw-piece codepoints, not stripped chars (see mfa_guards.h)
         if (cfg_.mode == TaskMode::SUMMARY_BRIEF_500 && cfg_.brief_guard.enable_timestamp_fsm) {
             fsm_.advance(piece);
         }

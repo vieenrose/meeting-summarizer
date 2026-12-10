@@ -224,6 +224,7 @@ int strip_citations_len(const std::u32string& text) {
 // VocabTable text pieces + brief index
 // -----------------------------------------------------------------------------
 void VocabTable::set_text_pieces(std::vector<std::string> text, std::vector<uint8_t> flags) {
+    brief_v3_.reset();
     text_pieces_ = std::move(text);
     text_flags_ = std::move(flags);
     text_flags_.resize(text_pieces_.size(), 0);
