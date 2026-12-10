@@ -33,7 +33,8 @@ for f in mfa_engine.cc mfa_guards.cc mfa_brief_v3.cc i8_attn.cc split_attn.cc mf
 done
 grep -q make_brief500_v3_config "$SRC/mfa_guards.h" || { echo "$SRC lacks make_brief500_v3_config (need PR #10)" >&2; exit 1; }
 mkdir -p "$OUT/obj"
-CXXFLAGS="-O3 -march=native -std=c++17 -fPIC -fopenmp -I$SRC -I$SRC/third_party -I$HERE"
+[ -f "$LITERT_LIB" ] || { echo "LITERT_LIB not found: $LITERT_LIB (pass --litert-lib FILE)" >&2; exit 1; }
+CXXFLAGS="-O3 -march=native -std=c++17 -fPIC -fopenmp -ffp-contract=off -I$SRC -I$SRC/third_party -I$HERE"
 SRCS=("$SRC/mfa_engine.cc" "$SRC/mfa_guards.cc" "$SRC/mfa_brief_v3.cc" "$SRC/i8_attn.cc" "$SRC/split_attn.cc" "$HERE/mfa_capi_v3_shim.cc")
 printf '%s\n' "${SRCS[@]}" | nice -n 19 xargs -P"$JOBS" -I{} sh -c 'o="'"$OUT"'/obj/$(basename {} .cc).o"; echo "CXX $(basename {})"; c++ '"$CXXFLAGS"' -c {} -o "$o"'
 nice -n 19 c++ -shared -fopenmp -o "$OUT/libmfa_parity.so" "$OUT"/obj/*.o "$LITERT_LIB" -Wl,-rpath,"$(dirname "$LITERT_LIB")" -lpthread

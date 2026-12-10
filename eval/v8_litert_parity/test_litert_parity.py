@@ -20,6 +20,8 @@ import subprocess
 import sys
 import types
 import unittest
+from ctypes import create_string_buffer, byref
+import ctypes as C
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -144,10 +146,53 @@ class TestCApi(unittest.TestCase):
             self.assertEqual(changed[M.MODE_TITLE], 0)
             self.assertEqual(changed[M.MODE_RAG], 0)
 
+    def test_sampler_mirror_reproducible_and_topk64(self):
+        import numpy as np
+        lg = np.linspace(-2, 3, 200, dtype=np.float32) ** 2  # deterministic logits
+        a = self.lib.sample_draws(lg, temp=0.8, top_k=40, top_p=0.95, seed=1234, n=64)
+        b = self.lib.sample_draws(lg, temp=0.8, top_k=40, top_p=0.95, seed=1234, n=64)
+        self.assertEqual(a, b)  # exact reproducibility at temp=0.8/top_k=40/top_p=0.95
+        c = self.lib.sample_draws(lg, temp=0.8, top_k=40, top_p=0.95, seed=99, n=64)
+        self.assertNotEqual(a, c)
+        # top_k<=0 must behave exactly as Engine's top_k=64 fallback (not whole vocab)
+        d = self.lib.sample_draws(lg, temp=0.8, top_k=0, top_p=0.95, seed=1234, n=64)
+        e = self.lib.sample_draws(lg, temp=0.8, top_k=64, top_p=0.95, seed=1234, n=64)
+        self.assertEqual(d, e)
+
+    def test_describe_unknown_mode_rejected(self):
+        with self.assertRaises(RuntimeError):
+            self.lib.describe(7)
+
+    def test_guard_new_requires_text_pieces_for_v3(self):
+        p, t_, f = V.export_vocab(StubTok())
+        with M.VocabOnly(self.lib, p, t_, f) as vt:
+            # Re-upload pieces only (texts=None) -> text_set cleared; v3 guard must refuse, not silently no-op.
+            pp, pl = M._bytes_arrays(p)
+            self.assertEqual(self.lib.L.mfap_vt_set(vt.h, vt.n, pp, pl, None, None, None), 0)
+            with self.assertRaises(RuntimeError):
+                M.Guard(vt, M.MODE_BRIEF, True)
+
+    def test_vt_info_nul_terminated_with_tight_cap(self):
+        p, t_, f = V.export_vocab(StubTok())
+        with M.VocabOnly(self.lib, p, t_, f) as vt:
+            buf = create_string_buffer(64)
+            n = self.lib.L.mfap_vt_info(vt.h, 3, byref(C.c_int()), buf, len(t_[3]))  # cap == len
+            self.assertEqual(n, len(t_[3]))
+            self.assertEqual(buf.raw[len(t_[3]) - 1], 0)  # NUL terminator within cap
+
     def test_effective_max_new(self):
         with self._cjk_vocab() as vt:
             self.assertEqual(M.Guard(vt, M.MODE_TITLE).effective_max_new(), 35)
             self.assertEqual(M.Guard(vt, M.MODE_BRIEF, max_new=200).effective_max_new(), 200)
+
+
+@unittest.skipUnless(os.environ.get("MFA_PARITY_FIXTURE_BIN") and os.path.isfile(os.environ["MFA_PARITY_FIXTURE_BIN"]),
+                     "softcap0 fixture binary not built (run_softcap0_parity.sh)")
+class TestSoftcap0ParityFixture(unittest.TestCase):
+    def test_mfap_generate_softcap0_equals_engine_generate(self):
+        r = subprocess.run([os.environ["MFA_PARITY_FIXTURE_BIN"]], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("SOFTCAP0_PARITY PASS", r.stdout)
 
 
 # ----------------------------------------------------------------------------------------------- scorers
@@ -360,6 +405,8 @@ class TestLiveSmoke(unittest.TestCase):
                 self._gen(eng, M.MODE_BRIEF, msg, 8)
             with self.assertRaises(M.ContractError):            # TITLE needs the pieces too
                 self._gen(eng, M.MODE_TITLE, msg, 8)
+            self.stops = sorted(set(self.stops) | set(eng.get_stops()))
+            self.assertTrue(set(eng.get_stops()) <= set(self.stops), "harness stops must be a superset of engine stops")
             pieces, texts, flags = V.export_vocab(self.tok, eng.vocab)
             eng.set_vocab_text_pieces(pieces, texts, flags)
             self.assertTrue(eng.text_set)

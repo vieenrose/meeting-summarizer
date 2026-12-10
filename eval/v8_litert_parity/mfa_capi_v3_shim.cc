@@ -24,6 +24,7 @@
 #include <cstring>
 #include <memory>
 #include <random>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -41,10 +42,15 @@ struct Handle {
     int vocab = 0;
     std::atomic<bool> cancel{false};
     mfa::VocabTable vt;  // Engine's VocabTable is private: same class, same set_pieces/set_text_pieces calls
+    // Mirrors Engine::stops_ default (mfa_engine.h: stops_{106, 1, 50}); stops_ itself is private
+    // with no getter, so the shim tracks the same set and mfap_set_stops()/Engine::set_stops stay in sync by convention.
+    std::vector<int> stops{106, 1, 50};
 };
 
 struct VocabHandle {
     mfa::VocabTable vt;
+    bool pieces_set = false;
+    bool text_set = false;
 };
 
 struct GuardHandle {
@@ -54,6 +60,7 @@ struct GuardHandle {
 };
 
 std::vector<std::string> to_strings(int n, const char* const* p, const int* len) {
+    if (n < 0 || (n > 0 && (!p || !len))) throw std::invalid_argument("to_strings: null array with n>0");
     std::vector<std::string> v;
     v.reserve(static_cast<size_t>(n));
     for (int i = 0; i < n; ++i) v.emplace_back(p[i] ? p[i] : "", p[i] ? static_cast<size_t>(len[i]) : 0u);
@@ -62,6 +69,7 @@ std::vector<std::string> to_strings(int n, const char* const* p, const int* len)
 
 // Single source of truth for the per-mode GenerateConfig (used by mfap_generate AND mfap_describe_config).
 mfa::GenerateConfig build_cfg(int mode, int use_v3, int eos) {
+    if (mode < 0 || mode > 2) throw std::invalid_argument("build_cfg: unknown mode " + std::to_string(mode));
     mfa::GenerateConfig c;
     if (mode == 0) {
         if (use_v3) {
@@ -78,24 +86,26 @@ mfa::GenerateConfig build_cfg(int mode, int use_v3, int eos) {
     return c;
 }
 
-int sample(const float* lg, int V, float temp, int top_k, float top_p, std::mt19937& rng) {
-    if (temp <= 0.f || top_k == 1) return static_cast<int>(std::max_element(lg, lg + V) - lg);
-    std::vector<int> idx(static_cast<size_t>(V));
-    for (int i = 0; i < V; ++i) idx[static_cast<size_t>(i)] = i;
-    const int k = (top_k > 0 && top_k < V) ? top_k : V;
-    std::partial_sort(idx.begin(), idx.begin() + k, idx.end(), [&](int a, int b) { return lg[a] > lg[b]; });
-    idx.resize(static_cast<size_t>(k));
+// Mirrors Engine::Impl::sample (mfa_engine.cc) exactly: top_k<=0 -> 64, partial_sort on
+// pair<float,int>, single uniform_real_distribution<double>(0,tot) draw, same tie-break.
+int sample(const float* L, int V, float temp, int top_k, float top_p, std::mt19937& rng) {
+    if (temp <= 0.f || top_k == 1) return static_cast<int>(std::max_element(L, L + V) - L);
+    const int k = std::min<int>(top_k > 0 ? top_k : 64, V);
+    std::vector<std::pair<float, int>> cand(static_cast<size_t>(V));
+    for (int i = 0; i < V; ++i) cand[static_cast<size_t>(i)] = {L[i], i};
+    std::partial_sort(cand.begin(), cand.begin() + k, cand.end(),
+                      [](const auto& a, const auto& b) { return a.first > b.first; });
+    double sum = 0;
     std::vector<double> p(static_cast<size_t>(k));
-    double mx = lg[idx[0]], sum = 0;
-    for (int i = 0; i < k; ++i) { p[static_cast<size_t>(i)] = std::exp((lg[idx[static_cast<size_t>(i)]] - mx) / temp); sum += p[static_cast<size_t>(i)]; }
-    for (auto& x : p) x /= sum;
+    for (int i = 0; i < k; ++i) sum += p[static_cast<size_t>(i)] = std::exp((cand[static_cast<size_t>(i)].first - cand[0].first) / temp);
     int keep = k;
-    if (top_p > 0.f && top_p < 1.f) {
-        double c = 0;
-        for (int i = 0; i < k; ++i) { c += p[static_cast<size_t>(i)]; if (c >= top_p) { keep = i + 1; break; } }
-    }
-    std::discrete_distribution<int> d(p.begin(), p.begin() + keep);
-    return idx[static_cast<size_t>(d(rng))];
+    double acc = 0;
+    for (int i = 0; i < k; ++i) { acc += p[static_cast<size_t>(i)] / sum; if (acc >= top_p) { keep = i + 1; break; } }
+    double tot = 0;
+    for (int i = 0; i < keep; ++i) tot += p[static_cast<size_t>(i)];
+    double r = std::uniform_real_distribution<double>(0, tot)(rng);
+    for (int i = 0; i < keep; ++i) { r -= p[static_cast<size_t>(i)]; if (r <= 0) return cand[static_cast<size_t>(i)].second; }
+    return cand[static_cast<size_t>(keep - 1)].second;
 }
 
 }  // namespace
@@ -124,11 +134,48 @@ void* mfap_open(const char* dir, const char* main, int ctx, int threads, const c
         return nullptr;
     }
 }
-void mfap_close(void* h) { delete static_cast<Handle*>(h); }
-int mfap_vocab(void* h) { return static_cast<Handle*>(h)->vocab; }
-int mfap_context(void* h) { return static_cast<Handle*>(h)->e->context(); }
-void mfap_cancel(void* h) { static_cast<Handle*>(h)->cancel = true; }
-int mfap_vocab_text_set(void* h) { return static_cast<Handle*>(h)->text_set ? 1 : 0; }
+void mfap_close(void* h) { try { delete static_cast<Handle*>(h); } catch (const std::exception& ex) { g_err = ex.what(); } }
+int mfap_vocab(void* h) {
+    try { if (!h) { g_err = "mfap_vocab: null handle"; return -1; } return static_cast<Handle*>(h)->vocab; }
+    catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
+int mfap_context(void* h) {
+    try { if (!h) { g_err = "mfap_context: null handle"; return -1; } return static_cast<Handle*>(h)->e->context(); }
+    catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
+void mfap_cancel(void* h) {
+    try { if (!h) { g_err = "mfap_cancel: null handle"; return; } static_cast<Handle*>(h)->cancel = true; }
+    catch (const std::exception& ex) { g_err = ex.what(); }
+}
+int mfap_vocab_text_set(void* h) {
+    try { if (!h) { g_err = "mfap_vocab_text_set: null handle"; return 0; } return static_cast<Handle*>(h)->text_set ? 1 : 0; }
+    catch (const std::exception& ex) { g_err = ex.what(); return 0; }
+}
+// Engine stop set (mirrors Engine::stops_; see Handle). Returns #written, or needed count if cap too small.
+int mfap_get_stops(void* h, int* out, int cap) {
+    try {
+        if (!h) { g_err = "mfap_get_stops: null handle"; return -1; }
+        const auto& s = static_cast<Handle*>(h)->stops;
+        if (out && cap > 0) std::memcpy(out, s.data(), sizeof(int) * static_cast<size_t>(std::min<int>(cap, static_cast<int>(s.size()))));
+        return static_cast<int>(s.size());
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
+int mfap_set_stops(void* h, const int* stops, int n) {
+    try {
+        if (!h || n < 0 || (n > 0 && !stops)) { g_err = "mfap_set_stops: bad args"; return -1; }
+        static_cast<Handle*>(h)->stops.assign(stops, stops + n);
+        return 0;
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
+// Deterministic sampler draws (mirrors Engine::Impl::sample) for parity tests without a model.
+int mfap_sample_draws(const float* lg, int V, float temp, int top_k, float top_p, unsigned seed, int n, int* out) {
+    try {
+        if (!lg || V <= 0 || n < 0 || (n > 0 && !out)) { g_err = "mfap_sample_draws: bad args"; return -1; }
+        std::mt19937 rng(seed);
+        for (int i = 0; i < n; ++i) out[i] = sample(lg, V, temp, top_k, top_p, rng);
+        return n;
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
 
 // Engine::set_vocab_pieces(pieces) + Engine::set_vocab_text_pieces(texts, flags).
 // n <= engine vocab (padded with empty / flags 0). flags bit0 = special, bit1 = byte-fallback.
@@ -158,6 +205,8 @@ int mfap_set_vocab_text_pieces(void* hp, int n, const char* const* pieces, const
 // 0 mode 1 v3.enabled 2 dry.brief_v3_breakers 3 period_ramp 4 ts_fsm 5 dry.mult*1000 6 dry.last_n
 // 7 max_h2 8 ramp_start 9 ramp_end 10 hard_stop 11 dup_ngram 12 max_new 13 top_k 14 eos 15 title_max_tokens
 int mfap_describe_config(int mode, int use_v3, int eos, int32_t* out) {
+  try {
+    if (!out) { g_err = "mfap_describe_config: null out"; return -1; }
     const mfa::GenerateConfig c = build_cfg(mode, use_v3, eos);
     out[0] = static_cast<int32_t>(c.mode);
     out[1] = c.brief_guard.v3.enabled;
@@ -176,6 +225,7 @@ int mfap_describe_config(int mode, int use_v3, int eos, int32_t* out) {
     out[14] = c.eos_token_id;
     out[15] = c.title_max_tokens;
     return 16;
+  } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
 
 // ---- decode ---------------------------------------------------------------------------------------------
@@ -197,7 +247,8 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
         cfg.top_k = top_k;
         cfg.top_p = top_p;
         cfg.seed = seed;
-        cfg.stop_token_ids.assign(stops, stops + nstops);
+        const std::vector<int> eff_stops = (nstops > 0 && stops) ? std::vector<int>(stops, stops + nstops) : h->stops;
+        cfg.stop_token_ids = eff_stops;
         if (n >= e.context()) { g_err = "prompt of " + std::to_string(n) + " tokens, cache " + std::to_string(e.context()); return -1; }
 
         mfa::OutputGuard guard;
@@ -210,7 +261,7 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
         const double t1 = now();
         std::vector<float> lg(static_cast<size_t>(h->vocab));
         std::mt19937 rng(seed);
-        const std::vector<int> stop_v(stops, stops + nstops);
+        const std::vector<int>& stop_v = eff_stops;  // nstops==0 -> engine default stops (Handle::stops)
         const char* reason = "length";
         int gen = 0, tok = ids[n - 1], pos = n - 1;
         for (int g = 0; g < eff_max_new; ++g, ++pos) {
@@ -246,39 +297,67 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
 }
 
 // ---- model-free helpers (unit tests / isolation checks) ---------------------------------------------------
-void* mfap_vt_new() { return new VocabHandle(); }
-void mfap_vt_free(void* v) { delete static_cast<VocabHandle*>(v); }
+void* mfap_vt_new() {
+    try { return new VocabHandle(); } catch (const std::exception& ex) { g_err = ex.what(); return nullptr; }
+}
+void mfap_vt_free(void* v) { try { delete static_cast<VocabHandle*>(v); } catch (const std::exception& ex) { g_err = ex.what(); } }
 int mfap_vt_set(void* v, int n, const char* const* pieces, const int* plens, const char* const* texts,
                 const int* tlens, const uint8_t* flags) {
     try {
         auto* vh = static_cast<VocabHandle*>(v);
+        if (!vh || n <= 0 || !pieces || !plens) { g_err = "mfap_vt_set: bad args"; return -1; }
         vh->vt.set_pieces(to_strings(n, pieces, plens));
-        if (texts && flags) vh->vt.set_text_pieces(to_strings(n, texts, tlens), std::vector<uint8_t>(flags, flags + n));
+        vh->pieces_set = true;
+        vh->text_set = false;
+        if (texts && flags) { vh->vt.set_text_pieces(to_strings(n, texts, tlens), std::vector<uint8_t>(flags, flags + n)); vh->text_set = true; }
         return 0;
-    } catch (std::exception& ex) { g_err = ex.what(); return -1; }
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
 // bit0 = is_special_text, bit1 = is_byte_token; copies text_piece(id) into buf; returns its byte length.
 int mfap_vt_info(void* v, int id, int* flags_out, char* buf, int cap) {
-    auto* vh = static_cast<VocabHandle*>(v);
-    *flags_out = (vh->vt.is_special_text(id) ? 1 : 0) | (vh->vt.is_byte_token(id) ? 2 : 0);
-    const std::string& t = vh->vt.text_piece(id);
-    const int len = static_cast<int>(t.size());
-    if (buf && cap > 0) std::memcpy(buf, t.data(), static_cast<size_t>(std::min(len, cap)));
-    return len;
+    try {
+        auto* vh = static_cast<VocabHandle*>(v);
+        if (!vh || !flags_out) { g_err = "mfap_vt_info: bad args"; return -1; }
+        *flags_out = (vh->vt.is_special_text(id) ? 1 : 0) | (vh->vt.is_byte_token(id) ? 2 : 0);
+        const std::string& t = vh->vt.text_piece(id);
+        const int len = static_cast<int>(t.size());
+        if (buf && cap > 0) {
+            const int ncopy = std::min(len, cap - 1);  // reserve room for NUL terminator
+            if (ncopy > 0) std::memcpy(buf, t.data(), static_cast<size_t>(ncopy));
+            buf[ncopy] = '\0';
+        }
+        return len;
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
 
 void* mfap_guard_new(void* v, int mode, int use_v3, int eos, int max_new) {
-    auto* g = new GuardHandle();
-    g->vh = static_cast<VocabHandle*>(v);
-    g->cfg = build_cfg(mode, use_v3, eos);
-    if (max_new > 0) g->cfg.max_new = max_new;
-    g->guard.reset(g->cfg, g->vh->vt);
-    return g;
+    GuardHandle* g = nullptr;
+    try {
+        auto* vh = static_cast<VocabHandle*>(v);
+        if (!vh) { g_err = "mfap_guard_new: null vocab handle"; return nullptr; }
+        if (mode == 0 && use_v3 && !(vh->pieces_set && vh->text_set)) {
+            g_err = "mfap_guard_new: SUMMARY_BRIEF_500 v3 requires pieces+text pieces (mfap_vt_set with texts/flags)";
+            return nullptr;
+        }
+        if (mode == 1 && !vh->pieces_set) { g_err = "mfap_guard_new: TITLE requires pieces (mfap_vt_set)"; return nullptr; }
+        g = new GuardHandle();
+        g->vh = vh;
+        g->cfg = build_cfg(mode, use_v3, eos);
+        if (max_new > 0) g->cfg.max_new = max_new;
+        g->guard.reset(g->cfg, g->vh->vt);
+        return g;
+    } catch (const std::exception& ex) {
+        g_err = ex.what();
+        delete g;
+        return nullptr;
+    }
 }
-void mfap_guard_free(void* g) { delete static_cast<GuardHandle*>(g); }
+void mfap_guard_free(void* g) { try { delete static_cast<GuardHandle*>(g); } catch (const std::exception& ex) { g_err = ex.what(); } }
 // Applies the mode-scoped guard to logits[0..V) in place; returns the number of logits that changed.
 int mfap_guard_apply(void* gp, float* logits, int V) {
+  try {
     auto* g = static_cast<GuardHandle*>(gp);
+    if (!g || !logits || V <= 0) { g_err = "mfap_guard_apply: bad args"; return -1; }
     std::vector<float> before(logits, logits + V);
     g->guard.apply_logits(logits, V, g->vh->vt);
     int changed = 0;
@@ -289,11 +368,20 @@ int mfap_guard_apply(void* gp, float* logits, int V) {
         changed += (a != b);
     }
     return changed;
+  } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
 int mfap_guard_on_token(void* gp, int tok) {
-    auto* g = static_cast<GuardHandle*>(gp);
-    return g->guard.on_token(tok, g->vh->vt) ? 1 : 0;
+    try {
+        auto* g = static_cast<GuardHandle*>(gp);
+        if (!g) { g_err = "mfap_guard_on_token: null guard"; return -1; }
+        return g->guard.on_token(tok, g->vh->vt) ? 1 : 0;
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
-int mfap_guard_effective_max_new(void* gp) { return static_cast<GuardHandle*>(gp)->guard.effective_max_new(); }
+int mfap_guard_effective_max_new(void* gp) {
+    try {
+        if (!gp) { g_err = "mfap_guard_effective_max_new: null guard"; return -1; }
+        return static_cast<GuardHandle*>(gp)->guard.effective_max_new();
+    } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
+}
 
 }  // extern "C"

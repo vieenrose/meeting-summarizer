@@ -60,14 +60,33 @@ class Lib:
         L.mfap_guard_apply.argtypes = [P, C.POINTER(C.c_float), C.c_int]
         L.mfap_guard_on_token.argtypes = [P, C.c_int]
         L.mfap_guard_effective_max_new.argtypes = [P]
+        L.mfap_guard_effective_max_new.restype = C.c_int
+        L.mfap_describe_config.restype = C.c_int
+        L.mfap_get_stops.argtypes = [P, C.POINTER(C.c_int), C.c_int]
+        L.mfap_get_stops.restype = C.c_int
+        L.mfap_set_stops.argtypes = [P, C.POINTER(C.c_int), C.c_int]
+        L.mfap_set_stops.restype = C.c_int
+        L.mfap_sample_draws.argtypes = [C.POINTER(C.c_float), C.c_int, C.c_float, C.c_int, C.c_float, C.c_uint, C.c_int, C.POINTER(C.c_int)]
+        L.mfap_sample_draws.restype = C.c_int
 
     def err(self) -> str:
         return (self.L.mfap_last_error() or b"").decode("utf-8", "replace")
 
     def describe(self, mode: int, use_v3: bool = True, eos: int = 1) -> dict:
         out = (C.c_int32 * 16)()
-        self.L.mfap_describe_config(mode, int(use_v3), eos, out)
+        if self.L.mfap_describe_config(mode, int(use_v3), eos, out) < 0:
+            raise RuntimeError("describe_config: " + self.err())
         return dict(zip(CFG_FIELDS, list(out)))
+
+    def sample_draws(self, logits, temp=0.8, top_k=40, top_p=0.95, seed=0, n=16):
+        import numpy as np
+        lg = np.ascontiguousarray(logits, dtype=np.float32)
+        out = (C.c_int * n)()
+        r = self.L.mfap_sample_draws(lg.ctypes.data_as(C.POINTER(C.c_float)), lg.size, float(temp), int(top_k),
+                                     float(top_p), int(seed) & 0xFFFFFFFF, n, out)
+        if r < 0:
+            raise RuntimeError("sample_draws: " + self.err())
+        return list(out)
 
 
 def _upload_args(pieces, texts, flags):
@@ -109,6 +128,8 @@ class Guard:
     def __init__(self, vt: VocabOnly, mode: int, use_v3: bool = True, eos: int = 1, max_new: int = 0):
         self.vt, self.lib = vt, vt.lib
         self.h = self.lib.L.mfap_guard_new(vt.h, mode, int(use_v3), eos, max_new)
+        if not self.h:
+            raise RuntimeError("guard_new: " + vt.lib.err())
 
     def apply(self, logits) -> int:
         """In place on a float32 numpy array; returns the number of logits modified."""
@@ -149,9 +170,23 @@ class Engine:
         if self.lib.L.mfap_set_vocab_text_pieces(self.h, len(pieces), *a) != 0:
             raise RuntimeError("set_vocab_text_pieces: " + self.lib.err())
 
+    def get_stops(self):
+        buf = (C.c_int * 64)()
+        n = self.lib.L.mfap_get_stops(self.h, buf, 64)
+        if n < 0:
+            raise RuntimeError("get_stops: " + self.lib.err())
+        return list(buf[:n])
+
+    def set_stops(self, stops):
+        arr = (C.c_int * len(stops))(*stops) if stops else (C.c_int * 1)()
+        if self.lib.L.mfap_set_stops(self.h, arr, len(stops)) != 0:
+            raise RuntimeError("set_stops: " + self.lib.err())
+
     def generate(self, mode: int, ids, *, use_v3=True, max_new=512, temp=0.0, top_k=1, top_p=1.0, seed=0, eos=1,
-                 stops=(), softcap=30.0, out_cap=None):
+                 stops=None, softcap=30.0, out_cap=None):
+        # stops=None/() -> nstops=0 -> shim defaults to the engine stop set (see mfap_get_stops).
         out_cap = out_cap or max_new
+        stops = stops or ()
         arr = (C.c_int * len(ids))(*ids)
         st_arr = (C.c_int * max(1, len(stops)))(*stops)
         out = (C.c_int * out_cap)()

@@ -62,6 +62,8 @@ class Server:
         self.lib = M.Lib(args.lib)
         self.eng = M.Engine(self.lib, args.work, args.graph or os.path.join(args.work, "model_quantized.tflite"),
                             args.threads, args.cache)
+        # Harness stops must be a superset of the engine default stop set (P1-1).
+        self.stops = sorted(set(self.stops) | set(self.eng.get_stops()))
         pieces, texts, flags = mfa_vocab.export_vocab(self.tok, self.eng.vocab)
         self.eng.set_vocab_text_pieces(pieces, texts, flags)
         self.vocab_fp = mfa_vocab.fingerprint(pieces, texts, flags)
