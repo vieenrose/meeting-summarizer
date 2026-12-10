@@ -308,7 +308,7 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
             const float* raw = e.step(tok, pos);
             memcpy(lg.data(), raw, lg.size() * sizeof(float));
             if (softcap > 0.f) {
-                for (auto& x : lg) x = softcap * std::tanh(x / softcap);
+                for (auto& x : lg) if (std::isfinite(x)) x = softcap * std::tanh(x / softcap);  // keep -INFINITY (.ids excluded) as -INFINITY
             }
             guard.apply_logits(lg.data(), h->vocab, h->vt);
             tok = sample(lg.data(), h->vocab, cfg.temp, cfg.top_k, cfg.top_p, rng);

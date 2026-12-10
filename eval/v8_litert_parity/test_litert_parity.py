@@ -195,7 +195,7 @@ class TestSoftcap0ParityFixture(unittest.TestCase):
     mfap_set_stops override it); SOFTCAP0_PARITY is P1-3 with the P1-2 sampler at temp 0.8/top_k 40/top_p 0.95."""
 
     CHECKS = ["SOFTCAP0_PARITY", "STOPTOKEN_PARITY", "DEFAULT_STOPS", "SETSTOPS_OVERRIDE",
-              "SETSTOPS_RESTORE_DEFAULT", "CALLER_STOPS_WIN", "SOFTCAP30_PARITY"]
+              "SETSTOPS_RESTORE_DEFAULT", "CALLER_STOPS_WIN", "SOFTCAP30_PARITY", "SOFTCAP30_NEG_INF_PARITY"]
 
     def test_mfap_generate_softcap0_equals_engine_generate(self):
         r = subprocess.run([os.environ["MFA_PARITY_FIXTURE_BIN"]], capture_output=True, text=True, timeout=180)
@@ -313,6 +313,33 @@ class TestScorers(unittest.TestCase):
     def test_upload_args_mismatch_rejected(self):
         with self.assertRaises(ValueError):
             M._upload_args([b"a"], [b"a", b"b"], [0])
+
+
+    def test_rag_fact_overlap_is_advisory_only(self):
+        # 14 answerable, correct cites everywhere, fact_overlap>=0.5 on only 12/14 -> still PASS (advisory, kappa 0.649)
+        def scorer(row, resp):
+            import re as _re
+            cites = [int(x) for x in _re.findall(r"\[\[(\d+)\]\]", resp)]
+            qi = resp.split(":")[0]
+            return {"cites_double": cites, "cites_single": [], "has_escaped": False, "has_ts": False,
+                    "has_bleed": False, "has_loop": False,
+                    "fact_overlap": 0.0 if qi in ("q12", "q13") else 1.0}
+        qs = [{"id": f"q{i}", "lang": "zh-Hant", "gold_indices": [1], "gold_facts": ["x"], "excerpts": ["e"]}
+              for i in range(14)]
+        resp = {f"q{i}": f"q{i}: answer [[1]]" for i in range(14)}
+        sc = stub_scorers(rag=scorer)
+        g = PS.rag_gate(qs, resp, sc, require_all_buckets=False)  # subset: only answerable bucket present
+        self.assertEqual(g["ans_fact_ok"], 12)
+        self.assertEqual(g["fact_advisory"], "pass")
+        self.assertNotIn("fact_overlap_all", g["gates"])
+        self.assertTrue(g["pass"], g["gates"])
+        # EN decoupling: EN answer with exact cite but fact_overlap 0 still counts en_ok
+        qs_en = [{"id": "en1", "lang": "en", "gold_indices": [1], "gold_facts": ["x"], "excerpts": ["e"]}]
+        def scorer_en(row, resp2):
+            return {"cites_double": [1], "cites_single": [], "has_escaped": False, "has_ts": False,
+                    "has_bleed": False, "has_loop": False, "fact_overlap": 0.0}
+        g2 = PS.rag_gate(qs_en, {"en1": "answer [[1]]"}, stub_scorers(rag=scorer_en), require_all_buckets=False)
+        self.assertTrue(g2["gates"]["en_all"], g2["gates"])
 
     def test_rag_empty_response(self):
         g = PS.rag_gate(self._q()[:1], {"a1": ""}, stub_scorers())

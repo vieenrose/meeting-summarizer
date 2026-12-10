@@ -151,7 +151,7 @@ final class MfaSession {
     // backing: std::unique_ptr<mfa::Engine> eng; (dans le .mm)
     func loadVocab(_ v: VocabV3) {                       // v = vocab_v3.bin mmap (layout entrelacé §2)
         eng->set_vocab_pieces(v.pieces);                 // 1) mfa::Engine C++
-        eng->set_text_pieces(v.text, v.flags);           // 2) eng->set_vocab_text_pieces(text, flags) en C++
+        eng->set_vocab_text_pieces(v.text, v.flags);           // 2) eng->set_vocab_text_pieces(text, flags) en C++
         vocabTextSet = true
     }
     func generate(_ mode: TaskMode, ids: [Int32], maxNew: Int) throws -> String {

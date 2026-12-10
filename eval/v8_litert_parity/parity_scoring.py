@@ -180,27 +180,27 @@ def rag_gate(queries: list, responses: dict, sc: Scorers, require_all_buckets: b
             if not excluded:
                 ans_cite_ok += cite_ok
                 ans_fact_ok += fact_ok_i
-            passed = cite_ok and fact_ok_i and not s["has_loop"]
+            passed = cite_ok and not s["has_loop"]  # fact_overlap is ADVISORY only (kappa 0.649), never hard-gates (R2-P1-1)
         if q["lang"] == "en" and not excluded:
             en_total += 1
             en_ok += bool(passed) and not _CJK.search(raw)
         rows[q["id"]] = {"lang": q["lang"], "gold": gold, "cites": cd, "cite_exact": cite_ok, "passed": bool(passed),
+                         "fact_ok": bool(s.get("fact_overlap", 0.0) >= 0.5) if gold else None,
                          "loop": bool(s["has_loop"]), "ts_leak": bool(s["has_ts"]), "bleed": bool(s["has_bleed"]),
                          "excluded": bool(q.get("exclude_from_rank")), "response": raw}
     non_empty = len(queries) > 0
     if require_all_buckets:
         gates = {"cites_exact_all": non_empty and ans_total > 0 and ans_cite_ok == ans_total,
-                 "fact_overlap_all": non_empty and ans_total > 0 and ans_fact_ok == ans_total,
                  "abstention_all": abs_ok == abs_total and abs_total > 0,
                  "en_all": en_ok == en_total and en_total > 0, "zero_loops": loops == 0,
                  "zero_ts_bleed_malformed": ts == 0 and bleed == 0 and malformed == 0}
     else:
         gates = {"cites_exact_all": non_empty and (ans_total == 0 or ans_cite_ok == ans_total),
-                 "fact_overlap_all": non_empty and (ans_total == 0 or ans_fact_ok == ans_total),
                  "abstention_all": non_empty and (abs_total == 0 or abs_ok == abs_total),
                  "en_all": non_empty and (en_total == 0 or en_ok == en_total), "zero_loops": non_empty and loops == 0,
                  "zero_ts_bleed_malformed": non_empty and ts == 0 and bleed == 0 and malformed == 0}
     return {"n": len(queries), "ans_total": ans_total, "ans_exact_cite_ok": ans_cite_ok, "ans_fact_ok": ans_fact_ok, "abs_total": abs_total,
             "abs_ok": abs_ok, "abs_false_cite": abs_false_cite, "en_total": en_total, "en_ok": en_ok, "loops": loops,
             "ts_leaks": ts, "bleed": bleed, "malformed_cite": malformed, "gates": gates, "pass": all(gates.values()),
+            "fact_advisory": ("missing" if ans_total == 0 else "pass" if ans_fact_ok >= min(11, ans_total) else "below-min"),
             "rows": rows}

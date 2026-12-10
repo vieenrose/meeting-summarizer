@@ -216,7 +216,7 @@ class Engine:
         # Like Engine::generate, the terminating stop token IS included in the returned token list.
         if not self.h:
             raise RuntimeError("Engine closed")
-        out_cap = out_cap or max_new
+        out_cap = max_new if out_cap is None else out_cap   # explicit out_cap=0 honored (R2-P2-2)
         stops = stops or ()
         arr = (C.c_int * len(ids))(*ids)
         st_arr = (C.c_int * max(1, len(stops)))(*stops)

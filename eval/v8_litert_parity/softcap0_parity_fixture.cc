@@ -665,6 +665,12 @@ static void set_stop_after_logits(int pos, int tok, float* L, int V) {
     }
 }
 
+static void set_neginf_logits(int pos, int tok, float* L, int V) {
+    (void)pos; (void)tok;
+    for (int i = 0; i < V; ++i) L[i] = -100.0f + 0.01f * (float)(i % 7);
+    L[5] = -INFINITY;  // excluded reduced-vocab token: must stay -INFINITY under softcap=30
+}
+
 struct CaseResult {
     std::vector<int> out;
     std::string reason;
@@ -826,8 +832,18 @@ int main() {
           "n=" + std::to_string(I.out.size()) + " engine_reason=" + I.reason + " shim_reason=" + J.reason +
           (I.out == J.out ? "" : " shim_n=" + std::to_string(J.out.size())));
 
+    // 8. softcap=30 preserves -INFINITY: engine and shim agree, and the -inf token is never chosen
+    auto K = run_engine(dir, pieces, texts, flags, prompt, 4, 0.0f, 1, 1.0f, 3u, {}, set_neginf_logits, 30.0f);
+    auto Lr = run_shim(dir, pieces, texts, flags, prompt, 4, 0.0f, 1, 1.0f, 3u, nullptr, -1, nullptr, 0, 30.0f,
+                       set_neginf_logits);
+    bool no_neginf = !K.out.empty() && !Lr.out.empty();
+    for (int tk : K.out) no_neginf = no_neginf && tk != 5;
+    for (int tk : Lr.out) no_neginf = no_neginf && tk != 5;
+    check(K.out == Lr.out && no_neginf, "SOFTCAP30_NEG_INF_PARITY",
+          "engine=[" + vec_s(K.out) + "] shim=[" + vec_s(Lr.out) + "] (token 5 is -INFINITY, must never appear)");
+
     cleanup_mock_model_dir(dir);
     if (g_fail) { printf("SOFTCAP0_FIXTURE FAIL failed_checks=%d\n", g_fail); return 1; }
-    printf("SOFTCAP0_FIXTURE OK checks=7\n");
+    printf("SOFTCAP0_FIXTURE OK checks=8\n");
     return 0;
 }
