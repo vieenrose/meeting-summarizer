@@ -24,10 +24,11 @@ Loss: `-logσ(β[Σw_w·Δ_w/Σw_w − Σw_l·Δ_l/Σw_l]) + λ·NLL_u + 25·max
   reported as `g6_fact_advisory` (`pass`/`below-min`/`missing`) in the report line. A missing fact
   score is reported `missing`, never counted as a pass.
 - **G5 KL direction:** forward KL `KL(g1_v4 || student)` on greedy `g1_v4` continuations
-  (`F.kl_div(log q_student, p_g1)`), threshold `KL_MAX = 0.080` nats/token applies to that direction.
+  (`F.kl_div(log q_student, p_g1)`), threshold `KL_MAX = 0.0790` nats/token applies to that direction.
   The training barrier is a different quantity: reverse-KL k3 proxy `KL(student || g1_v4)` on pair
   tokens (`train_span_lndpo_v4.kl_k3`), kept as a cheap proxy — the barrier staying off does not
   guarantee G5 passes.
 - **Overlap check is mandatory:** `assemble_pairs(..., overlap_check=None)` runs the vendored
-  `strict_overlap_check` by default; only tests pass an explicit mock. `--clean-weight` default
-  stays `1.0` (owner decision on 0.15 vs 1.0 still open).
+  `strict_overlap_check` by default; only tests pass an explicit mock. `--clean-weight-repair` default `0.15`, `--clean-weight-spark` default `0.20`
+  (Carbon binding W_CLEAN arbitration; `U_OTHER=0.50`, lam repair `0.35` / spark `0.25`).
+  Legacy `--clean-weight`, when passed explicitly, overrides the repair weight only.

@@ -59,13 +59,15 @@ DOMAIN_QUOTAS = {
 }
 LENGTH_RATIO = (0.75, 1.33)  # len(y_l)/len(y_w) window for Spark-gated pairs (labels are length-noisy)
 STRATUM_META = {
-    "brief_repair": ("BRIEF_500", "span_repair", 0.30),
-    "brief_spark": ("BRIEF_500", "span_spark", 0.30),
+    "brief_repair": ("BRIEF_500", "span_repair", 0.35),
+    "brief_spark": ("BRIEF_500", "span_spark", 0.25),
     "rag_abs": ("RAG_ABS", "prefix", 0.50),
     "rag_ans_cite": ("RAG_ANS_CITE", "uniform", 0.50),
     "title": ("TITLE", "uniform", 0.50),
 }
 CITE_RE = re.compile(r"\[M\d+\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|\s*\d+:\d{2}(?::\d{2})?\]")
+ANY_TS_BRACKET_RE = re.compile(r"[\[［]\d{1,2}:\d{2}(?::\d{2})?(?:\s*[,，、]\s*\d{1,2}:\d{2}(?::\d{2})?)*[\]］]")
+H2_PREFIX_RE = re.compile(r"^##[ \t]+(?=\S)")
 BARE_CITE_RE = re.compile(r"(?m)^\s*\[?M\d+\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|\s*\d+:\d{2}(?::\d{2})?\]?\s*$")
 ABS_MARKERS = ("未提及", "資訊不足", "無法確認", "沒有提到", "無法回答", "矛盾")
 
@@ -73,6 +75,19 @@ ABS_MARKERS = ("未提及", "資訊不足", "無法確認", "沒有提到", "無
 # =============================================================================================
 # Pure helpers (unit-tested)
 # =============================================================================================
+def _scratch_paths():
+    """Shared scratch import paths (defined in eval_stage4_7gates; imported lazily to avoid cycles)."""
+    from eval_stage4_7gates import _scratch_paths as _sp
+    return _sp()
+
+
+def _assert_single_bos(ids, tok):
+    bos = getattr(tok, "bos_token_id", None)
+    if bos is not None and hasattr(ids, "shape") and ids.shape[1] >= 1:
+        assert int(ids[0, 0]) == int(bos), "expected leading <bos>"
+        assert ids.shape[1] < 2 or int(ids[0, 1]) != int(bos), "double <bos> tokenization skew"
+
+
 def load_jsonl(path):
     with open(path, "r", encoding="utf-8") as f:
         return [json.loads(l) for l in f if l.strip()]
@@ -122,10 +137,20 @@ def sentence_char_spans(text, idxs):
     return spans
 
 
+def _strip_line_for_count(ln):
+    """Match eval/qa_score_v8.strip_citations_and_format: strip citations/timestamps; on ``## `` headings
+    strip only the marker, COUNTING the heading title characters."""
+    ln = CITE_RE.sub("", ln)
+    ln = ANY_TS_BRACKET_RE.sub("", ln)
+    m = H2_PREFIX_RE.match(ln)
+    if m:
+        ln = ln[m.end():]
+    return ln
+
+
 def stripped_chars(text):
-    """Body length without ``##`` header lines, whitespace and citations."""
-    body = "".join(ln for ln in text.split("\n") if not ln.lstrip().startswith("##"))
-    return len(re.sub(r"\s+", "", CITE_RE.sub("", body)))
+    """Stripped-char count matching qa_score_v8: heading titles counted, ``##`` marker/citations/timestamps/whitespace removed."""
+    return sum(len(re.sub(r"\s+", "", _strip_line_for_count(ln))) for ln in text.split("\n"))
 
 
 def tail_span_after(text, limit=STRIPPED_CAP):
@@ -134,10 +159,16 @@ def tail_span_after(text, limit=STRIPPED_CAP):
     for ln in text.split("\n"):
         line_start = pos
         pos += len(ln) + 1
-        if ln.lstrip().startswith("##"):
-            continue
-        for off, ch in enumerate(ln):
-            if ch.isspace():
+        m = H2_PREFIX_RE.match(ln)
+        start_off = m.end() if m else 0
+        # spans in ln to skip (citations / timestamp brackets)
+        skip = [(mm.start(), mm.end()) for mm in CITE_RE.finditer(ln)] + [(mm.start(), mm.end()) for mm in ANY_TS_BRACKET_RE.finditer(ln)]
+        def _skipped(o):
+            return any(a <= o < b for a, b in skip)
+        for off in range(start_off, len(ln)):
+            if _skipped(off):
+                continue
+            if ln[off].isspace():
                 continue
             count += 1
             if count > limit:
@@ -230,13 +261,29 @@ def synth_bare_cite_pairs(rows, n=N_BARE, seed=7):
     return pairs
 
 
+def _src_question(src):
+    q = src.get("question") or src.get("query") or ""
+    if q:
+        return q
+    for m in reversed(src.get("messages", []) or []):
+        if m.get("role") == "user":
+            c = m.get("content", "")
+            if isinstance(c, str) and c.strip():
+                return c.strip()
+    return ""
+
+
 def make_pair(stratum, pid, src, chosen, rejected, bucket=None, spark_n_bad=None, bad_spans=None):
+    from overlap_scrubber import extract_row_sids
     task, mode, lam = STRATUM_META[stratum]
+    sids = sorted(set(src.get("sids", []) or []) | extract_row_sids(src))
     pair = {
-        "id": pid, "src_id": src["id"], "sids": src.get("sids", []), "task_type": task,
+        "id": pid, "src_id": src["id"], "sids": sids, "task_type": task,
         "bucket": bucket or stratum, "nll_weight": lam, "messages": src["messages"],
         "chosen": chosen, "rejected": rejected, "stratum": stratum, "weight_mode": mode,
         "lambda_nll": lam, "domain": domain_of(src),
+        "question": _src_question(src), "query": src.get("query") or src.get("question") or "",
+        "excerpts": src.get("excerpts", []) or [],
     }
     if spark_n_bad is not None:
         pair["spark_n_bad"] = spark_n_bad
@@ -350,10 +397,8 @@ def assemble_pairs(cands_by_stratum, counts=None, domain_quotas=None, seed=13, o
 def strict_overlap_check(rows):
     """Zero overlap vs dev / v8test / v6test / eval sets via the vendored overlap_scrubber (same dir)."""
     from overlap_scrubber import assert_strict_zero_overlap, load_all_exclusions
-    shaped = []
-    for r in rows:
-        shaped.append({"id": r["id"], "sids": [s.split("__p")[0] for s in r.get("sids", [])]})
-    return assert_strict_zero_overlap(shaped, load_all_exclusions())
+    # Pass FULL pair dicts (id+src_id+sids+question/query+excerpts) — stripping fields neutralized qid/question/snippet checks.
+    return assert_strict_zero_overlap([dict(r) for r in rows], load_all_exclusions())
 
 
 # =============================================================================================
@@ -442,7 +487,8 @@ def cmd_rollout(args):
             if (r["id"], k) in done:
                 continue
             p_str = tok.apply_chat_template(r["messages"], tokenize=False, add_generation_prompt=True, enable_thinking=False)
-            ids = tok.encode(p_str, return_tensors="pt").to("cuda:0")
+            ids = tok.encode(p_str, return_tensors="pt", add_special_tokens=False).to("cuda:0")
+            _assert_single_bos(ids, tok)
             procs = [DryMfaLogitsProcessorV3(tok, prompt_len=ids.shape[1], multiplier=0.8, base=1.75, allowed_length=2)]
             if mode == "BRIEF_500":
                 procs.append(BriefStructGuardV3(tok, prompt_len=ids.shape[1]))
@@ -619,7 +665,7 @@ def cmd_assemble(args):
 def cmd_selftest(_):
     rows = [{"id": f"ans{i}", "sids": [f"ivod_{i}"], "mode": "RAG_QA", "rag_cell": "m_cite_zh_ans",
              "messages": [{"role": "user", "content": "q"}],
-             "completion": f"財政部表示稅收成長{i}成，主因是出口回升 [M1 | 2026-08-15 | 0:{i:02d}]"} for i in range(20)]
+             "completion": f"財政部表示稅收成長{i}成，主因是出口回升且內部需求同步改善 [M1 | 2026-08-15 | 0:{i:02d}]"} for i in range(20)]  # prose>=20 for all i (selftest fix)
     pairs = synth_bare_cite_pairs(rows, n=12)
     if not (len(pairs) == 12 and all((is_bare_cite(p['rejected']) and (not is_bare_cite(p['chosen'])) for p in pairs))):
         raise ValueError("validation failed: len(pairs) == 12 and all((is_bare_cite(p['rejected']) and (not is_bare_cite(p['chosen'])) for p in pairs))")

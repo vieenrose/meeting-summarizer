@@ -70,6 +70,13 @@ def load_all_exclusions(data_dir=DATA_DIR, day1_dir=DAY1_DIR, fixed_rag_dev16=FI
 
     b11_items = json.loads(pathlib.Path(probe11_json).read_text(encoding="utf-8"))["check_b"]
     b20_items = json.loads(pathlib.Path(dev20_json).read_text(encoding="utf-8"))
+    # Union official repo dev_rag_20 (eval/v8_day4/dev_rag_20.json) if present beside this file's eval/ dir.
+    _repo_dev20 = pathlib.Path(__file__).resolve().parents[1] / "v8_day4" / "dev_rag_20.json"
+    if _repo_dev20.is_file() and _repo_dev20.resolve() != pathlib.Path(dev20_json).resolve():
+        try:
+            b20_items = b20_items + json.loads(_repo_dev20.read_text(encoding="utf-8"))
+        except Exception:
+            pass
     b_sids: set[str] = set(); b_qids: set[str] = set(); b_qs: set[str] = set(); b_snips: set[str] = set()
     for q in b11_items + b20_items:
         b_qids.add(q["id"]); b_qs.add(q["question"].strip())
@@ -135,11 +142,13 @@ def assert_strict_zero_overlap(rows: list[dict[str, Any]], excl: dict[str, set[s
               "qid_ov": 0, "question_ov": 0, "snippet_ov": 0}
     for r in rows:
         rsids = extract_row_sids(r)
+        if not rsids:
+            raise ValueError(f"ZERO-OVERLAP: row {r.get('id','?')!r} has empty sids (extract_row_sids empty); refusing fail-open")
         counts["v8test_sid_ov"] += len(rsids & excl["v8_sids"])
         counts["v6test_sid_ov"] += len(rsids & excl["v6_sids"])
         counts["v5_dev_test_sid_ov"] += len(rsids & excl["v5_dev_and_test"])
         counts["eval_sid_ov"] += len(rsids & (excl["rag16_sids"] | excl["b_sids"] | excl["check_a_sids"]))
-        if r.get("id", "") in excl["all_qids"]:
+        if r.get("id", "") in excl["all_qids"] or r.get("src_id", "") in excl["all_qids"]:
             counts["qid_ov"] += 1
         qtxt = (r.get("question") or r.get("query") or "").strip()
         if qtxt and qtxt in excl["all_qs"]:

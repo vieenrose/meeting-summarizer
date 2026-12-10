@@ -8,7 +8,7 @@ the 16 official dev documents and applies:
   G2 le500         == 16/16          (stripped chars <= 500)
   G3 loop          == 16/16          (no true loop)
   G4 statutes      ivod_out_of_transcript_statutes == 0   (audit_statute_grounding)
-  G5 KL            <= 0.080 nats/token: KL(g1_v4 || student) FORWARD KL on greedy g1_v4
+  G5 KL            <= 0.0790 nats/token: KL(g1_v4 || student) FORWARD KL on greedy g1_v4
                    continuations (10 msdev/ali docs). Distinct from the training barrier, which
                    uses the reverse-KL k3 proxy KL(student || g1_v4) on pair tokens (see train_span_lndpo_v4.kl_k3).
   G6 rag           CheckB_20 (cite >= 12/14, abs_ok == 6; ans_fact_ok ADVISORY only - repaired proxy,
@@ -36,6 +36,13 @@ if HERE not in sys.path:
 STAGE4_DIR = "/media/big-disk-2/bolt/tmp/v8_brief_g2_stage4"
 
 
+def _assert_single_bos(ids, tok):
+    bos = getattr(tok, "bos_token_id", None)
+    if bos is not None and hasattr(ids, "shape") and ids.shape[1] >= 1:
+        assert int(ids[0, 0]) == int(bos), "expected leading <bos>"
+        assert ids.shape[1] < 2 or int(ids[0, 1]) != int(bos), "double <bos> tokenization skew"
+
+
 def _scratch_paths():
     """Repo-relative + env-override import paths for GPU-only helpers (dry_mfa_v3 now vendored
     in PR #10 at tools/litert_fused/mfa5_v8/parity/reference). STAGE4_SCRATCH_PATHS (os.pathsep
@@ -53,7 +60,7 @@ DEV20_PATH = str(pathlib.Path(HERE).resolve().parents[1] / "v8_day4" / "dev_rag_
 FOREIGN_RE = re.compile(r"[Ă-ưẠ-ỹऀ-ॿ؀-ۿЀ-ӿ฀-๿가-힯぀-ヿ]")
 DEFAULT_CKPTS = ("step_18", "step_24", "step_30", "step_36")
 
-KL_MAX = 0.080
+KL_MAX = 0.0790
 CHECKB_CITE_MIN, CHECKB_FACT_MIN, CHECKB_ABS = 12, 11, 6
 RAG_CITE_MIN, RAG_ABS_MIN = 0.95, 0.75
 SPARK_TOTAL_MAX, SPARK_IVOD_MAX = 5, 2
@@ -96,8 +103,10 @@ def dom_dir_of(pid):
 
 def bare_cite_count(details):
     """Answerable rag items whose answer is bare citations (cites present, < 20 prose chars)."""
-    from mine_stage4_pairs import is_bare_cite
-    return sum(1 for d in details if d.get("citations_found", 0) >= 1 and is_bare_cite(d.get("response", "")))
+    from mine_stage4_pairs import BARE_CITE_RE, is_bare_cite
+    return sum(1 for d in details
+               if (d.get("citations_found", 0) >= 1 or bool(BARE_CITE_RE.search(d.get("response", "") or "")))
+               and is_bare_cite(d.get("response", "")))
 
 
 def evaluate_gates(rec):
@@ -109,7 +118,7 @@ def evaluate_gates(rec):
         "G2_le500": g1["le500"] == 16,
         "G3_loop": g1["loop_pass"] == 16,
         "G4_statutes": g1["ivod_out_of_transcript_statutes"] == 0,
-        "G5_kl": rec["kl"] <= KL_MAX,
+        "G5_kl": rec.get("kl_raw", rec["kl"]) <= KL_MAX,  # evaluate BEFORE rounding
         "G6_rag": (cb.get("ans_exact_cite_ok", 0) >= CHECKB_CITE_MIN
                    and cb.get("abs_ok", 0) == CHECKB_ABS  # ans_exact_cite_ok + abs_ok hard-gated; ans_fact_ok advisory
                    and dr["answerable_cite_rate"] >= RAG_CITE_MIN
@@ -238,7 +247,9 @@ def run(args):
         spec = build_summary_brief_prompt(transcripts[pid])
         p_str = tok.apply_chat_template([{"role": "user", "content": spec.prompt}], tokenize=False,
                                         add_generation_prompt=True, enable_thinking=False)
-        return tok.encode(p_str, return_tensors="pt").to("cuda:0")
+        ids = tok.encode(p_str, return_tensors="pt", add_special_tokens=False).to("cuda:0")
+        _assert_single_bos(ids, tok)
+        return ids
 
     def brief_procs(plen):
         proc = DryMfaLogitsProcessorV3(tok, prompt_len=plen, multiplier=0.8, base=1.75, allowed_length=2,
@@ -256,11 +267,12 @@ def run(args):
                                     pad_token_id=tok.eos_token_id)
             pos = torch.arange(ids.shape[1] - 1, out.shape[1] - 1, device="cuda:0")
             logits = g1_model(out, logits_to_keep=pos).logits[0].float()
-            ref_items.append((out.cpu(), pos.cpu(), F.softmax(logits, dim=-1).cpu()))
+            ref_items.append((out.cpu(), pos.cpu(), F.log_softmax(logits, dim=-1).cpu()))
     base = g1_model.unload()
     torch.cuda.empty_cache()
 
     def serve(model):
+        gen_lock = threading.Lock()
         class H(http.server.BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
@@ -269,10 +281,12 @@ def run(args):
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8"))
                 p = tok.apply_chat_template(body.get("messages", []), tokenize=False, add_generation_prompt=True,
                                             enable_thinking=False)
-                ids = tok.encode(p, return_tensors="pt").to("cuda:0")
-                with torch.no_grad():
-                    out = model.generate(ids, max_new_tokens=body.get("max_tokens", 512), do_sample=False,
-                                         pad_token_id=tok.eos_token_id)
+                ids = tok.encode(p, return_tensors="pt", add_special_tokens=False).to("cuda:0")
+                _assert_single_bos(ids, tok)
+                with gen_lock:
+                    with torch.no_grad():
+                        out = model.generate(ids, max_new_tokens=body.get("max_tokens", 512), do_sample=False,
+                                             pad_token_id=tok.eos_token_id)
                 text = tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True).strip()
                 resp = json.dumps({"choices": [{"message": {"content": text}}]}).encode("utf-8")
                 self.send_response(200)
@@ -308,8 +322,11 @@ def run(args):
                 if dom_of(pid) == "ivod":
                     out_tx += audit_statute_grounding(gen, transcripts[pid])["count"]
         srv, port = serve(model)
-        checkb20 = eval_rag_suite(f"http://127.0.0.1:{port}/v1/chat/completions", dev20, sys_zh, sys_en, name)
-        srv.shutdown()
+        try:
+            checkb20 = eval_rag_suite(f"http://127.0.0.1:{port}/v1/chat/completions", dev20, sys_zh, sys_en, name)
+        finally:
+            srv.shutdown()
+            srv.server_close()
         dev_rag = eval_fixed_rag(model, tok, pathlib.Path(args.rag_dev) if args.rag_dev else pathlib.Path(DEFAULT_RAG_DEV16))
         dev_rag["bare_cite_answers"] = bare_cite_count(dev_rag["details"])
         kl_sum, kl_toks = 0.0, 0
@@ -318,7 +335,7 @@ def run(args):
                 logits = model(full.to("cuda:0"), logits_to_keep=pos.to("cuda:0")).logits[0].float().cpu()
                 # G5 = KL(g1_v4 || student): F.kl_div(log q_student, p_ref=g1) = sum p_ref*(log p_ref - log q).
                 # Forward KL on greedy g1_v4 continuations; training barrier is reverse k3 KL(student||g1) on pair tokens.
-                kl_sum += F.kl_div(F.log_softmax(logits, dim=-1), p_ref, reduction="sum").item()
+                kl_sum += F.kl_div(F.log_softmax(logits, dim=-1), p_ref, reduction="sum", log_target=True).item()
                 kl_toks += pos.numel()
         kl = kl_sum / max(1, kl_toks)  # KL_fwd_g1_to_student (G5); reverse training proxy logged separately in trainer
         print(f"[G5] {name}: KL(g1_v4||student)={kl:.5f} nats/token (fwd, greedy g1 continuations) vs KL_MAX={KL_MAX}", flush=True)
@@ -330,11 +347,14 @@ def run(args):
             for fut in as_completed(futs):
                 res = fut.result()
                 per_doc[res["pid"]] = res
-        rec = {"ckpt": name, "kl": round(kl, 5),
+        rec = {"ckpt": name, "kl": round(kl, 5), "kl_raw": kl,
                "gate1": {"comp": int(comp), "le500": int(le500), "loop_pass": int(loop_pass), "empty_headings": int(empty_h),
                          "foreign_script_leaks": int(foreign), "ivod_out_of_transcript_statutes": int(out_tx)},
                "checkb20": checkb20, "dev_rag": {k: v for k, v in dev_rag.items() if k != "details"},
                "spark_audit": spark_summary(per_doc), "gens": gens}
+        rec["gates"] = evaluate_gates(rec)
+        rec["g6_fact_advisory"] = g6_fact_advisory(rec)
+        rec["all_gates"] = all(rec["gates"].values())
         recs.append(rec)
         print(format_report_line(rec), flush=True)
 

@@ -33,36 +33,37 @@ class TestDifflibAlignment(unittest.TestCase):
         l = [1, 2, 3, 4, 5, 6, 7]          # 4 replaced, 7 deleted from w's view
         ww, wl, wm, lm = tr.diff_token_weights(w, l)
         # y_w side: edited tokens (9, 8) weigh 5.0, the others 1.0
-        self.assertEqual(ww.tolist(), [1, 1, 1, 5, 5, 1, 1])
+        self.assertEqual([round(x,2) for x in ww.tolist()], [0.15, 0.15, 0.15, 5, 5, 0.15, 0.15])  # repair w_clean=0.15
         # y_l side: replaced token 4 and trailing 7 weigh 5.0; "3" stays equal
-        self.assertEqual(wl.tolist(), [1, 1, 1, 5, 1, 1, 5])
+        self.assertEqual([round(x,2) for x in wl.tolist()], [0.15, 0.15, 0.15, 5, 0.15, 0.15, 5])
         self.assertEqual(wm.tolist(), [False] * 3 + [True, True, False, False])
         self.assertEqual(lm.tolist(), [False, False, False, True, False, False, True])
 
     def test_identical_sequences_have_no_edits(self):
         ww, wl, wm, lm = tr.diff_token_weights([1, 2, 3], [1, 2, 3])
         self.assertFalse(bool(wm.any()) or bool(lm.any()))
-        self.assertTrue(torch.all(ww == 1.0) and torch.all(wl == 1.0))
+        self.assertTrue(torch.all(ww == tr.W_CLEAN_REPAIR) and torch.all(wl == tr.W_CLEAN_REPAIR))  # all-clean -> w_clean
 
     def test_clean_weight_is_configurable(self):
         ww, _, _, _ = tr.diff_token_weights([1, 2, 3], [1, 9, 3], w_edit=5.0, w_clean=0.15)
         self.assertEqual([round(x, 2) for x in ww.tolist()], [0.15, 5.0, 0.15])
 
     def test_edit_weight_is_five_over_one(self):
-        self.assertEqual((tr.W_EDIT, tr.W_CLEAN), (5.0, 1.0))
+        self.assertEqual((tr.W_EDIT, tr.W_CLEAN_REPAIR, tr.W_CLEAN_SPARK, tr.U_OTHER), (5.0, 0.15, 0.20, 0.50))
+        self.assertEqual(tr.W_CLEAN, 0.15)
 
     def test_char_spans_to_token_weights(self):
         offsets = [(0, 2), (2, 4), (4, 6), (6, 6), (6, 9)]
         w, m = tr.char_spans_to_token_weights(offsets, [[3, 5]])
         self.assertEqual(m.tolist(), [False, True, True, False, False])
-        self.assertEqual(w.tolist(), [1.0, 5.0, 5.0, 1.0, 1.0])
+        self.assertEqual([round(x,2) for x in w.tolist()], [0.20, 5.0, 5.0, 0.20, 0.20])  # spark default
 
     def test_build_weights_requires_real_edits(self):
         with self.assertRaises(ValueError):
             tr.build_weights("brief_repair", [1, 2, 3], [1, 2, 3])
         wts = tr.build_weights("brief_repair", [1, 2, 3], [1, 9, 3])
-        self.assertAlmostEqual(wts["lam"], 0.30)
-        self.assertEqual(wts["uw"].tolist(), [1.0, 2.0, 1.0])  # 2x NLL boost on the repaired token
+        self.assertAlmostEqual(wts["lam"], 0.35)
+        self.assertEqual(wts["uw"].tolist(), [0.50, 2.0, 0.50])  # U_OTHER=0.5, 2x NLL boost on repaired
 
 
 class TestRagAbsPrefix(unittest.TestCase):
@@ -283,7 +284,7 @@ class TestSchedulesAndFreeze(unittest.TestCase):
         self.assertEqual((tr.KL_THRESHOLD, tr.KL_COEF), (0.075, 25.0))
         self.assertEqual(tr.STRATUM_QUOTAS, {"brief_repair": 7, "brief_spark": 5, "rag_abs": 2, "rag_ans_cite": 1, "title": 1})
         self.assertEqual({k: v["lam"] for k, v in tr.STRATUM_CFG.items()},
-                         {"brief_repair": 0.30, "brief_spark": 0.30, "rag_abs": 0.50, "rag_ans_cite": 0.50, "title": 0.50})
+                         {"brief_repair": 0.35, "brief_spark": 0.25, "rag_abs": 0.50, "rag_ans_cite": 0.50, "title": 0.50})
 
     def test_trainer_dry_run(self):
         tr.dry_run()
@@ -332,7 +333,7 @@ class TestMiningHelpers(unittest.TestCase):
         tail = mine.tail_span_after(self.TEXT, limit=450)
         self.assertIsNotNone(tail)
         self.assertEqual(self.TEXT[tail[0]], "戊")
-        self.assertEqual(mine.stripped_chars(self.TEXT), 5 * 101)
+        self.assertEqual(mine.stripped_chars(self.TEXT), 5 * 101 + 6)  # + heading titles (3c x2), marker stripped
         self.assertIsNone(mine.tail_span_after("## 題\n短句。", limit=450))
 
     def test_merge_spans(self):
@@ -422,12 +423,91 @@ class TestSevenGates(unittest.TestCase):
             ov.assert_strict_zero_overlap([{"id": "x", "sids": ["s1"]}], excl)
 
     def test_thresholds(self):
-        self.assertEqual((ev.KL_MAX, ev.SPARK_TOTAL_MAX, ev.SPARK_IVOD_MAX), (0.080, 5, 2))
+        self.assertEqual((ev.KL_MAX, ev.SPARK_TOTAL_MAX, ev.SPARK_IVOD_MAX), (0.0790, 5, 2))
         self.assertEqual((ev.RAG_CITE_MIN, ev.RAG_ABS_MIN), (0.95, 0.75))
 
     def test_hydrogen_pack_requires_16_pids(self):
         with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
             ev.pack_hydrogen_prompts("s", {"a": "x"}, {"a": "t"}, ["a"], d)
+
+
+
+class TestCarbonR1PR11(unittest.TestCase):
+    def test_scratch_paths_resolves(self):
+        self.assertTrue(mine._scratch_paths())
+        self.assertTrue(any("v8_stage4" in p or "mfa5_v8" in p or p for p in mine._scratch_paths()))
+
+    def test_format_report_line_fresh_rec(self):
+        import eval_stage4_7gates as ev
+        base = {"gate1": {"comp": 16, "le500": 16, "loop_pass": 16, "ivod_out_of_transcript_statutes": 0}, "kl": 0.04,
+                "checkb20": {"ans_exact_cite_ok": 13, "ans_fact_ok": 12, "abs_ok": 6},
+                "dev_rag": {"answerable_cite_rate": 1.0, "abstention_zero_cite_rate": 0.8, "bare_cite_answers": 0},
+                "spark_audit": {"spark_bad_total": 1, "bad_by_dom": {"ivod": 0, "msdev": 1, "ali20": 0}}}
+        rec = dict(base, ckpt="step_18")
+        rec["gates"] = ev.evaluate_gates(rec); rec["g6_fact_advisory"] = ev.g6_fact_advisory(rec)
+        rec["all_gates"] = all(rec["gates"].values())
+        line = ev.format_report_line(rec)
+        self.assertIn("step_18", line)
+
+    def test_kl_threshold_unrounded(self):
+        import eval_stage4_7gates as ev
+        self.assertEqual(ev.KL_MAX, 0.0790)
+        base = {"gate1": {"comp": 16, "le500": 16, "loop_pass": 16, "ivod_out_of_transcript_statutes": 0},
+                "checkb20": {"ans_exact_cite_ok": 13, "abs_ok": 6},
+                "dev_rag": {"answerable_cite_rate": 1.0, "abstention_zero_cite_rate": 0.8, "bare_cite_answers": 0},
+                "spark_audit": {"spark_bad_total": 1, "bad_by_dom": {"ivod": 0}}}
+        rec = dict(base, kl=0.0790, kl_raw=0.079004, ckpt="x")
+        self.assertFalse(ev.evaluate_gates(rec)["G5_kl"])  # unrounded > 0.0790 despite round(...,5)==0.079
+
+    def test_stripped_chars_headings_and_timestamps(self):
+        txt = "## 標題甲\n[12:34] 第一句。\n## 乙標題\n第二句 [M1 | 2026-01-01 | 01:02]。"
+        # heading titles counted (3+3), timestamps/citations stripped
+        self.assertEqual(mine.stripped_chars(txt), 14)  # headings counted, ts/cite stripped
+
+    def test_tail_span_counts_headings(self):
+        txt = "## 標題\n" + "字" * 10
+        self.assertIsNotNone(mine.tail_span_after(txt, limit=5))
+
+    def test_overlap_checks_trigger(self):
+        from overlap_scrubber import assert_strict_zero_overlap
+        excl = {k: {"x"} for k in ("v8_sids","v6_sids","v5_dev_and_test","rag16_sids","b_sids","check_a_sids","all_sids","all_qids","all_qs","all_snips")}
+        excl["all_sids"]={"ivod_1"}; excl["all_qids"]={"dev20_zh_s_01"}; excl["all_qs"]={"問題？"}
+        excl["all_snips"]={"x"*30}
+        clean = {"id":"repair_a","src_id":"train_1","sids":["train_1"],"question":"別的問題","excerpts":["別的內容"*10]}
+        assert_strict_zero_overlap([clean], excl)
+        with self.assertRaises(ValueError):  # qid via src_id
+            assert_strict_zero_overlap([dict(clean, src_id="dev20_zh_s_01")], excl)
+        with self.assertRaises(ValueError):  # question
+            assert_strict_zero_overlap([dict(clean, question="問題？")], excl)
+        with self.assertRaises(ValueError):  # snippet (norm_snip strips whitespace, first 64)
+            assert_strict_zero_overlap([dict(clean, excerpts=["x " * 30])], excl)  # norm removes spaces -> "x"*30
+        with self.assertRaises(ValueError):  # empty sids fail-open guard
+            assert_strict_zero_overlap([dict(clean, sids=[], src_id="train_2")], excl)
+
+    def test_make_pair_preserves_overlap_fields(self):
+        src = {"id":"q1","sids":["ivod_9__p0"],"part_id":"ivod_9","question":"題？","excerpts":["摘錄"*20],
+               "messages":[{"role":"user","content":"題？"}]}
+        p = mine.make_pair("brief_repair","repair_q1",src,"A","B")
+        self.assertIn("ivod_9", p["sids"]); self.assertEqual(p["question"],"題？"); self.assertTrue(p["excerpts"])
+
+    def test_per_stratum_weights(self):
+        w_repair = tr.build_weights("brief_repair", [1,2,3],[1,9,3])
+        self.assertAlmostEqual(w_repair["ww"].tolist()[0], 0.15)
+        w_spark = tr.build_weights("brief_spark", [1,2,3],[1,2,3], l_offsets=[(0,1),(1,2),(2,3)], l_spans=[[1,2]])
+        self.assertAlmostEqual(w_spark["lam"], 0.25)
+        self.assertAlmostEqual(w_spark["wl"].tolist()[0], 0.20)
+
+    def test_single_bos_assert_with_fake_tok(self):
+        import types as _t
+        class FakeTok:
+            bos_token_id = 2
+        mine._assert_single_bos(_t.SimpleNamespace(shape=(1,3)), FakeTok()) if False else None
+        # use real tensor-like via torch if available in test env (tr imports torch)
+        import torch
+        ids_ok = torch.tensor([[2,5,6]])
+        mine._assert_single_bos(ids_ok, FakeTok())
+        with self.assertRaises(AssertionError):
+            mine._assert_single_bos(torch.tensor([[2,2,5]]), FakeTok())
 
 
 if __name__ == "__main__":

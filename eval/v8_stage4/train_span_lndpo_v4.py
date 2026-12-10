@@ -21,7 +21,7 @@ Token weights:
   * rag_abs      : w = 3.0 on response tokens t < 10 (abstain switch), 0.5 afterwards, on both
                    sides; NLL u = 2.0 on t < 10, 1.0 elsewhere.
   * rag_ans_cite / title : uniform 1.0.
-  lambda_NLL = 0.30 on BRIEF_500, 0.50 on RAG_ABS / RAG_ANS_CITE / TITLE.
+  lambda_NLL = 0.35 brief_repair / 0.25 brief_spark (Carbon W_CLEAN arbitration), 0.50 others.
 
 Gradient: the batch loss is non-linear (sigmoid margins + batch-level barrier), so it is done in two
 passes. Pass 1 (no grad) gets every response log-prob; ``autograd.grad`` of the loss with respect to
@@ -70,19 +70,21 @@ EXPECTED_LORA_TENSORS = 516
 KL_THRESHOLD = 0.075
 KL_COEF = 25.0
 W_EDIT = 5.0          # difflib repaired / error tokens
-W_CLEAN = 1.0         # everything else (Carbon table says 0.15; task brief fixes 1.0; see --clean-weight)
+W_CLEAN_REPAIR = 0.15  # Carbon binding arbitration (PR #11 P1-2)
+W_CLEAN_SPARK = 0.20
+W_CLEAN = W_CLEAN_REPAIR  # legacy alias = repair default
 W_ABS_HEAD = 3.0
 W_ABS_TAIL = 0.5
 ABS_PREFIX_TOKENS = 10
 U_EDIT = 2.0          # NLL boost on repaired tokens (the "2x repaired-span boost")
-U_OTHER = 1.0
+U_OTHER = 0.50
 U_ABS_HEAD = 2.0
 
 # stratified batch: 12 BRIEF_500 (7 surgical repair + 5 Spark-gated) + 2 RAG_ABS + 1 RAG_ANS_CITE + 1 TITLE
 STRATUM_QUOTAS = {"brief_repair": 7, "brief_spark": 5, "rag_abs": 2, "rag_ans_cite": 1, "title": 1}
 STRATUM_CFG = {
-    "brief_repair": {"mode": "span_repair", "lam": 0.30},
-    "brief_spark": {"mode": "span_spark", "lam": 0.30},
+    "brief_repair": {"mode": "span_repair", "lam": 0.35},
+    "brief_spark": {"mode": "span_spark", "lam": 0.25},
     "rag_abs": {"mode": "prefix", "lam": 0.50},
     "rag_ans_cite": {"mode": "uniform", "lam": 0.50},
     "title": {"mode": "uniform", "lam": 0.50},
@@ -92,7 +94,7 @@ STRATUM_CFG = {
 # =============================================================================================
 # Pure math (unit-tested on CPU)
 # =============================================================================================
-def diff_token_weights(w_ids, l_ids, w_edit=W_EDIT, w_clean=W_CLEAN):
+def diff_token_weights(w_ids, l_ids, w_edit=W_EDIT, w_clean=W_CLEAN_REPAIR):
     """difflib token-span alignment between the chosen and rejected response token ids.
 
     y_w tokens in ``replace``/``insert`` opcodes (the repair) and y_l tokens in ``replace``/``delete``
@@ -122,7 +124,7 @@ def prefix_weights(n, k=ABS_PREFIX_TOKENS, w_head=W_ABS_HEAD, w_tail=W_ABS_TAIL)
     return torch.where(t < k, torch.tensor(float(w_head)), torch.tensor(float(w_tail)))
 
 
-def char_spans_to_token_weights(offsets, spans, w_in=W_EDIT, w_out=W_CLEAN):
+def char_spans_to_token_weights(offsets, spans, w_in=W_EDIT, w_out=W_CLEAN_SPARK):
     """Weight tokens whose [start, end) char offset overlaps any [s, e) span.
 
     ``offsets`` are per-token (start, end) char offsets relative to the response text; empty tokens
@@ -262,9 +264,11 @@ def per_token_grads(items, **kw):
 # Pair -> weights
 # =============================================================================================
 def build_weights(stratum, w_resp_ids, l_resp_ids, l_offsets=None, l_spans=None,
-                  w_edit=W_EDIT, w_clean=W_CLEAN):
+                  w_edit=W_EDIT, w_clean=None):
     """Returns dict(ww, wl, uw, lam) for one pair, from its stratum."""
     cfg = STRATUM_CFG[stratum]
+    if w_clean is None:
+        w_clean = W_CLEAN_REPAIR if stratum == "brief_repair" else W_CLEAN_SPARK if stratum == "brief_spark" else 1.0
     nw, nl = len(w_resp_ids), len(l_resp_ids)
     if cfg["mode"] == "span_repair":
         ww, wl, wm, lm = diff_token_weights(w_resp_ids, l_resp_ids, w_edit, w_clean)
@@ -346,12 +350,13 @@ def train_loop(model, device, batches, data, opt, steps, save_fn=None, log=print
             f"nll={stats['nll']:.4f} margin={stats['margin']:+.4f} kl_hat={stats['kl_hat']:.4f} "
             f"barrier={'ON' if stats['barrier_active'] else 'off'} gnorm={stats['grad_norm']:.3f} "
             f"elapsed={time.time() - t0:.1f}s")
-        if save_fn is not None and step in SAVE_STEPS:
+        if save_fn is not None and (step in SAVE_STEPS or step == steps):
             save_fn(step)
     return hist
 
 
-def prepare_data(rows, tok, ref, g1, w_edit=W_EDIT, w_clean=W_CLEAN, encode=None):
+def prepare_data(rows, tok, ref, g1, w_edit=W_EDIT, w_clean=None, w_clean_repair=None, w_clean_spark=None, encode=None):
+    # w_clean (legacy --clean-weight, when explicitly passed/not None) overrides W_CLEAN_REPAIR only.
     """Tokenise pairs, check them against the stored log-prob files and build all weights."""
     from precompute_stage4_logprobs import encode_pair
     encode = encode or encode_pair
@@ -370,9 +375,12 @@ def prepare_data(rows, tok, ref, g1, w_edit=W_EDIT, w_clean=W_CLEAN, encode=None
             raise ValueError("validation failed: rd['w_lp'].numel() == w_resp.numel() and gd['w_lp'].numel() == w_resp.numel()")
         if not (rd['l_lp'].numel() == l_resp.numel() and gd['l_lp'].numel() == l_resp.numel()):
             raise ValueError("validation failed: rd['l_lp'].numel() == l_resp.numel() and gd['l_lp'].numel() == l_resp.numel()")
+        _wc = w_clean
+        if _wc is None:
+            _wc = w_clean_repair if r["stratum"] == "brief_repair" else w_clean_spark if r["stratum"] == "brief_spark" else None
         wts = build_weights(r["stratum"], w_resp.tolist(), l_resp.tolist(),
                             l_offsets=e.get("l_offsets"), l_spans=r.get("l_bad_spans"),
-                            w_edit=w_edit, w_clean=w_clean)
+                            w_edit=w_edit, w_clean=_wc)
         data[pid] = {"w_ids": e["w_ids"], "l_ids": e["l_ids"], "p_len": p,
                      "rw": rd["w_lp"].float(), "rl": rd["l_lp"].float(),
                      "gw": gd["w_lp"].float(), "gl": gd["l_lp"].float(), **wts}
@@ -519,8 +527,10 @@ def main():
     ap.add_argument("--out-dir", default=DEFAULT_OUT)
     ap.add_argument("--steps", type=int, default=STEPS)
     ap.add_argument("--seed", type=int, default=101)
-    ap.add_argument("--clean-weight", type=float, default=W_CLEAN,
-                    help="weight of unchanged tokens in span strata (Carbon table: 0.15; brief: 1.0)")
+    ap.add_argument("--clean-weight", type=float, default=None,
+                    help="legacy override: when passed explicitly, overrides W_CLEAN_REPAIR (Carbon default 0.15)")
+    ap.add_argument("--clean-weight-repair", type=float, default=W_CLEAN_REPAIR)
+    ap.add_argument("--clean-weight-spark", type=float, default=W_CLEAN_SPARK)
     args = ap.parse_args()
 
     if args.dry_run:
@@ -546,7 +556,7 @@ def main():
         raise ValueError('log-prob files are stale')
 
     base, tok = load_day4e_32k(weight=1.0, device="cuda:0")
-    data = prepare_data(rows, tok, ref, g1, w_clean=args.clean_weight)
+    data = prepare_data(rows, tok, ref, g1, w_clean=args.clean_weight, w_clean_repair=args.clean_weight_repair, w_clean_spark=args.clean_weight_spark)
     model = PeftModel.from_pretrained(base, args.init_ckpt, is_trainable=True)
     n_train = assert_ple_frozen(model)
     print(f"PLE_FREEZE_OK: trainable_tensors={n_train}", flush=True)
@@ -555,8 +565,10 @@ def main():
     model.train()
     # LoRA dropout would make pass 1 and pass 2 differ; force it off so the two-pass gradient is exact.
     for m in model.modules():
-        if m.__class__.__name__ == "Dropout":
+        if isinstance(m, torch.nn.modules.dropout._DropoutNd):
             m.p = 0.0
+    if hasattr(model.config, "attention_dropout"):
+        model.config.attention_dropout = 0.0
 
     by = {}
     for r in rows:
