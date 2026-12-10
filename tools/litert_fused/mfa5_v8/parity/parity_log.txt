@@ -1,0 +1,24 @@
+reference : /media/big-disk-2/bolt/tmp/v8_brief_g2_stage4/dry_mfa_v3.py
+  sha256  : 0f3bf817a0802ede43ad38fb0ec741deec62c3a36d46663e7be81ff7f429782a
+tokenizer : /dev/shm/g0m_rco  (len=262144, eos=1)
+python breaker flags: 7373 breaker tokens (1s)
+C++ replay: 3.1s
+  ivod_11483__p0               steps= 253 identical= 253/253
+  ivod_11483__p1               steps= 186 identical= 186/186
+  moneyshow_20260709__p0       steps= 172 identical= 172/172
+  syn_frame_clone              steps=  47 identical=  47/47
+  syn_dup5_statute             steps=  61 identical=  61/61
+  syn_citations_unicode        steps=  70 identical=  70/70
+  syn_heading_flood            steps=  45 identical=  45/45
+  ramp_hardstop                steps= 440 identical= 440/440
+  ramp_hardstop_tw             steps= 343 identical= 343/343
+  ramp_dense                   steps= 665 identical= 665/665
+  ramp_dense_nl                steps= 799 identical= 799/799
+  random_ids                   steps= 160 identical= 160/160
+  random_bytes                 steps= 120 identical= 120/120
+  byte_special_interleave      steps=   8 identical=   8/8
+  emoji_bytes                  steps=  24 identical=  24/24
+python replay: 4s
+coverage (steps where the behaviour fired in the reference):
+  steps=3393  dry=580  ramp=32  hard_stop=470  tail18=6  frame_clone=1  h2_block=724  cjk_block=17  stripped_cmp=3393
+PARITY OK: 3393/3393 steps bit-identical (stripped length, decoded text, every logit's float32 bits) across 15 traces
