@@ -7,7 +7,7 @@ Per summary (`score_unit`) - every check has a boolean `pass`:
   language_fidelity   EN: router says en, <= 12 CJK characters and <= 10 per 100 English words;  zh-TW: router says zh-TW and
                       Simplified-only characters <= 0.5 % of CJK;  zh-CN: router says zh-CN and Traditional-only <= 0.5 %
                       (optionally also checked with OpenCC t2s)
-  length (crit2)      characters without [m:ss] anchors <= 2000 per 32k part (scripts/radar2_crit2.py formula)
+  length (crit2)      characters without [m:ss] anchors <= 2000 per 32k part (zh-TW, zh-CN) / 4500 (en) (scripts/radar2_crit2.py formula)
   topics (crit7)      3..6 "## " sections per part, no list lines (compact format)
   anchors             every [m:ss]/[h:mm:ss] well formed, seconds < 60, inside the meeting; >= 90 % of sentences anchored
   title               single line, 4..36 chars (zh) / 4..80 chars and <= 12 words (en), none of # [ ] " 「」, soft max
@@ -32,7 +32,11 @@ sys.path.insert(0, HERE)
 import lang_router as LR  # noqa: E402
 
 # ---- thresholds (initial values; the zh-TW Prime6 numbers on the same meetings are the calibration baseline) ------------
-CAP_CHARS_PER_PART = 2000          # crit2, same ceiling for every language (characters, whitespace counted, anchors excluded)
+# crit2 ceiling per language and per 32k part (characters, whitespace counted, anchors excluded). Owner decision (Item 129,
+# 2026-12-10): English 4,500 characters (~650-750 words) to match the information density of 2,000 CJK characters.
+CAP_CHARS_PER_PART = {LR.ZH_TW: 2000, LR.ZH_CN: 2000, LR.EN: 4500}
+DEFAULT_CAP_CHARS = 2000           # lang=None (backwards compatible)
+ML07G_FLOOR_CAP = {LR.ZH_TW: 1500, LR.ZH_CN: 1500, LR.EN: 3375}   # 1500 x 4500/2000; 0.07 x transcript chars needs no scaling
 TOPICS = (3, 6)                    # crit7, per part
 EN_MAX_CJK_PER_WORD = 0.10        # <= 10 CJK characters per 100 English words
 EN_MAX_CJK_CHARS = 12              # speaker names such as 王小明 in an English meeting
@@ -124,11 +128,18 @@ def check_language(lang, text, use_opencc=False):
     return v
 
 
-def check_length(prose, n_parts=1, tx_chars=None):
+def cap_for(lang=None):
+    return CAP_CHARS_PER_PART.get(lang, DEFAULT_CAP_CHARS)
+
+
+def check_length(prose, n_parts=1, tx_chars=None, lang=None):
+    """crit2: chars (anchors excluded) <= cap(lang) x n_parts. `lang=None` keeps the legacy 2000-char cap.
+    ML07G floor (informational, a decode-time rule): min(1500, 0.07 x transcript chars) for zh; English transcripts carry ~2.5x
+    more characters per fact, so 0.07 x transcript chars already scales and only the 1500 ceiling is scaled to 3375 (x 4500/2000)."""
     n = clen(prose)
-    floor = min(1500, 0.07 * tx_chars) if tx_chars else None      # ML07G decoding floor, informational
-    return {"chars": n, "cap": CAP_CHARS_PER_PART * n_parts, "pass": 0 < n <= CAP_CHARS_PER_PART * n_parts,
-            "min_floor_chars": floor, "below_floor": bool(floor and n < floor)}
+    cap = cap_for(lang) * n_parts
+    floor = min(ML07G_FLOOR_CAP.get(lang, 1500), 0.07 * tx_chars) if tx_chars else None
+    return {"chars": n, "cap": cap, "pass": 0 < n <= cap, "min_floor_chars": floor, "below_floor": bool(floor and n < floor)}
 
 
 def check_topics(prose, n_parts=1):
@@ -192,7 +203,7 @@ def score_unit(lang, prose, title=None, plan=None, n_parts=1, duration_s=None, t
     p_plan, body = LR.split_plan(prose)
     checks = {
         "language_fidelity": check_language(lang, body, use_opencc),
-        "length": check_length(body, n_parts, tx_chars),
+        "length": check_length(body, n_parts, tx_chars, lang),
         "topics": check_topics(body, n_parts),
         "anchors": check_anchors(body, duration_s),
         "title": check_title(title, lang),

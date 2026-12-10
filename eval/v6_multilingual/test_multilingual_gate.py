@@ -130,6 +130,31 @@ class RouterTests(unittest.TestCase):
         # only characters valid in both scripts -> no discriminative evidence -> zh-TW
         self.assertEqual(LR.classify("著於后台里面干么" * 6), "zh-TW")
 
+    def test_taiwan_traditional_high_frequency_chars_are_not_simplified_only(self):
+        for c in "家出合同向回真表面台只吃群才":
+            self.assertNotIn(c, T.SIMP_ONLY, c)
+        for s in ("本季營收表現非常亮眼，出貨量同比去年大幅提升三成，各位同仁辛苦了，希望大家保持合作精神。",
+                  "真的是太好了，大家都很同意這次推出的新制度，下周一正式上線，請各位同事多留意相關表格與封面。",
+                  "大家早安，今天早上我們出門去台中參加公司年度合作提案，下午四點回家休息。"):
+            r = LR.detect(s)
+            self.assertEqual(r.lang, "zh-TW", r)
+            self.assertEqual(r.simp_hits, 0, r)
+            self.assertGreater(r.trad_hits, 0, r)
+            self.assertEqual(r.reason, "zh_traditional_or_tie")
+
+    def test_chinese_lines_with_latin_labels_are_not_english(self):
+        for line in ("[0:05] Speaker 2: 我們討論進度", "[0:05] Alex Chen: 好", "[0:05] https://example.com/very/long/english/path 看一下",
+                     "[0:05] [Music] [Applause] 好"):
+            one = LR.count_units(line)
+            self.assertEqual(one[1], 0, (line, one))                      # no English word from the label / URL / annotation
+            for tx in (line, (line + "\n") * 8):
+                r = LR.detect(tx)
+                self.assertNotEqual(r.lang, "en", (line, r))
+                self.assertEqual(r.lang, "zh-TW", (line, r))
+        # a named speaker is stripped only after a timestamp, and real English speech is still counted
+        self.assertEqual(LR.classify("[0:05] Dr. Lee: We should ship the release on Friday after the review\n" * 3), "en")
+        self.assertEqual(LR.classify("[0:05] [Music] We should ship the release on Friday after the review\n" * 3), "en")
+
     def test_deterministic_and_pure(self):
         a = LR.detect(CODE_SWITCH_TX)
         self.assertEqual(a, LR.detect(CODE_SWITCH_TX))
@@ -178,6 +203,10 @@ class PromptTests(unittest.TestCase):
 
     def test_prompt_language_matches_target(self):
         self.assertIn("English", LR.PROMPT_EN)
+        self.assertIn("at most 4,500 characters (about 650 to 750 words) per part", LR.PROMPT_EN)
+        self.assertNotIn("1500 to 1900", LR.PROMPT_EN)
+        self.assertIn("1500 至 1900", LR.PROMPT_ZH_TW)
+        self.assertIn("1500 至 1900", LR.PROMPT_ZH_CN)
         self.assertNotRegex(LR.PROMPT_EN.split("{tx}")[0], r"[\u4e00-\u9fff]{2}")
         self.assertEqual(LR.detect(LR.PROMPT_ZH_TW.replace("{tx}", "")).lang, "zh-TW")
         self.assertEqual(LR.detect(LR.PROMPT_ZH_CN.replace("{tx}", "")).lang, "zh-CN")
@@ -275,6 +304,33 @@ class GateTests(unittest.TestCase):
         self.assertFalse(G.check_length("字" * 2001)["pass"])
         self.assertTrue(G.check_length("字" * 2001, n_parts=2)["pass"])
         self.assertFalse(G.check_length("")["pass"])
+
+    def test_length_cap_per_language(self):
+        self.assertEqual(G.CAP_CHARS_PER_PART, {"zh-TW": 2000, "zh-CN": 2000, "en": 4500})
+        en = "w" * 4500
+        self.assertTrue(G.check_length(en, lang="en")["pass"])
+        self.assertFalse(G.check_length(en + "w", lang="en")["pass"])
+        self.assertTrue(G.check_length(en + "w", n_parts=2, lang="en")["pass"])
+        self.assertFalse(G.check_length("字" * 2001, lang="zh-TW")["pass"])
+        self.assertFalse(G.check_length("字" * 2001, lang="zh-CN")["pass"])
+        self.assertTrue(G.check_length("字" * 2000, lang="zh-CN")["pass"])
+        self.assertFalse(G.check_length(en, lang="zh-TW")["pass"])                         # the 4500 cap is English only
+        self.assertFalse(G.check_length("字" * 2001)["pass"])                              # lang=None: legacy 2000 cap
+        # anchors stay excluded for English too
+        self.assertEqual(G.check_length("w" * 4400 + "[1:02:03]" * 30, lang="en")["chars"], 4400)
+        # ML07G floor (informational): zh ceiling 1500, en ceiling 3375, both bounded by 0.07 x transcript chars
+        self.assertEqual(G.check_length("字" * 10, tx_chars=100000, lang="zh-TW")["min_floor_chars"], 1500)
+        self.assertEqual(G.check_length("w" * 10, tx_chars=100000, lang="en")["min_floor_chars"], 3375)
+        self.assertAlmostEqual(G.check_length("w" * 10, tx_chars=10000, lang="en")["min_floor_chars"], 700)
+        self.assertTrue(G.check_length("w" * 10, tx_chars=100000, lang="en")["below_floor"])
+
+    def test_score_unit_uses_english_cap(self):
+        long_en = EN_SUMMARY * 14                                                         # ~ 4900 chars; topics fail too, length is the point
+        self.assertGreater(G.clen(long_en), 4500)
+        self.assertIn("length", G.score_unit("en", long_en, "Budget and staffing", duration_s=600)["failed"])
+        mid = EN_SUMMARY * 6                                                              # between 2000 and 4500 chars
+        self.assertTrue(2000 < G.clen(mid) <= 4500, G.clen(mid))
+        self.assertTrue(G.score_unit("en", mid, "Budget and staffing", duration_s=600)["checks"]["length"]["pass"])
 
     def test_topics_crit7_and_no_lists(self):
         mk = lambda n: "".join(f"## T{i}\n一個完整的句子描述了這個主題。[0:{i:02d}]\n" for i in range(n))

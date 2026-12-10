@@ -43,6 +43,11 @@ _SPEAKER = r"(?:S\d+|SPK\d*|SPEAKER[ _-]?\d+|Speaker[ _-]?\d+|spk[ _-]?\d+|講�
 _PREFIX = re.compile(rf"^\s*(?:{_TS}\s*)?(?:{_SPEAKER}\s*[:：]\s*)?", re.I)
 _URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b|(?:^|\s)(?:/[\w.-]+){2,}", re.I)
 _ANYTS = re.compile(_TS)
+_LEAD_TS = re.compile(rf"^\s*{_TS}\s*")
+# Real speaker names ("Alex Chen:", "Dr. Lee:", "Mary-Jane O'Neil:") after a timestamp: 1-4 capitalised Latin words + colon.
+_NAME_LABEL = re.compile(r"^[A-Z][A-Za-z.'’-]*(?:\s+[A-Z][A-Za-z.'’-]*){0,3}\s*[:：]\s*")
+# Non-speech annotations: [Music], [Applause], [laughter], [inaudible 0:12], ♪ ... (start with a letter, so anchors never match)
+_ANNOT = re.compile(r"\[[A-Za-z][^\]\n]{0,40}\]|[♪♫]+")
 _LATIN = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:['’\-.][A-Za-z0-9]+)*|\d[\w.,:%\-]*")
 _ENWORD = re.compile(r"^[A-Za-z]+(?:['’\-][A-Za-z]+)*$")
 _ACRONYM = re.compile(r"^(?=.*[A-Z])[A-Z0-9]+(?:[-./][A-Z0-9]+)*$")   # API, GPU, USB-C, H100 (all caps / digits)
@@ -55,10 +60,14 @@ def _is_cjk(c):
 
 
 def strip_markup(transcript):
-    """Transcript text with speaker/timestamp prefixes, URLs and inline timestamps removed (one line per turn kept)."""
+    """Transcript text with speaker/timestamp prefixes, URLs, non-speech annotations and inline timestamps removed (one line per turn kept)."""
     out = []
     for line in transcript.splitlines():
+        stamped = _LEAD_TS.match(line) is not None
         line = _PREFIX.sub("", line, count=1)
+        if stamped:
+            line = _NAME_LABEL.sub("", line, count=1)       # a named speaker is a label, not English speech
+        line = _ANNOT.sub(" ", line)
         line = _URL.sub(" ", line)
         line = _ANYTS.sub(" ", line)
         out.append(line)
@@ -154,12 +163,13 @@ TITLE_ZH_CN = """以下是一场会议摘要各段的标题与首句。请为整
 
 {outline}"""
 
-# English: ~1500-1900 characters (anchors excluded) is the same character budget as zh (about 250-320 words).
+# English: owner decision (Item 129, 2026-12-10): at most 4,500 characters (~650-750 words) per part, anchors excluded,
+# to match the information density of 2,000 CJK characters. zh-TW / zh-CN keep the 1500-1900 character wording.
 PROMPT_EN = """Below is the complete transcript of a meeting or program (with timestamps and speakers). Write an easy-to-read meeting summary in English, so that someone who did not attend can quickly grasp the key points:
 - Organize by topic, not chronologically. Use 3 to 6 topics; start each topic on its own line with "## Topic name", followed by a connected paragraph of 2 to 5 sentences covering the topic's key points and conclusions.
 - Write complete, fluent sentences; one sentence may combine two related facts from the same discussion, but do not pile on details; skip pleasantries and procedural talk, and do not repeat yourself.
 - End every sentence with a timestamp anchor "[m:ss]": the time of the transcript line where that fact is stated directly
-- Total length about 1500 to 1900 characters (depending on the meeting length), covering the beginning, middle and end of the meeting.
+- Total length at most 4,500 characters (about 650 to 750 words) per part, depending on the meeting length, covering the beginning, middle and end of the meeting.
 - Write only what is explicitly in the transcript; do not speculate, and follow these rules:
   1. Write "decided" or "agreed" only when the transcript explicitly shows agreement, approval or a final decision; mere proposals, hypotheticals or "we may need to" are written as "proposed", "suggested" or "discussed".
   2. Use as subject only a speaker, department or title that is explicitly named in the transcript; if it is unclear who said it, write no subject.

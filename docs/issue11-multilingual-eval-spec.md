@@ -16,7 +16,8 @@ no dependency beyond the two generated char tables (`_zh_script_tables.py`). Ref
 
 1. **Strip markup** per line: one leading timestamp `[h:mm:ss]` / `[m:ss]`, then one leading speaker label
    (`S\d+`, `SPK\d*`, `Speaker N`, `講者/讲者/说话人/說話人/發言人/发言人 N`), URLs / e-mail / file paths, remaining inline timestamps.
-   Real speaker names (e.g. 王小明 in an English meeting) are *not* stripped; they count as CJK and lose the vote below.
+   After a timestamp, a named Latin speaker label (`Alex Chen:`, `Dr. Lee:`: 1–4 capitalised words + colon) is stripped as well, and non-speech annotations (`[Music]`, `[Applause]`, `♪`) are removed, so they never count as English words.
+   CJK speaker names (e.g. 王小明 in an English meeting) are *not* stripped; they count as CJK and lose the vote below.
 2. **Count** over the stripped text:
    - `cjk` = characters in CJK Unified (4E00–9FFF), Ext-A (3400–4DBF), compatibility (F900–FAFF), Ext-B..F (20000–2A6DF, 2A700–2EBEF).
    - `en_words` = Latin tokens matching `[A-Za-z]+(['’-][A-Za-z]+)*`, **excluding** tokens with digits / separators (`3.5`, `10%`, `GPT4o`)
@@ -54,14 +55,17 @@ Prime6 release bundle (`prompts/summary_prompt.txt`, `title_prompt.txt`; checked
 | Meta guard | release regex (備註\|字數\|…) | simplified mirror | English mirror (`note:`, `word count`, …) |
 
 Unchanged for every language: one user turn, thinking off, merge6, ML07G min-length `min(1500, 0.07 × transcript chars)`, no lists, 3–6 `## `
-topics per part, ≤ 2000 characters per part with anchors excluded, a plan line that is split off (`split_plan`) and never shown or merged.
+topics per part, ≤ 2000 characters per part (`en`: 4500) with anchors excluded, a plan line that is split off (`split_plan`) and never shown or merged.
 
 Pipeline: `route(tx)` → `summary_prompt(lang, tx)` → generate → `split_plan` → merge6 → `title_outline(lang, prose)` → `title_prompt(lang, outline)`
 → constrained decode with `TITLE_GRAMMAR[lang]` → `clean_title(title, lang)` → guardrails (§4).
 
-Open decision (owner: product): **English character budget.** 2000 characters ≈ 300 English words, much less information than 2000 Chinese characters.
-The harness keeps the same crit2 cap for all languages (comparable to the existing gates); if the budget should scale for English, change
-`CAP_CHARS_PER_PART` per language in `eval_multilingual_gate.py` and the numbers in `PROMPT_EN` together.
+**English character budget (owner decision, Item 129, 2026-12-10): 4,500 characters (~650–750 words) per part**, to match the information density of
+2,000 CJK characters. `zh-TW` and `zh-CN` remain 2,000 characters per part. Characters exclude `[m:ss]` anchors, per 32k part (× `n_parts` for the merged summary).
+Applied in `PROMPT_EN` ("at most 4,500 characters (about 650 to 750 words) per part"; the zh prompts are untouched) and in `CAP_CHARS_PER_PART = {zh-TW: 2000, zh-CN: 2000, en: 4500}`
+of `eval_multilingual_gate.py` (`check_length(..., lang=)`; `lang=None` keeps 2000). ML07G min-length stays `min(1500, 0.07 × transcript chars)` for zh; for English the
+`1500` ceiling scales to `3375` (× 4500/2000) in the informational `min_floor_chars` field, while `0.07 × transcript chars` is left as is because English transcripts already carry ~2.5× more characters per fact.
+The app's min-length decoder must use the same per-language ceiling for `en`.
 
 ## 4. zh-CN guardrails (post-processing)
 
@@ -102,7 +106,7 @@ Checks (`eval_multilingual_gate.py score`, deterministic, all must pass per meet
 | Check | Rule |
 |---|---|
 | language fidelity | `en`: router says `en`, ≤ 12 CJK chars and ≤ 10 per 100 English words. `zh-TW`: router says `zh-TW`, simplified-only ≤ 0.5 % of CJK. `zh-CN`: router says `zh-CN`, traditional-only ≤ 0.5 % (+ optional OpenCC diff) |
-| length (crit2) | `len(re.sub(r"\[[\d:]+\]", "", prose)) ≤ 2000 × n_parts` and > 0 (`scripts/radar2_crit2.py`) |
+| length (crit2) | `len(re.sub(r"\[[\d:]+\]", "", prose)) ≤ cap × n_parts` and > 0, cap = 2000 (`zh-TW`, `zh-CN`) / 4500 (`en`) (`scripts/radar2_crit2.py`) |
 | topics (crit7) | 3–6 `## ` sections per part, no list lines |
 | anchors | all `[m:ss]` / `[h:mm:ss]` well formed (seconds < 60), within the meeting duration + 5 s, ≥ 90 % of sentences anchored |
 | title | single line, 4–36 chars (zh) / 4–80 and ≤ 12 words (en), soft max 30 chars (zh), none of `# [ ] " 「」`, same language/script as the summary, no plan/prompt/`標題：` bleed |
