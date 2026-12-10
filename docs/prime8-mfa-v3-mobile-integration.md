@@ -108,6 +108,14 @@ Points d'attention Android :
   historique non plus. Le shim hôte applique le softcap avant les gardes (`softcap=30`, `0` désactive pour
   reproduire `Engine::generate`). Côté mobile : décider explicitement et appliquer la même valeur partout ;
   le gate de parité mesure avec softcap=30.
+- **Tokens d'arrêt (`stops`) — contrat ABI `mfap-2`** : `mfap_generate` utilise la liste du demandeur, sinon
+  l'ensemble par défaut du moteur `{106, 1, 50}` (`mfap_get_stops` / `mfap_set_stops` ; `nstops == 0` ne veut
+  jamais dire « aucun token d'arrêt », et `mfap_set_stops(h, NULL, 0)` restaure ce défaut). Comme
+  `Engine::generate`, il **écrit le token d'arrêt dans `out`** avant de sortir de la boucle : la liste renvoyée
+  est identique token par token à celle du moteur livré. Côté mobile, décoder avec `skip_special_tokens` (ou
+  retirer la dernière id si elle appartient à `stops`). Un harnais qui omet le token d'arrêt ne certifie rien :
+  c'est précisément ce que le gate `STOPTOKEN_PARITY` refuse depuis cet arbitrage
+  (`eval/v8_litert_parity/softcap0_parity_fixture.cc`, sans GPU ni poids).
 - Threads : 2–4 selon le SoC ; `MFA_PREFILL=512`, `MFA_NO_PIN=1` comme sur l'hôte.
 
 ### `OnePassLane` (BRIEF) et `AskEngine` (RAG/TITLE)

@@ -189,10 +189,21 @@ class TestCApi(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("MFA_PARITY_FIXTURE_BIN") and os.path.isfile(os.environ["MFA_PARITY_FIXTURE_BIN"]),
                      "softcap0 fixture binary not built (run_softcap0_parity.sh)")
 class TestSoftcap0ParityFixture(unittest.TestCase):
+    """CPU mock-LiteRT fixture: mfap_generate(softcap=0) vs Engine::generate, in the cases a real model is not
+    needed for. STOPTOKEN_PARITY/DEFAULT_STOPS/SETSTOPS_* are the P1-1 stop-set assertions (the harness must
+    decode with the engine's stops when the caller passes none, emit the stop token like the engine, and let
+    mfap_set_stops override it); SOFTCAP0_PARITY is P1-3 with the P1-2 sampler at temp 0.8/top_k 40/top_p 0.95."""
+
+    CHECKS = ["SOFTCAP0_PARITY", "STOPTOKEN_PARITY", "DEFAULT_STOPS", "SETSTOPS_OVERRIDE",
+              "SETSTOPS_RESTORE_DEFAULT", "CALLER_STOPS_WIN"]
+
     def test_mfap_generate_softcap0_equals_engine_generate(self):
-        r = subprocess.run([os.environ["MFA_PARITY_FIXTURE_BIN"]], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([os.environ["MFA_PARITY_FIXTURE_BIN"]], capture_output=True, text=True, timeout=180)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("SOFTCAP0_PARITY PASS", r.stdout)
+        for name in self.CHECKS:
+            self.assertIn(name + " PASS", r.stdout, f"{name} did not pass:\n{r.stdout}")
+        self.assertNotIn(" FAIL ", r.stdout)
+        self.assertIn("SOFTCAP0_FIXTURE OK", r.stdout)
 
 
 # ----------------------------------------------------------------------------------------------- scorers

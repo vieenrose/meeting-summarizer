@@ -1,3 +1,16 @@
+# ANNOTATION added 2026-12-10 during review — NOT part of the captured stdout.
+#   What this file is : the full CPU + live-smoke run of eval/v8_litert_parity/test_litert_parity.py
+#                      ("Ran 25 tests ... OK") on AI Workstation, 2 CPU threads, test port 8865, with the
+#                      d4e .tflite + split8 .wcache and the /dev/shm Gemma tokenizer.
+#   It is evidence, not a reproducer: nothing here is reproducible from a clone alone (weights/tokenizer are
+#                      machine-local). To regenerate: ./build_shim.sh --src <mfa5_v8> --out <dir> &&
+#                      ./run_softcap0_parity.sh <dir> && python3 -m unittest eval/v8_litert_parity/test_litert_parity.py
+#                      (the CPU-only subset runs anywhere; the live tests need the weights).
+#   What "OK" means   : no FORMAT / MODE-ISOLATION / TEARDOWN defect. It is NOT an accuracy result — the RAG
+#                      sample below is cites_exact 1/2 and en 0/1 (dev20_en_ans_01 abstained), i.e. BELOW the
+#                      CheckB gate; test_1 asserts loops / ts_leaks / bleed / malformed_cite only. Accuracy
+#                      floors belong to gate G6 (eval/v8_stage4/eval_stage4_7gates.py), not to this smoke.
+
 test_config_isolation_per_mode (test_litert_parity.TestCApi.test_config_isolation_per_mode) ... ok
 test_dry_only_in_brief_mode (test_litert_parity.TestCApi.test_dry_only_in_brief_mode) ... ok
 test_effective_max_new (test_litert_parity.TestCApi.test_effective_max_new) ... ok

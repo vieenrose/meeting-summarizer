@@ -30,8 +30,11 @@
 extern "C" {
 // mfap_* ABI from mfa_capi_v3_shim.cc
 void* mfap_open(const char*, const char*, int, int, const char*);
+void mfap_close(void*);
 int mfap_set_vocab_text_pieces(void*, int, const char* const*, const int*, const char* const*, const int*, const uint8_t*);
 int mfap_generate(void*, int, int, const int*, int, int, float, int, float, unsigned, int, const int*, int, float, int*, int, void*);
+int mfap_get_stops(void*, int*, int);
+int mfap_set_stops(void*, const int*, int);
 const char* mfap_last_error();
 }
 
@@ -637,7 +640,6 @@ std::vector<std::string> make_test_vocab() {
     }
     return v;
 }
-
 static void set_deterministic_logits(int pos, int tok, float* L, int V) {
     for (int i = 0; i < V; ++i) {
         unsigned h = (unsigned)(pos * 131 + tok * 17 + i * 7) % 23u;
@@ -648,6 +650,104 @@ static void set_deterministic_logits(int pos, int tok, float* L, int V) {
     if (hero == 1) hero = 2;
     L[hero] += 20.0f;
 }
+
+// Deterministic logits that make EOS (id 1) the argmax from position kStopPos on. Prompt {2,5,5,5,5} prefills
+// positions 0..3, so the first decode step runs at pos 4: EOS is emitted as the 9th generated token, well
+// before max_new. This is the ONLY shape that reaches a stop-token termination, which is exactly where
+// P1-1 (does the shim use the engine's stop set?) and the shared "stop token is emitted, then break"
+// contract with Engine::generate live. A fixture that never emits a stop token cannot see either.
+constexpr int kStopPos = 12;
+static void set_stop_after_logits(int pos, int tok, float* L, int V) {
+    set_deterministic_logits(pos, tok, L, V);
+    if (pos >= kStopPos) {
+        for (int i = 0; i < V; ++i) L[i] = -50.0f + 0.01f * (float)(i % 7);
+        L[1] = 50.0f;  // TOK_EOS
+    }
+}
+
+struct CaseResult {
+    std::vector<int> out;
+    std::string reason;
+    std::vector<int> stops_after;  // mfap_get_stops() after the case (shim runs only)
+};
+
+static const char* kMainSuffix = "/main.tflite";
+
+// Engine::generate(prompt, cfg) on the mock model; empty stop_ids means "Engine::stops_ default".
+static CaseResult run_engine(const std::string& dir, const std::vector<std::string>& pieces,
+                             const std::vector<std::string>& texts, const std::vector<uint8_t>& flags,
+                             const std::vector<int>& prompt, int maxn, float temp, int top_k, float top_p,
+                             unsigned seed, const std::vector<int>& stop_ids,
+                             void (*logits)(int, int, float*, int)) {
+    CaseResult r;
+    mock_litert::g_stats = mock_litert::RuntimeStats{};
+    mock_litert::g_stats.logit_fn = logits;
+    mfa::Engine eng(dir, dir + kMainSuffix, 0, 2, "", 0);
+    eng.set_vocab_pieces(pieces);
+    eng.set_vocab_text_pieces(texts, flags);
+    auto cfg = mfa::make_brief500_v3_config(1);
+    cfg.max_new = maxn; cfg.temp = temp; cfg.top_k = top_k; cfg.top_p = top_p; cfg.seed = seed;
+    cfg.stop_token_ids = stop_ids;
+    mfa::Stats st;
+    r.out = eng.generate(prompt, cfg, nullptr, &st);
+    r.reason = st.reason;
+    return r;
+}
+
+// The same request through mfap_generate (softcap 0). preset_n >= 0 calls mfap_set_stops() first
+// (preset_stops == nullptr + preset_n == 0 must restore the engine defaults, never clear them).
+static CaseResult run_shim(const std::string& dir, const std::vector<std::string>& pieces,
+                           const std::vector<std::string>& texts, const std::vector<uint8_t>& flags,
+                           const std::vector<int>& prompt, int maxn, float temp, int top_k, float top_p,
+                           unsigned seed, const int* preset_stops, int preset_n, const int* stops, int nstops,
+                           float softcap, void (*logits)(int, int, float*, int)) {
+    CaseResult r;
+    mock_litert::g_stats = mock_litert::RuntimeStats{};
+    mock_litert::g_stats.logit_fn = logits;
+    void* h = mfap_open(dir.c_str(), (dir + kMainSuffix).c_str(), 0, 2, "");
+    if (!h) { fprintf(stderr, "mfap_open failed: %s\n", mfap_last_error()); r.reason = "open-failed"; return r; }
+    std::vector<const char*> pp, tp;
+    std::vector<int> pl, tl;
+    for (auto& x : pieces) { pp.push_back(x.c_str()); pl.push_back((int)x.size()); }
+    for (auto& x : texts) { tp.push_back(x.c_str()); tl.push_back((int)x.size()); }
+    if (mfap_set_vocab_text_pieces(h, (int)pieces.size(), pp.data(), pl.data(), tp.data(), tl.data(),
+                                   flags.data()) != 0) {
+        fprintf(stderr, "set_vocab_text_pieces failed: %s\n", mfap_last_error());
+        mfap_close(h); r.reason = "vocab-failed"; return r;
+    }
+    if (preset_n >= 0 && mfap_set_stops(h, preset_stops, preset_n) != 0) {
+        fprintf(stderr, "mfap_set_stops failed: %s\n", mfap_last_error());
+        mfap_close(h); r.reason = "set-stops-failed"; return r;
+    }
+    int buf[64] = {0};
+    const int ns = mfap_get_stops(h, buf, 64);
+    if (ns < 0) { fprintf(stderr, "mfap_get_stops failed: %s\n", mfap_last_error()); mfap_close(h); r.reason = "get-stops-failed"; return r; }
+    r.stops_after.assign(buf, buf + std::min(ns, 64));
+    std::vector<int> out((size_t)maxn, -1);
+    struct StatsShim { int prefilled, reused, generated; double a, b; char reason[16]; int mode, v3, soft; };
+    StatsShim st{};
+    const int n = mfap_generate(h, 0, 1, prompt.data(), (int)prompt.size(), maxn, temp, top_k, top_p, seed, 1,
+                                stops, nstops, softcap, out.data(), maxn, &st);
+    mfap_close(h);
+    if (n < 0) { fprintf(stderr, "mfap_generate failed: %s\n", mfap_last_error()); r.reason = "generate-failed"; return r; }
+    out.resize((size_t)n);
+    r.out = out;
+    r.reason = st.reason;
+    return r;
+}
+
+static std::string vec_s(const std::vector<int>& v) {
+    std::string s;
+    for (size_t i = 0; i < v.size(); ++i) { if (i) s += ","; s += std::to_string(v[i]); }
+    return s;
+}
+
+static int g_fail = 0;
+static void check(bool ok, const char* name, const std::string& detail) {
+    printf("%s %s %s\n", name, ok ? "PASS" : "FAIL", detail.c_str());
+    if (!ok) ++g_fail;
+}
+
 int main() {
     const std::string dir = create_mock_model_dir();
     auto pieces = make_test_vocab();
@@ -656,43 +756,69 @@ int main() {
     flags[0] = 1; flags[1] = 1;  // PAD/EOS special
     const std::vector<int> prompt = {2, 5, 5, 5, 5};
     const int MAXN = 24;
-    // A: Engine::generate with empty stop_token_ids (engine default stops)
-    std::vector<int> outA;
-    {
-        mock_litert::g_stats = mock_litert::RuntimeStats{};
-        mock_litert::g_stats.logit_fn = set_deterministic_logits;
-        mfa::Engine eng(dir, dir + "/main.tflite", 0, 2, "", 0);
-        eng.set_vocab_pieces(pieces);
-        eng.set_vocab_text_pieces(texts, flags);
-        auto cfg = mfa::make_brief500_v3_config(1);
-        cfg.max_new = MAXN; cfg.temp = 0.8f; cfg.top_k = 40; cfg.top_p = 0.95f; cfg.seed = 42;
-        mfa::Stats st;
-        outA = eng.generate(prompt, cfg, nullptr, &st);
-    }
-    // B: mfap_generate softcap=0, nstops=0 (engine default stops)
-    std::vector<int> outB;
-    {
-        mock_litert::g_stats = mock_litert::RuntimeStats{};
-        mock_litert::g_stats.logit_fn = set_deterministic_logits;
-        void* h = mfap_open(dir.c_str(), (dir + "/main.tflite").c_str(), 0, 2, "");
-        if (!h) { fprintf(stderr, "mfap_open failed: %s\n", mfap_last_error()); cleanup_mock_model_dir(dir); return 2; }
-        std::vector<const char*> pp, tp;
-        std::vector<int> pl, tl;
-        for (auto& s : pieces) { pp.push_back(s.c_str()); pl.push_back((int)s.size()); }
-        for (auto& s : texts) { tp.push_back(s.c_str()); tl.push_back((int)s.size()); }
-        int rc = mfap_set_vocab_text_pieces(h, (int)pieces.size(), pp.data(), pl.data(), tp.data(), tl.data(), flags.data());
-        if (rc != 0) { fprintf(stderr, "set_vocab failed: %s\n", mfap_last_error()); cleanup_mock_model_dir(dir); return 2; }
-        outB.assign(MAXN, -1);
-        struct StatsShim {int prefilled,reused,generated; double a,b; char reason[16]; int mode,v3,soft;};
-        StatsShim st{};
-        int n = mfap_generate(h, 0, 1, prompt.data(), (int)prompt.size(), MAXN, 0.8f, 40, 0.95f, 42u, 1, nullptr, 0, 0.0f, outB.data(), MAXN, &st);
-        if (n < 0) { fprintf(stderr, "mfap_generate failed: %s\n", mfap_last_error()); cleanup_mock_model_dir(dir); return 2; }
-        outB.resize((size_t)n);
-    }
+
+    // 1. softcap = 0, temp 0.8 / top_k 40 / top_p 0.95, nstops = 0, logits that never hit a stop token:
+    //    mfap_generate == Engine::generate token-for-token (P1-3, and the P1-2 sampler mirror at temp > 0).
+    auto A = run_engine(dir, pieces, texts, flags, prompt, MAXN, 0.8f, 40, 0.95f, 42u, {}, set_deterministic_logits);
+    auto B = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.8f, 40, 0.95f, 42u, nullptr, -1, nullptr, 0, 0.0f,
+                      set_deterministic_logits);
+    check(!A.out.empty() && A.out == B.out, "SOFTCAP0_PARITY",
+          "n=" + std::to_string(A.out.size()) + " engine_reason=" + A.reason + " shim_reason=" + B.reason +
+          (A.out == B.out ? "" : " shim_n=" + std::to_string(B.out.size()) + " engine=[" + vec_s(A.out) +
+                                   "] shim=[" + vec_s(B.out) + "]"));
+
+    // 2. Greedy + EOS from pos kStopPos, nstops = 0: both must stop on the ENGINE DEFAULT stop set, the stop
+    //    token must be the last token in BOTH outputs, and the loop must end before max_new. The old shim
+    //    (no stop set at all when nstops == 0) ran to max_new here; the pre-mfap-2 shim also dropped the
+    //    stop token that Engine::generate emits, so both halves of this check fail on the old code.
+    auto C = run_engine(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, {}, set_stop_after_logits);
+    auto D = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, nullptr, -1, nullptr, 0, 0.0f,
+                      set_stop_after_logits);
+    check(C.out == D.out && D.reason == "stop" && C.reason == "stop" && D.out.size() < (size_t)MAXN &&
+          !D.out.empty() && D.out.back() == 1 && C.out.back() == 1,
+          "STOPTOKEN_PARITY",
+          "engine_n=" + std::to_string(C.out.size()) + " shim_n=" + std::to_string(D.out.size()) +
+          " max_new=" + std::to_string(MAXN) + " reasons=" + C.reason + "/" + D.reason +
+          " engine=[" + vec_s(C.out) + "] shim=[" + vec_s(D.out) + "]");
+
+    // 3. mfap_get_stops() on a fresh handle == the engine default stop set {106, 1, 50}; the harness stop
+    //    sets (lt_server_v8_guardv3.py, test_litert_parity.py) are asserted supersets of it in Python.
+    check(D.stops_after == std::vector<int>({106, 1, 50}), "DEFAULT_STOPS",
+          "fresh_handle=[" + vec_s(D.stops_after) + "] expected=[106,1,50]");
+
+    // 4. mfap_set_stops({50}) replaces the handle's set: 50 is an engine default stop token that this mock
+    //    vocabulary can never emit (vocab = 40), so EOS is no longer a stop and the run goes past the point
+    //    where case 2 stopped - while still matching Engine::generate(cfg.stop_token_ids = {50}) exactly.
+    const int tok50[1] = {50};
+    auto E = run_engine(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, {50}, set_stop_after_logits);
+    auto F = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, tok50, 1, nullptr, 0, 0.0f,
+                      set_stop_after_logits);
+    check(F.stops_after == std::vector<int>({50}) && E.out == F.out && F.out.size() > D.out.size(),
+          "SETSTOPS_OVERRIDE",
+          "stops=[" + vec_s(F.stops_after) + "] engine_n=" + std::to_string(E.out.size()) +
+          " shim_n=" + std::to_string(F.out.size()) + " default_stop_case_n=" + std::to_string(D.out.size()) +
+          " reason=" + F.reason + " shim=[" + vec_s(F.out) + "]");
+
+    // 5. mfap_set_stops(h, nullptr, 0) restores the engine defaults instead of leaving the handle with no
+    //    stop token at all (Engine::generate falls back to stops_ the same way).
+    auto G = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, nullptr, 0, nullptr, 0, 0.0f,
+                      set_stop_after_logits);
+    check(G.stops_after == std::vector<int>({106, 1, 50}) && G.out == D.out && G.reason == "stop",
+          "SETSTOPS_RESTORE_DEFAULT",
+          "stops=[" + vec_s(G.stops_after) + "] n=" + std::to_string(G.out.size()) + " reason=" + G.reason);
+
+    // 6. An explicit per-call stops list still wins over the handle's set (caller contract unchanged): the
+    //    handle is preset to {2} (newline, emitted 7th) but the call asks for {50}, so the output must match
+    //    case 4 rather than stopping on the newline.
+    const int nl[1] = {2};
+    auto H = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, nl, 1, tok50, 1, 0.0f,
+                      set_stop_after_logits);
+    check(H.stops_after == std::vector<int>({2}) && H.out == F.out, "CALLER_STOPS_WIN",
+          "handle_stops=[" + vec_s(H.stops_after) + "] n=" + std::to_string(H.out.size()) +
+          " reason=" + H.reason);
+
     cleanup_mock_model_dir(dir);
-    if (outA == outB) { printf("SOFTCAP0_PARITY PASS n=%zu\n", outA.size()); return 0; }
-    fprintf(stderr, "SOFTCAP0_PARITY FAIL engine=%zu shim=%zu\n", outA.size(), outB.size());
-    for (size_t i = 0; i < std::min(outA.size(), outB.size()); ++i)
-        if (outA[i] != outB[i]) fprintf(stderr, " first diff at %zu engine=%d shim=%d\n", i, outA[i], outB[i]);
-    return 1;
+    if (g_fail) { printf("SOFTCAP0_FIXTURE FAIL failed_checks=%d\n", g_fail); return 1; }
+    printf("SOFTCAP0_FIXTURE OK checks=6\n");
+    return 0;
 }

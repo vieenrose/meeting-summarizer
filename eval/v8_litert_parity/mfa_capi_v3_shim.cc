@@ -12,6 +12,12 @@
 // guards operate on raw logits, whereas the Python reference (dry_mfa_v3.py on the HF model) guards softcapped
 // logits; softcap = 0 reproduces Engine::generate() exactly.
 //
+// Token-for-token contract (softcap = 0): the decode loop mirrors Engine::generate() exactly, INCLUDING the
+// fact that the stop token is emitted into `out` before the loop breaks (Engine::generate pushes the token,
+// then tests it against the stop set, mfa_engine.cc). ABI "mfap-2". nstops == 0 uses the engine's default
+// stop set (Handle::stops, mirroring Engine::stops_ = {106, 1, 50}), so a caller that wants the app's stop
+// behaviour gets the same tokens the shipped engine returns. Verified by softcap0_parity_fixture.cc.
+//
 // Mode isolation (the contract this harness verifies): make_brief500_v3_config() is applied ONLY for
 // mode == 0 (SUMMARY_BRIEF_500). TITLE (1) and RAG_QA (2) get a plain GenerateConfig, so brief_guard.v3,
 // dry.brief_v3_breakers, the c_live ramp and the timestamp FSM are never enabled there.
@@ -35,6 +41,11 @@ namespace {
 
 thread_local std::string g_err;
 
+// The engine's default stop set (Engine::stops_{106, 1, 50}, mfa_engine.h:102). stops_ is private with no
+// getter, so the shim mirrors the same set: mfap_get_stops()/mfap_set_stops() and Engine::set_stops() stay
+// in sync by convention, and nstops == 0 in mfap_generate means "use the engine's stops", never "no stops".
+const std::vector<int> kDefaultStops{106, 1, 50};
+
 struct Handle {
     std::unique_ptr<mfa::Engine> e;
     bool pieces_set = false;
@@ -42,9 +53,8 @@ struct Handle {
     int vocab = 0;
     std::atomic<bool> cancel{false};
     mfa::VocabTable vt;  // Engine's VocabTable is private: same class, same set_pieces/set_text_pieces calls
-    // Mirrors Engine::stops_ default (mfa_engine.h: stops_{106, 1, 50}); stops_ itself is private
-    // with no getter, so the shim tracks the same set and mfap_set_stops()/Engine::set_stops stay in sync by convention.
-    std::vector<int> stops{106, 1, 50};
+    // Mirrors Engine::stops_ default; see kDefaultStops.
+    std::vector<int> stops{kDefaultStops};
 };
 
 struct VocabHandle {
@@ -119,7 +129,7 @@ typedef struct {
     int mode, v3_enabled, softcap_applied;
 } mfap_stats;
 
-const char* mfap_abi_version() { return "mfap-1"; }
+const char* mfap_abi_version() { return "mfap-2"; }
 const char* mfap_last_error() { return g_err.c_str(); }
 
 // ---- engine ---------------------------------------------------------------------------------------------
@@ -162,8 +172,12 @@ int mfap_get_stops(void* h, int* out, int cap) {
 }
 int mfap_set_stops(void* h, const int* stops, int n) {
     try {
-        if (!h || n < 0 || (n > 0 && !stops)) { g_err = "mfap_set_stops: bad args"; return -1; }
-        static_cast<Handle*>(h)->stops.assign(stops, stops + n);
+        if (!h) { g_err = "mfap_set_stops: null handle"; return -1; }
+        auto* hh = static_cast<Handle*>(h);
+        // n == 0 restores the engine defaults rather than leaving the handle with NO stop token at all
+        // (Engine::generate has the same fallback: empty cfg.stop_token_ids -> stops_).
+        if (n <= 0 || !stops) { hh->stops = kDefaultStops; return 0; }
+        hh->stops.assign(stops, stops + n);
         return 0;
     } catch (const std::exception& ex) { g_err = ex.what(); return -1; }
 }
@@ -229,7 +243,8 @@ int mfap_describe_config(int mode, int use_v3, int eos, int32_t* out) {
 }
 
 // ---- decode ---------------------------------------------------------------------------------------------
-// Returns #generated tokens (stop token excluded), -1 error (mfap_last_error), -2 contract violation:
+// Returns #generated tokens (a terminating stop token IS included, exactly like Engine::generate),
+// -1 error (mfap_last_error), -2 contract violation:
 // SUMMARY_BRIEF_500 v3 (or TITLE) before mfap_set_vocab_text_pieces().
 int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max_new, float temp, int top_k,
                   float top_p, unsigned seed, int eos, const int* stops, int nstops, float softcap, int* out,
@@ -247,7 +262,8 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
         cfg.top_k = top_k;
         cfg.top_p = top_p;
         cfg.seed = seed;
-        const std::vector<int> eff_stops = (nstops > 0 && stops) ? std::vector<int>(stops, stops + nstops) : h->stops;
+        std::vector<int> eff_stops = (nstops > 0 && stops) ? std::vector<int>(stops, stops + nstops) : h->stops;
+        if (eff_stops.empty()) eff_stops = kDefaultStops;  // never decode with an empty stop set
         cfg.stop_token_ids = eff_stops;
         if (n >= e.context()) { g_err = "prompt of " + std::to_string(n) + " tokens, cache " + std::to_string(e.context()); return -1; }
 
@@ -274,8 +290,10 @@ int mfap_generate(void* hp, int mode, int use_v3, const int* ids, int n, int max
             }
             guard.apply_logits(lg.data(), h->vocab, h->vt);
             tok = sample(lg.data(), h->vocab, cfg.temp, cfg.top_k, cfg.top_p, rng);
-            if (std::find(stop_v.begin(), stop_v.end(), tok) != stop_v.end()) { reason = "stop"; break; }
+            // Engine::generate order: push, THEN test the stop set, THEN guard.on_token. gen < eff_max_new
+            // <= out_cap here, so writing the stop token can never overflow `out`.
             out[gen++] = tok;
+            if (std::find(stop_v.begin(), stop_v.end(), tok) != stop_v.end()) { reason = "stop"; break; }
             if (guard.on_token(tok, h->vt)) { reason = "stop"; break; }
         }
         if (st) {

@@ -4,7 +4,7 @@ from __future__ import annotations
 import ctypes as C
 import os
 
-ABI = "mfap-1"
+ABI = "mfap-2"
 MODE_BRIEF, MODE_TITLE, MODE_RAG = 0, 1, 2
 MODE_NAMES = {MODE_BRIEF: "SUMMARY_BRIEF_500", MODE_TITLE: "TITLE", MODE_RAG: "RAG_QA"}
 CFG_FIELDS = ["mode", "v3_enabled", "brief_v3_breakers", "period_ramp", "ts_fsm", "dry_mult_x1000", "dry_last_n",
@@ -178,6 +178,7 @@ class Engine:
         return list(buf[:n])
 
     def set_stops(self, stops):
+        """Empty/None restores the engine default stop set (never 'no stops'), mirroring Engine::generate."""
         arr = (C.c_int * len(stops))(*stops) if stops else (C.c_int * 1)()
         if self.lib.L.mfap_set_stops(self.h, arr, len(stops)) != 0:
             raise RuntimeError("set_stops: " + self.lib.err())
@@ -185,6 +186,7 @@ class Engine:
     def generate(self, mode: int, ids, *, use_v3=True, max_new=512, temp=0.0, top_k=1, top_p=1.0, seed=0, eos=1,
                  stops=None, softcap=30.0, out_cap=None):
         # stops=None/() -> nstops=0 -> shim defaults to the engine stop set (see mfap_get_stops).
+        # Like Engine::generate, the terminating stop token IS included in the returned token list.
         out_cap = out_cap or max_new
         stops = stops or ()
         arr = (C.c_int * len(ids))(*ids)

@@ -1,3 +1,8 @@
+# ANNOTATION added 2026-12-10 during review — NOT part of the captured stdout.
+#   Subset of the same live smoke run (2 CPU threads, test port 8865); the full 25-test CPU + live capture is
+#   full_suite_output.log. "OK" = no format / mode-isolation / teardown defect, NOT accuracy: the RAG sample
+#   below is cites_exact 1/2 and en 0/1, below the CheckB gate (accuracy floors = gate G6, eval/v8_stage4).
+
 test_1_engine_contract_vocab_and_isolation (test_litert_parity.TestLiveSmoke.test_1_engine_contract_vocab_and_isolation) ...
 split8: int8 KV, fused attention; 48 prefill / 48 decode cache writes
 split: reduced vocabulary 31735 of 262144
