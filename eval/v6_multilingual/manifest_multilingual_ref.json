@@ -1,0 +1,446 @@
+{
+ "issue": "vieenrose/PrimeMinutes#11",
+ "purpose": "EN and zh-CN paired quality-gate reference meetings (eval only, CPU)",
+ "seed": "issue11-2026-12-10",
+ "size_range_chars": [
+  8000,
+  24000
+ ],
+ "counts": {
+  "en": 5,
+  "en_local": 1,
+  "en_ami_adapter": 4,
+  "zh-CN": 6,
+  "zh-TW_control": 6,
+  "meetings_total": 17
+ },
+ "exclusion": {
+  "frozen_dirs_names_only": [
+   "v6test",
+   "v8test"
+  ],
+  "frozen_ids_count": 106,
+  "frozen_ids_sha256": "af38b90e05f29b597219ae53c141179fd1a128ce47db5c52cb86cd0aa2b1fd04",
+  "eval_split_regex": "v5test|ali20|a4test|msdev|q12|heldout38|v5long|judgecheck|rt_dev|rt_quick|degrade|bakeoff|synthdev|ivod_q",
+  "eval_split_ids_in_zh_pool": 104,
+  "excluded_ids_total_sha256": "7f214d7ca9a045170b04c4090d2bbb71f42623803af4b5b6c5016b035cc063d3",
+  "note": "v6test holds 106 ivod meetings and v8test is not materialized on AIW as of 2026-12-10; the builder excludes whatever file names exist below them. Re-run with --check after v8test is archived."
+ },
+ "pools": {
+  "alimeeting": {
+   "transcripts": 237,
+   "excluded_frozen_or_eval": 45,
+   "eligible_size_ok": 92
+  },
+  "aishell4": {
+   "transcripts": 149,
+   "excluded_frozen_or_eval": 59,
+   "eligible_size_ok": 90
+  }
+ },
+ "audit": {
+  "alimeeting": {
+   "dir": "data/alimeeting/transcripts",
+   "transcripts": 237,
+   "router_langs": {
+    "zh-TW": 237
+   }
+  },
+  "aishell4": {
+   "dir": "data/aishell4/transcripts",
+   "transcripts": 149,
+   "router_langs": {
+    "zh-TW": 149
+   }
+  },
+  "coscup": {
+   "dir": "data/coscup/transcripts_nxd",
+   "transcripts": 4,
+   "router_langs": {
+    "en": 1,
+    "zh-TW": 3
+   }
+  },
+  "moneyshow": {
+   "dir": "data/moneyshow/transcripts",
+   "transcripts": 77,
+   "router_langs": {
+    "zh-TW": 77
+   }
+  },
+  "ivod": {
+   "dir": "data/transcripts",
+   "transcripts": 39,
+   "router_langs": {
+    "en": 1,
+    "zh-TW": 38
+   }
+  }
+ },
+ "meetings": [
+  {
+   "ref_id": "zhcn_alimeeting_R1019_M4011",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_alimeeting_R1019_M4011",
+   "source_id": "alimeeting_R1019_M4011",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R1019_M4011.txt",
+   "source_sha256": "efbb885fc02dbc13610507646370fa1ed6c00e83e20a0d862d1c4d63751d22ad",
+   "chars": 18912,
+   "lines": 763,
+   "duration_s": 1827,
+   "training_splits": [
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rdb_alimeeting.json",
+    "split_rft_ali.json",
+    "split_rft_alimeeting.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "9a028ec8c2188aa10f8ad4df13e6805eb42d25b3e85c9c962a6962b8818eb210"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_alimeeting_R1019_M4011",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_alimeeting_R1019_M4011",
+   "source_id": "alimeeting_R1019_M4011",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R1019_M4011.txt",
+   "source_sha256": "efbb885fc02dbc13610507646370fa1ed6c00e83e20a0d862d1c4d63751d22ad",
+   "chars": 18912,
+   "lines": 763,
+   "duration_s": 1827,
+   "training_splits": [
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rdb_alimeeting.json",
+    "split_rft_ali.json",
+    "split_rft_alimeeting.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "zhcn_alimeeting_R1019_M4041",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_alimeeting_R1019_M4041",
+   "source_id": "alimeeting_R1019_M4041",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R1019_M4041.txt",
+   "source_sha256": "99d5d16129d88664f3db183f9f828af753b50a9a6d272b926d1db13e72b20b65",
+   "chars": 19392,
+   "lines": 744,
+   "duration_s": 1948,
+   "training_splits": [
+    "split_1pdpo.json",
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rft_ali.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "bea2db602613cf28917f8ede9a17967fb745cfdf5ae49565b10d60215ef3ea57"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_alimeeting_R1019_M4041",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_alimeeting_R1019_M4041",
+   "source_id": "alimeeting_R1019_M4041",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R1019_M4041.txt",
+   "source_sha256": "99d5d16129d88664f3db183f9f828af753b50a9a6d272b926d1db13e72b20b65",
+   "chars": 19392,
+   "lines": 744,
+   "duration_s": 1948,
+   "training_splits": [
+    "split_1pdpo.json",
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rft_ali.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "zhcn_alimeeting_R8009_M8028",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_alimeeting_R8009_M8028",
+   "source_id": "alimeeting_R8009_M8028",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R8009_M8028.txt",
+   "source_sha256": "9ffa38991b10040008480ed8ff06e5e97e84a4fbf5946eda687e678072a7d3dd",
+   "chars": 18711,
+   "lines": 707,
+   "duration_s": 1918,
+   "training_splits": [
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rft_ali.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "17e8a368adf2fbec3116a03d687a499d2ef5cbc9d2fd8a0ebc338aa79fc32706"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_alimeeting_R8009_M8028",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_alimeeting_R8009_M8028",
+   "source_id": "alimeeting_R8009_M8028",
+   "corpus": "alimeeting",
+   "source_path": "data/alimeeting/transcripts/alimeeting_R8009_M8028.txt",
+   "source_sha256": "9ffa38991b10040008480ed8ff06e5e97e84a4fbf5946eda687e678072a7d3dd",
+   "chars": 18711,
+   "lines": 707,
+   "duration_s": 1918,
+   "training_splits": [
+    "split_1ptrain_ali.json",
+    "split_onpolicy_ali.json",
+    "split_rft_ali.json",
+    "split_rt_train_v5.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "zhcn_aishell4_20200702_S_R001S03C01",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_aishell4_20200702_S_R001S03C01",
+   "source_id": "aishell4_20200702_S_R001S03C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200702_S_R001S03C01.txt",
+   "source_sha256": "bb597dd6cf05e612153b4ed9f86c4e15748007b2f68da2542d8dfb711713f117",
+   "chars": 18669,
+   "lines": 737,
+   "duration_s": 2258,
+   "training_splits": [
+    "split_a4train_b.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "ac11b5f2b3f21f283e95bba06b4fa09d3f3ca09f902714fcab99f22e909d9ac2"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_aishell4_20200702_S_R001S03C01",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_aishell4_20200702_S_R001S03C01",
+   "source_id": "aishell4_20200702_S_R001S03C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200702_S_R001S03C01.txt",
+   "source_sha256": "bb597dd6cf05e612153b4ed9f86c4e15748007b2f68da2542d8dfb711713f117",
+   "chars": 18669,
+   "lines": 737,
+   "duration_s": 2258,
+   "training_splits": [
+    "split_a4train_b.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "zhcn_aishell4_20200621_M_R002S07C01",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_aishell4_20200621_M_R002S07C01",
+   "source_id": "aishell4_20200621_M_R002S07C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200621_M_R002S07C01.txt",
+   "source_sha256": "19b76a0952c8619cb1bc8ecf499751d6324b917a4c56a6401bf716703cc10d6b",
+   "chars": 12897,
+   "lines": 441,
+   "duration_s": 2045,
+   "training_splits": [
+    "split_a4train_a.json",
+    "split_rdb_aishell4.json",
+    "split_rft_aishell4.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "f65f32f7d92e297fd086d3defd9b86ebe0d3892cd86a8e42397ff049ceebffed"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_aishell4_20200621_M_R002S07C01",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_aishell4_20200621_M_R002S07C01",
+   "source_id": "aishell4_20200621_M_R002S07C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200621_M_R002S07C01.txt",
+   "source_sha256": "19b76a0952c8619cb1bc8ecf499751d6324b917a4c56a6401bf716703cc10d6b",
+   "chars": 12897,
+   "lines": 441,
+   "duration_s": 2045,
+   "training_splits": [
+    "split_a4train_a.json",
+    "split_rdb_aishell4.json",
+    "split_rft_aishell4.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "zhcn_aishell4_20200703_M_R002S01C01",
+   "lang": "zh-CN",
+   "role": "target",
+   "twin": "zhtw_aishell4_20200703_M_R002S01C01",
+   "source_id": "aishell4_20200703_M_R002S01C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200703_M_R002S01C01.txt",
+   "source_sha256": "d8871f9364455bc09cde0384c10c5c9bec60471077f6b27fa6c802d648d7bc7c",
+   "chars": 16005,
+   "lines": 586,
+   "duration_s": 1802,
+   "training_splits": [
+    "split_a4train_b.json"
+   ],
+   "derive": {
+    "op": "opencc_t2s",
+    "tool": "opencc-python-reimplemented",
+    "derived_sha256": "8a7ff5838bc368d583d5c7419d51afe0f2dfe056ec4fd0343bb1bfbef0030cac"
+   },
+   "router_lang": "zh-CN"
+  },
+  {
+   "ref_id": "zhtw_aishell4_20200703_M_R002S01C01",
+   "lang": "zh-TW",
+   "role": "control",
+   "twin": "zhcn_aishell4_20200703_M_R002S01C01",
+   "source_id": "aishell4_20200703_M_R002S01C01",
+   "corpus": "aishell4",
+   "source_path": "data/aishell4/transcripts/aishell4_20200703_M_R002S01C01.txt",
+   "source_sha256": "d8871f9364455bc09cde0384c10c5c9bec60471077f6b27fa6c802d648d7bc7c",
+   "chars": 16005,
+   "lines": 586,
+   "duration_s": 1802,
+   "training_splits": [
+    "split_a4train_b.json"
+   ],
+   "derive": null,
+   "router_lang": "zh-TW"
+  },
+  {
+   "ref_id": "en_coscup_PWRUbfesGKc",
+   "lang": "en",
+   "role": "target",
+   "twin": null,
+   "source_id": "coscup_PWRUbfesGKc",
+   "corpus": "coscup",
+   "source_path": "data/coscup/transcripts_nxd/coscup_PWRUbfesGKc.txt",
+   "source_sha256": "c81aa96c5e4ec4a64053330d62cad414d43319c570fe4810d83af77619276015",
+   "chars": 37275,
+   "lines": 141,
+   "duration_s": 2466,
+   "training_splits": [
+    "split_coscup4.json"
+   ],
+   "derive": null,
+   "router_lang": "en",
+   "note": "English panel (COSCUP 2022 open design, ASR); dev split coscup4, no v6test/v8test overlap"
+  },
+  {
+   "ref_id": "en_ami_is1009c",
+   "lang": "en",
+   "role": "target",
+   "twin": null,
+   "source_id": "ami_is1009c",
+   "corpus": "ami",
+   "adapter": "ami_adapter.py",
+   "ami_meeting_id": "IS1009c",
+   "source_path": null,
+   "source_sha256": null,
+   "derive": {
+    "op": "ami_adapter",
+    "license": "CC BY 4.0 (AMI Meeting Corpus), not redistributed here"
+   },
+   "status": "adapter_required",
+   "note": "public AMI corpus; transcript is generated on demand by ami_adapter.py, never committed"
+  },
+  {
+   "ref_id": "en_ami_es2008c",
+   "lang": "en",
+   "role": "target",
+   "twin": null,
+   "source_id": "ami_es2008c",
+   "corpus": "ami",
+   "adapter": "ami_adapter.py",
+   "ami_meeting_id": "ES2008c",
+   "source_path": null,
+   "source_sha256": null,
+   "derive": {
+    "op": "ami_adapter",
+    "license": "CC BY 4.0 (AMI Meeting Corpus), not redistributed here"
+   },
+   "status": "adapter_required",
+   "note": "public AMI corpus; transcript is generated on demand by ami_adapter.py, never committed"
+  },
+  {
+   "ref_id": "en_ami_ts3003c",
+   "lang": "en",
+   "role": "target",
+   "twin": null,
+   "source_id": "ami_ts3003c",
+   "corpus": "ami",
+   "adapter": "ami_adapter.py",
+   "ami_meeting_id": "TS3003c",
+   "source_path": null,
+   "source_sha256": null,
+   "derive": {
+    "op": "ami_adapter",
+    "license": "CC BY 4.0 (AMI Meeting Corpus), not redistributed here"
+   },
+   "status": "adapter_required",
+   "note": "public AMI corpus; transcript is generated on demand by ami_adapter.py, never committed"
+  },
+  {
+   "ref_id": "en_ami_en2002c",
+   "lang": "en",
+   "role": "target",
+   "twin": null,
+   "source_id": "ami_en2002c",
+   "corpus": "ami",
+   "adapter": "ami_adapter.py",
+   "ami_meeting_id": "EN2002c",
+   "source_path": null,
+   "source_sha256": null,
+   "derive": {
+    "op": "ami_adapter",
+    "license": "CC BY 4.0 (AMI Meeting Corpus), not redistributed here"
+   },
+   "status": "adapter_required",
+   "note": "public AMI corpus; transcript is generated on demand by ami_adapter.py, never committed"
+  }
+ ],
+ "caveats": [
+  "Every local alimeeting/aishell4 transcript appears in at least one training split; the gate is a PAIRED comparison (zh-CN vs its zh-TW twin, new vs current model on the same meeting), not a generalization test.",
+  "zh-CN references are OpenCC t2s conversions of the Traditional-script corpus transcripts (the corpora store the Mandarin originals converted to Traditional).",
+  "Only one English meeting exists locally; the remaining English references come from the public AMI corpus through ami_adapter.py."
+ ]
+}
