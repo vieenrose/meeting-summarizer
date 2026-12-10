@@ -52,6 +52,11 @@ def read_bytes(p):
         return f.read()
 
 
+def write(p, text):
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -116,7 +121,7 @@ def t2s(text):
 
 def duration_s(text):
     last = 0
-    for m in re.finditer(r"^\[(?:(\d+):)?(\d{1,2}):(\d{2})\]", text, re.M):
+    for m in re.finditer(r"^\[(?:(\d+):)?(\d{1,3}):(\d{2})\]", text, re.M):
         last = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
     return last
 
@@ -135,9 +140,11 @@ def build(root):
     frozen = frozen_ids(root)
     universe = {f[:-4] for c in ("alimeeting", "aishell4") for f in os.listdir(os.path.join(root, CORPORA[c]))
                 if f.endswith(".txt") and not f.startswith(".")}
-    usage = split_usage(root, universe | {"coscup_PWRUbfesGKc"})
+    coscup_dir = os.path.join(root, CORPORA["coscup"])
+    coscup_ids = {f[:-4] for f in os.listdir(coscup_dir) if f.endswith(".txt") and not f.startswith(".")} if os.path.isdir(coscup_dir) else set()
+    usage = split_usage(root, universe | coscup_ids)
     evalset = {i for i, fs in usage.items() if any(EVAL_SPLIT_RE.search(f) for f in fs)}
-    excluded = frozen | evalset
+    excluded = frozen | evalset | {i for i in coscup_ids if i in usage and any(EVAL_SPLIT_RE.search(f) for f in usage[i])}
     audit_counts = audit(root)
 
     meetings = []
@@ -172,20 +179,20 @@ def build(root):
             meetings.append({"ref_id": tw_id, "lang": "zh-TW", "role": "control", "twin": cn_id, **common, "derive": None,
                              "router_lang": LR.classify(text)})
     # English: local transcripts the router calls `en` (heavy ASR-loop transcripts are not references)
-    d = os.path.join(root, CORPORA["coscup"])
-    for f in sorted(os.listdir(d)):
-        if not f.endswith(".txt"):
+    d = coscup_dir
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith(".txt") or f.startswith("."):
             continue
         raw = read_bytes(os.path.join(d, f))
         text = raw.decode("utf-8")
         r = LR.detect(text)
-        if r.lang == LR.EN and r.en_words >= EN_LOCAL_MIN_WORDS and f[:-4] not in frozen:
+        if r.lang == LR.EN and r.en_words >= EN_LOCAL_MIN_WORDS and f[:-4] not in excluded:
             i = f[:-4]
             meetings.append({"ref_id": f"en_{i}", "lang": "en", "role": "target", "twin": None, "source_id": i, "corpus": "coscup",
                              "source_path": f"data/{CORPORA['coscup']}/{f}", "source_sha256": sha(raw), "chars": len(text),
                              "lines": text.count("\n"), "duration_s": duration_s(text), "training_splits": sorted(usage.get(i, [])),
                              "derive": None, "router_lang": r.lang,
-                             "note": "English panel (COSCUP 2022 open design, ASR); dev split coscup4, no v6test/v8test overlap"})
+                             "note": "English panel (COSCUP 2022 open design, ASR); dev split " + ", ".join(sorted(re.sub(r"^split_|\.json$", "", u) for u in usage.get(i, []))) + ", no v6test/v8test overlap"})
     for a in AMI_REFS:
         meetings.append({"ref_id": f"en_ami_{a.lower()}", "lang": "en", "role": "target", "twin": None, "source_id": f"ami_{a.lower()}",
                          "corpus": "ami", "adapter": "ami_adapter.py", "ami_meeting_id": a, "source_path": None, "source_sha256": None,
@@ -221,7 +228,8 @@ def build(root):
 def verify_disjoint(manifest, excluded):
     bad = [m["ref_id"] for m in manifest["meetings"] if m.get("source_id") in excluded]
     bad += [m["ref_id"] for m in manifest["meetings"] if re.match(r"^ivod_", m.get("source_id") or "")]
-    return bad
+    bad += [m["ref_id"] for m in manifest["meetings"] if any(EVAL_SPLIT_RE.search(f) for f in m.get("training_splits", []))]
+    return list(dict.fromkeys(bad))
 
 
 def materialize(manifest, root, out_dir):
@@ -233,7 +241,7 @@ def materialize(manifest, root, out_dir):
         text = read(os.path.join(root, m["source_path"][len("data/"):]))
         if m["derive"] and m["derive"]["op"] == "opencc_t2s":
             text = t2s(text)
-        open(os.path.join(out_dir, m["ref_id"] + ".txt"), "w", encoding="utf-8").write(text)
+        write(os.path.join(out_dir, m["ref_id"] + ".txt"), text)
         n += 1
     return n
 
@@ -257,7 +265,7 @@ def main():
         old = read(a.out)
         print("manifest up to date" if old == text else "manifest DIFFERS from a fresh build")
         sys.exit(0 if old == text else 1)
-    open(a.out, "w", encoding="utf-8").write(text)
+    write(a.out, text)
     c = manifest["counts"]
     print(f"wrote {a.out}: en={c['en']} (local {c['en_local']}, ami adapter {c['en_ami_adapter']}) zh-CN={c['zh-CN']} zh-TW control={c['zh-TW_control']}; frozen ids {len(excluded)}, overlap 0")
 

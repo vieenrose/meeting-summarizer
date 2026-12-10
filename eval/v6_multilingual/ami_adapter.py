@@ -13,7 +13,6 @@ Turns are merged per speaker while the pause between two words is <= --gap secon
 turn, sorted by start time, speakers renamed S1, S2, ... in order of first appearance, text lower-cased AMI style kept as is.
 """
 import argparse
-import glob
 import json
 import os
 import re
@@ -27,7 +26,9 @@ def fmt_ts(sec):
 
 
 def _words_from_xml(words_dir, meeting):
-    paths = sorted(glob.glob(os.path.join(words_dir, f"{meeting}.*.words.xml")))
+    want = meeting.lower() + "."          # AMI ids are mixed case (IS1009c); accept any case on the command line and on disk
+    paths = sorted(os.path.join(words_dir, fn) for fn in os.listdir(words_dir)
+                   if fn.lower().startswith(want) and fn.lower().endswith(".words.xml") and len(fn.split(".")) == 4)
     if not paths:
         raise FileNotFoundError(f"no {meeting}.*.words.xml under {words_dir}: is {meeting} a valid AMI meeting id?")
     rows = []
@@ -54,7 +55,7 @@ def _words_from_segments(path, meeting):
 def turns(rows, gap=1.0):
     """rows: (start, end, speaker, token-or-segment) -> merged [(start, speaker, text)]."""
     by_spk = {}
-    for st, en, spk, tok in sorted(rows):
+    for st, en, spk, tok in sorted(rows, key=lambda r: r[0]):      # stable: equal start times keep the source (word index) order
         t = by_spk.setdefault(spk, [])
         if t and st - t[-1][1] <= gap:
             t[-1][1] = max(en, t[-1][1]); t[-1][2].append(tok)
@@ -89,7 +90,8 @@ def main():
     for m in a.meetings:
         text = build(m, a.ami_words, a.segments, a.gap)
         p = os.path.join(a.out_dir, f"en_ami_{m.lower()}.txt")
-        open(p, "w", encoding="utf-8").write(text)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
         print(f"{p}: {text.count(chr(10))} turns", file=sys.stderr)
 
 

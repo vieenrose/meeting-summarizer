@@ -6,7 +6,8 @@ Zero third-party dependency (stdlib only, no regex lookbehind tricks, ports 1:1 
   detect(transcript)  -> LangResult(lang in {"en", "zh-TW", "zh-CN"}, evidence counters)
   classify(transcript) -> "en" | "zh-TW" | "zh-CN"
   summary_prompt(lang, tx) / title_prompt(lang, outline) -> the full user message for Prime6
-  split_plan(lang, raw) -> (plan line or None, summary without the plan line)
+  split_plan(raw) -> (plan line or None, summary without the plan line)
+  split_sentences(text) / first_sentence(text, lang) -> portable sentence units (anchors stay with their sentence)
 
 Algorithm (frozen contract, see docs/issue11-multilingual-eval-spec.md section 2):
   1. strip per line: leading [h:mm:ss]/[m:ss] timestamp, speaker tag (S1:, Speaker 2:, SPEAKER_03:, 講者1：, 说话人1：)
@@ -38,9 +39,9 @@ _SIMP, _TRAD = frozenset(SIMP_ONLY), frozenset(TRAD_ONLY)
 LangResult = namedtuple("LangResult", "lang cjk en_words simp_hits trad_hits evidence reason")
 
 # --- 1. line prefixes -------------------------------------------------------------------------------------------------
-_TS = r"\[\s*(?:\d+:)?\d{1,2}:\d{2}\s*\]"
+_TS = r"\[\s*(?:\d+:)?\d{1,3}:\d{2}\s*\]"   # minutes up to 3 digits: [100:00] (ami_adapter.fmt_ts of a 100+ minute meeting)
 _SPEAKER = r"(?:S\d+|SPK\d*|SPEAKER[ _-]?\d+|Speaker[ _-]?\d+|spk[ _-]?\d+|講者\s*\d+|讲者\s*\d+|说话人\s*\d+|說話人\s*\d+|發言人\s*\d+|发言人\s*\d+)"
-_PREFIX = re.compile(rf"^\s*(?:{_TS}\s*)?(?:{_SPEAKER}\s*[:：]\s*)?", re.I)
+_PREFIX = re.compile(rf"^\s*(?:{_TS}\s*)?({_SPEAKER}\s*[:：]\s*)?", re.I)   # group 1 = the speaker tag, when present
 _URL = re.compile(r"(?:https?://|www\.)\S+|\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b|(?:^|\s)(?:/[\w.-]+){2,}", re.I)
 _ANYTS = re.compile(_TS)
 _LEAD_TS = re.compile(rf"^\s*{_TS}\s*")
@@ -60,12 +61,16 @@ def _is_cjk(c):
 
 
 def strip_markup(transcript):
-    """Transcript text with speaker/timestamp prefixes, URLs, non-speech annotations and inline timestamps removed (one line per turn kept)."""
+    """Transcript text with speaker/timestamp prefixes, URLs, non-speech annotations and inline timestamps removed (one line per turn kept).
+    At most ONE speaker label is stripped per line: a tagged turn "[0:05] S1: Budget: we ..." loses "S1:" only, the capitalised
+    "Budget:" is speech; a named speaker ("Alex Chen:") is a label only when no S1/Speaker 2 tag was there."""
     out = []
     for line in transcript.splitlines():
         stamped = _LEAD_TS.match(line) is not None
-        line = _PREFIX.sub("", line, count=1)
-        if stamped:
+        m = _PREFIX.match(line)
+        tagged = m.group(1) is not None
+        line = line[m.end():]
+        if stamped and not tagged:
             line = _NAME_LABEL.sub("", line, count=1)       # a named speaker is a label, not English speech
         line = _ANNOT.sub(" ", line)
         line = _URL.sub(" ", line)
@@ -187,12 +192,19 @@ TITLE_EN = """Below are the section titles and first sentences of a meeting summ
 PROMPTS = {EN: PROMPT_EN, ZH_TW: PROMPT_ZH_TW, ZH_CN: PROMPT_ZH_CN}
 TITLE_PROMPTS = {EN: TITLE_EN, ZH_TW: TITLE_ZH_TW, ZH_CN: TITLE_ZH_CN}
 PLAN_LABEL = {EN: "# Plan:", ZH_TW: "# 計畫：", ZH_CN: "# 计划："}
-# Title grammar (llama.cpp GBNF) per language; zh grammar is the Prime6 release grammar.
-TITLE_GRAMMAR = {
-    ZH_TW: 'root ::= [^\\n#\\[\\]「」"]{4,36}',
-    ZH_CN: 'root ::= [^\\n#\\[\\]「」“”"]{4,36}',
-    EN: 'root ::= [^\\n#\\[\\]"]{4,80}',
-}
+# Title grammar (llama.cpp GBNF) per language. ONE forbidden set for every language, shared with clean_title() and the gate's
+# check_title(): newline, carriage return, # [ ] and every quote character " “ ” 「 」. (The Prime6 release zh-TW grammar
+# forbade only \n # [ ] 「 」 "; the superset only removes curly quotes and \r from the title space.)
+TITLE_FORBIDDEN = '\n\r#[]"“”「」'
+TITLE_FORBIDDEN_RE = re.compile("[" + re.escape(TITLE_FORBIDDEN) + "]")
+_GBNF_FORBIDDEN = '\\n\\r#\\[\\]"“”「」'
+
+
+def _title_grammar(lo, hi):
+    return "root ::= [^" + _GBNF_FORBIDDEN + "]{" + f"{lo},{hi}" + "}"
+
+
+TITLE_GRAMMAR = {ZH_TW: _title_grammar(4, 36), ZH_CN: _title_grammar(4, 36), EN: _title_grammar(4, 80)}
 TITLE_LIMITS = {EN: (4, 80), ZH_TW: (4, 36), ZH_CN: (4, 36)}      # hard (grammar) bounds, characters
 TITLE_SOFT_MAX = {EN: 80, ZH_TW: 30, ZH_CN: 30}                   # prompt says "no more than 30 chars" / 12 words
 # Meta guard (Prime6 Q8): the model must not talk about the task. zh-TW regex is the release regex; zh-CN/EN are mirrors.
@@ -243,6 +255,65 @@ def split_plan(raw):
 
 _OUTLINE = re.compile(r"^##\s*(.+)\n+([^\n]*)", re.M)
 _ANCHOR_STRIP = re.compile(r"\[[\d:]+\]")
+_TRAIL_ANCHORS = re.compile(r"(?:\s*\[[\d:]+\])*")
+
+# --- sentence units (portable: one forward scan, no lookbehind) ---------------------------------------------------------
+# A sentence ends at 。！？, or at . ! ? that is followed by whitespace, "[" (an anchor) or the end of the text (closing quotes /
+# brackets may sit in between). A '.' glued to the next character is never an end: 12.5%  v2.1  U.S.  a.m.  e.g.  file.txt.
+# A '.' that follows a known abbreviation or a single capital initial is not an end either: Dr. Lee  Acme Inc.  J. Smith.
+_ABBREVIATIONS = frozenset((
+    "dr mr mrs ms prof sr jr st mt vs etc approx inc ltd co corp no fig eq vol dept est "
+    "u.s u.k u.n e.g i.e a.m p.m ph.d jan feb mar apr jun jul aug sep sept oct nov dec").split())
+_CLOSERS = '"\'”’）)]'
+
+
+def _is_abbreviation(text, i):
+    """text[i] == '.': does it end a known abbreviation or a single-capital initial ('J.')?"""
+    j = i
+    while j > 0 and (text[j - 1].isalnum() or text[j - 1] == "."):
+        j -= 1
+    tok = text[j:i]
+    if tok.lower() in _ABBREVIATIONS:
+        return True
+    return len(tok) == 1 and tok.isalpha() and tok.isupper() and tok != "I"
+
+
+def split_sentences(text):
+    """Sentence units of one line / paragraph, terminator and the trailing [m:ss] anchor(s) included, whitespace trimmed."""
+    out, start, i, n = [], 0, 0, len(text)
+    while i < n:
+        c = text[i]
+        end = 0
+        if c in "。！？":
+            end = i + 1
+        elif c in ".!?":
+            j = i + 1
+            while j < n and text[j] in ".!?":
+                j += 1
+            k = j
+            while k < n and text[k] in _CLOSERS:
+                k += 1
+            if (k >= n or text[k].isspace() or text[k] == "[") and not (c == "." and j == i + 1 and _is_abbreviation(text, i)):
+                end = k
+        if end:
+            end = _TRAIL_ANCHORS.match(text, end).end()
+            unit = text[start:end].strip()
+            if unit:
+                out.append(unit)
+            start = i = end
+        else:
+            i += 1
+    rest = text[start:].strip()
+    if rest:
+        out.append(rest)
+    return out
+
+
+def first_sentence(text, lang):
+    """First sentence of `text` (anchors removed); zh drops the closing 。 (the title prompt lists 'title：sentence' pairs)."""
+    parts = split_sentences(_ANCHOR_STRIP.sub("", text).strip())
+    first = parts[0] if parts else ""
+    return first.rstrip("。").strip() if lang != EN else first
 
 
 def title_outline(lang, prose):
@@ -252,18 +323,19 @@ def title_outline(lang, prose):
         t = m.group(1).strip()
         if t.startswith(("決定", "待辦", "决定", "待办")) or t.lower().startswith(("decision", "action")):
             continue
-        sent = _ANCHOR_STRIP.sub("", m.group(2))
-        first = re.split(r"(?<=[。.!?！？])\s*", sent.strip())[0] if lang == EN else sent.split("。")[0].strip()
+        first = first_sentence(m.group(2), lang)
         out.append(f"- {t}: {first}" if lang == EN else f"- {t}：{first}")
     return "\n".join(out)
 
 
 def clean_title(title, lang):
-    """Prime6 clean_title(): first non-blank line, strip 「」"*# and spaces (zh), cut at 40 chars (zh) / 80 (en)."""
+    """Prime6 clean_title(): first non-blank line, strip every TITLE_FORBIDDEN character and * (all languages) and the spaces
+    (zh), cut at 40 chars (zh) / 80 (en). The result never contains a character TITLE_GRAMMAR forbids."""
     first = next((ln for ln in title.splitlines() if ln.strip()), "")
+    first = TITLE_FORBIDDEN_RE.sub("", first.replace("*", ""))
     if lang == EN:
-        return re.sub(r'[*#"]', "", first).strip()[:80]
-    return re.sub(r'[「」“”"*#\s]', "", first)[:40]
+        return first.strip()[:80]
+    return re.sub(r"\s", "", first)[:40]
 
 
 if __name__ == "__main__":

@@ -5,6 +5,9 @@
   CUDA_VISIBLE_DEVICES="" python3 -m unittest -v test_multilingual_gate                              (from this directory)
 Tests that need data outside the repo (release prompt bundle, AIW data root) skip when it is absent.
 """
+import contextlib
+import copy
+import io
 import json
 import os
 import re
@@ -155,6 +158,26 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(LR.classify("[0:05] Dr. Lee: We should ship the release on Friday after the review\n" * 3), "en")
         self.assertEqual(LR.classify("[0:05] [Music] We should ship the release on Friday after the review\n" * 3), "en")
 
+    def test_at_most_one_speaker_label_is_stripped_per_line(self):
+        # "S1:" is the label; the capitalised "Budget Review Plan:" inside the speech is English content, not a second label
+        self.assertEqual(LR.strip_markup("[0:05] S1: Budget Review Plan: 好的"), "Budget Review Plan: 好的")
+        self.assertEqual(LR.count_units("[0:05] S1: Budget Review Plan: 好的")[1], 3)
+        self.assertEqual(LR.strip_markup("[0:05] Speaker 2: Action Items: 好"), "Action Items: 好")
+        self.assertEqual(LR.strip_markup("[0:05] Alex Chen: 好"), "好")                 # a named speaker alone is still a label
+        self.assertEqual(LR.strip_markup("[0:05] Alex Chen: Next Steps: 好"), "Next Steps: 好")
+        self.assertEqual(LR.strip_markup("[0:05] S1: 好"), "好")
+
+    def test_timestamps_with_three_digit_minutes(self):
+        self.assertEqual(LR.strip_markup("[100:00] S1: 好 [101:30] 嗎").split(), ["好", "嗎"])
+        self.assertEqual(LR.strip_markup("[100:00] Alex Chen: 好"), "好")
+        self.assertEqual(AA.fmt_ts(6000), "[100:00]")
+        self.assertEqual(BM.duration_s("[99:59] a\n" + AA.fmt_ts(6125) + " b\n"), 6125)
+        m = G.ANCHOR.fullmatch("[100:00]")
+        self.assertIsNotNone(m); self.assertEqual(G.secs(m), 6000)
+        self.assertTrue(G.check_anchors(ZH_SUMMARY.replace("[7:00]", "[100:00]"), 7000)["pass"])
+        self.assertFalse(G.check_anchors(ZH_SUMMARY.replace("[7:00]", "[100:60]"), 7000)["pass"])
+        self.assertFalse(G.check_anchors(ZH_SUMMARY.replace("[7:00]", "[100:00]"), 600)["pass"])   # beyond a 10-minute meeting
+
     def test_deterministic_and_pure(self):
         a = LR.detect(CODE_SWITCH_TX)
         self.assertEqual(a, LR.detect(CODE_SWITCH_TX))
@@ -252,6 +275,22 @@ class PromptTests(unittest.TestCase):
         self.assertNotIn("Plan:", body_en)
         self.assertIn("- 預算討論：團隊先檢視了第三季的預算分配與超支原因", LR.title_outline("zh-TW", ZH_SUMMARY))
         self.assertIn("- Budget: The team reviewed the third quarter budget", LR.title_outline("en", EN_SUMMARY))
+
+    def test_first_sentence_never_splits_inside_numbers_versions_or_abbreviations(self):
+        def en(sentence):
+            return LR.title_outline("en", f"## Topic\n{sentence} [0:30] Second sentence follows. [0:40]\n")
+        self.assertEqual(en("Q3 revenue grew 12.5% to $4.2M."), "- Topic: Q3 revenue grew 12.5% to $4.2M.")
+        self.assertEqual(en("Prime6 v2.1 ships Friday."), "- Topic: Prime6 v2.1 ships Friday.")
+        self.assertEqual(en("Dr. Lee presented the plan."), "- Topic: Dr. Lee presented the plan.")
+        self.assertEqual(en("The U.S. office opens at 9 a.m. today, e.g. on Monday."), "- Topic: The U.S. office opens at 9 a.m. today, e.g. on Monday.")
+        self.assertEqual(en("Acme Inc. and J. Smith signed."), "- Topic: Acme Inc. and J. Smith signed.")
+        self.assertEqual(en("What changed?"), "- Topic: What changed?")
+        self.assertEqual(en("Great news!"), "- Topic: Great news!")
+        self.assertEqual(LR.first_sentence("Version 3.14 shipped. More.", "en"), "Version 3.14 shipped.")
+        for text, first in (("大家同意！下一句。", "大家同意！"), ("為什麼延後？因為缺人。", "為什麼延後？"), ("版本 2.1 已發布。其他。[0:30]", "版本 2.1 已發布")):
+            self.assertEqual(LR.first_sentence(text, "zh-TW"), first)
+        self.assertEqual(LR.title_outline("zh-TW", "## 預算\n要不要延後？大家討論。[0:30]\n"), "- 預算：要不要延後？")
+        self.assertEqual(LR.split_sentences("Done. [0:10] More text. [0:20]"), ["Done. [0:10]", "More text. [0:20]"])
 
     def test_clean_title(self):
         self.assertEqual(LR.clean_title("「預算 與 人事」\n第二行", "zh-TW"), "預算與人事")
@@ -352,6 +391,18 @@ class GateTests(unittest.TestCase):
         self.assertFalse(G.check_anchors(none, 600)["pass"])
         self.assertLess(G.check_anchors(ZH_SUMMARY.replace("[0:30]", "").replace("[1:10]", "").replace("[5:20]", ""), 600)["anchored_share"], 0.9)
 
+    def test_sentences_do_not_split_inside_abbreviations_and_keep_short_anchored_tails(self):
+        text = "The U.S. team and Dr. Lee met at 9 a.m. to review Acme Inc. plans, e.g. staffing. [0:40] The team agreed to proceed. [0:50]"
+        self.assertEqual(len(G.sentences(text)), 2)
+        self.assertEqual(len(G.sentences("Q3 revenue grew 12.5% to $4.2M. [0:10] Prime6 v2.1 ships on Friday. [0:20]")), 2)
+        # an anchored fragment shorter than 8 characters is merged into the previous sentence, never dropped
+        tails = "The committee reviewed the whole budget today. [0:40] Fine. [0:50]\n## T\n同意。[1:10]\nok\n"
+        units = G.sentences(tails)
+        self.assertEqual(re.findall(r"\[[\d:]+\]", " ".join(units)), ["[0:40]", "[0:50]", "[1:10]"])
+        self.assertEqual(len(units), 2)                                                       # unanchored "ok" is dropped
+        self.assertEqual(G.check_anchors("## T\nThe committee reviewed the whole budget today. [0:40] Fine. [0:50]", 600)["anchors"], 2)
+        self.assertEqual(G.check_anchors("## T\nThe committee reviewed the whole budget today. [0:40] Fine. [0:50]", 600)["anchored_share"], 1.0)
+
     def test_sentence_splitter(self):
         s = G.sentences("The manager asked to finish soon, i.e. today. [6:00] Dr. Lee agreed with the plan. [7:00]")
         self.assertEqual(len(s), 2)
@@ -372,6 +423,20 @@ class GateTests(unittest.TestCase):
         self.assertFalse(G.check_title("第三季預算與人事安排", "zh-CN")["pass"])             # Traditional title for a zh-CN meeting
         self.assertFalse(G.check_title("第三季度预算与人事安排", "zh-TW")["pass"])
 
+    def test_title_forbidden_set_is_shared_by_grammar_clean_title_and_check(self):
+        for lang, grammar in LR.TITLE_GRAMMAR.items():
+            for ch in ('\\n', '\\r', '#', '\\[', '\\]', '"', "“", "”", "「", "」"):
+                self.assertIn(ch, grammar, (lang, ch))
+        filler = {"en": "Budget and staffing review", "zh-TW": "第三季預算與人事", "zh-CN": "第三季度预算与人事"}
+        for lang, base in filler.items():
+            for ch in ('"', "“", "”", "「", "」", "#", "[", "]", "\r", "\n"):
+                self.assertFalse(G.check_title(base + ch + base, lang)["pass"], (lang, repr(ch)))
+            dirty = f'「“{base}”」\r\n*[x]#"second line'
+            cleaned = LR.clean_title(dirty, lang)
+            self.assertIsNone(LR.TITLE_FORBIDDEN_RE.search(cleaned), (lang, cleaned))
+            self.assertTrue(cleaned.startswith(base.replace(" ", "")) or cleaned.startswith(base), (lang, cleaned))
+        self.assertEqual(LR.clean_title("“Budget”\r\nmore", "en"), "Budget")
+
     def test_bleed(self):
         self.assertTrue(G.check_bleed(ZH_SUMMARY, "zh-TW")["pass"])
         self.assertFalse(G.check_bleed("# 計畫：預算（0:00–5:00）\n" + ZH_SUMMARY, "zh-TW")["pass"])
@@ -387,15 +452,97 @@ class GateTests(unittest.TestCase):
         bad = G.score_unit("zh-TW", ZH_CN_SUMMARY, "第三季預算", duration_s=600); bad["id"] = "b"
         agg = G.aggregate([good, bad])
         self.assertEqual(agg["zh-TW"]["pass"], 1)
-        res = G.paired([good, bad], [good, bad])
-        self.assertTrue(res["gate_pass"])
-        worse = G.paired([bad, bad], [good, bad]) if False else G.paired([dict(bad, id="a"), bad], [good, bad])
-        self.assertFalse(worse["gate_pass"])
-        self.assertEqual(worse["regressions"], ["a"])
-        ni = G.paired([good], [good], {"contr_share_pts": 9.0}, {"contr_share_pts": 5.0})
-        self.assertFalse(ni["contradiction"]["ok"])
-        ni = G.paired([good], [good], {"contr_share_pts": 7.9}, {"contr_share_pts": 5.0}, d3_new=0.60, d3_ref=0.62)
+        # a full three-language run (every language present) passes against itself; judge margins apply on top
+        rows, man = self._full_run()
+        twins = G.twin_pairs(man)
+        res = G.paired(rows, rows, twins=twins)
+        self.assertTrue(res["gate_pass"], res)
+        ni = G.paired(rows, rows, {"contr_share_pts": 9.0}, {"contr_share_pts": 5.0}, twins=twins)
+        self.assertFalse(ni["contradiction"]["ok"]); self.assertFalse(ni["gate_pass"])
+        ni = G.paired(rows, rows, {"contr_share_pts": 7.9}, {"contr_share_pts": 5.0}, d3_new=0.60, d3_ref=0.62, twins=twins)
         self.assertTrue(ni["gate_pass"])
+        self.assertFalse(G.paired(rows, rows, d3_new=0.58, d3_ref=0.62, twins=twins)["gate_pass"])
+        regressed = [dict(r) for r in rows]
+        regressed[0]["pass"] = False
+        worse = G.paired(regressed, rows, twins=twins)
+        self.assertFalse(worse["gate_pass"])
+        self.assertEqual(worse["regressions"], [rows[0]["id"]])
+
+    # ---- P1-4: the paired gate must never pass vacuously ------------------------------------------------------------------
+    def _full_run(self, lengthen=None):
+        """Rows of run_scores on the 17 manifest meetings with clean demo candidates (`lengthen` = ref_id whose prose is too long)."""
+        man = _jl(MANIFEST)
+        demo = {"zh-TW": (ZH_SUMMARY, "第三季預算與人事安排"), "zh-CN": (ZH_CN_SUMMARY, "第三季度预算与人事安排"), "en": (EN_SUMMARY, "Third quarter budget and staffing")}
+        with tempfile.TemporaryDirectory() as d:
+            for m in man["meetings"]:
+                p, t = demo[m["lang"]]
+                if m["ref_id"] == lengthen:
+                    p = p + ("這是一個很長的補充句子用來超過長度上限。[7:00]" * 120 if m["lang"] != "en" else "This is a long filler sentence. [7:00] " * 150)
+                G._jdump({"prose": p, "title": t}, os.path.join(d, m["ref_id"] + ".json"), ensure_ascii=False)
+            rows = G.run_scores(man, d)
+        return rows, man
+
+    def test_paired_fails_on_missing_candidate_rows(self):
+        rows, man = self._full_run()
+        twins = G.twin_pairs(man)
+        self.assertTrue(G.paired(rows, rows, twins=twins)["gate_pass"])
+        dropped = [r for r in rows if r["id"] != "en_ami_is1009c"]
+        res = G.paired(dropped, rows, twins=twins)
+        self.assertEqual(res["missing_candidate_rows"], ["en_ami_is1009c"]); self.assertFalse(res["gate_pass"])
+        flagged = [dict(r, missing=True, **{"pass": False}) if r["id"] == "en_ami_is1009c" else r for r in rows]
+        self.assertFalse(G.paired(flagged, rows, twins=twins)["gate_pass"])
+        self.assertFalse(G.paired([], rows, twins=twins)["gate_pass"])
+        self.assertFalse(G.paired(rows + [dict(rows[0], id="zhtw_other")], rows, twins=twins)["gate_pass"])    # other meetings
+
+    def test_paired_requires_all_languages(self):
+        rows, man = self._full_run()
+        for lang in ("en", "zh-TW", "zh-CN"):
+            keep = [r for r in rows if r["lang"] != lang]
+            res = G.paired(keep, keep, twins=[] if lang != "zh-CN" else G.twin_pairs(man))
+            self.assertIn(lang, res["languages_missing"]); self.assertFalse(res["pass_rate_ok"]); self.assertFalse(res["gate_pass"])
+
+    def test_paired_twin_rule_zh_cn_not_worse_than_zh_tw(self):
+        rows, man = self._full_run(lengthen="zhcn_alimeeting_R1019_M4011")
+        cn = next(r for r in rows if r["id"] == "zhcn_alimeeting_R1019_M4011")
+        self.assertIn("length", cn["failed"])
+        res = G.paired(rows, rows, twins=G.twin_pairs(man))                     # no regression vs itself, but the twin passes
+        self.assertEqual(res["twin_check"]["worse_than_twin"], [{"zh-CN": cn["id"], "twin": "zhtw_alimeeting_R1019_M4011", "worse_on": ["length"]}])
+        self.assertFalse(res["gate_pass"])
+        derived = G.twin_pairs(None, rows)                                      # without a manifest: twins from the ids
+        self.assertIn(("zhcn_alimeeting_R1019_M4011", "zhtw_alimeeting_R1019_M4011"), derived)
+        self.assertFalse(G.paired(rows, rows)["gate_pass"])
+        self.assertTrue(G.twin_check(rows, [("zhcn_unknown", "zhtw_unknown")])["missing"])
+        self.assertFalse(G.twin_check(rows, [])["ok"])                          # no pairs at all is not a pass
+
+    def test_paired_one_sided_judges_fail_and_require_judges(self):
+        rows, man = self._full_run()
+        twins = G.twin_pairs(man)
+        self.assertFalse(G.paired(rows, rows, {"contr_share_pts": 1.0}, None, twins=twins)["gate_pass"])
+        self.assertFalse(G.paired(rows, rows, d3_new=0.6, twins=twins)["gate_pass"])
+        self.assertTrue(G.paired(rows, rows, twins=twins)["gate_pass"])
+        self.assertFalse(G.paired(rows, rows, twins=twins, require_judges=True)["gate_pass"])
+
+    def test_paired_cli_d3_flags(self):
+        rows, man = self._full_run()
+        with tempfile.TemporaryDirectory() as d:
+            n, r, d3 = os.path.join(d, "new.json"), os.path.join(d, "ref.json"), os.path.join(d, "d3.json")
+            G._jdump({"rows": rows}, n); G._jdump({"rows": rows}, r); G._jdump({"correct": 0.62}, d3)
+
+            def run(*extra):
+                old = sys.argv
+                sys.argv = ["gate", "paired", "--new", n, "--ref", r, "--manifest", MANIFEST, *extra]
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        G.main()
+                except SystemExit as e:
+                    return e.code
+                finally:
+                    sys.argv = old
+            self.assertEqual(run(), 0)
+            self.assertEqual(run("--d3-new", "0.60", "--d3-ref", "0.62"), 0)
+            self.assertEqual(run("--d3-new", "0.50", "--d3-ref", d3), 1)                  # ref read from a qa_score_d3 OUT_JSON
+            self.assertEqual(run("--d3-new", "0.60"), 1)                                   # one-sided
+            self.assertEqual(run("--require-judges"), 1)
 
     def test_pack_hooks_and_run_scores(self):
         man = _jl(MANIFEST)
@@ -420,6 +567,11 @@ class GateTests(unittest.TestCase):
             one = _jl(os.path.join(d, "d3", "cand_zh-TW", man["meetings"][0]["ref_id"] + ".json")) if man["meetings"][0]["lang"] == "zh-TW" else None
             if one:
                 self.assertNotIn("計畫", one["prose"])
+
+    def test_opencc_length_changing_fallback_counts_repeated_characters(self):
+        self.assertEqual(G._leaks_from_conversion("裡裡裡", "里里"), 3)            # multiset: every repeated Traditional char counts (a set said 1)
+        self.assertEqual(G._leaks_from_conversion("裡面的人", "里面的人"), 1)       # same length: position-wise
+        self.assertEqual(G._leaks_from_conversion("人人", "人人"), 0)
 
     def test_judge_stats(self):
         with tempfile.TemporaryDirectory() as d:
@@ -460,12 +612,21 @@ class ManifestTests(unittest.TestCase):
     def test_no_frozen_or_eval_or_ivod_ids(self):
         ex = self.m["exclusion"]
         self.assertEqual(ex["frozen_dirs_names_only"], ["v6test", "v8test"])
+        self.assertEqual(ex["eval_split_regex"], BM.EVAL_SPLIT_RE.pattern)
         evalre = re.compile(ex["eval_split_regex"])
         for x in self.m["meetings"]:
             self.assertFalse(x["source_id"].startswith("ivod_"), x["source_id"])
-            for s in x.get("training_splits", []):
-                self.assertFalse(evalre.search(s) and s.startswith(("split_v6test", "split_v8test")), s)
-        self.assertEqual(self.m["audit"]["overlap_with_excluded"] if "overlap_with_excluded" in self.m["audit"] else 0, 0)
+            for sp in x.get("training_splits", []):
+                self.assertIsNone(evalre.search(sp), f"{x['ref_id']} appears in eval/dev split {sp}")
+        self.assertEqual(BM.verify_disjoint(self.m, set()), [])
+
+    def test_a_leaked_eval_split_is_detected(self):
+        for leak in ("split_v5test_a.json", "split_ali20.json", "split_msdev.json"):
+            leaked = copy.deepcopy(self.m)
+            leaked["meetings"][0]["training_splits"].append(leak)
+            self.assertEqual(BM.verify_disjoint(leaked, set()), [leaked["meetings"][0]["ref_id"]], leak)
+            evalre = re.compile(leaked["exclusion"]["eval_split_regex"])
+            self.assertTrue(any(evalre.search(sp) for sp in leaked["meetings"][0]["training_splits"]))
 
     def test_router_agrees_with_manifest_language(self):
         for x in self.m["meetings"]:
@@ -507,6 +668,17 @@ class AmiAdapterTests(unittest.TestCase):
         lines = tx.strip().split("\n")
         self.assertEqual(lines, ["[0:00] S1: hello there", "[0:02] S2: hi", "[1:15] S1: bye"])
         self.assertEqual(LR.classify(tx * 5), "en")
+
+    def test_words_glob_is_case_insensitive_and_ties_keep_source_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            ws = '<w starttime="1.0" endtime="1.2">zebra</w><w starttime="1.0" endtime="1.2">apple</w><w starttime="1.3" endtime="1.5">mango</w>'
+            _w(os.path.join(d, "IS9999A.A.words.xml"), f'<?xml version="1.0"?><nite:root xmlns:nite="http://nite.sourceforge.net/">{ws}</nite:root>')
+            for name in ("is9999a", "IS9999a", "Is9999A"):
+                self.assertEqual(AA.build(name, words_dir=d), "[0:01] S1: zebra apple mango\n")   # not alphabetical: apple zebra mango
+            with self.assertRaises(FileNotFoundError):
+                AA.build("IS9999b", words_dir=d)
+        rows = [(2.0, 2.1, "A", "b"), (2.0, 2.1, "A", "a"), (1.0, 1.1, "A", "z")]
+        self.assertEqual(AA.turns(rows, gap=5.0)[0][2], "z b a")
 
     def test_segments_jsonl(self):
         with tempfile.TemporaryDirectory() as d:

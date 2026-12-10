@@ -18,7 +18,8 @@ Usage:
   eval_multilingual_gate.py score --manifest M --transcripts DIR --candidate DIR [--out JSON] [--opencc]
   eval_multilingual_gate.py pack-d3 --manifest M --candidate DIR --out-dir DIR [--qa-dir DIR]
   eval_multilingual_gate.py pack-hydrogen --manifest M --candidate DIR --out-dir DIR [--transcripts DIR]
-  eval_multilingual_gate.py paired --new SCORES.json --ref SCORES.json [--judge-new R.json --judge-ref R.json]
+  eval_multilingual_gate.py paired --new SCORES.json --ref SCORES.json [--manifest M] [--judge-new R.json --judge-ref R.json]
+                                   [--d3-new X --d3-ref Y] [--require-judges]   (X/Y: a number or a qa_score_d3.py OUT_JSON)
 Candidate dir: {ref_id}.json = {"prose": "...", "title": "...", "plan": "... (optional)", "n_parts": 1 (optional)}.
 """
 import argparse
@@ -26,6 +27,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,14 +48,14 @@ ANCHOR_SLACK_S = 5
 NI_CONTR_PTS = 3.0                 # non-inferiority margin, contradicted share in points (v5 frozen-test rule, +3 pts per set)
 NI_D3 = 0.03                       # non-inferiority margin on d3 correct share
 
-ANCHOR = re.compile(r"\[(?:(\d+):)?(\d{1,2}):(\d{2})\]")
+ANCHOR = re.compile(r"\[(?:(\d+):)?(\d{1,3}):(\d{2})\]")      # minutes up to 3 digits: [100:00]
 ANCHOR_LIKE = re.compile(r"\[[^\[\]\n]*\d+\s*[:：]\s*\d+[^\[\]\n]*\]")        # anything that tries to be an anchor
 ANCHOR_STRIP = re.compile(r"\[[\d:]+\]")                                         # crit2 formula
 LIST_LINE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+", re.M)
 HEADING = re.compile(r"^##\s+\S", re.M)
 CONTROL_TOKENS = re.compile(r"<turn\|>|<eos>|<bos>|<\|[a-z_]+\|>|\{tx\}|\{outline\}")
 PROMPT_ECHO = re.compile(r"逐字稿：|逐字稿:|Transcript:|請用繁體中文|请用简体中文|Write an easy-to-read|一場會議摘要各段|only the title", re.I)
-TITLE_BAD_CHARS = re.compile(r'[#\[\]"「」“”\n\r]')
+TITLE_BAD_CHARS = LR.TITLE_FORBIDDEN_RE                                          # the grammar's forbidden set (all languages)
 TITLE_BLEED = re.compile(r"計畫|计划|^\s*Plan\s*[:：]|##|\[\d|標題[:：]|标题[:：]|^\s*title\s*:", re.I)
 
 
@@ -75,21 +77,36 @@ def secs(m):
     return int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
 
 
-_ABBR = re.compile(r"\b(?:i\.e|e\.g|vs|etc|approx|Mr|Mrs|Ms|Dr|St|No|U\.S|a\.m|p\.m)\.", re.I)
-_SENT = re.compile(r"(?:.+?(?:[。！？]|[.!?](?=\s|\[|$)))(?:\s*\[[\d:]+\])*|.+")
-
-
 def sentences(prose, min_chars=8):
-    """Line-bounded sentence units (heading lines skipped, list marker removed). A sentence ends at 。！？ or at . ! ? followed
-    by space/anchor/end; the anchor(s) after the terminator stay with their sentence."""
+    """Line-bounded sentence units (heading lines skipped, list marker removed), split by lang_router.split_sentences: a sentence
+    ends at 。！？ or at . ! ? followed by space/anchor/end, never inside 12.5 / v2.1 / U.S. / a.m. / e.g. / Dr. / Acme Inc.;
+    the anchor(s) after the terminator stay with their sentence. A fragment shorter than `min_chars` (anchors excluded) is
+    never dropped when it carries an anchor: it is appended to the previous sentence of the line (or kept alone when it opens
+    the line), so every [m:ss] stays in some unit for check_anchors and the Hydrogen NLI units. Unanchored fragments are dropped."""
     units = []
     for line in prose.split("\n"):
         line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line.strip())
         if not line or line.startswith("#"):
             continue
-        line = _ABBR.sub(lambda m: m.group(0).replace(".", "\u0001"), line)      # i.e. e.g. vs. etc. Dr. ... are not sentence ends
-        units += [m.group(0).strip().replace("\u0001", ".") for m in _SENT.finditer(line)]
-    return [u for u in units if len(ANCHOR_STRIP.sub("", u).strip()) >= min_chars]
+        kept = []
+        for u in LR.split_sentences(line):
+            if len(ANCHOR_STRIP.sub("", u).strip()) >= min_chars:
+                kept.append(u)
+            elif ANCHOR.search(u):
+                if kept:
+                    kept[-1] += " " + u
+                else:
+                    kept.append(u)
+        units += kept
+    return units
+
+
+def _leaks_from_conversion(text, conv):
+    """Characters of `text` the OpenCC t2s conversion changed. Same length: position-wise diff. Phrase-level conversion changed the
+    length: multiset difference (a repeated Traditional character counts every time, not once)."""
+    if len(conv) == len(text):
+        return sum(a != b for a, b in zip(text, conv))
+    return sum((Counter(text) - Counter(conv)).values())
 
 
 def _opencc_leaks(text):
@@ -97,10 +114,7 @@ def _opencc_leaks(text):
         from opencc import OpenCC
     except ImportError:
         return None
-    conv = OpenCC("t2s").convert(text)
-    if len(conv) == len(text):
-        return sum(a != b for a, b in zip(text, conv))
-    return abs(len(set(text) - set(conv)))               # phrase-level conversion changed the length: count changed chars
+    return _leaks_from_conversion(text, OpenCC("t2s").convert(text))
 
 
 def check_language(lang, text, use_opencc=False):
@@ -338,23 +352,73 @@ def judge_stats(path):
             "unsupported_share_pts": 100 * sum(r["verdict"] == "unsupported" for r in ok) / n, "unparsed": len(rows) - len(ok)}
 
 
-def paired(new_rows, ref_rows, judge_new=None, judge_ref=None, d3_new=None, d3_ref=None):
+TWIN_CHECKS = ("length", "topics", "anchors", "title")     # spec section 5 rule 4: zh-CN must not be worse than its zh-TW twin
+
+
+def twin_pairs(manifest=None, rows=None):
+    """[(zh-CN id, zh-TW twin id)] from the manifest ("twin" field) or, without a manifest, from the row ids (zhcn_X -> zhtw_X).
+    A zh-CN row without a derivable twin yields (id, None), which the twin check reports as missing (never skipped)."""
+    if manifest:
+        return [(m["ref_id"], m.get("twin")) for m in manifest["meetings"] if m["lang"] == LR.ZH_CN]
+    return [(r["id"], "zhtw_" + r["id"][len("zhcn_"):] if r["id"].startswith("zhcn_") else None)
+            for r in (rows or []) if r.get("lang") == LR.ZH_CN]
+
+
+def twin_check(rows, pairs):
+    """Spec section 5 rule 4 on ONE candidate run: for every (zh-CN, zh-TW twin) pair, no check of TWIN_CHECKS may pass for the
+    twin and fail for the zh-CN row. A missing zh-CN row, missing twin row or a row without checks is a violation."""
+    by = {r["id"]: r for r in rows}
+    missing, worse = [], []
+    for cn_id, tw_id in pairs:
+        cn, tw = by.get(cn_id), by.get(tw_id) if tw_id else None
+        if not cn or not tw or "checks" not in cn or "checks" not in tw:
+            missing.append({"zh-CN": cn_id, "twin": tw_id}); continue
+        bad = [k for k in TWIN_CHECKS if tw["checks"][k]["pass"] and not cn["checks"][k]["pass"]]
+        if bad:
+            worse.append({"zh-CN": cn_id, "twin": tw_id, "worse_on": bad})
+    return {"pairs": len(pairs), "missing": missing, "worse_than_twin": worse, "ok": bool(pairs) and not missing and not worse}
+
+
+def paired(new_rows, ref_rows, judge_new=None, judge_ref=None, d3_new=None, d3_ref=None, twins=None, require_judges=False):
     """Non-inferiority of the new candidate against the reference run on the SAME meetings (rows of run_scores).
-    Deterministic checks: every ref_id that passes in the reference must pass in the new run (no regression), and the
-    new pass rate per language must be >= the reference's. Judges (optional): contradiction share <= ref + NI_CONTR_PTS,
-    d3 correct share >= ref - NI_D3."""
+    Never vacuous: every reference meeting must have a (non-missing) candidate row, the candidate must not score other meetings,
+    and en, zh-TW and zh-CN must all be present in both runs.
+    Deterministic checks: every id that passes in the reference must pass in the new run (no regression); the new pass rate per
+    language must be >= the reference's; rule 4: zh-CN is not worse than its zh-TW twin (`twins` = twin_pairs(manifest), default
+    derived from the ids). Judges: contradiction share <= ref + NI_CONTR_PTS, d3 correct share >= ref - NI_D3; one side given
+    without the other fails; `require_judges` makes both mandatory."""
     ref = {r["id"]: r for r in ref_rows}
-    regress = [r["id"] for r in new_rows if ref.get(r["id"], {}).get("pass") and not r["pass"]]
-    res = {"regressions": regress, "new": aggregate(new_rows), "ref": aggregate(ref_rows)}
-    res["pass_rate_ok"] = all(res["new"][l]["pass_rate"] >= res["ref"].get(l, {"pass_rate": 0})["pass_rate"] for l in res["new"])
+    new = {r["id"]: r for r in new_rows}
+    missing_new = sorted(i for i in ref if i not in new or new[i].get("missing"))
+    extra_new = sorted(i for i in new if i not in ref)
+    regress = [i for i, r in new.items() if ref.get(i, {}).get("pass") and not r["pass"]]
+    res = {"regressions": regress, "missing_candidate_rows": missing_new, "unmatched_candidate_rows": extra_new,
+           "new": aggregate(new_rows), "ref": aggregate(ref_rows)}
+    res["languages_missing"] = [l for l in LR.LANGS if l not in res["new"] or l not in res["ref"]]
+    res["pass_rate_ok"] = not res["languages_missing"] and all(res["new"][l]["pass_rate"] >= res["ref"][l]["pass_rate"] for l in LR.LANGS)
+    res["twin_check"] = twin_check(new_rows, twins if twins is not None else twin_pairs(None, new_rows))
+    gates = [res["pass_rate_ok"], not regress, not missing_new, not extra_new, bool(new), res["twin_check"]["ok"]]
     if judge_new and judge_ref:
         res["contradiction"] = {"new_pts": judge_new["contr_share_pts"], "ref_pts": judge_ref["contr_share_pts"],
                                 "ok": judge_new["contr_share_pts"] <= judge_ref["contr_share_pts"] + NI_CONTR_PTS}
+    elif bool(judge_new) != bool(judge_ref) or require_judges:
+        res["contradiction"] = {"ok": False, "error": "contradiction judge report missing for " + ("the reference" if judge_new else "the candidate" if judge_ref else "both runs")}
     if d3_new is not None and d3_ref is not None:
         res["key_facts_d3"] = {"new": d3_new, "ref": d3_ref, "ok": d3_new >= d3_ref - NI_D3}
-    gates = [res["pass_rate_ok"], not regress] + [v["ok"] for k, v in res.items() if k in ("contradiction", "key_facts_d3")]
+    elif (d3_new is None) != (d3_ref is None) or require_judges:
+        res["key_facts_d3"] = {"ok": False, "error": "d3 score missing for " + ("the reference" if d3_new is not None else "the candidate" if d3_ref is not None else "both runs")}
+    gates += [v["ok"] for k, v in res.items() if k in ("contradiction", "key_facts_d3")]
     res["gate_pass"] = all(gates)
     return res
+
+
+def _d3_value(arg):
+    """--d3-new / --d3-ref: a number (correct share) or the OUT_JSON written by eval/qa_score_d3.py (its "correct" field)."""
+    if arg is None:
+        return None
+    if os.path.exists(arg):
+        return float(_jload(arg)["correct"])
+    return float(arg)
 
 
 def main():
@@ -369,7 +433,11 @@ def main():
     r = sub.add_parser("hydrogen"); r.add_argument("--set", required=True); r.add_argument("--transcripts", required=True)
     r.add_argument("--report", required=True); r.add_argument("--out-dir", required=True); r.add_argument("--workers", type=int, default=3)
     p = sub.add_parser("paired"); p.add_argument("--new", required=True); p.add_argument("--ref", required=True)
+    p.add_argument("--manifest", default=os.path.join(HERE, "manifest_multilingual_ref.json"))
     p.add_argument("--judge-new"); p.add_argument("--judge-ref")
+    p.add_argument("--d3-new", help="d3 correct share (number) or the qa_score_d3.py OUT_JSON of the candidate")
+    p.add_argument("--d3-ref", help="same for the reference run")
+    p.add_argument("--require-judges", action="store_true", help="fail when the contradiction / d3 inputs are absent")
     a = ap.parse_args()
     if a.cmd == "score":
         rows = run_scores(load_manifest(a.manifest), a.candidate, a.transcripts, a.opencc)
@@ -389,7 +457,7 @@ def main():
         n, rf = _jload(a.new)["rows"], _jload(a.ref)["rows"]
         jn = judge_stats(a.judge_new) if a.judge_new else None
         jr = judge_stats(a.judge_ref) if a.judge_ref else None
-        res = paired(n, rf, jn, jr)
+        res = paired(n, rf, jn, jr, _d3_value(a.d3_new), _d3_value(a.d3_ref), twin_pairs(load_manifest(a.manifest)), a.require_judges)
         print(json.dumps(res, ensure_ascii=False, indent=1)); sys.exit(0 if res["gate_pass"] else 1)
 
 
