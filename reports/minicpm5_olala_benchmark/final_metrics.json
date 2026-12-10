@@ -1,0 +1,191 @@
+{
+ "minicpm5": {
+  "sets": {
+   "msdev": {
+    "units": 245,
+    "chars": 16411,
+    "contradicted": 57,
+    "unsupported": 0,
+    "supported": 188,
+    "minor_raw": 38,
+    "anchor_ok": 236,
+    "contr_pct": 23.26530612244898,
+    "contr_per_1000": 3.4732801169946987,
+    "chars_per_contr": 287.9122807017544,
+    "unsup_pct": 0.0,
+    "anchor_ok_pct": 96.3265306122449
+   },
+   "q12": {
+    "units": 840,
+    "chars": 63299,
+    "contradicted": 158,
+    "unsupported": 0,
+    "supported": 682,
+    "minor_raw": 58,
+    "anchor_ok": 795,
+    "contr_pct": 18.80952380952381,
+    "contr_per_1000": 2.4960899856237857,
+    "chars_per_contr": 400.626582278481,
+    "unsup_pct": 0.0,
+    "anchor_ok_pct": 94.64285714285714
+   },
+   "ali20": {
+    "units": 632,
+    "chars": 42978,
+    "contradicted": 141,
+    "unsupported": 1,
+    "supported": 490,
+    "minor_raw": 95,
+    "anchor_ok": 582,
+    "contr_pct": 22.310126582278482,
+    "contr_per_1000": 3.2807482898227,
+    "chars_per_contr": 304.8085106382979,
+    "unsup_pct": 0.15822784810126583,
+    "anchor_ok_pct": 92.0886075949367
+   }
+  },
+  "overall_pooled": {
+   "units": 1717,
+   "chars": 122688,
+   "contradicted": 356,
+   "unsupported": 1,
+   "supported": 1360,
+   "minor_raw": 191,
+   "anchor_ok": 1613,
+   "contr_pct": 20.73383808969132,
+   "contr_per_1000": 2.9016692749087114,
+   "chars_per_contr": 344.6292134831461,
+   "unsup_pct": 0.05824111822947001,
+   "anchor_ok_pct": 93.94292370413513
+  },
+  "contr_pct_mean3": 21.46165217141709,
+  "contr_per_1000_mean3": 3.083372797480395,
+  "unsup_pct_mean3": 0.052742616033755275,
+  "chars_per_contr_mean3": 324.3201732911307,
+  "d3": {
+   "msdev": {
+    "correct": 0.6466165413533834,
+    "questions": 133,
+    "n": 10,
+    "wrong": 0.0,
+    "abstain": 0.3533834586466165,
+    "net": 0.6466165413533834,
+    "unparsed": 0
+   },
+   "q12": {
+    "correct": 0.7386363636363636,
+    "questions": 176,
+    "n": 13,
+    "wrong": 0.011363636363636364,
+    "abstain": 0.25,
+    "net": 0.7348484848484849,
+    "unparsed": 0
+   },
+   "ali20": {
+    "correct": 0.7014925373134329,
+    "questions": 268,
+    "n": 20,
+    "wrong": 0.018656716417910446,
+    "abstain": 0.2798507462686567,
+    "net": 0.695273631840796,
+    "unparsed": 0
+   }
+  },
+  "d3_mean3": 0.69558181410106
+ },
+ "olala": {
+  "sets": {
+   "msdev": {
+    "units": 245,
+    "chars": 11591,
+    "contradicted": 94,
+    "unsupported": 23,
+    "supported": 128,
+    "minor_raw": 65,
+    "anchor_ok": 168,
+    "contr_pct": 38.36734693877551,
+    "contr_per_1000": 8.10974031576223,
+    "chars_per_contr": 123.30851063829788,
+    "unsup_pct": 9.387755102040817,
+    "anchor_ok_pct": 68.57142857142857
+   },
+   "q12": {
+    "units": 500,
+    "chars": 16105,
+    "contradicted": 78,
+    "unsupported": 148,
+    "supported": 274,
+    "minor_raw": 34,
+    "anchor_ok": 246,
+    "contr_pct": 15.6,
+    "contr_per_1000": 4.843216392424713,
+    "chars_per_contr": 206.47435897435898,
+    "unsup_pct": 29.6,
+    "anchor_ok_pct": 49.2
+   },
+   "ali20": {
+    "units": 323,
+    "chars": 11098,
+    "contradicted": 43,
+    "unsupported": 116,
+    "supported": 164,
+    "minor_raw": 41,
+    "anchor_ok": 167,
+    "contr_pct": 13.312693498452012,
+    "contr_per_1000": 3.874571994954046,
+    "chars_per_contr": 258.09302325581393,
+    "unsup_pct": 35.913312693498455,
+    "anchor_ok_pct": 51.702786377708975
+   }
+  },
+  "overall_pooled": {
+   "units": 1068,
+   "chars": 38794,
+   "contradicted": 215,
+   "unsupported": 287,
+   "supported": 566,
+   "minor_raw": 140,
+   "anchor_ok": 581,
+   "contr_pct": 20.131086142322097,
+   "contr_per_1000": 5.542094138268804,
+   "chars_per_contr": 180.43720930232558,
+   "unsup_pct": 26.872659176029963,
+   "anchor_ok_pct": 54.40074906367041
+  },
+  "contr_pct_mean3": 22.42668014574251,
+  "contr_per_1000_mean3": 5.609176234380329,
+  "unsup_pct_mean3": 24.967022598513093,
+  "chars_per_contr_mean3": 178.27929774620006,
+  "d3": {
+   "msdev": {
+    "correct": 0.022556390977443608,
+    "questions": 133,
+    "n": 10,
+    "wrong": 0.0,
+    "abstain": 0.9774436090225563,
+    "net": 0.022556390977443608,
+    "unparsed": 0
+   },
+   "q12": {
+    "correct": 0.13636363636363635,
+    "questions": 176,
+    "n": 13,
+    "wrong": 0.005681818181818182,
+    "abstain": 0.8579545454545454,
+    "net": 0.13446969696969696,
+    "unparsed": 0
+   },
+   "ali20": {
+    "correct": 0.08955223880597014,
+    "questions": 268,
+    "n": 20,
+    "wrong": 0.007462686567164179,
+    "abstain": 0.9029850746268657,
+    "net": 0.08706467661691542,
+    "unparsed": 0
+   }
+  },
+  "d3_mean3": 0.08282408871568336
+ },
+ "_total_verdicts": 2785
+}
