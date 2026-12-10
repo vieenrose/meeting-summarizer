@@ -68,7 +68,7 @@ def spawn_server(a) -> tuple[subprocess.Popen, str]:
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS=str(a.threads), MFA_PREFILL="512", MFA_NO_PIN="1",
                MFA_NO_REUSE="1", LD_LIBRARY_PATH=a.litert_dir + ":" + os.environ.get("LD_LIBRARY_PATH", ""))
     cmd = ["nice", "-n", "19", py, os.path.join(HERE, "lt_server_v8_guardv3.py"), "--work", a.work, "--graph", a.tflite,
-           "--tok", a.tok, "--port", str(a.port), "--threads", str(a.threads), "--deterministic", "--lib", a.lib]
+           "--tok", a.tok, "--port", str(a.port), "--threads", str(a.threads), "--deterministic", "--lib", a.lib, "--softcap", str(a.softcap)]
     if a.wcache:
         cmd += ["--cache", a.wcache]
     log = open(a.server_log, "w")
@@ -118,7 +118,7 @@ def load_inputs(a) -> dict:
 
 
 def dry_run(a, inp) -> int:
-    report = {"mode": "dry-run", "inputs_missing": inp["missing"], "brief_docs": len(inp["pids"]),
+    report = {"mode": "dry-run", "softcap": getattr(a, "softcap", 30.0), "inputs_missing": inp["missing"], "brief_docs": len(inp["pids"]),
               "title_docs": len(inp["pids"]), "rag_queries": len(inp["queries"]),
               "has_reference": bool(inp["ref_gens"]), "ports_reserved": sorted(RESERVED), "threads": a.threads,
               "gates": {"brief": ["compliance_all", "le500_all", "statutes_zero", "length_delta_ok"],
@@ -135,7 +135,7 @@ def dry_run(a, inp) -> int:
         b = PS.brief_gate(cands, inp["transcripts"], sc, inp["ref_chars"], a.tol_delta)
         titles = {p: "會議重點整理" for p in cands}
         t = PS.title_gate(titles, sc)
-        r = PS.rag_gate(inp["queries"], {q["id"]: q.get("demo_answer", "") for q in inp["queries"]}, sc)
+        r = PS.rag_gate(inp["queries"], {q["id"]: q.get("demo_answer", "") for q in inp["queries"]}, sc, require_all_buckets=not bool(getattr(a, "rag_ids", [])))
         report["self_check"] = {"brief_reference_vs_itself": {k: b[k] for k in ("n", "compliant", "le500",
                                 "out_of_transcript_statutes", "mean_abs_delta_chars", "pass")},
                                 "title_stub": {k: t[k] for k in ("n", "single_line", "bleed", "cjk_le_max", "pass")},
@@ -184,7 +184,7 @@ def run(a, inp, url: str) -> dict:
             txt, _ = call("RAG", {"messages": msgs, "max_tokens": 320})
             resp[q["id"]] = txt
             print(f"[RAG] {q['id']}: {txt[:70]!r}", flush=True)
-        out["rag"] = PS.rag_gate(inp["queries"], resp, sc)
+        out["rag"] = PS.rag_gate(inp["queries"], resp, sc, require_all_buckets=not bool(a.rag_ids))
     bad = [m for m in meta if not m["ok"]]
     out["isolation"] = {"requests": len(meta), "violations": bad, "pass": not bad and bool(meta),
                         "vocab_fps": sorted({m["vocab_fp"] for m in meta if m["vocab_fp"]})}
@@ -215,6 +215,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pids", nargs="*", default=[], help="restrict BRIEF/TITLE docs")
     ap.add_argument("--rag-ids", nargs="*", default=[], help="restrict RAG queries")
     ap.add_argument("--tol-delta", type=float, default=80.0, help="max |mean stripped-char delta| vs PyTorch")
+    ap.add_argument("--softcap", type=float, default=30.0, help="final logit softcap forwarded to server (recorded in report)")
     ap.add_argument("--out", default="parity_report.json")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--strict-inputs", action="store_true", help="dry-run: exit 2 when an input file is missing")

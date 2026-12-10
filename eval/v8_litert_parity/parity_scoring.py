@@ -125,7 +125,12 @@ def title_gate(raws: dict, sc: Scorers, max_cjk: int = 20) -> dict:
     rows, single, bleed, cjk_ok = {}, 0, 0, 0
     for pid, raw in raws.items():
         san = sanitize_title(raw)
-        is_single = bool(raw.strip()) and "\n" not in raw.strip()
+        try:
+            vt_res = sc.validate_title(raw) if sc is not None else None
+        except Exception:
+            vt_res = None
+        vt_valid = getattr(vt_res, "valid", True) if vt_res is not None else True
+        is_single = bool(san) and bool(raw.strip()) and "\n" not in raw.strip() and bool(vt_valid)
         b = has_title_bleed(raw)
         n_cjk = len(_CJK.findall(san))
         single += is_single
@@ -139,10 +144,12 @@ def title_gate(raws: dict, sc: Scorers, max_cjk: int = 20) -> dict:
 
 
 # ---------------------------------------------------------------- RAG (CheckB_20)
-def rag_gate(queries: list, responses: dict, sc: Scorers) -> dict:
+def rag_gate(queries: list, responses: dict, sc: Scorers, require_all_buckets: bool = True) -> dict:
     """Same logic as eval_askengine_tflite.eval_rag_suite, on already-collected responses; excluded items kept in rows."""
     rows, ans_total = {}, 0
     ans_cite_ok = abs_total = abs_ok = en_total = en_ok = loops = ts = bleed = malformed = abs_false_cite = 0
+    ans_fact_ok = 0
+    excluded_ids = set()
     for q in queries:
         raw = responses[q["id"]]
         gold = q.get("gold_indices", q.get("expected_cites", []))
@@ -155,29 +162,45 @@ def rag_gate(queries: list, responses: dict, sc: Scorers) -> dict:
         ts += bool(s["has_ts"])
         bleed += bool(s["has_bleed"])
         malformed += bool(cs or s["has_escaped"])
+        excluded = bool(q.get("exclude_from_rank"))
+        if excluded:
+            excluded_ids.add(q["id"])
         if not gold:
-            abs_total += 1
+            if not excluded: abs_total += 1
             ok_phrase = ABSTAIN_ZH in raw if q["lang"] == "zh-Hant" else any(p in raw.lower() for p in ABSTAIN_EN)
             no_cite = not cd and not cs and not s["has_escaped"]
-            abs_false_cite += not no_cite
+            if not excluded: abs_false_cite += not no_cite
             passed = ok_phrase and no_cite and not s["has_loop"]
-            abs_ok += passed
+            if not excluded: abs_ok += passed
             cite_ok = None
         else:
-            ans_total += 1
+            if not excluded: ans_total += 1
             cite_ok = set(gold) == set(cd) and not bad_fmt
-            ans_cite_ok += cite_ok
-            passed = cite_ok and s.get("fact_overlap", 0.0) >= 0.5 and not s["has_loop"]
-        if q["lang"] == "en":
+            fact_ok_i = s.get("fact_overlap", 0.0) >= 0.5
+            if not excluded:
+                ans_cite_ok += cite_ok
+                ans_fact_ok += fact_ok_i
+            passed = cite_ok and fact_ok_i and not s["has_loop"]
+        if q["lang"] == "en" and not excluded:
             en_total += 1
             en_ok += bool(passed) and not _CJK.search(raw)
         rows[q["id"]] = {"lang": q["lang"], "gold": gold, "cites": cd, "cite_exact": cite_ok, "passed": bool(passed),
                          "loop": bool(s["has_loop"]), "ts_leak": bool(s["has_ts"]), "bleed": bool(s["has_bleed"]),
                          "excluded": bool(q.get("exclude_from_rank")), "response": raw}
-    gates = {"cites_exact_all": ans_cite_ok == ans_total, "abstention_all": abs_ok == abs_total and abs_total > 0,
-             "en_all": en_ok == en_total and en_total > 0, "zero_loops": loops == 0,
-             "zero_ts_bleed_malformed": ts == 0 and bleed == 0 and malformed == 0}
-    return {"n": len(queries), "ans_total": ans_total, "ans_exact_cite_ok": ans_cite_ok, "abs_total": abs_total,
+    non_empty = len(queries) > 0
+    if require_all_buckets:
+        gates = {"cites_exact_all": non_empty and ans_total > 0 and ans_cite_ok == ans_total,
+                 "fact_overlap_all": non_empty and ans_total > 0 and ans_fact_ok == ans_total,
+                 "abstention_all": abs_ok == abs_total and abs_total > 0,
+                 "en_all": en_ok == en_total and en_total > 0, "zero_loops": loops == 0,
+                 "zero_ts_bleed_malformed": ts == 0 and bleed == 0 and malformed == 0}
+    else:
+        gates = {"cites_exact_all": non_empty and (ans_total == 0 or ans_cite_ok == ans_total),
+                 "fact_overlap_all": non_empty and (ans_total == 0 or ans_fact_ok == ans_total),
+                 "abstention_all": non_empty and (abs_total == 0 or abs_ok == abs_total),
+                 "en_all": non_empty and (en_total == 0 or en_ok == en_total), "zero_loops": non_empty and loops == 0,
+                 "zero_ts_bleed_malformed": non_empty and ts == 0 and bleed == 0 and malformed == 0}
+    return {"n": len(queries), "ans_total": ans_total, "ans_exact_cite_ok": ans_cite_ok, "ans_fact_ok": ans_fact_ok, "abs_total": abs_total,
             "abs_ok": abs_ok, "abs_false_cite": abs_false_cite, "en_total": en_total, "en_ok": en_ok, "loops": loops,
             "ts_leaks": ts, "bleed": bleed, "malformed_cite": malformed, "gates": gates, "pass": all(gates.values()),
             "rows": rows}

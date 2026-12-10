@@ -49,8 +49,8 @@ Garde-fou : BRIEF v3 / TITLE sans l'étape 2 est une erreur de contrat. Le shim 
 (`require(vocabTextSet)`) plutôt que de produire un résumé non gardé.
 
 Les blobs vocab (`pieces`, `text`, `flags`) sont ~262 144 entrées : les générer **hors-ligne** au build du
-modèle (un seul fichier `vocab_v3.bin` : `uint32 n`, puis `n × (u32 len + bytes)` pour pieces, text, puis
-`n` octets de flags) et le charger via `mmap` ; ne pas recalculer à chaud depuis le tokenizer sur le
+modèle (un seul fichier `vocab_v3.bin`, layout **entrelacé par token aligné sur `guard_v3_cli.cc` (PR #10)** :
+`u32 V`, puis `V × {u8 flags, u32 plen, piece, u32 tlen, text}`) et le charger via `mmap` ; ne pas recalculer à chaud depuis le tokenizer sur le
 téléphone. Empreinte de contrôle : `fingerprint(pieces, text, flags)` loguée par l'hôte (`_meta.vocab_fp`)
 — à comparer au log mobile.
 
@@ -92,6 +92,7 @@ extern "C" JNIEXPORT jintArray JNICALL Java_..._nativeGenerate(JNIEnv* e, jobjec
         default: throw_illegal(e, "mode inconnu");   // jamais BRIEF par défaut
     }
     cfg.eos_token_id = s->eos;
+    cfg.final_logit_softcap = 30.0f;  // requis pour les exports Prime8 .tflite NON softcappés (gate certifié softcap=30)
     // …appeler s->eng->generate(ids, cfg, on_token, &stats) et renvoyer les ids.
 }
 ```
@@ -104,10 +105,11 @@ Points d'attention Android :
   un préfixe différent est sûr (le préfixe commun seul est réutilisé). Si vous voulez une garantie
   « zéro état partagé » entre modes (tests de non-régression), posez `MFA_NO_REUSE=1` (lu au prefill) —
   coût : prefill complet à chaque requête, donc à réserver aux tests, pas à la prod.
-- **Softcap logits** : l'export `.tflite` Prime8 n'applique **pas** `30·tanh(x/30)` ; l'`Engine::generate`
-  historique non plus. Le shim hôte applique le softcap avant les gardes (`softcap=30`, `0` désactive pour
-  reproduire `Engine::generate`). Côté mobile : décider explicitement et appliquer la même valeur partout ;
-  le gate de parité mesure avec softcap=30.
+- **Softcap logits** : l'export `.tflite` Prime8 n'applique **pas** `30·tanh(x/30)`. Côté mobile, poser
+  `cfg.final_logit_softcap = 30.0f` sur `mfa::GenerateConfig` (PR #10) pour les exports non softcappés —
+  `Engine::generate`/`generate_suffix` appliquent alors `30·tanh(x/30)` AVANT `guard.apply_logits`, exactement
+  comme le shim hôte (`softcap=30`, vérifié par `SOFTCAP30_PARITY`). Laisser `0.0f` seulement si le graphe
+  embarque déjà le softcap.
 - **Tokens d'arrêt (`stops`) — contrat ABI `mfap-2`** : `mfap_generate` utilise la liste du demandeur, sinon
   l'ensemble par défaut du moteur `{106, 1, 50}` (`mfap_get_stops` / `mfap_set_stops` ; `nstops == 0` ne veut
   jamais dire « aucun token d'arrêt », et `mfap_set_stops(h, NULL, 0)` restaure ce défaut). Comme
@@ -116,7 +118,12 @@ Points d'attention Android :
   retirer la dernière id si elle appartient à `stops`). Un harnais qui omet le token d'arrêt ne certifie rien :
   c'est précisément ce que le gate `STOPTOKEN_PARITY` refuse depuis cet arbitrage
   (`eval/v8_litert_parity/softcap0_parity_fixture.cc`, sans GPU ni poids).
-- Threads : 2–4 selon le SoC ; `MFA_PREFILL=512`, `MFA_NO_PIN=1` comme sur l'hôte.
+- Threads : 2–4 selon le SoC ; `MFA_PREFILL=512`. NE PAS poser `MFA_NO_PIN=1` en prod Android : sur SoC
+  big.LITTLE, le pinning par défaut (`pin_upper_cores()`) garde XNNPACK/OpenMP sur les gros cœurs ; `MFA_NO_PIN=1`
+  est réservé aux benchmarks hôte multi-workers partagés.
+- **SWA > 512** : pour réutiliser un préfixe > 512 tokens entre TITLE ↔ BRIEF sans re-prefill complet, utiliser
+  `fork_kv_pos()` (snapshot SWA à la demande si `pos > C_swa`, PR #10 P1-2) / `rewind_kv_pos()` ; sans snapshot
+  correspondant, le rewind masqué est refusé sur moteur split — re-prefiller alors.
 
 ### `OnePassLane` (BRIEF) et `AskEngine` (RAG/TITLE)
 
@@ -136,16 +143,15 @@ de l'appelant (comme `task_mode` dans le serveur hôte). Pas de défaut BRIEF.
 
 ## 4. iOS — `MfaSession` + `OnePass`
 
-Même contrat via un pont C (`mfa_ios.mm`, sans JNI) :
+Même contrat via **Objective-C++** (`mfa_ios.mm`, sans JNI) : `libmfa` n'exporte pas de symboles
+`mfa_set_vocab_*` (seuls `mfa_open/mfa_prefill/mfa_step/mfa_close/…`) ; appeler directement le C++ `mfa::Engine` :
 
-```swift
+```objc++
 final class MfaSession {
-    private let h: OpaquePointer
-    private(set) var vocabTextSet = false
-    init(dir: String, main: String, ctx: Int, threads: Int, cache: String) throws { … mfa_open … }
-    func loadVocab(_ v: VocabV3) {                       // v = vocab_v3.bin mmap
-        mfa_set_vocab_pieces(h, v.pieces, v.count)       // 1)
-        mfa_set_vocab_text_pieces(h, v.text, v.flags, v.count)   // 2)
+    // backing: std::unique_ptr<mfa::Engine> eng; (dans le .mm)
+    func loadVocab(_ v: VocabV3) {                       // v = vocab_v3.bin mmap (layout entrelacé §2)
+        eng->set_vocab_pieces(v.pieces);                 // 1) mfa::Engine C++
+        eng->set_text_pieces(v.text, v.flags);           // 2) eng->set_vocab_text_pieces(text, flags) en C++
         vocabTextSet = true
     }
     func generate(_ mode: TaskMode, ids: [Int32], maxNew: Int) throws -> String {
@@ -185,7 +191,7 @@ cd eval/v8_litert_parity
 ./build_shim.sh                                           # -j2, hors-arbre, ~4 s
 /home/luigi/.venvs/vllm/bin/python -m unittest -v test_litert_parity           # unitaires + smoke 2 threads
 /home/luigi/.venvs/vllm/bin/python eval_prime8_litert_parity.py --dry-run     # inputs + auto-vérif des scorers
-/home/luigi/.venvs/vllm/bin/python eval_prime8_litert_parity.py --pids ivod_11483__p0 --rag-ids dev20_zh_s_01   # gate borné
+/home/luigi/.venvs/vllm/bin/python eval_prime8_litert_parity.py --pids ivod_11483__p0 --rag-ids dev20_zh_s_01 dev20_zh_abs_01 dev20_en_ans_01   # gate borné
 ```
 
 Le gate complet (16 docs BRIEF/TITLE + 20 RAG sur .tflite) est long à 2 threads sur 32k tokens ; le

@@ -57,7 +57,7 @@ class Server:
         self.a = args
         self.tok = AutoTokenizer.from_pretrained(args.tok)
         self.eos = self.tok.eos_token_id
-        turn = self.tok.convert_tokens_to_ids("<turn|>")
+        turn = self.tok.convert_tokens_to_ids("<turn|>") if "<turn|>" in self.tok.get_vocab() else None
         self.stops = sorted({x for x in (self.eos, turn) if x is not None and x >= 0})
         self.lib = M.Lib(args.lib)
         self.eng = M.Engine(self.lib, args.work, args.graph or os.path.join(args.work, "model_quantized.tflite"),
@@ -94,6 +94,8 @@ class Server:
             mode, ids, use_v3=use_v3, max_new=mt, temp=float(b.get("temperature", 0.0 if a.default_greedy else 0.8)),
             top_k=int(b.get("top_k", 1 if a.default_greedy else 40)), top_p=float(b.get("top_p", 0.95)), seed=seed,
             eos=self.eos, stops=self.stops, softcap=a.softcap)
+        if out and out[-1] in self.stops:
+            out = out[:-1]  # strip trailing stop token even if not flagged special (would leak its piece)
         content = self.tok.decode(out, skip_special_tokens=True)
         fin = "stop" if st.reason.decode() == "stop" else "length"
         return {

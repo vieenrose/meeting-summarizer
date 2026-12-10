@@ -195,7 +195,7 @@ class TestSoftcap0ParityFixture(unittest.TestCase):
     mfap_set_stops override it); SOFTCAP0_PARITY is P1-3 with the P1-2 sampler at temp 0.8/top_k 40/top_p 0.95."""
 
     CHECKS = ["SOFTCAP0_PARITY", "STOPTOKEN_PARITY", "DEFAULT_STOPS", "SETSTOPS_OVERRIDE",
-              "SETSTOPS_RESTORE_DEFAULT", "CALLER_STOPS_WIN"]
+              "SETSTOPS_RESTORE_DEFAULT", "CALLER_STOPS_WIN", "SOFTCAP30_PARITY"]
 
     def test_mfap_generate_softcap0_equals_engine_generate(self):
         r = subprocess.run([os.environ["MFA_PARITY_FIXTURE_BIN"]], capture_output=True, text=True, timeout=180)
@@ -302,6 +302,17 @@ class TestScorers(unittest.TestCase):
             g = PS.rag_gate(self._q(), dict(base, **{key: val}), stub_scorers())
             self.assertFalse(g["gates"][gate], name)
             self.assertFalse(g["pass"], name)
+
+    def test_rag_gate_single_bucket_subset(self):
+        g = PS.rag_gate(self._q()[:1], {"a1": "十億元 [[1]]。"}, stub_scorers(), require_all_buckets=False)
+        self.assertTrue(g["gates"]["abstention_all"] and g["gates"]["en_all"], g["gates"])
+        self.assertTrue(g["pass"], g["gates"])
+        g2 = PS.rag_gate(self._q()[:1], {"a1": "十億元 [[1]]。"}, stub_scorers(), require_all_buckets=True)
+        self.assertFalse(g2["pass"])
+
+    def test_upload_args_mismatch_rejected(self):
+        with self.assertRaises(ValueError):
+            M._upload_args([b"a"], [b"a", b"b"], [0])
 
     def test_rag_empty_response(self):
         g = PS.rag_gate(self._q()[:1], {"a1": ""}, stub_scorers())
@@ -459,8 +470,9 @@ class TestLiveSmoke(unittest.TestCase):
         import eval_prime8_litert_parity as E
         port = 8865
         self.assertTrue(_port_free(port), "test port 8865 already in use")
+        self._prod_ports_preexisting = tuple(p for p in PROD_PORTS if not _port_free(p))
         a = types.SimpleNamespace(port=port, threads=2, work=WORK, tflite=TFLITE, wcache=WCACHE, tok=TOK, lib=LIB, litert_dir=LITERT_DIR,
-                                  server_python=sys.executable, server_log=os.path.join(os.environ.get("TMPDIR", "/tmp"), "parity_smoke_srv.log"))
+                                  server_python=sys.executable, softcap=30.0, server_log=os.path.join(os.environ.get("TMPDIR", "/tmp"), "parity_smoke_srv.log"))
         proc, url = E.spawn_server(a)
         try:
             h = E.wait_health(url, proc, timeout=300)
@@ -482,7 +494,7 @@ class TestLiveSmoke(unittest.TestCase):
                 os.killpg(proc.pid, signal.SIGTERM)
                 proc.wait(timeout=30)
         self.assertTrue(_port_free(port), "server did not release port 8865")
-        for p in PROD_PORTS:
+        for p in getattr(self, "_prod_ports_preexisting", PROD_PORTS):
             self.assertFalse(_port_free(p), f"production port {p} lost its server")
         print("[smoke] teardown clean: 8865 released, production ports 8831..8834/8851/8871 still served")
 

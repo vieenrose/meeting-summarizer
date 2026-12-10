@@ -90,6 +90,8 @@ class Lib:
 
 
 def _upload_args(pieces, texts, flags):
+    if not (len(pieces) == len(texts) == len(flags)):
+        raise ValueError(f"_upload_args: mismatched lengths pieces={len(pieces)} texts={len(texts)} flags={len(flags)}")
     pp, pl = _bytes_arrays(pieces)
     tp, tl = _bytes_arrays(texts)
     fl = (C.c_ubyte * len(flags))(*flags)
@@ -109,8 +111,12 @@ class VocabOnly:
             raise RuntimeError(lib.err())
 
     def info(self, tid: int):
+        if not self.h:
+            raise RuntimeError("VocabOnly closed")
         fl, buf = C.c_int(), C.create_string_buffer(256)
         n = self.lib.L.mfap_vt_info(self.h, tid, C.byref(fl), buf, 256)
+        if n < 0:
+            raise RuntimeError("mfap_vt_info: " + self.lib.err())
         return {"special": bool(fl.value & 1), "byte": bool(fl.value & 2), "text": buf.raw[:n]}
 
     def close(self):
@@ -135,13 +141,28 @@ class Guard:
         """In place on a float32 numpy array; returns the number of logits modified."""
         import numpy as np
         assert logits.dtype == np.float32 and logits.flags["C_CONTIGUOUS"]
-        return self.lib.L.mfap_guard_apply(self.h, logits.ctypes.data_as(C.POINTER(C.c_float)), logits.size)
+        if not self.h:
+            raise RuntimeError("Guard closed")
+        r = self.lib.L.mfap_guard_apply(self.h, logits.ctypes.data_as(C.POINTER(C.c_float)), logits.size)
+        if r < 0:
+            raise RuntimeError("mfap_guard_apply: " + self.lib.err())
+        return r
 
     def on_token(self, tok: int) -> bool:
-        return bool(self.lib.L.mfap_guard_on_token(self.h, tok))
+        if not self.h:
+            raise RuntimeError("Guard closed")
+        r = self.lib.L.mfap_guard_on_token(self.h, tok)
+        if r < 0:
+            raise RuntimeError("mfap_guard_on_token: " + self.lib.err())
+        return bool(r)
 
     def effective_max_new(self) -> int:
-        return self.lib.L.mfap_guard_effective_max_new(self.h)
+        if not self.h:
+            raise RuntimeError("Guard closed")
+        r = self.lib.L.mfap_guard_effective_max_new(self.h)
+        if r < 0:
+            raise RuntimeError("mfap_guard_effective_max_new: " + self.lib.err())
+        return r
 
     def close(self):
         if self.h:
@@ -171,11 +192,17 @@ class Engine:
             raise RuntimeError("set_vocab_text_pieces: " + self.lib.err())
 
     def get_stops(self):
-        buf = (C.c_int * 64)()
-        n = self.lib.L.mfap_get_stops(self.h, buf, 64)
-        if n < 0:
-            raise RuntimeError("get_stops: " + self.lib.err())
-        return list(buf[:n])
+        if not self.h:
+            raise RuntimeError("Engine closed")
+        cap = 64
+        while True:
+            buf = (C.c_int * cap)()
+            n = self.lib.L.mfap_get_stops(self.h, buf, cap)
+            if n < 0:
+                raise RuntimeError("get_stops: " + self.lib.err())
+            if n <= cap:
+                return list(buf[:n])
+            cap = n  # reallocate when n > 64
 
     def set_stops(self, stops):
         """Empty/None restores the engine default stop set (never 'no stops'), mirroring Engine::generate."""
@@ -187,6 +214,8 @@ class Engine:
                  stops=None, softcap=30.0, out_cap=None):
         # stops=None/() -> nstops=0 -> shim defaults to the engine stop set (see mfap_get_stops).
         # Like Engine::generate, the terminating stop token IS included in the returned token list.
+        if not self.h:
+            raise RuntimeError("Engine closed")
         out_cap = out_cap or max_new
         stops = stops or ()
         arr = (C.c_int * len(ids))(*ids)

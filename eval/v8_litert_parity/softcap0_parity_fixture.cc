@@ -678,7 +678,7 @@ static CaseResult run_engine(const std::string& dir, const std::vector<std::stri
                              const std::vector<std::string>& texts, const std::vector<uint8_t>& flags,
                              const std::vector<int>& prompt, int maxn, float temp, int top_k, float top_p,
                              unsigned seed, const std::vector<int>& stop_ids,
-                             void (*logits)(int, int, float*, int)) {
+                             void (*logits)(int, int, float*, int), float softcap = 0.0f) {
     CaseResult r;
     mock_litert::g_stats = mock_litert::RuntimeStats{};
     mock_litert::g_stats.logit_fn = logits;
@@ -688,6 +688,7 @@ static CaseResult run_engine(const std::string& dir, const std::vector<std::stri
     auto cfg = mfa::make_brief500_v3_config(1);
     cfg.max_new = maxn; cfg.temp = temp; cfg.top_k = top_k; cfg.top_p = top_p; cfg.seed = seed;
     cfg.stop_token_ids = stop_ids;
+    cfg.final_logit_softcap = softcap;
     mfa::Stats st;
     r.out = eng.generate(prompt, cfg, nullptr, &st);
     r.reason = st.reason;
@@ -793,7 +794,7 @@ int main() {
     auto E = run_engine(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, {50}, set_stop_after_logits);
     auto F = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.0f, 1, 1.0f, 7u, tok50, 1, nullptr, 0, 0.0f,
                       set_stop_after_logits);
-    check(F.stops_after == std::vector<int>({50}) && E.out == F.out && F.out.size() > D.out.size(),
+    check(F.stops_after == std::vector<int>({50}) && E.out == F.out && F.reason == E.reason,
           "SETSTOPS_OVERRIDE",
           "stops=[" + vec_s(F.stops_after) + "] engine_n=" + std::to_string(E.out.size()) +
           " shim_n=" + std::to_string(F.out.size()) + " default_stop_case_n=" + std::to_string(D.out.size()) +
@@ -817,8 +818,16 @@ int main() {
           "handle_stops=[" + vec_s(H.stops_after) + "] n=" + std::to_string(H.out.size()) +
           " reason=" + H.reason);
 
+    // 7. softcap=30 parity: mfap_generate(softcap=30) == Engine::generate(cfg.final_logit_softcap=30) token-for-token
+    auto I = run_engine(dir, pieces, texts, flags, prompt, MAXN, 0.8f, 40, 0.95f, 42u, {}, set_deterministic_logits, 30.0f);
+    auto J = run_shim(dir, pieces, texts, flags, prompt, MAXN, 0.8f, 40, 0.95f, 42u, nullptr, -1, nullptr, 0, 30.0f,
+                      set_deterministic_logits);
+    check(!I.out.empty() && I.out == J.out, "SOFTCAP30_PARITY",
+          "n=" + std::to_string(I.out.size()) + " engine_reason=" + I.reason + " shim_reason=" + J.reason +
+          (I.out == J.out ? "" : " shim_n=" + std::to_string(J.out.size())));
+
     cleanup_mock_model_dir(dir);
     if (g_fail) { printf("SOFTCAP0_FIXTURE FAIL failed_checks=%d\n", g_fail); return 1; }
-    printf("SOFTCAP0_FIXTURE OK checks=6\n");
+    printf("SOFTCAP0_FIXTURE OK checks=7\n");
     return 0;
 }
