@@ -1,0 +1,14 @@
+test_1_engine_contract_vocab_and_isolation (test_litert_parity.TestLiveSmoke.test_1_engine_contract_vocab_and_isolation) ...
+split8: int8 KV, fused attention; 48 prefill / 48 decode cache writes
+split: reduced vocabulary 31735 of 262144
+test_2_http_server_roundtrip_and_clean_teardown (test_litert_parity.TestLiveSmoke.test_2_http_server_roundtrip_and_clean_teardown) ... ok
+Ran 25 tests in 277.123s
+OK
+[smoke] BRIEF v3: 309 stripped chars, compliant=True, stop=stop, prefill 11.3s decode 41.2s (283 tok)
+[smoke] RAG dev20_zh_s_01: '十億 [[1]]。'
+[smoke] RAG dev20_zh_abs_01: '會議記錄中沒有提到。'
+[smoke] RAG dev20_en_ans_01: 'The meetings do not mention it.'
+[smoke] RAG sample: cites_exact 1/2 abstain 1/1 en 0/1 loops 0
+[smoke] BRIEF -> RAG -> TITLE -> BRIEF: identical output (337 chars), TITLE='公司法修正草案審查會議'
+[smoke] HTTP :8865 BRIEF(v3 on) -> RAG(v3 off) -> BRIEF(v3 on) OK, vocab_fp=46389e3dfc852c67
+[smoke] teardown clean: 8865 released, production ports 8831..8834/8851/8871 still served

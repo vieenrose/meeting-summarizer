@@ -1,0 +1,43 @@
+test_config_isolation_per_mode (test_litert_parity.TestCApi.test_config_isolation_per_mode) ... ok
+test_dry_only_in_brief_mode (test_litert_parity.TestCApi.test_dry_only_in_brief_mode) ... ok
+test_effective_max_new (test_litert_parity.TestCApi.test_effective_max_new) ... ok
+test_upload_keeps_nul_and_invalid_utf8 (test_litert_parity.TestCApi.test_upload_keeps_nul_and_invalid_utf8) ... ok
+test_vocab_upload_roundtrip (test_litert_parity.TestCApi.test_vocab_upload_roundtrip) ... ok
+test_1_engine_contract_vocab_and_isolation (test_litert_parity.TestLiveSmoke.test_1_engine_contract_vocab_and_isolation) ...
+split8: int8 KV, fused attention; 48 prefill / 48 decode cache writes
+split: reduced vocabulary 31735 of 262144
+ok
+test_2_http_server_roundtrip_and_clean_teardown (test_litert_parity.TestLiveSmoke.test_2_http_server_roundtrip_and_clean_teardown) ... ok
+test_brief_gate_empty_never_passes (test_litert_parity.TestScorers.test_brief_gate_empty_never_passes) ... ok
+test_brief_gate_pass_and_each_failure (test_litert_parity.TestScorers.test_brief_gate_pass_and_each_failure) ... ok
+test_load_scorers_reports_missing_sources (test_litert_parity.TestScorers.test_load_scorers_reports_missing_sources) ... ok
+test_rag_empty_response (test_litert_parity.TestScorers.test_rag_empty_response) ... ok
+test_rag_gate_flags_each_defect (test_litert_parity.TestScorers.test_rag_gate_flags_each_defect) ... ok
+test_rag_gate_passes_on_clean_answers (test_litert_parity.TestScorers.test_rag_gate_passes_on_clean_answers) ... ok
+test_sanitize_and_bleed (test_litert_parity.TestScorers.test_sanitize_and_bleed) ... ok
+test_title_gate_edge_cases (test_litert_parity.TestScorers.test_title_gate_edge_cases) ... ok
+test_transcript_path_and_domains (test_litert_parity.TestScorers.test_transcript_path_and_domains) ... ok
+test_build_script_refuses_more_than_two_jobs (test_litert_parity.TestServerAndCli.test_build_script_refuses_more_than_two_jobs) ... ok
+test_detect_mode (test_litert_parity.TestServerAndCli.test_detect_mode) ... ok
+test_dry_run_missing_inputs_is_clean (test_litert_parity.TestServerAndCli.test_dry_run_missing_inputs_is_clean) ... ok
+test_dry_run_refuses_reserved_port (test_litert_parity.TestServerAndCli.test_dry_run_refuses_reserved_port) ... ok
+test_reserved_ports_refused (test_litert_parity.TestServerAndCli.test_reserved_ports_refused) ... ok
+test_deterministic_fingerprint (test_litert_parity.TestVocabExtraction.test_deterministic_fingerprint) ... ok
+test_flags_and_texts_follow_parity_readme (test_litert_parity.TestVocabExtraction.test_flags_and_texts_follow_parity_readme) ... ok
+test_padding_to_engine_vocab_and_guard (test_litert_parity.TestVocabExtraction.test_padding_to_engine_vocab_and_guard) ... ok
+test_real_gemma_tokenizer (test_litert_parity.TestVocabExtraction.test_real_gemma_tokenizer) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 277.123s
+
+OK
+
+[smoke] BRIEF v3: 309 stripped chars, compliant=True, stop=stop, prefill 11.3s decode 41.2s (283 tok)
+[smoke] RAG dev20_zh_s_01: '十億 [[1]]。'
+[smoke] RAG dev20_zh_abs_01: '會議記錄中沒有提到。'
+[smoke] RAG dev20_en_ans_01: 'The meetings do not mention it.'
+[smoke] RAG sample: cites_exact 1/2 abstain 1/1 en 0/1 loops 0
+[smoke] BRIEF -> RAG -> TITLE -> BRIEF: identical output (337 chars), TITLE='公司法修正草案審查會議'
+
+[smoke] HTTP :8865 BRIEF(v3 on) -> RAG(v3 off) -> BRIEF(v3 on) OK, vocab_fp=46389e3dfc852c67
+[smoke] teardown clean: 8865 released, production ports 8831..8834/8851/8871 still served
