@@ -1,21 +1,21 @@
 # Meeting Summarizer — Prime Minutes 端側會議摘要模型
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV).
-> - **Ships in the next Prime Minutes version:** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models, AI notes are removed, and Prime6 is also meant to answer **Ask** (not yet trained or evaluated on RAG). Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
-> - **In progress, one app version later:** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code currently lives on branch `v8/day1-eval-scrubber`. Candidate `day4e` was **frozen on 2026-12-06 by owner decision (an arbitrage, not a passed gate)**: 12/14 exact citations on `dev20` answerable items; see the Day 4e section.
-> - **Languages:** trained and evaluated on **Traditional Chinese (zh-TW) only**. English and Simplified Chinese are **untrained and unmeasured** ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)); the `-zh-` in the Hugging Face repo names means exactly that.
+> - **Shipped in Prime Minutes 0.58.0 (current release 0.58.2):** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models and AI notes are removed. Shipped **Ask** still runs on Prime4/E2B, not on Prime6: Prime6 was not trained or evaluated for RAG/Ask, and running Ask on it is behind the internal `askOnV6` switch, which is off by default. Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
+> - **In progress (not yet shipped):** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code is now on `main`: engine guards in `tools/litert_fused/mfa5_v8/` (#10), stage-4 training/gate scripts in `eval/v8_stage4/` (#11), the LiteRT parity harness in `eval/v8_litert_parity/` with `docs/prime8-mfa-v3-mobile-integration.md` (#13), and the Day 4 harness in `eval/v8_day4/`. Candidate `day4e` was **frozen on 2026-12-06 by owner decision (an arbitrage, not a passed gate)**: 12/14 exact citations on `dev20` answerable items; see the Day 4e section.
+> - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (that is what the `-zh-` in the Hugging Face repo names means), and English / Simplified Chinese quality is not claimed as measured or passing. Since 2026-12-10 `main` carries a deterministic language router and a paired EN / zh-CN / zh-TW gate harness (#12: `eval/v6_multilingual/lang_router.py`, spec `docs/issue11-multilingual-eval-spec.md` — spec plus CPU-only harness; the judged GPU checks are hooks only and the thresholds are to be revisited after the first full run). Prime Minutes 0.58.2 already ships language/script routing for summaries: a Simplified Chinese meeting gets Simplified summaries/titles, a Traditional Chinese one gets Traditional, and an English meeting gets a Chinese summary/title (Option A, [PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38) / [#39](https://github.com/vieenrose/PrimeMinutes/pull/39)); English-language summary output remains open ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)).
 > - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) is the main reference for the Prime6/Prime8 tables since 2026-12-05. The Galaxy A53 (8 GB) was re-measured on 2026-12-07 for all five Radar 2 models and supplies Radar 2 standards 3 and 6; its older 2026-12-01 figures remain historical (see the note below the A53 table).
 > - **Where to click:** [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
 
-## 現況一覽（2026-12-05）
+## 現況一覽（2026-12-12）
 
 | 項目 | 狀態 | 說明 |
 |---|---|---|
-| **Prime6-3.5GB / Prime6-2GB** | **下一版 App 出貨（過渡模型）** | 取代所有舊摘要模型、移除 AI 筆記，並規劃同時負責 **Ask**（尚未針對 RAG 訓練或評估，待驗證）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
-| **Prime8（v8）** | **研發中，再下一版 App 出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（見下方 Day 4e）。評估與服務端程式碼在分支 `v8/day1-eval-scrubber`，尚未合併到 `main` |
-| **語言** | **僅繁體中文（zh-TW）** | **英文與簡體中文尚未訓練、尚未量測**（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
+| **Prime6-3.5GB / Prime6-2GB** | **已出貨（0.58.0；現行 0.58.2，過渡模型）** | 取代所有舊摘要模型並移除 AI 筆記。已出貨的 **Ask** 仍跑 Prime4／E2B、不跑 Prime6：Prime6 未針對 RAG／Ask 訓練或評估，把 Ask 跑在 Prime6 上只在內部開關 `askOnV6` 開啟時（預設關閉、無 UI）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
+| **Prime8（v8）** | **研發中，尚未出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（仲裁，不是過門檻；見下方 Day 4e）。程式碼現已在 `main`：引擎守衛 `tools/litert_fused/mfa5_v8/`（#10）、stage4 訓練／門檻腳本 `eval/v8_stage4/`（#11）、LiteRT parity harness `eval/v8_litert_parity/` 與 `docs/prime8-mfa-v3-mobile-integration.md`（#13）、Day 4 harness `eval/v8_day4/` |
+| **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。`main` 自 2026-12-10（#12）起有確定性語言路由器與 EN／zh-CN／zh-TW 配對 gate harness（`eval/v6_multilingual/lang_router.py`；規格 `docs/issue11-multilingual-eval-spec.md`：spec＋CPU-only harness，judged／GPU 檢查只是 hooks，門檻待首次完整執行後再檢討）。Prime Minutes 0.58.2 已出貨語言／字體路由：簡中逐字稿摘要與標題用簡體、繁中用繁體、英文會議摘要與標題改以中文撰寫（Option A，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
 | **速度／記憶體基準** | **Galaxy Note 10+（主要）／ Galaxy A53（Radar 2）** | 2026-12-05 起以 Note 10+ 為主要基準；Galaxy A53（8 GB）於 2026-12-07 重新量測 5 個模型，供 Radar 2 的標準 3、6 使用（舊 A53 數據見下方歷史備註）。Prime6-2GB、Prime6-3.5GB 與 Prime8（d4d）在 Note 10+ 均已有量測（見下） |
-| **iOS** | 引擎尚未建置 | 需要 macOS；步驟見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine) |
+| **iOS** | **已建置並出貨** | 引擎已隨 Prime Minutes iOS 版出貨：TestFlight 0.58.2（build 43）以 LiteRT／`CLiteRTLM` 執行 Prime6（見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) 與 [prime6-migration-ios](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/design/prime6-migration-ios.md)；建置／上傳在 Mac 上操作，見[引擎卡片](https://huggingface.co/Luigi/Prime6-mfa-engine)） |
 
 ## 下載與整合（Prime6）
 
@@ -1131,7 +1131,7 @@ AI 發展快速，商場陰謀讓許多 AI 股被錯殺 [2:20]。資產配置可
 - **Prime6 評估報告：** [reports/radar2_report.md](reports/radar2_report.md)
 - **v6 實驗歷史與比較範例（已凍結）：** [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)
 - **Prime8 Day 4 harness 與凍結紀錄：** [eval/v8_day4/](eval/v8_day4/)
-- **Prime8 程式碼：** 分支 `v8/day1-eval-scrubber`（`eval/title_rag_v8.py`、`eval/rag_prompt_v8.py`、`scripts/lt_server_v8.py` 等）
+- **Prime8 程式碼（`main`）：** 引擎守衛 `tools/litert_fused/mfa5_v8/`（#10）、stage4 訓練／門檻腳本 `eval/v8_stage4/`（#11）、LiteRT parity harness `eval/v8_litert_parity/` 與整合藍圖 `docs/prime8-mfa-v3-mobile-integration.md`（#13）、Day 4 harness 與凍結紀錄 `eval/v8_day4/`
 - **授權：** 本倉庫目前尚未指定授權條款（待 owner 決定）。
 
 <details>
