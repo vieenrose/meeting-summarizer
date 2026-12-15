@@ -162,9 +162,25 @@ def main():
         hr_size = int(st_spec.get("hr_size", 0 if n == "lm_head" else args.default_hr))
 
         if bits == 2:
-            assert gran == "channel" and sc.shape[1] == 1, (n, gran, sc.shape)
-            bw = new_buf(pack2(qn).tobytes())
-            bsc = None
+            if gran == "channel":
+                assert sc.shape[1] == 1, (n, gran, sc.shape)
+                bw = new_buf(pack2(qn).tobytes())
+                bsc = None
+            elif gran == "block64":
+                # 2-bit block64 (Hadamard-64 aligned) for voxsum.qb2w_fc:
+                # w_packed UINT8 [N, K/4], scales FLOAT16 [N, K/64] (raw, no quantization params).
+                assert qn.ndim == 2 and qn.shape[1] % 64 == 0, (n, qn.shape)
+                assert sc.shape == (qn.shape[0], qn.shape[1] // 64), (n, sc.shape, qn.shape)
+                assert qn.min() >= -2 and qn.max() <= 1, (n, int(qn.min()), int(qn.max()))
+                scales_f16 = np.maximum(sc.astype(np.float32), np.float32(6.1e-5)).astype(np.float16)
+                assert np.all(np.isfinite(scales_f16)), n
+                # reject zero/subnormal after fp16 rounding (min normal fp16 = 6.103515625e-5)
+                assert np.all(scales_f16 >= np.float16(6.103515625e-5)), (
+                    n, float(scales_f16.min()))
+                bw = new_buf(pack2(qn).reshape(qn.shape[0], qn.shape[1] // 4).tobytes())
+                bsc = new_buf(scales_f16.tobytes())
+            else:
+                raise ValueError(f"unsupported bits==2 granularity {gran} for {n}")
         elif bits == 4:
             if gran == "channel":
                 assert sc.shape[1] == 1, (n, sc.shape)
@@ -192,6 +208,7 @@ def main():
 
     # Retype weight tensors and track which (subgraph, tensor_id) need Hadamard rotation
     fc_code = ensure_opcode(model, s.BuiltinOperator.FULLY_CONNECTED)
+    qb2_code = ensure_opcode(model, s.BuiltinOperator.CUSTOM, "voxsum.qb2w_fc")
     if args.hr_mode == "custom":
         hr_code = ensure_opcode(model, s.BuiltinOperator.CUSTOM, "aeq.hadamard_rotation")
     else:
@@ -209,8 +226,35 @@ def main():
             if t.buffer not in newbuf:
                 continue
             n, bw, bsc, sc, bits, gran, hr_size, qshape = newbuf[t.buffer]
-            assert [int(v) for v in t.shape] == list(qshape), (n, t.shape, qshape)
+            if not ([int(v) for v in t.shape] == list(qshape)):
+                continue  # already retyped weight tensor (e.g. scales sibling shape)
             r, c = qshape
+            st_idx = -1
+            if bits == 2 and gran == "block64":
+                # Raw UINT8 packed weights [N, K/4] + raw FLOAT16 scales [N, K/64] tensor,
+                # consumed by the CUSTOM op voxsum.qb2w_fc (no quantization params).
+                t.shape = np.array([r, c // 4], np.int32)
+                t.type = s.TensorType.UINT8
+                t.quantization = None
+                assert bsc is not None
+                if bsc in sc_cache:
+                    st_idx = sc_cache[bsc]
+                else:
+                    st = s.TensorT()
+                    st.shape = np.array([r, c // 64], np.int32)
+                    st.type = s.TensorType.FLOAT16
+                    st.buffer = bsc
+                    tname = t.name.decode() if isinstance(t.name, bytes) else (t.name or "w")
+                    st.name = tname + "_scales"
+                    st.isVariable = False
+                    st.hasRank = False
+                    g.tensors.append(st)
+                    st_idx = len(g.tensors) - 1
+                    sc_cache[bsc] = st_idx
+                t.buffer = bw
+                t_to_spec[ti] = (n, hr_size, bits, gran, st_idx)
+                counts[bits] += 1
+                continue
             if gran == "channel":
                 qp = s.QuantizationParametersT()
                 qp.scale = sc.reshape(-1).astype(np.float32)
@@ -243,7 +287,7 @@ def main():
 
             t.type = {2: s.TensorType.INT2, 4: s.TensorType.INT4, 8: s.TensorType.INT8}[bits]
             t.buffer = bw
-            t_to_spec[ti] = (n, hr_size)
+            t_to_spec[ti] = (n, hr_size, bits, gran, st_idx)
             counts[bits] += 1
 
         # Insert Hadamard rotations for FC ops in this subgraph, sharing per (input_ti, hr_size)
@@ -253,8 +297,32 @@ def main():
         h_tensor_cache = {}  # hr_size -> h_ti
         new_ops = []
         for op in g.operators:
-            if model.operatorCodes[op.opcodeIndex].builtinCode == s.BuiltinOperator.FULLY_CONNECTED and int(op.inputs[1]) in t_to_spec:
-                _, hr_size = t_to_spec[int(op.inputs[1])]
+            if model.operatorCodes[op.opcodeIndex].builtinCode == s.BuiltinOperator.FULLY_CONNECTED and len(op.inputs) >= 2 and int(op.inputs[1]) in t_to_spec:
+                w_ti = int(op.inputs[1])
+                _, hr_size, bits, gran, scales_ti = t_to_spec[w_ti]
+                if bits == 2 and gran == "block64":
+                    # Replace FULLY_CONNECTED by CUSTOM voxsum.qb2w_fc (same output tensor).
+                    if op.builtinOptionsType == s.BuiltinOptions.FullyConnectedOptions and op.builtinOptions is not None:
+                        assert op.builtinOptions.fusedActivationFunction == s.ActivationFunctionType.NONE, (
+                            w_ti, op.builtinOptions.fusedActivationFunction)
+                    new_inputs = [int(op.inputs[0]), w_ti, scales_ti]
+                    if len(op.inputs) >= 3:
+                        bias_ti = int(op.inputs[2])
+                        if bias_ti >= 0 and bias_ti < len(g.tensors):
+                            bt = g.tensors[bias_ti]
+                            nz = 1
+                            if bt.shape is not None:
+                                for dv in bt.shape:
+                                    nz *= int(dv)
+                            if nz > 0:
+                                new_inputs.append(bias_ti)
+                    op.opcodeIndex = qb2_code
+                    op.inputs = np.array(new_inputs, dtype=np.int32)
+                    op.builtinOptionsType = s.BuiltinOptions.NONE
+                    op.builtinOptions = None
+                    op.customOptions = None
+                    assert s.TensorType.UINT8 == g.tensors[w_ti].type
+                    assert s.TensorType.FLOAT16 == g.tensors[scales_ti].type
                 if hr_size > 0:
                     in_ti = int(op.inputs[0])
                     key = (in_ti, hr_size)
@@ -360,6 +428,34 @@ def main():
         g.operators = new_ops
 
     print(f"retyped tensor refs: {counts}, inserted {hr_ops_inserted} HR ops (mode={args.hr_mode})", flush=True)
+
+    # Exact operator census (custom + retyped FC classes) before packing.
+    from collections import Counter
+    op_counts = Counter()
+    for g in model.subgraphs:
+        for op in g.operators:
+            oc = model.operatorCodes[op.opcodeIndex]
+            cc = oc.customCode.decode() if isinstance(oc.customCode, bytes) else oc.customCode
+            if oc.builtinCode == s.BuiltinOperator.CUSTOM and cc:
+                op_counts[{"voxsum.qb2w_fc": "qb2w_fc", "aeq.hadamard_rotation": "hadamard_rotation",
+                           "voxsum.split_attn": "split_attn", "voxsum.i8_attention": "i8_attention"}.get(cc, cc)] += 1
+            elif oc.builtinCode == s.BuiltinOperator.FULLY_CONNECTED and len(op.inputs) >= 2 and int(op.inputs[1]) >= 0:
+                wt = g.tensors[int(op.inputs[1])]
+                if wt.type == s.TensorType.FLOAT32:
+                    op_counts["hadamard_decomp_fc"] += 1
+                elif wt.type == s.TensorType.INT2:
+                    op_counts["qc2w"] += 1
+                elif wt.type == s.TensorType.INT4:
+                    blk = (wt.quantization is not None and wt.quantization.detailsType == s.QuantizationDetails.BlockwiseQuantization)
+                    op_counts["qb4w" if blk else "qc4w"] += 1
+                elif wt.type == s.TensorType.INT8:
+                    blk = (wt.quantization is not None and wt.quantization.detailsType == s.QuantizationDetails.BlockwiseQuantization)
+                    op_counts["qb8w" if blk else "qc8w"] += 1
+                else:
+                    op_counts[f"fc_type_{int(wt.type)}"] += 1
+            else:
+                op_counts[f"builtin_{int(oc.builtinCode)}"] += 1
+    print("op counts:", dict(sorted(op_counts.items())), flush=True)
 
     used = {t.buffer for g in model.subgraphs for t in g.tensors}
     dropped = 0

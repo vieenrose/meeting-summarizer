@@ -30,6 +30,7 @@
 #include <thread>
 
 #include "i8_attn.h"
+#include "qb2w_fc.h"
 #include "split_attn.h"
 #include "litert/c/litert_common.h"
 #include "litert/c/litert_compiled_model.h"
@@ -142,6 +143,12 @@ LiteRtOptions make_options(int threads, const std::string& cache, int fused, int
         LiteRtCustomOpKernel k; void* ud = nullptr;
         split_attn_kernel(attn_threads > 0 ? attn_threads : threads, &k, &ud);
         ENSURE(LiteRtAddCustomOpKernelOption(opts, "voxsum.split_attn", 1, &k, ud));
+    }
+    // 2-bit block64 FC (Option B ~3.00 bpw Prime6 v2): always registered, independent of fused.
+    {
+        LiteRtCustomOpKernel k; void* ud = nullptr;
+        qb2w_fc_kernel(threads, &k, &ud);
+        ENSURE(LiteRtAddCustomOpKernelOption(opts, "voxsum.qb2w_fc", 1, &k, ud));
     }
     return opts;
 }

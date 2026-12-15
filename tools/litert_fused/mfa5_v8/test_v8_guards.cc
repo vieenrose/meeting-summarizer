@@ -32,6 +32,7 @@
 #include "litert/c/litert_tensor_buffer_requirements.h"
 #include "mfa_engine.h"
 #include "mfa_guards.h"
+#include "qb2w_fc.h"
 #include "split_attn.h"
 
 // =============================================================================
@@ -419,6 +420,9 @@ LiteRtStatus LiteRtLockTensorBuffer(LiteRtTensorBuffer b, void** addr, LiteRtTen
     return kLiteRtStatusOk;
 }
 LiteRtStatus LiteRtUnlockTensorBuffer(LiteRtTensorBuffer) { return kLiteRtStatusOk; }
+LiteRtStatus LiteRtGetTensorBufferTensorType(LiteRtTensorBuffer, LiteRtRankedTensorType*) {
+    return kLiteRtStatusErrorUnsupported;
+}
 
 LiteRtStatus LiteRtRunCompiledModel(LiteRtCompiledModel cm, LiteRtParamIndex si, size_t,
                                     LiteRtTensorBuffer* in, size_t, LiteRtTensorBuffer* out) {
