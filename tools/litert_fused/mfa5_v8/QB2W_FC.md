@@ -145,3 +145,30 @@ per module), expected to shrink with the real GPTQ Option B wover.
 4. `retype_qc2w_hr.py` is the Python export side; the `.tflite` must be built with
    `--hr-mode decomp` for the current `mfa::Engine` (which has no `aeq.hadamard_rotation`
    registration), or register that op in the Android runtime if using custom HR mode.
+
+## Review fixes (2026-12-16)
+
+PR review found 3 compile/correctness issues in `qb2w_fc.cc`, all fixed in this follow-up commit:
+
+- `decode64_neon`: `vzip1q_u16` / `vzip2q_u16` require `uint16x8_t` operands; the 4 byte
+  vectors are now `vreinterpretq_u16_u8`-wrapped on input and `vreinterpretq_u8_u16`-wrapped on
+  return before `store16_s8_as_f32_neon`.
+- `gemm_neon`: `wr` corrected from `const float*` to `const uint8_t*`.
+- `OutLayouts`: when `in[0]` has strides, changing the last dimension from `K` to `N` would
+  leave outer strides stale; the output layout now sets `o.has_strides = false` (contiguous
+  row-major, matching the runtime's contiguous output expectation).
+
+Verification after fixes:
+- Native AVX2 build + `ctest`: `v8_guards` 0.02 s PASS, `qb2w_fc` 0.14 s PASS (2/2).
+- `-DMFA_FORCE_SCALAR` build + `ctest`: `v8_guards` 0.02 s PASS, `qb2w_fc` 6.70 s PASS (2/2,
+  scalar fallback path exercised end-to-end through the test).
+- ARM64 cross-compile with Arm GNU Toolchain 13.3.1
+  (`aarch64-none-linux-gnu-g++ -std=c++17 -O3 -fopenmp -march=armv8.2-a+dotprod -Wall -Wextra -c`):
+  exit 0, zero warnings, output `ELF 64-bit LSB relocatable, ARM aarch64` (NEON path compiled,
+  no `+fp16`).
+
+Real GPTQ Option B wover status at 2026-12-15T23:22Z: `/dev/shm/optB_shared/` is still empty
+and the `rco_gptq_optionB.py` worker is still running (GPU 4/7 groups done: layers 0..23,
+elapsed 22 min), so the real-GPTQ export/RSS/speed/parity numbers could not be measured yet;
+the Option B numbers above remain from the fallback `delivered_p5` + shared
+`rco_spec_optionB.json` test wover.

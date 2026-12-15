@@ -235,10 +235,14 @@ static inline void decode64_neon(const uint8_t* p, float* out) {
     uint8x16_t a_hi = vzip2q_u8(p0, p1);
     uint8x16_t b_lo = vzip1q_u8(p2, p3);
     uint8x16_t b_hi = vzip2q_u8(p2, p3);
-    store16_s8_as_f32_neon(vzip1q_u16(a_lo, b_lo), out + 0);   // q[0..15]
-    store16_s8_as_f32_neon(vzip2q_u16(a_lo, b_lo), out + 16);  // q[16..31]
-    store16_s8_as_f32_neon(vzip1q_u16(a_hi, b_hi), out + 32);  // q[32..47]
-    store16_s8_as_f32_neon(vzip2q_u16(a_hi, b_hi), out + 48);  // q[48..63]
+    uint16x8_t a_lo16 = vreinterpretq_u16_u8(a_lo);
+    uint16x8_t a_hi16 = vreinterpretq_u16_u8(a_hi);
+    uint16x8_t b_lo16 = vreinterpretq_u16_u8(b_lo);
+    uint16x8_t b_hi16 = vreinterpretq_u16_u8(b_hi);
+    store16_s8_as_f32_neon(vreinterpretq_u8_u16(vzip1q_u16(a_lo16, b_lo16)), out + 0);   // q[0..15]
+    store16_s8_as_f32_neon(vreinterpretq_u8_u16(vzip2q_u16(a_lo16, b_lo16)), out + 16);  // q[16..31]
+    store16_s8_as_f32_neon(vreinterpretq_u8_u16(vzip1q_u16(a_hi16, b_hi16)), out + 32);  // q[32..47]
+    store16_s8_as_f32_neon(vreinterpretq_u8_u16(vzip2q_u16(a_hi16, b_hi16)), out + 48);  // q[48..63]
 }
 
 static void gemm_neon(const float* x, const uint8_t* w_packed, const uint16_t* scales_f16,
@@ -247,7 +251,7 @@ static void gemm_neon(const float* x, const uint8_t* w_packed, const uint16_t* s
     const int nb = K >> 6;
 #pragma omp parallel for schedule(static) num_threads(nth)
     for (int r = 0; r < N; ++r) {
-        const float* wr = w_packed + (size_t)r * kw;
+        const uint8_t* wr = w_packed + (size_t)r * kw;
         const uint16_t* sr = scales_f16 + (size_t)r * nb;
         for (int m = 0; m < M; ++m) y[(size_t)m * N + r] = bias ? bias[r] : 0.0f;
         for (int b = 0; b < nb; ++b) {
@@ -288,7 +292,7 @@ LiteRtStatus OutLayouts(void*, size_t num_inputs, const LiteRtLayout* in, size_t
     if (in[0].rank < 2 || in[1].rank != 2) return kLiteRtStatusErrorInvalidArgument;
     LiteRtLayout o = in[0];
     o.dimensions[o.rank - 1] = in[1].dimensions[0];
-    if (o.has_strides) o.strides[o.rank - 1] = 4;
+    o.has_strides = false;   // output is contiguous row-major; stale input strides would be wrong
     out[0] = o;
     return kLiteRtStatusOk;
 }
