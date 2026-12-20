@@ -1,0 +1,102 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (fr_FR.UTF-8): No such file or directory
+inactive
+{
+ "runs": [
+  {
+   "tag": "rc2_512_r1",
+   "prompt_tokens": 512,
+   "prefill_tok_s": 73.7,
+   "decode_tok_s": 8.77,
+   "vmhwm_gib": 1.79,
+   "killed": "-",
+   "tz_cpu_max_C": 84.6
+  },
+  {
+   "tag": "rc2_4k_r1",
+   "prompt_tokens": 3600,
+   "prefill_tok_s": 56.6,
+   "decode_tok_s": 7.35,
+   "vmhwm_gib": 2.095,
+   "killed": "-",
+   "tz_cpu_max_C": 86.1
+  },
+  {
+   "tag": "rc2_4k_r2",
+   "prompt_tokens": 3600,
+   "prefill_tok_s": 54.6,
+   "decode_tok_s": 7.14,
+   "vmhwm_gib": 2.103,
+   "killed": "-",
+   "tz_cpu_max_C": 85.0
+  },
+  {
+   "tag": "rc2_32k_r1",
+   "prompt_tokens": 31900,
+   "prefill_tok_s": 26.9,
+   "decode_tok_s": 3.13,
+   "vmhwm_gib": 2.112,
+   "killed": "-",
+   "tz_cpu_max_C": 85.7
+  },
+  {
+   "tag": "rc2_32k_r2",
+   "prompt_tokens": 31900,
+   "prefill_tok_s": 26.8,
+   "decode_tok_s": 3.13,
+   "vmhwm_gib": 2.112,
+   "killed": "-",
+   "tz_cpu_max_C": 85.4
+  }
+ ],
+ "gate": {
+  "vmhwm_gib": 2.45,
+  "prefill_4k": 39.1,
+  "prefill_32k": 19.3
+ },
+ "baseline_3p5gb": {
+  "4k": {
+   "prefill": 39.1,
+   "decode_cold": 4.67,
+   "decode_warm": 3.94
+  },
+  "32k": {
+   "prefill": 19.3,
+   "decode": 1.83
+  }
+ },
+ "checks": {
+  "vmhwm_max_gib": {
+   "value": 2.112,
+   "pass": true
+  },
+  "prefill_4k": {
+   "values": [
+    56.6,
+    54.6
+   ],
+   "min": 54.6,
+   "pass": true,
+   "threshold": 39.1
+  },
+  "prefill_32k": {
+   "values": [
+    26.9,
+    26.8
+   ],
+   "min": 26.8,
+   "pass": true,
+   "threshold": 19.3
+  },
+  "decode_tok_s_info": {
+   "4k": [
+    7.35,
+    7.14
+   ],
+   "32k": [
+    3.13,
+    3.13
+   ]
+  }
+ },
+ "PASS": true
+}

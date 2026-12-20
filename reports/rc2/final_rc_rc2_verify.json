@@ -1,0 +1,60 @@
+{
+ "file": "/home/luigi/.cache/optC_q12fix/phaseB_opd80/release/optC_phaseB_opd80_main.tflite",
+ "bytes": 1896874508,
+ "custom_opcodes": {
+  "voxsum.split_attn": 1
+ },
+ "custom_opcodes_detail": [
+  [
+   32,
+   "voxsum.split_attn"
+  ]
+ ],
+ "builtin_opcodes": {
+  "FULLY_CONNECTED": 1,
+  "MUL": 1,
+  "RESHAPE": 1,
+  "STABLEHLO_COMPOSITE": 1,
+  "ADD": 1,
+  "SLICE": 1,
+  "CONCATENATION": 1,
+  "TRANSPOSE": 1,
+  "BATCH_MATMUL": 1,
+  "SOFTMAX": 1,
+  "GELU": 1,
+  "MEAN": 1,
+  "RSQRT": 1
+ },
+ "op_counts": {
+  "FULLY_CONNECTED": 1421,
+  "MUL": 3560,
+  "RESHAPE": 2310,
+  "STABLEHLO_COMPOSITE": 866,
+  "ADD": 1410,
+  "SLICE": 525,
+  "CONCATENATION": 207,
+  "TRANSPOSE": 282,
+  "voxsum.split_attn": 111,
+  "BATCH_MATMUL": 111,
+  "GELU": 222,
+  "MEAN": 866,
+  "RSQRT": 866
+ },
+ "fc_weight_tensors": {
+  "('FLOAT32', 'none', -1)": 451,
+  "('INT4', 'NONE', 0)": 502,
+  "('INT2', 'NONE', 0)": 245,
+  "('INT8', 'NONE', 0)": 222,
+  "('INT4', 'BlockwiseQuantization', 0)": 1
+ },
+ "tensor_types_total": {
+  "INT8": 414,
+  "FLOAT32": 17285,
+  "INT4": 503,
+  "INT2": 245,
+  "INT32": 2729,
+  "FLOAT16": 822
+ },
+ "has_qb2w": false,
+ "other_custom": []
+}
