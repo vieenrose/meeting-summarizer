@@ -1,17 +1,19 @@
 # Meeting Summarizer — Prime Minutes 端側會議摘要模型
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV).
-> - **Shipped in Prime Minutes 0.58.0 (current release 0.58.2):** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models and AI notes are removed. Shipped **Ask** still runs on Prime4/E2B, not on Prime6: Prime6 was not trained or evaluated for RAG/Ask, and running Ask on it is behind the internal `askOnV6` switch, which is off by default. Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
+> - **Current model (from Prime Minutes 0.59.0): `Prime6 v2 RC2`** (`optC_phaseB_opd80`, ~3 bpw, sampler profile v2.1). It replaces `Prime6-3.5GB` and `Prime6-2GB` as the single summarizer, with no fallback. It needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory; smaller phones (e.g. iPhone 13, 4 GB) transcribe without a summary. Published at [Prime6-2GB repo, `v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2) (`.litertlm` 3,675,331,796 B, SHA-256 `34f4607e85c5c5efbe3758ce9ab0c666bbb50857fc21559a57eba205c6ca2c10`). Scores: d3 (43 meetings) 0.6620; Hydrogen 8.12 % contradicted units, 2.05 per 1,000 chars, 0.32 % unsupported; clean stops 42/43; rep4 0.0659; Note 10+ 2.11 GiB, prefill 56.6 / 26.9 tok/s at 4k / 32k. Reports: [reports/rc2/](reports/rc2/).
+> - **Previous (Prime Minutes 0.58.x, retired as current models; kept below for comparison):** `Prime6-3.5GB` and `Prime6-2GB`, an *interim* model. It replaces all older summary models and AI notes are removed. Shipped **Ask** still runs on Prime4/E2B, not on Prime6: Prime6 was not trained or evaluated for RAG/Ask, and running Ask on it is behind the internal `askOnV6` switch, which is off by default. Coverage and readability are better than before, but summary quality is **not fully fixed** ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), [#1](https://github.com/vieenrose/meeting-summarizer/issues/1) stay open).
 > - **In progress (not yet shipped):** `Prime8` / v8, the actual fix (modes `TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **No release gate is fully green yet.** Its code is now on `main`: engine guards in `tools/litert_fused/mfa5_v8/` (#10), stage-4 training/gate scripts in `eval/v8_stage4/` (#11), the LiteRT parity harness in `eval/v8_litert_parity/` with `docs/prime8-mfa-v3-mobile-integration.md` (#13), and the Day 4 harness in `eval/v8_day4/`. Candidate `day4e` was **frozen on 2026-12-06 by owner decision (an arbitrage, not a passed gate)**: 12/14 exact citations on `dev20` answerable items; see the Day 4e section.
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (that is what the `-zh-` in the Hugging Face repo names means), and English / Simplified Chinese quality is not claimed as measured or passing. Since 2026-12-10 `main` carries a deterministic language router and a paired EN / zh-CN / zh-TW gate harness (#12: `eval/v6_multilingual/lang_router.py`, spec `docs/issue11-multilingual-eval-spec.md` — spec plus CPU-only harness; the judged GPU checks are hooks only and the thresholds are to be revisited after the first full run). Prime Minutes 0.58.2 already ships language/script routing for summaries: a Simplified Chinese meeting gets Simplified summaries/titles, a Traditional Chinese one gets Traditional, and an English meeting gets a Chinese summary/title (Option A, [PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38) / [#39](https://github.com/vieenrose/PrimeMinutes/pull/39)); English-language summary output remains open ([PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)).
 > - **Speed/RAM reference device:** Galaxy Note 10+ (Snapdragon 855, 12 GB) is the main reference for the Prime6/Prime8 tables since 2026-12-05. The Galaxy A53 (8 GB) was re-measured on 2026-12-07 for all five Radar 2 models and supplies Radar 2 standards 3 and 6; its older 2026-12-01 figures remain historical (see the note below the A53 table).
-> - **Where to click:** [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
+> - **Where to click:** [Prime6 v2 RC2](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2) · [Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) · [Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) · [mfa engine](https://huggingface.co/Luigi/Prime6-mfa-engine) · [integration guide](docs/voxsumdroid-integration.md) (§11–§13).
 
-## 現況一覽（2026-12-12）
+## 現況一覽（2026-12-20）
 
 | 項目 | 狀態 | 說明 |
 |---|---|---|
-| **Prime6-3.5GB / Prime6-2GB** | **已出貨（0.58.0；現行 0.58.2，過渡模型）** | 取代所有舊摘要模型並移除 AI 筆記。已出貨的 **Ask** 仍跑 Prime4／E2B、不跑 Prime6：Prime6 未針對 RAG／Ask 訓練或評估，把 Ask 跑在 Prime6 上只在內部開關 `askOnV6` 開啟時（預設關閉、無 UI）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
+| **Prime6 v2 RC2** | **現行模型（Prime Minutes 0.59.0 起）** | `optC_phaseB_opd80`（約 3 bpw，取樣設定 v2.1），取代 Prime6-3.5GB 與 Prime6-2GB，成為唯一摘要模型，無降級備援。需 **iOS ≥ 6 GB／Android ≥ 7 GiB** 總記憶體；更小的手機（如 iPhone 13 4 GB）只轉錄、不產生摘要。發佈於 [Prime6-2GB 倉庫 `v2-rc2/`（`69436ad`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)；報告見 [reports/rc2/](reports/rc2/) |
+| **Prime6-3.5GB / Prime6-2GB** | **已退役為現行模型（0.58.x 出貨；0.59.0 起由 RC2 取代）** | 取代所有舊摘要模型並移除 AI 筆記。已出貨的 **Ask** 仍跑 Prime4／E2B、不跑 Prime6：Prime6 未針對 RAG／Ask 訓練或評估，把 Ask 跑在 Prime6 上只在內部開關 `askOnV6` 開啟時（預設關閉、無 UI）。覆蓋率較高、摘要比舊模型更易讀，但**尚未根治摘要品質問題**（[Prime Minutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)、[本倉 #1](https://github.com/vieenrose/meeting-summarizer/issues/1) 仍開啟） |
 | **Prime8（v8）** | **研發中，尚未出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**；`day4e` 已於 2026-12-06 由 owner 裁定凍結（仲裁，不是過門檻；見下方 Day 4e）。程式碼現已在 `main`：引擎守衛 `tools/litert_fused/mfa5_v8/`（#10）、stage4 訓練／門檻腳本 `eval/v8_stage4/`（#11）、LiteRT parity harness `eval/v8_litert_parity/` 與 `docs/prime8-mfa-v3-mobile-integration.md`（#13）、Day 4 harness `eval/v8_day4/` |
 | **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。`main` 自 2026-12-10（#12）起有確定性語言路由器與 EN／zh-CN／zh-TW 配對 gate harness（`eval/v6_multilingual/lang_router.py`；規格 `docs/issue11-multilingual-eval-spec.md`：spec＋CPU-only harness，judged／GPU 檢查只是 hooks，門檻待首次完整執行後再檢討）。Prime Minutes 0.58.2 已出貨語言／字體路由：簡中逐字稿摘要與標題用簡體、繁中用繁體、英文會議摘要與標題改以中文撰寫（Option A，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)） |
 | **速度／記憶體基準** | **Galaxy Note 10+（主要）／ Galaxy A53（Radar 2）** | 2026-12-05 起以 Note 10+ 為主要基準；Galaxy A53（8 GB）於 2026-12-07 重新量測 5 個模型，供 Radar 2 的標準 3、6 使用（舊 A53 數據見下方歷史備註）。Prime6-2GB、Prime6-3.5GB 與 Prime8（d4d）在 Note 10+ 均已有量測（見下） |
@@ -20,10 +22,11 @@
 ## 下載與整合（Prime6）
 
 - **模型與引擎（Hugging Face）：**
-  - [Prime6-3.5GB（`33c5483`）](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)：品質優先版
-  - [Prime6-2GB（`c740721`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)：輕量版（主圖 1.65 GB）
+  - [Prime6 v2 RC2（`69436ad`，`v2-rc2/`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)：**現行模型**；`optC_phaseB_opd80.litertlm` 3,675,331,796 B，SHA-256 `34f4607e85c5c5efbe3758ce9ab0c666bbb50857fc21559a57eba205c6ca2c10`；取樣設定 v2.1（`sampler_profile.json`）；需 iOS ≥ 6 GB／Android ≥ 7 GiB
+  - [Prime6-3.5GB（`33c5483`）](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)：舊版（0.58.x），品質優先版
+  - [Prime6-2GB（`c740721`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)：舊版（0.58.x），輕量版（主圖 1.65 GB）
   - [mfa 引擎（`0218b13`）](https://huggingface.co/Luigi/Prime6-mfa-engine)：Android arm64-v8a；執行於手機 `libLiteRt.so`＋分叉 `mfa::Engine`
-- **檔案大小與 SHA-256：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
+- **檔案大小與 SHA-256：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)（Prime6）；RC2 見 [reports/rc2/RC2_SHA256SUMS](reports/rc2/RC2_SHA256SUMS)
 - **App 整合規格與檢查表：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（§11–§13）
 
 ## Prime6 的品質與效能
@@ -34,12 +37,14 @@
 
 | 模型 | 單元數 | 矛盾率 % | 每矛盾字數（↑佳） | 每千字矛盾 | 無依據 % | d3（3 集均值） |
 |---|---|---|---|---|---|---|
+| **Prime6 v2 RC2（現行）** | 2206 | 8.12 | 488 | 2.05 | 0.32 | 0.6620（43 場；乾淨收尾 42/43、rep4 0.0659） |
 | Prime6-3.5GB | 3016 | 7.64 | 449 | 2.23 | 0.14 | 0.6980 |
 | Prime6-2GB | 3268 | 14.37 | 225 | 4.44 | 0.56 | 0.6145（LiteRT；crit2 53/54、crit7 54/54） |
 | Prime4 | 3572 | 9.04 | 345 | 2.90 | 0.12 | 0.6940 |
 | Google Gemma 4 E4B Mobile（官方，未微調；參照） | 4246 | 9.17 | 358 | 2.79 | 0.29 | 0.6197 |
 | Nvidia Nemotron 3.5 Bolt 4GB（v5 架構，未微調官方基底，Q4；參照） | 1409 | 14.49 | 310 | 3.22 | 1.21 | 0.5930 |
 
+- **RC2 列**取自同一套 Hydrogen 評審與 d3 腳本（見 [reports/rc2/RC2_PACK_AND_GATE_REPORT.md](reports/rc2/RC2_PACK_AND_GATE_REPORT.md)）；雷達圖尚未重繪，仍為五個舊模型。
 - **定義：** 每矛盾字數 = 1000 ÷（被評審句子每千字的矛盾數，含引用字元）；以 251 則 Gemini Web Hydrogen 回覆、msdev／q12／ali20 三集均值計。
 - **雷達圖（五模型）：** 畫 Prime6-3.5GB、Prime6-2GB、Prime4（原 e4b mobile ft v2）、Google Gemma 4 E4B Mobile（原版）與 Nvidia Nemotron 3.5 Bolt 4GB；Google Gemma 4 E4B Mobile 與 Nvidia Nemotron 3.5 Bolt 4GB 取自同一批 251 則 Hydrogen 回覆。**標準 2** 依 `scripts/radar2_crit2.py` 由 `runs/` 重算（三集平均：Prime4 67.18 %、原版 38.46 %、Nvidia Nemotron 3.5 Bolt 97.44 %、Prime6-3.5GB 95.00 %；Prime6-2GB 以逐段 53/54 = 98.15 %）。**標準 3、6：** 改為 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測，冷預填 4k：Prime4 以 mfa_engine 量測（2.598 GB、27.3 tok/s）。Google Gemma 4 E4B 原版（stock LiteRT-LM）於 4k 發生 OOM 重啟，標記為 OOM（方形標記）；Nvidia Nemotron 3.5 Bolt 4GB 官方圖形上限 2048 tokens，4k 無法量測，標記為未測（菱形標記）；兩者僅畫 4 軸。
 - **Prime6-2GB** 的 Hydrogen 評審已完成（67 批、3,268 單元、0 問題；`minor` 併入 `supported`，與其他臂同規則）：矛盾 4.44／千字（msdev 5.38、q12 4.26、ali20 3.67）、無依據 0.56 %。矛盾率明顯高於 Prime6-3.5GB（2.23／千字），這是體積換品質的代價；它的 RAM 約 1.98 GB（Galaxy Note 10+，32k；Galaxy A53 為 1.91–1.93 GB）。
@@ -74,6 +79,7 @@ Samsung SM-N9750（Snapdragon 855、12 GB、Android 12）、4 執行緒、`MFA_P
 
 | 模型 | 預填 4k／32k | 解碼 4k／32k | `VmHWM` | 備註 |
 |---|---|---|---|---|
+| **Prime6 v2 RC2（現行）** | 56.6／26.9 | 7.35／3.13 | 約 2.11 GiB | mfa 引擎，取樣設定 v2.1 |
 | Prime6-2GB | 36／21 | 5.3／2.1 | 約 1.98 GB | mfa 引擎 |
 | Prime6-3.5GB | 39.1／19.3 | 4.67／1.83 | 3.32–3.33 GB | mfa 引擎 |
 | Prime8（d4d） | 44.2／21.6 | 4.95／1.83 | 3.30–3.32 GB | mfa 引擎；品質未過關（見上） |

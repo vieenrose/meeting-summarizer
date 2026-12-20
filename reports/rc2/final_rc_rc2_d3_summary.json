@@ -1,0 +1,66 @@
+{
+ "cand": "rc2_v2_1",
+ "v2nocap": {
+  "d3_43": 0.6620450606585788,
+  "q12": 0.6477272727272727,
+  "msdev": 0.631578947368421,
+  "ali20": 0.6865671641791045,
+  "median_chars": {
+   "q12": 2789,
+   "msdev": 1363,
+   "ali20": 1070
+  },
+  "meetings": {
+   "ivod_17061": 0.6,
+   "ivod_11483": 0.7692,
+   "alimeeting_R0014_M0092": 0.7778
+  }
+ },
+ "v2": {
+  "d3_43": 0.6620450606585788,
+  "q12": 0.6477272727272727,
+  "msdev": 0.631578947368421,
+  "ali20": 0.6865671641791045,
+  "median_chars": {
+   "q12": 2789,
+   "msdev": 1363,
+   "ali20": 1070
+  },
+  "meetings": {
+   "ivod_17061": 0.6,
+   "ivod_11483": 0.7692,
+   "alimeeting_R0014_M0092": 0.7778
+  }
+ },
+ "stops": 42,
+ "meetings_n": 43,
+ "rep4": 0.0659,
+ "prose_chars_mean": 1786.5,
+ "hangul": 0,
+ "probes_n": 3,
+ "title_first_line": "公司法修正草案重點討論盈餘分配與新股發行規定",
+ "guard": {
+  "parts": 54,
+  "hit_pass1": 7,
+  "hit_ext": 9,
+  "reasons": {
+   "sent_replay": 11,
+   "title_overlap": 2,
+   "replan": 3
+  },
+  "exts": 33,
+  "ext_tokens": 9823,
+  "body_chars_mean": 1319.9
+ },
+ "gates": {
+  "d3_43>=0.66": true,
+  "q12>=0.62": true,
+  "msdev>=0.645": false,
+  "ali20>=0.68": true,
+  "stops>=40/43": true,
+  "rep4<=0.08": true,
+  "probes 3/3": true,
+  "hangul==0": true
+ },
+ "branch1_pass": false
+}
