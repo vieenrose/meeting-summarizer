@@ -1,0 +1,117 @@
+{
+ "plotted": {
+  "Prime6 v2 RC2": {
+   "vmhwm_mb": 2146.9,
+   "prefill_tok_s": 30.2,
+   "run": "rc2_cold4k"
+  },
+  "Google Gemma 4 E4B Mobile": {
+   "vmhwm_mb": null,
+   "prefill_tok_s": null,
+   "note": "stock LiteRT-LM, OOM reboot in the earlier A53 4k test; not re-run on 2026-12-22"
+  },
+  "Nvidia Nemotron 3.5 Bolt 4GB": {
+   "vmhwm_mb": 2596.5,
+   "prefill_tok_s": 32.4,
+   "run": "bolt4096_cold4k"
+  }
+ },
+ "headroom_rule": "3.5 - vmhwm_mb/1000 (vmhwm_mb = VmHWM kB / 1024)",
+ "device": {
+  "model": "Galaxy A53 SM_A5360",
+  "ram_gb": 8,
+  "threads": 4,
+  "date": "2026-12-22"
+ },
+ "protocol": {
+  "prompt": "p3600.txt, 3600 token ids (3599 prefilled by mfa_engine), 64 generated tokens",
+  "prompt_sha256_prefix": "5c8c3da0",
+  "cooldown": "screen off until cpu6 scaling_max_freq >= 2400000 kHz and battery <= 35.0 C before every run",
+  "vmhwm": "/proc/PID/status VmHWM sampled every 0.5 s",
+  "rc2": "mfa_host (sha256 492506fa...), optC_phaseB_opd80_main.tflite (e2e6ae62...), MFA_PREFILL=128",
+  "bolt": "mfa_engine (ae707d2c...), bolt_fused_m65537.tflite (f8c0dc58...), --fused --magic 65537, KMP_BLOCKTIME=0",
+  "weight_cache": "RC2 cold run loaded an XNNPACK weight cache already on the device; Bolt cold runs built theirs at load, before prefill timing"
+ },
+ "all_runs": {
+  "Prime6 v2 RC2": [
+   {
+    "tag": "rc2_cold4k",
+    "start_utc": "2026-12-22 07:34:47",
+    "vmhwm_kb": 2198464,
+    "vmhwm_mb": 2146.9,
+    "prefill_s": 119.05,
+    "prefill_tok_s": 30.2,
+    "decode_tok_s_64": 4.5,
+    "pre_run": {
+     "cpu6_cpu7_max_khz": 2400000,
+     "battery_c": 34.9
+    }
+   },
+   {
+    "tag": "rc2_warm4k",
+    "start_utc": "2026-12-22 07:39:51",
+    "vmhwm_kb": 2198348,
+    "vmhwm_mb": 2146.8,
+    "prefill_s": 118.96,
+    "prefill_tok_s": 30.3,
+    "decode_tok_s_64": 4.41,
+    "pre_run": {
+     "cpu6_cpu7_max_khz": 2400000,
+     "battery_c": 34.8
+    }
+   }
+  ],
+  "Nvidia Nemotron 3.5 Bolt 4GB": [
+   {
+    "tag": "bolt4096_cold4k",
+    "start_utc": "2026-12-22 07:44:55",
+    "vmhwm_kb": 2658804,
+    "vmhwm_mb": 2596.5,
+    "prefill_s": 110.96,
+    "prefill_tok_s": 32.4,
+    "decode_tok_s_64": 2.45,
+    "pre_run": {
+     "cpu6_cpu7_max_khz": 2400000,
+     "battery_c": 34.4
+    },
+    "ctx": 4096
+   },
+   {
+    "tag": "bolt4096_warm4k",
+    "start_utc": "2026-12-22 07:50:10",
+    "vmhwm_kb": 2657856,
+    "vmhwm_mb": 2595.6,
+    "prefill_s": 102.97,
+    "prefill_tok_s": 35.0,
+    "decode_tok_s_64": 3.17,
+    "pre_run": {
+     "cpu6_cpu7_max_khz": 2400000,
+     "battery_c": 34.1
+    },
+    "ctx": 4096
+   },
+   {
+    "tag": "bolt32768_cold4k",
+    "start_utc": "2026-12-22 07:54:44",
+    "vmhwm_kb": 2697096,
+    "vmhwm_mb": 2633.9,
+    "prefill_s": 104.58,
+    "prefill_tok_s": 34.4,
+    "decode_tok_s_64": 2.63,
+    "pre_run": {
+     "cpu6_cpu7_max_khz": 2400000,
+     "battery_c": 33.7
+    },
+    "ctx": 32768
+   }
+  ]
+ },
+ "differs_from_earlier_published": {
+  "Nvidia Nemotron 3.5 Bolt 4GB": {
+   "vmhwm_mb": 2598,
+   "prefill_tok_s": 27.2,
+   "note": "VmHWM reproduces (2596.5); prefill is higher in this session (32.4). Context length of the earlier run is not recorded."
+  }
+ },
+ "discarded": "A first attempt started while the phone was thermally throttled and was stopped; none of its numbers are used."
+}
