@@ -10,7 +10,7 @@ The previous five-model version (Prime6-3.5GB, Prime6-2GB, Prime4, Gemma, Bolt) 
 | 1 chars per contradiction (log scale) | 488.1 | 358.1 | 310.1 |
 | 2 % summaries ≤ 2,000 chars per part | 100.00 | 38.46 | 97.44 |
 | 3 RAM headroom GB, 3.5 − VmHWM (A53, 4k cold) | 1.35 | OOM | 0.90 |
-| 4 supported sentences % | 99.68 | 99.71 | 98.79 |
+| 4 units not unsupported % (100 − unsupported %, contradicted units included) | 99.68 | 99.71 | 98.79 |
 | 5 d3 coverage (`correct`) | 0.6609 | 0.6197 | 0.5930 |
 | 6 prefill tok/s (A53, 4k cold) | 30.2 | OOM | 32.4 |
 
@@ -34,7 +34,7 @@ Sources: RC2 in `reports/rc2/radar2_rc2_metrics.json` (weights `optC_phaseB_opd8
 Caveats:
 - Each model is scored with its own product decoding chain.
 - RC2 was judged on 2026-12-19, Gemma and Bolt around 2026-12-04. Same judge name and rules, but not the same judging session.
-- RC2's d3 here (0.6609, mean of three sets) differs from the release-gate figure (0.6620, pooled over 43 meetings).
+- RC2's d3 here is `d3_correct`, 0.6609 as the mean of the three sets (0.6690 pooled over 43 meetings / 577 questions). The release-gate figure, 0.6620, is `d3_net` pooled over the same questions (0.6553 as the mean of the three sets).
 
 ## Device axes (3, 6): one device for all
 
