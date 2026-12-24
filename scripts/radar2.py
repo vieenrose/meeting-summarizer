@@ -5,7 +5,7 @@ All three models are closed polygons. A spoke the model cannot run at all (OOM) 
 Prime8 is not plotted: it joins this comparison once it enters RC stage.
 
 Axis sources
-  crit 1, 4, 5  Gemini Web Hydrogen (chars per contradiction, supported sentences) and d3 coverage (`correct`),
+  crit 1, 4, 5  Gemini Web Hydrogen (chars per contradiction, units not unsupported) and d3 coverage (`correct`),
                 3-set macro mean over msdev / q12 / ali20 (43 meetings, 54 parts):
                 RC2  -> reports/rc2/radar2_rc2_metrics.json
                 others -> reports/v5_contr_hydroW/radar2_metrics.json
@@ -63,7 +63,7 @@ AX = [  # (label, values in NAMES order, log scale?, decimals)
     ("標準 1 · 每次矛盾的字數", [q["chars_per_contr_mean3"] for q in QUAL], True, 0),
     ("標準 2 · 摘要 ≤ 2,000 字/段 的比例 %", [RC2["crit2_pct_mean3"], crit2("e4b mobile"), crit2("Bolt 4GB")], False, 1),
     ("標準 3 · 記憶體餘裕 GB\n（上限 3.5 GB，A53，4k 冷預填）", [headroom(n) for n in NAMES], False, 2),
-    ("標準 4 · 有依據句 %", [100 - q["unsup_pct_mean3"] for q in QUAL], False, 2),
+    ("標準 4 · 非無依據單元 %", [100 - q["unsup_pct_mean3"] for q in QUAL], False, 2),
     ("標準 5 · 覆蓋率 d3", [q["d3_mean3"] for q in QUAL], False, 3),
     ("標準 6 · 預填速度 tok/s\n（A53，4k 冷預填）", [A53[n]["prefill_tok_s"] for n in NAMES], False, 1),
 ]
