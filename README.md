@@ -1,20 +1,21 @@
 # Meeting Summarizer — Prime Minutes 端側會議摘要模型
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV). This README covers two models only; retired models and older experiment logs are in [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md).
-> - **Shipped: `Prime6 v2 RC2`** (`optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), Prime Minutes **`0.59.0`–`0.59.3`**. It is the single summarizer, with no fallback, and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
-> - **In progress: `Prime8` / v8** — one model, three modes (`TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **Not shipped; no release gate is fully green yet.** It will be added to the radar comparison once it enters RC stage. Until it ships, **Ask** in Prime Minutes `0.59.x` still runs on Prime4/E2B, not on Prime6.
+> - **Shipped: `Prime6 v2 RC2`** (`optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on (still the model in `0.60.x`). It is the single summarizer, with no fallback, and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
+> - **In progress: `Prime8` / v8** — one model, three modes (`TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **Not shipped; no release gate is fully green yet, and training work continues.** No release date or quality level is promised. It will be added to the radar comparison once it enters RC stage. Until it ships, **Ask** in Prime Minutes `0.60.x` still runs on Prime4/E2B, not on Prime6.
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (the `-zh-` in the Hugging Face repo names); English / Simplified Chinese quality is not claimed as measured or passing.
 
-## 現況一覽（2026-12-22）
+## 現況一覽（2026-12-24）
 
 | 項目 | 狀態 | 說明 |
 |---|---|---|
 | **Prime6 v2 RC2** | **現行出貨模型（Prime Minutes 0.59.0 起）** | 取代 Prime6-3.5GB 與 Prime6-2GB，為唯一摘要模型，無降級備援。需 **iOS ≥ 6 GB／Android ≥ 7 GiB** 總記憶體；更小的手機（如 iPhone 13 4 GB）只轉錄、不產生摘要 |
-| **Prime8（v8）** | **研發中，尚未出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**。進入 RC 階段後才加入雷達圖比較 |
-| **Ask（問答）** | **仍跑 Prime4／E2B** | 已出貨的 `0.59.x` 中，Ask 不跑 Prime6（Prime6 未針對 RAG／Ask 訓練或評估），直到 Prime8 出貨 |
+| **Prime8（v8）** | **研發中，尚未出貨** | 單一模型、三模式（標題、摘要、問答）。**目前沒有任何出貨門檻全綠**，訓練工作持續中；不承諾出貨日期或品質。進入 RC 階段後才加入雷達圖比較 |
+| **Ask（問答）** | **仍跑 Prime4／E2B** | 已出貨的 `0.60.x` 中，Ask 不跑 Prime6（Prime6 未針對 RAG／Ask 訓練或評估），直到 Prime8 出貨 |
 | **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。Prime Minutes 0.58.2 起已出貨語言／字體路由（簡中用簡體、繁中用繁體、英文會議的摘要與標題以中文撰寫，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。EN／zh-CN／zh-TW 配對 gate harness 見 `eval/v6_multilingual/lang_router.py` |
-| **Android** | **Prime Minutes `v0.59.3 (221)` 已發佈** | [GitHub Release `v0.59.3`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.3)。RC2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
-| **iOS** | **Prime Minutes `0.59.3 (build 47)` 已上傳** | [PR #68](https://github.com/vieenrose/PrimeMinutes/pull/68)（App Store Connect／TestFlight）。RC2 自 `0.59.0 (44)`（[PR #61](https://github.com/vieenrose/PrimeMinutes/pull/61)）起出貨。使用說明見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) |
+| **已知限制** | **摘要可能與原話有出入** | 部分句子可能與實際發言不完全一致，請點時間引用核對（[PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)，未結案） |
+| **Android** | **以 GitHub Release 發佈** | [最新版下載](https://github.com/vieenrose/PrimeMinutes/releases/latest)。RC2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
+| **iOS** | **以 TestFlight 發佈，未上架 App Store** | [TestFlight 公開測試連結](https://testflight.apple.com/join/saH9YxEA)。RC2 自 `0.59.0 (44)`（[PR #61](https://github.com/vieenrose/PrimeMinutes/pull/61)）起出貨。使用說明見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) |
 
 ## Prime6 v2（現行出貨模型）
 
@@ -89,7 +90,7 @@ Note 10+ 與 A53 的數字不可直接比較。原始紀錄：[reports/rc2/radar
 
 ## Prime8（v8）：研發中，尚未出貨
 
-下一代模型：以**單一模型**同時做標題、500 字摘要與跨會議問答，取代目前分別由 Prime6（摘要）與 Prime4／E2B（Ask）處理的做法。**目前沒有任何出貨門檻全綠；進入 RC 階段後才加入上方雷達圖。**
+下一代模型：以**單一模型**同時做標題、500 字摘要與跨會議問答，取代目前分別由 Prime6（摘要）與 Prime4／E2B（Ask）處理的做法。**目前沒有任何出貨門檻全綠，訓練工作持續中；進入 RC 階段後才加入上方雷達圖。**
 
 ### 產品合約（三模式，單一模型，後綴熱 KV）
 
@@ -126,7 +127,7 @@ Note 10+ 與 A53 的數字不可直接比較。原始紀錄：[reports/rc2/radar
 
 ## 歷史與已退役模型
 
-- **已退役（Prime Minutes `0.58.x`）：** `Prime6-3.5GB`、`Prime6-2GB` v1；更早的 `Prime4` 僅剩 `0.59.x` 的 Ask 仍在使用。下載點：[Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)、[Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)。
+- **已退役（Prime Minutes `0.58.x`）：** `Prime6-3.5GB`、`Prime6-2GB` v1；更早的 `Prime4` 僅剩 Ask（問答）仍在使用。下載點：[Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)、[Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)。
 - **完整紀錄：** [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md) — 舊現況表與下載清單、五模型 Radar 2、`MiniCPM5`／`Olala` llama.cpp 外參基準、舊速度／記憶體表（含 2026-12-01 的 A53 數據）、並排輸出範例、Prime8 Day 4d／4e 紀錄與訓練配方。
 - **更早的 v6 實驗：** [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)；其他評估報告見 [reports/](reports/)。
 
