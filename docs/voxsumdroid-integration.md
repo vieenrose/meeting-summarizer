@@ -1,6 +1,20 @@
 # Integrating the meeting reader into an app
 
-This note explains how to run the **mobile-v2** meeting reader (Gemma-4-E2B or E4B) on a phone, next to ASR and diarization, and how to turn its notes into minutes, a title and a prose summary. It is written for the [VoxSumDroid](https://github.com/vieenrose/VoxSumDroid) / [Prime Minutes](https://github.com/vieenrose/PrimeMinutes) developers.
+This note was written for the [VoxSumDroid](https://github.com/vieenrose/VoxSumDroid) / [Prime Minutes](https://github.com/vieenrose/PrimeMinutes) developers. Read the shipped state first: most of the sections below are history.
+
+## Shipped state (2026-12-25)
+
+- **Summary model:** [Prime6 v2 RC2](../README.md) (`optC_phaseB_opd80`, about 3.0 bpw, one pass over the whole transcript) is the only summary model in the Prime Minutes apps, Android and iOS. Package index: §13.
+- **Phones:** offered with at least 6 GB of RAM on iOS (the code tests `physicalMemory` ≥ 5 GiB) and 7 GiB on Android (`totalMem`, in practice 8 GB phones). There is no Prime6-2GB fallback: a smaller phone transcribes only.
+- **Ask:** by default it still runs on the Gemma meeting agents, not on Prime6: Prime4 (E4B mobile-v2) where the phone fits it and has it installed, otherwise E2B mobile-v1.
+- **Prime8:** in development, not shipped.
+
+| sections | status |
+|---|---|
+| §1–§10 | history: the **mobile-v2** note reader (live notes, then minutes, title and prose from the notes). The apps no longer summarise this way. The Gemma models remain for Ask. |
+| §11 | history: the engine change it requested is in the app engine. |
+| §12 | history: Prime6-3.5GB, retired. |
+| §13 | current: the Prime6 v2 RC2 package. |
 
 Earlier releases (mobile-v1, llama.cpp GGUFs): [integration-previous-versions.md](integration-previous-versions.md).
 
@@ -95,7 +109,7 @@ Ship the engine as an executable and drive it over stdin/stdout:
 
 **Weight cache.** On the first run the engine builds the XNNPACK weight cache (0.79 GB for E2B, 2.2 GB for E4B), without exceeding its warm memory peak. Build it once after the download, before any recording. **Delete it whenever the main graph changes** (a model update): it is built from the old graph.
 
-An in-process JNI engine (`nativeLoad` / `nativeGenerate` / `nativeCancel` / `nativeFree`, as `llm_jni.cpp` exposes for llama.cpp) is the target, but not done yet.
+The Android app no longer does this: it builds the engine as a shared library (`app/src/main/cpp/mfa`, `primeminutes-mfa`) and calls it in process through JNI, with `libLiteRt.so` from the `com.google.ai.edge.litert:litert:2.4.2` AAR. The `litert:2.1.6` version and the commands in §4.1–§4.2 describe the fork as it was for this reader.
 
 ### 4.3 Line protocol
 
@@ -279,6 +293,8 @@ The title and prose calls (§6.5, §6.6) were not re-measured for mobile-v2.
 
 ## 10. Upgrading from mobile-v1
 
+*History: the apps have since moved to Prime6 v2 RC2 for summaries (§13), and the snippet below is not the current `ModelStore.swift`. For Ask, the apps use E2B **mobile-v1** and E4B mobile-v2.*
+
 The engine, file layout, template, protocol and budgets are unchanged; the embedders and tokenizer are byte-identical. Three things change:
 
 1. **Main graph:** a new `prefill_decode_fused.tflite`. Delete the weight cache (§4.2).
@@ -311,7 +327,7 @@ The E2B repo was renamed from `Luigi/gemma-4-E2B-meeting-agent-zh-GGUF`; old URL
 
 ## 11. Planned engine change: per-token int8 KV cache (Bolt summariser)
 
-Status: requested, 2026-11-19; to be implemented in the Prime Minutes engine (`app/src/main/cpp/mfa`). Required before the Bolt 4GB one-pass summariser ships on the mobile grid. mobile-v2 is unaffected.
+Status (2026-12-25): **done.** The app engine keeps a per-token, per-head int8 KV cache with its scales (§13). The Bolt 4GB summariser this was requested for (2026-11-19) was never shipped in the apps; the shipped summary model is Prime6 v2 RC2. The text below is the original request.
 
 **Why.** Today `voxsum.i8_attention` reads K and V as int8 with **one scale and zero point per tensor** (`meta_f = [beta, k_scale, k_zero, v_scale, v_zero]`), fixed in the graph. On Bolt this is the largest quantisation loss we measured: KL to the float model 0.395, against 0.167 with a float KV. With **one scale per token and per KV head** the int8 cache is lossless (KL 0.168). Judged summaries agree: the arm with the per-tensor int8 KV contradicts the transcript 4.6 points more than Q4_K_M; the per-token variant removes most of that gap.
 
@@ -327,6 +343,8 @@ Status: requested, 2026-11-19; to be implemented in the Prime Minutes engine (`a
 **Validation we will provide.** A reference dump (same prompts, greedy tokens, per-layer K/V scales) from our simulator `eval/sim_int8_server.py --kv-tok`, so the engine's output can be checked token by token on the A53 at 32k, along with RAM and tok/s against the 2.83 GB / 12.4 / 1.33 tok/s baseline.
 
 ## 12. Prime6-3.5GB in Prime Minutes — answers to the app team (2026-12-04)
+
+*History: Prime6-3.5GB is retired. The apps neither offer nor run it (nor Prime6-2GB), and remove their files once RC2 is in place. The files, sampler settings, length rule and merge6 below are not those of RC2 (§13).*
 
 Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `eval/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
 
@@ -406,50 +424,34 @@ Per part, while it has more than 6 `## ` sections: merge the adjacent pair with 
 
 ### Q10. Ask
 
-Decision 2026-12-05: Prime6 is meant to answer Ask in the next release, replacing the Gemma E2B/E4B card. Prime6 was neither trained nor evaluated on RAG, so Ask quality is not validated yet: run the Ask acceptance tests (answer within 20 s, citations) before removing the Gemma card. If zero-shot Ask fails, a small format-adapter fine-tune is the planned fallback.
+Superseded: Ask still runs on the Gemma meeting agents by default, and Ask on the summary model is behind the developer flag `askOnV6` (off, no UI). The plan recorded then, on 2026-12-05, was: Prime6 is meant to answer Ask in the next release, replacing the Gemma E2B/E4B card. Prime6 was neither trained nor evaluated on RAG, so Ask quality is not validated yet: run the Ask acceptance tests (answer within 20 s, citations) before removing the Gemma card. If zero-shot Ask fails, a small format-adapter fine-tune is the planned fallback.
 
 ### RAM
 
-Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 720 kB at 32k (prefill 14.8 tok/s, decode 1.69 tok/s), 3 311 544 kB at 4k. The **mobile layout** (`prefill_decode_fused` + `voxsum.i8_attention`) is not viable for Prime6: KL 3.53 vs the split graph. The app must load the split graph (port of `mfa5`, #93). Reader ≈ 3.3 GB, plus live ASR; the 7 GiB gate can come down accordingly once measured with ASR.
+Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 720 kB at 32k (prefill 14.8 tok/s, decode 1.69 tok/s), 3 311 544 kB at 4k. The **mobile layout** (`prefill_decode_fused` + `voxsum.i8_attention`) is not viable for Prime6: KL 3.53 vs the split graph. The app must load the split graph (port of `mfa5`, #93). Reader ≈ 3.3 GB, plus live ASR. (These are Prime6-3.5GB figures; for the current RAM gates, see the shipped state at the top.)
 
-## 13. v6 for Prime Minutes — package index (2026-12-04)
+## 13. Prime Minutes — current package index: Prime6 v2 RC2
 
-The next Prime Minutes version ships **Prime6-3.5GB** and **Prime6-2GB** and replaces all earlier summarizer models (Prime8 follows in the version after).
+Both apps ship **Prime6 v2 RC2** (`optC_phaseB_opd80`) as their only summary model. It replaces Prime6-3.5GB, Prime6-2GB and the Gemma note readers. Prime8 is in development and not shipped.
 
-| Item | Link | Pinned revision |
+**Model.** [`Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2), revision `69436ad573f2ac386afe648ab8ee1032c179c588`, folder `v2-rc2/`. The repo name predates RC2: this is not Prime6-2GB. The apps download these files and pin each by size and SHA-256:
+
+| file in `v2-rc2/` | bytes | SHA-256 |
 |---|---|---|
-| Prime6-3.5GB (quality) | [HF](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT) | `33c5483035b754c3b7f8548462ff4244b6aeaf72` | Card revision `991d9312` (README + manifest only; weight files unchanged at `33c54830`; pin the app on `33c54830`). |
-| Prime6-2GB (small, ≤ 2.5 bpw, 1.65 GB graph) | [HF](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT) | `c740721fddc6dfc27e44af031b9f7e4c3ab9f11e` | Card revision `f92e179f` (README + manifest only; weight files unchanged at `c740721f`; pin the app on `c740721f`). |
-| mfa engine (source + Android arm64-v8a) | [HF](https://huggingface.co/Luigi/Prime6-mfa-engine) | `0218b137c90ecd0e8b5aa7674b3286eec3a9da98` | Card revision `d8b0d9a8` (README only: softcap fix, Note 10+ numbers; binaries unchanged at `0218b137`; pin on `0218b137`). |
-| Sizes and SHA-256 of every file | `reports/v6_release_manifest.md` | — |
+| `optC_phaseB_opd80_main.tflite` | 1,896,874,508 | `e2e6ae621017bc0e452fbbd1468087eeeb2b681de213f758e230d5c810b9d739` |
+| `optC_phaseB_opd80_main.tflite.ids` | 126,944 | `e8c6a7998b85b5224a38760459ef9cb23edab64297df9fdbb0803c28e0c5b340` |
+| `embedder_quantized.tflite` | 348,137,600 | `ea2311b93a48e405e1fc1f130bfb48f86cc86af11816339da7e7d0271dc33f64` |
+| `per_layer_embedder_quantized.tflite` | 1,421,880,640 | `22d61d92b9f8dd2e7a2340130bdf06390bc6d477d79205b284fa1d4cee521ccd` |
+| `auxiliary.tflite` (RoPE and masks) | 2,792,660 | `a38e79f2ccf8ce4bea6488192e83ac51ef03f3b30c7d7d8b3ad1346bb26f20c2` |
+| `tokenizer.spiece` | 4,689,013 | `e594c8a90eb08d8bda498ff4747977dc827ae0c3c56b5c0d41a605a22d02ef03` |
 
-Prime6-2GB uses the same graph layout, signatures, embedders, prompts, sampler profile and engine as Prime6-3.5GB; §12 applies unchanged except Q1 (files: use the 2GB repo) and RAM (host RSS 2.25 GB at 32k; A53: not measured, and no longer a reference device since 2026-12-05 because the phone is inaccessible; speed/RAM reference is now the Galaxy Note 10+ SM-N9750, Snapdragon 855, 12 GB, 4 threads, MFA_PREFILL=128, clean run 2026-12-05: 4k prefill 36.4-36.6 tok/s and decode 5.3-5.4 tok/s; 32k prefill 21.4 tok/s (1,493 s) and decode 2.07 tok/s; peak process VmHWM 1.98 GB at 32k, minimum device MemAvailable 7.4 GB; these Note 10+ numbers are not comparable with the A53 figures quoted for Prime6-3.5GB above). Quality: d3 0.6145 (3.5GB: 0.6980), crit2 53/54, crit7 54/54, Check A 7/7, Check B-20 14/14, B-11 5/7. iOS: engine not built yet (needs macOS; steps in the engine card).
+The apps run these split files, not the `.litertlm` package. Do not ship a `.wcache`: the XNNPACK weight cache is built on the device.
 
-### App checklist (Prime6-2GB and Prime6-3.5GB, split graph, 2026-12-05)
+**Model card.** `prime6-v2-rc2.json` in each app's `model_cards`: one-pass mode, template, prompts and the whole `sampler` section.
 
-Taken from `mfa_engine.cc` / `split_attn.cc` of the published engine (`Luigi/Prime6-mfa-engine` @ `0218b137`, `dist/android-arm64-v8a`) and from §12. Nothing else is needed for either model.
+**Engine.** Android `app/src/main/cpp/mfa`, iOS `ios/native/mfa` (see `PROVENANCE.md` in each). It started from [`Luigi/Prime6-mfa-engine`](https://huggingface.co/Luigi/Prime6-mfa-engine) and carries the Prime Minutes additions. CPU only.
+- Split graph: detected from `auxiliary.tflite` and the `prefill_*` signatures. Attention is the custom op `voxsum.split_attn` with a per-token, per-head int8 KV cache (`s = max|x|/127`, floor 1e-12, `q = round(x/s)` clamped to ±127).
+- Context 32,768; sliding-window layers use a 512-slot ring.
+- The `.ids` file lists the kept token ids; every other id stays at −inf.
 
-**Files, one folder, all from the model repo (pin by SHA-256 in its `manifest.json`):**
-- `prime6_2gb_main.tflite` (or `prime6_3p5gb_main.tflite`) and its `.ids`, in the same folder (the engine reads `<main>.ids`).
-- `embedder_quantized.tflite`, `per_layer_embedder_quantized.tflite`, `auxiliary.tflite` (RoPE and masks; found by name in the same folder).
-- `tokenizer.spiece` (SentencePiece, Gemma-4), `tokenizer.json`, `tokenizer_config.json`, `chat_template.jinja`.
-- `prompts/summary_prompt.txt`, `prompts/title_prompt.txt`, `sampler_profile.json`.
-- Not shipped: any `.wcache`. The XNNPACK weight cache is built on the device on first load (pass a writable path as the cache argument).
-
-**What the engine does by itself (no app code):**
-- Split graph: detected from `auxiliary.tflite` and the `prefill_*` signatures. Prefill block = largest `prefill_N` ≤ `MFA_PREFILL` (default 512; the A53 measurements use 128).
-- `voxsum.split_attn` (int8 split-cache attention) is selected when the decode signature has `kv_scale_k_0` (both Prime6 graphs). CPU only.
-- Per-token, per-head int8 KV: the engine quantises each new K/V row (`s = max|x|/127`, floor 1e-12, `q = round(x/s)` clamped to ±127) and writes it with its scale at slot `(start + t) mod C`.
-- Cache length: the magic 32003 is replaced by C = 32768 at load.
-- SWA ring: the sliding-window cache size is read from the graph shapes (512). `MFA_SWA_SNAPS` is optional (default 0).
-- `.ids` scatter: the graph returns logits for the kept ids only; the engine writes them into a full-size buffer and every other id stays at −inf.
-
-**What the app must implement:**
-- **Logit softcap `30·tanh(x/30)`.** It is not in the published engine (no `tanh` or softcap in `mfa_engine.cc`; the graph does not bake it in, §12 Q3). Apply it to the logits returned by `step()` / `generate()`, before the sampler (DRY, top-k, top-p, min-p, temperature), as §12 Q3 requires.
-- **Sampler, minimum length, meta guard, merge6, title** exactly as §12 Q5–Q10 (the engine has no sampler; `prefill_prefix` + `step(tok, pos)` is the low-level API).
-- **Token ids.** Prompt ids are full-vocabulary ids from the Gemma-4 tokenizer; BOS = 2; stop ids 1 and 106.
-
-**Checked and not needed for Prime6 (listed so nobody builds them):**
-- `split_attn` is the only custom op in the split graph (`voxsum.split_attn`). `voxsum.i8_attention` (`fused = 1`) belongs to the mobile fused layout, which §12 rules out; do not implement it for Prime6.
-- Hadamard rotation: `prime6_2gb_main.tflite` contains `hadamard_64` tensors, i.e. the rotation is computed inside the graph with ordinary ops. The engine has no rotation code and needs none.
-- Group-wise lm_head: no such op in the 2GB graph or in the engine. The output projection is the reduced vocabulary (`.ids`, 31 735 ids), handled by the scatter above.
+**Decoding.** SamplerProfile v2.1, the card's `sampler` section: temperature 0, logit softcap `30·tanh(x/30)`, repeat penalty with its exemption, DRY, top-k, top-p, min-p, minimum length and guards. The app engine now does the softcap and the sampling itself (`sampler.cc`, `decode_ctl.cc`). Reference copy of the profile: [`reports/rc2/sampler_profile_v2_1.json`](../reports/rc2/sampler_profile_v2_1.json).
