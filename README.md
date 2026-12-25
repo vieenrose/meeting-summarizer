@@ -4,7 +4,7 @@
 > - **Shipped: `Prime6 v2 RC2`** (`optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on (still the model in `0.60.x`). It is the single summarizer, with no fallback, and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
 > - **In progress: `Prime8` / v8** — one model, three modes (`TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **In development; it has not passed its release gates.** No release date or quality level is promised. It will be added to the radar comparison once it enters RC stage. Until it ships, **Ask** in Prime Minutes `0.60.x` still runs on Prime4/E2B by default, not on Prime6.
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (the `-zh-` in the Hugging Face repo names); English / Simplified Chinese quality is not claimed as measured or passing.
-> - **Known limitation:** some summary sentences may differ from what was actually said; tap the timestamp citations to verify ([PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10), open).
+> - **Known limitation:** some summary sentences may differ from what was actually said; tap the timestamp citations to verify ([PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100), open).
 
 ## 現況一覽（2026-12-24）
 
@@ -14,7 +14,7 @@
 | **Prime8（v8）** | **研發中，尚未通過出貨門檻** | 單一模型、三模式（標題、摘要、問答）。不承諾出貨日期或品質。進入 RC 階段後才加入雷達圖比較 |
 | **Ask（問答）** | **預設仍跑 Prime4／E2B** | `0.60.x` 中 Ask 預設不跑 Prime6（Prime6 未針對 RAG／Ask 訓練或評估），直到 Prime8 出貨 |
 | **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。Prime Minutes 0.58.2 起已出貨語言／繁簡路由（簡中用簡體、繁中用繁體、英文會議的摘要與標題以中文撰寫，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。EN／zh-CN／zh-TW 配對 gate harness 見 `eval/v6_multilingual/lang_router.py` |
-| **已知限制** | **摘要可能與原話有出入** | 部分句子可能與實際發言不完全一致，請點時間引用核對（[PrimeMinutes #10](https://github.com/vieenrose/PrimeMinutes/issues/10)，未結案） |
+| **已知限制** | **摘要可能與原話有出入** | 部分句子可能與實際發言不完全一致，請點時間引用核對（[PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100)，未結案） |
 | **Android** | **以 GitHub Release 發佈** | [最新版下載](https://github.com/vieenrose/PrimeMinutes/releases/latest)。RC2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
 | **iOS** | **以 TestFlight 發佈，未上架 App Store** | [TestFlight 公開測試連結](https://testflight.apple.com/join/saH9YxEA)：可取得的版本以 TestFlight 顯示者為準。RC2 自 `0.59.0 (44)`（[PR #61](https://github.com/vieenrose/PrimeMinutes/pull/61)）起納入 iOS 版本。使用說明見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) |
 
