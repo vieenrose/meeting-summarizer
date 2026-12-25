@@ -6,13 +6,13 @@ This note was written for the [VoxSumDroid](https://github.com/vieenrose/VoxSumD
 
 - **Summary model:** [Prime6 v2 RC2](../README.md) (`optC_phaseB_opd80`, about 3.0 bpw, one pass over the whole transcript) is the only summary model in the Prime Minutes apps, Android and iOS. Package index: §13.
 - **Phones:** offered with at least 6 GB of RAM on iOS (the code tests `physicalMemory` ≥ 5 GiB) and 7 GiB on Android (`totalMem`, in practice 8 GB phones). There is no Prime6-2GB fallback: a smaller phone transcribes only.
-- **Ask:** by default it still runs on the Gemma meeting agents, not on Prime6: Prime4 (E4B mobile-v2) where the phone fits it and has it installed, otherwise E2B mobile-v1.
+- **Ask:** by default it still runs on the Gemma meeting agents, not on Prime6, in both apps: Prime4 (E4B mobile-v2) where the phone fits it and already has it installed, otherwise E2B mobile-v1. The apps fetch only the model Ask would use, so a new install gets E2B. Both apps keep these two models' files on update.
 - **Prime8:** in development, not shipped.
 
 | sections | status |
 |---|---|
 | §1–§10 | history: the **mobile-v2** note reader (live notes, then minutes, title and prose from the notes). The apps no longer summarise this way. The Gemma models remain for Ask. |
-| §11 | history: the engine change it requested is in the app engine. |
+| §11 | history: per-token int8 KV shipped in the split attention op; `voxsum.i8_attention` itself was not changed. |
 | §12 | history: Prime6-3.5GB, retired. |
 | §13 | current: the Prime6 v2 RC2 package. |
 
@@ -293,7 +293,7 @@ The title and prose calls (§6.5, §6.6) were not re-measured for mobile-v2.
 
 ## 10. Upgrading from mobile-v1
 
-*History: the apps have since moved to Prime6 v2 RC2 for summaries (§13), and the snippet below is not the current `ModelStore.swift`. For Ask, the apps use E2B **mobile-v1** and E4B mobile-v2.*
+*History: the apps have since moved to Prime6 v2 RC2 for summaries (§13), and the snippet below is not the current `ModelStore.swift`. For Ask, both apps use E2B **mobile-v1**, or E4B mobile-v2 (Prime4) where it is already installed and fits.*
 
 The engine, file layout, template, protocol and budgets are unchanged; the embedders and tokenizer are byte-identical. Three things change:
 
@@ -327,7 +327,10 @@ The E2B repo was renamed from `Luigi/gemma-4-E2B-meeting-agent-zh-GGUF`; old URL
 
 ## 11. Planned engine change: per-token int8 KV cache (Bolt summariser)
 
-Status (2026-12-25): **done.** The app engine keeps a per-token, per-head int8 KV cache with its scales (§13). The Bolt 4GB summariser this was requested for (2026-11-19) was never shipped in the apps; the shipped summary model is Prime6 v2 RC2. The text below is the original request.
+Status (2026-12-25): **partly done, the rest dropped.** The text below is the original request (2026-11-19).
+- **Done:** per-token, per-head int8 KV with its scale buffers, in the split-cache attention op `voxsum.split_attn` (`split_attn.cc`; §13). The engine writes the int8 rows and their scales.
+- **Not done:** the change to `voxsum.i8_attention` itself (`i8_attn.cc`, mobile fused layout). It still reads one scale and zero point per tensor.
+- No Bolt 4GB model is in either app's registry; the shipped summary model is Prime6 v2 RC2.
 
 **Why.** Today `voxsum.i8_attention` reads K and V as int8 with **one scale and zero point per tensor** (`meta_f = [beta, k_scale, k_zero, v_scale, v_zero]`), fixed in the graph. On Bolt this is the largest quantisation loss we measured: KL to the float model 0.395, against 0.167 with a float KV. With **one scale per token and per KV head** the int8 cache is lossless (KL 0.168). Judged summaries agree: the arm with the per-tensor int8 KV contradicts the transcript 4.6 points more than Q4_K_M; the per-token variant removes most of that gap.
 
@@ -344,7 +347,7 @@ Status (2026-12-25): **done.** The app engine keeps a per-token, per-head int8 K
 
 ## 12. Prime6-3.5GB in Prime Minutes — answers to the app team (2026-12-04)
 
-*History: Prime6-3.5GB is retired. The apps neither offer nor run it (nor Prime6-2GB), and remove their files once RC2 is in place. The files, sampler settings, length rule and merge6 below are not those of RC2 (§13).*
+*History: Prime6-3.5GB is retired. The apps neither offer nor run it (nor Prime6-2GB), and remove their files once RC2 is installed and has loaded once. RC2 keeps the same embedders, `auxiliary.tflite`, `tokenizer.spiece`, template and prompts, with its own main graph and `.ids`, decodes with SamplerProfile v2.1 (which changes the sampler and length rules below), and still uses `merge6`, now inside its `v2nocap` post-processing (§13).*
 
 Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `eval/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
 
@@ -450,8 +453,14 @@ The apps run these split files, not the `.litertlm` package. Do not ship a `.wca
 **Model card.** `prime6-v2-rc2.json` in each app's `model_cards`: one-pass mode, template, prompts and the whole `sampler` section.
 
 **Engine.** Android `app/src/main/cpp/mfa`, iOS `ios/native/mfa` (see `PROVENANCE.md` in each). It started from [`Luigi/Prime6-mfa-engine`](https://huggingface.co/Luigi/Prime6-mfa-engine) and carries the Prime Minutes additions. CPU only.
-- Split graph: detected from `auxiliary.tflite` and the `prefill_*` signatures. Attention is the custom op `voxsum.split_attn` with a per-token, per-head int8 KV cache (`s = max|x|/127`, floor 1e-12, `q = round(x/s)` clamped to ±127).
-- Context 32,768; sliding-window layers use a 512-slot ring.
+- Split graph: detected from `auxiliary.tflite` and the `kv_scale_k_0` input of the decode signature. Attention is the custom op `voxsum.split_attn` with a per-token, per-head int8 KV cache (`s = max|x|/127`, `q = round(x/s)` clamped to ±127).
+- Context 32,768; the sliding-window layers use a ring whose size is read from the graph.
 - The `.ids` file lists the kept token ids; every other id stays at −inf.
 
-**Decoding.** SamplerProfile v2.1, the card's `sampler` section: temperature 0, logit softcap `30·tanh(x/30)`, repeat penalty with its exemption, DRY, top-k, top-p, min-p, minimum length and guards. The app engine now does the softcap and the sampling itself (`sampler.cc`, `decode_ctl.cc`). Reference copy of the profile: [`reports/rc2/sampler_profile_v2_1.json`](../reports/rc2/sampler_profile_v2_1.json).
+**Decoding.** SamplerProfile v2.1, the card's `sampler` section: temperature 0, logit softcap `30·tanh(x/30)`, repeat penalty with its exemption, DRY, top-k, top-p, min-p, script and divider bans, the minimum-length `<eos>` ban and `restart_guard` v2.1. The app engine does the softcap and the sampling itself (`sampler.cc`, `decode_ctl.cc`). Reference copy of the profile: [`reports/rc2/sampler_profile_v2_1.json`](../reports/rc2/sampler_profile_v2_1.json).
+
+**Post-processing: `v2nocap`** (the profile's `postproc`; `PostProcV2.kt` and `PostProcV2.swift`):
+- `merge6` on each part: at most 6 `##` sections (§12 Q9).
+- A meeting of one part with at most 2,400 body characters is kept as is.
+- Otherwise the parts' bodies are joined, followed by one `## 決定` and one `## 待辦` section gathered from all parts.
+- In both cases lists are then flattened into prose. There is no length ceiling.
