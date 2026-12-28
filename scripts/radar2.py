@@ -1,4 +1,4 @@
-"""Radar 2: three models — Prime6 v2 RC2 (shipped), Google Gemma 4 E4B Mobile, Nvidia Nemotron 3.5 Bolt 4GB.
+"""Radar 2: three models — Prime6 v2 (shipped), Google Gemma 4 E4B Mobile, Nvidia Nemotron 3.5 Bolt 4GB.
 Every axis higher = better. Outer ring = best, inner = worst (per axis, min-max over the plotted finite values).
 All three models are closed polygons. A spoke the model cannot run at all (OOM) is drawn at the centre
 (marked X): that is not a value on the min-max scale and does not enter it.
@@ -38,6 +38,7 @@ M = load("reports", "v5_contr_hydroW", "radar2_metrics.json")["arms"]
 RC2 = load("reports", "rc2", "radar2_rc2_metrics.json")
 E4B, BOLT = M["e4b mobile"], M["Bolt 4GB"]
 A53 = load("reports", "rc2", "radar2_a53_rc2_bolt.json")["plotted"]
+A53["Prime6 v2"] = A53.pop("Prime6 v2 RC2")  # the evidence file keeps the name used when it was measured
 CAP = 3.5
 
 
@@ -49,7 +50,7 @@ def crit2(arm):  # computed from the runs (not hard-coded)
     return sum(pcts) / len(DS)
 
 
-NAMES = ("Prime6 v2 RC2", "Google Gemma 4 E4B Mobile", "Nvidia Nemotron 3.5 Bolt 4GB")
+NAMES = ("Prime6 v2", "Google Gemma 4 E4B Mobile", "Nvidia Nemotron 3.5 Bolt 4GB")
 COLORS = ("#2f6fdb", "#d98a2f", "#2a9d8f")
 
 
@@ -72,7 +73,7 @@ UNSUPPORTED_R = 0.0  # radius of a spoke the model cannot run (OOM): the centre,
 # per-model drawing metadata (index = NAMES order); line style + marker repeat the identity carried by colour
 MODEL = [
     {"lw": 3.0, "fill": 0.18, "ls": "-", "marker": "o", "ms": 7, "z": 4,
-     "legend": "Prime6 v2 RC2（現行出貨模型）"},
+     "legend": "Prime6 v2（現行出貨模型）"},
     {"lw": 1.8, "fill": 0.05, "ls": "--", "marker": "s", "ms": 7, "z": 3,
      "legend": "Google Gemma 4 E4B Mobile（原版；標準 3、6：A53 4k OOM，✕）"},
     {"lw": 1.8, "fill": 0.05, "ls": "-.", "marker": "D", "ms": 7, "z": 2,
@@ -117,11 +118,11 @@ ax.set_yticklabels(["最差", "最佳"], fontsize=8, color="#666")
 ax.grid(color="#ccc", lw=0.6)
 ax.spines["polar"].set_visible(False)
 ax.set_title("Radar 2：三模型比較，每軸皆越外越好\n（軸內尺度：最差→最佳；品質軸為三個開發集平均，Gemini Web Hydrogen 評審）\n"
-             "軸標下方數值依序為：Prime6 v2 RC2 / Google Gemma 4 E4B Mobile / Nvidia Nemotron 3.5 Bolt 4GB",
+             "軸標下方數值依序為：Prime6 v2 / Google Gemma 4 E4B Mobile / Nvidia Nemotron 3.5 Bolt 4GB",
              fontsize=11, pad=56)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.28), ncol=1, frameon=False, fontsize=10)
 fig.text(0.5, 0.012,
-         "註：標準 3、6 為同一台 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測；Prime6 v2 RC2 以 mfa_host、Nvidia Nemotron 3.5 Bolt 4GB 以 mfa_engine 量測（非官方 LiteRT-LM 執行環境）。\n"
+         "註：標準 3、6 為同一台 Galaxy A53（SM_A5360，8 GB，4 執行緒）實測；Prime6 v2 以 mfa_host、Nvidia Nemotron 3.5 Bolt 4GB 以 mfa_engine 量測（非官方 LiteRT-LM 執行環境）。\n"
          "Google Gemma 4 E4B Mobile（stock LiteRT-LM）於 A53 的 4k 測試發生 OOM 重啟：標準 3、6 畫在圓心（✕，非量測值，不列入軸內尺度）。\n"
          "尺度為三模型間相對值，差距請看數值（標準 6 實際僅差約 7%）。Prime8 進入 RC 階段後才會加入本圖。",
          ha="center", fontsize=8.5, color="#444")

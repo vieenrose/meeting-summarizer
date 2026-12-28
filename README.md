@@ -1,7 +1,7 @@
 # Meeting Summarizer — Prime Minutes 裝置端會議摘要模型
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV). This README covers the shipped model only; retired models and older experiment logs are in [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md).
-> - **Shipped: `Prime6 v2 RC2`** (`optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on. It is the single on-device LLM with no fallback—handling both one-pass summarization (32k) and **Ask** (at `ctx = 4096`, sharing the summarizer's weight cache, with no separate Ask LLM download; only the ~164 MB semantic search embedding model is fetched on demand)—and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Legacy Ask models **`Prime4`** (`E4B mobile-v2`) and **`E2B`** (`mobile-v1`) are completely retired and reclaimed on update. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
+> - **Shipped: `Prime6 v2`** (published as RC2 on 20 December 2026, same files; `optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on. It is the single on-device LLM with no fallback—handling both one-pass summarization (32k) and **Ask** (at `ctx = 4096`, sharing the summarizer's weight cache, with no separate Ask LLM download; only the ~164 MB semantic search embedding model is fetched on demand)—and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Legacy Ask models **`Prime4`** (`E4B mobile-v2`) and **`E2B`** (`mobile-v1`) are completely retired and reclaimed on update. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (the `-zh-` in the Hugging Face repo names); English / Simplified Chinese quality is not claimed as measured or passing.
 > - **Known limitation:** some summary sentences may differ from what was actually said; tap the timestamp citations to verify ([PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100), open).
 
@@ -9,19 +9,19 @@
 
 | 項目 | 狀態 | 說明 |
 |---|---|---|
-| **Prime6 v2 RC2** | **現行出貨模型（Prime Minutes 0.59.0 起）** | 取代 Prime6-3.5GB 與 Prime6-2GB，為唯一裝置端 LLM（同時負責摘要與問答），無降級備援。需 **iOS ≥ 6 GB／Android ≥ 7 GiB** 總記憶體；更小的手機（如 iPhone 13 4 GB）只轉錄、不產生摘要 |
-| **Ask（問答）** | **直接由 Prime6 v2 RC2 處理（免另下載問答 LLM）** | Ask 直接在 `Prime6 v2 RC2`（`ctx = 4096`）上執行並共用摘要模型的權重快取，無需另外下載問答 LLM，僅按需下載約 164 MB 的語意檢索嵌入模型；`Prime4`（E4B mobile-v2）與 `E2B`（mobile-v1）已全面退役並在更新時自動回收。`ctx = 4096` `AskEngine` 基準實測：`CheckB_20` 嚴格 `[[k]]` 引用 **14/14**、棄答 **6/6**（人工逐條事實＋引用核對 **18/20**，對照 `E2B` 11/20），`zh-Hans` **8/8** 引用＋**2/2** 棄答，多輪 KV 複用追問 **6/6**（0 摘要格式污染）。|
+| **Prime6 v2** | **現行出貨模型（Prime Minutes 0.59.0 起）** | 12 月 20 日以 RC2 名稱發佈，檔案相同。取代 Prime6-3.5GB 與 Prime6-2GB，為唯一裝置端 LLM（同時負責摘要與問答），無降級備援。需 **iOS ≥ 6 GB／Android ≥ 7 GiB** 總記憶體；更小的手機（如 iPhone 13 4 GB）只轉錄、不產生摘要 |
+| **Ask（問答）** | **直接由 Prime6 v2 處理（免另下載問答 LLM）** | Ask 直接在 `Prime6 v2`（`ctx = 4096`）上執行並共用摘要模型的權重快取，無需另外下載問答 LLM，僅按需下載約 164 MB 的語意檢索嵌入模型；`Prime4`（E4B mobile-v2）與 `E2B`（mobile-v1）已全面退役並在更新時自動回收。`ctx = 4096` `AskEngine` 基準實測：`CheckB_20` 嚴格 `[[k]]` 引用 **14/14**、棄答 **6/6**（人工逐條事實＋引用核對 **18/20**，對照 `E2B` 11/20），`zh-Hans` **8/8** 引用＋**2/2** 棄答，多輪 KV 複用追問 **6/6**（0 摘要格式污染）。|
 | **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。Prime Minutes 0.58.2 起已出貨語言／繁簡路由（簡中用簡體、繁中用繁體、英文會議的摘要與標題以中文撰寫，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。EN／zh-CN／zh-TW 配對 gate harness 見 `eval/v6_multilingual/lang_router.py` |
 | **已知限制** | **摘要可能與原話有出入** | 部分句子可能與實際發言不完全一致，請點時間引用核對（[PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100)，未結案） |
-| **Android** | **以 GitHub Release 發佈** | [最新版下載](https://github.com/vieenrose/PrimeMinutes/releases/latest)。RC2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
-| **iOS** | **以 TestFlight 發佈，未上架 App Store** | [TestFlight 公開測試連結](https://testflight.apple.com/join/saH9YxEA)：可取得的版本以 TestFlight 顯示者為準。RC2 自 `0.59.0 (44)`（[PR #61](https://github.com/vieenrose/PrimeMinutes/pull/61)）起納入 iOS 版本。使用說明見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) |
+| **Android** | **以 GitHub Release 發佈** | [最新版下載](https://github.com/vieenrose/PrimeMinutes/releases/latest)。Prime6 v2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
+| **iOS** | **以 TestFlight 發佈，未上架 App Store** | [TestFlight 公開測試連結](https://testflight.apple.com/join/saH9YxEA)：可取得的版本以 TestFlight 顯示者為準。Prime6 v2 自 `0.59.0 (44)`（[PR #61](https://github.com/vieenrose/PrimeMinutes/pull/61)）起納入 iOS 版本。使用說明見 PrimeMinutes `ios` 分支的 [USER_GUIDE](https://github.com/vieenrose/PrimeMinutes/blob/ios/docs/USER_GUIDE.md) |
 
 ## Prime6 v2（現行出貨模型）
 
 ### 模型與下載
 
 - **權重：** `optC_phaseB_opd80.litertlm`（3,675,331,796 B；主圖 1.90 GB），SHA-256 `34f4607e85c5c5efbe3758ce9ab0c666bbb50857fc21559a57eba205c6ca2c10`
-- **Hugging Face：** [Prime6 v2 RC2（`v2-rc2/` @ `69436ad`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)。倉庫名稱沿用舊網址以相容既有連結；根目錄仍封存已退役的 Prime6-2GB v1 檔案
+- **Hugging Face：** [Prime6 v2（`v2-rc2/` @ `69436ad`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)。倉庫名稱沿用舊網址以相容既有連結；根目錄仍封存已退役的 Prime6-2GB v1 檔案
 - **引擎：** [mfa 引擎](https://huggingface.co/Luigi/Prime6-mfa-engine)（fork 版 `mfa::Engine`＋`libLiteRt.so`）
 - **校驗與整合：** [RC2_SHA256SUMS](reports/rc2/RC2_SHA256SUMS)、[App 整合指南](docs/voxsumdroid-integration.md)（§11–§13）
 
@@ -38,9 +38,9 @@
 
 ### 品質（Radar 2：三模型）
 
-![Radar 2：Prime6 v2 RC2、Google Gemma 4 E4B Mobile、Nvidia Nemotron 3.5 Bolt 4GB](docs/img/radar2.svg)
+![Radar 2：Prime6 v2、Google Gemma 4 E4B Mobile、Nvidia Nemotron 3.5 Bolt 4GB](docs/img/radar2.svg)
 
-| 軸（皆越高越好） | Prime6 v2 RC2 | Google Gemma 4 E4B Mobile | Nvidia Nemotron 3.5 Bolt 4GB |
+| 軸（皆越高越好） | Prime6 v2 | Google Gemma 4 E4B Mobile | Nvidia Nemotron 3.5 Bolt 4GB |
 |---|---|---|---|
 | 1 · 每次矛盾的字數 | **488** | 358 | 310 |
 | 2 · 摘要 ≤ 2,000 字/段 % | **100.0** | 38.5 | 97.4 |
@@ -53,18 +53,19 @@
 
 | 模型 | 單元數 | 矛盾率 % | 每千字矛盾 | 無依據 % |
 |---|---|---|---|---|
-| Prime6 v2 RC2 | 2206 | 8.12 | 2.05 | 0.32 |
+| Prime6 v2 | 2206 | 8.12 | 2.05 | 0.32 |
 | Google Gemma 4 E4B Mobile（原版，未微調） | 4246 | 9.17 | 2.79 | 0.29 |
 | Nvidia Nemotron 3.5 Bolt 4GB（官方基底，未微調，Q4） | 1409 | 14.49 | 3.22 | 1.21 |
 
-- **同一套規則：** 三個模型用同一批 msdev／q12／ali20（43 場、54 段）、同一個評審（Gemini Web Hydrogen，`minor` 計為有依據）、同一個 d3 腳本；軸 1、2、4、5 皆為**三資料集等權平均**。因此 RC2 的 d3（`d3_correct`）在此為 0.661（三集等權平均；同批 43 場、577 題合併計算為 0.669），與發佈門檻的 0.662（`d3_net`，43 場、577 題合併計算；其三集平均為 0.655）指標與算法皆不同。
-- **差異須留意：** 各模型以自己的產品解碼鏈產出；RC2 於 2026-12-19 評審，另兩者約於 2026-12-04 評審。RC2 另有乾淨收尾 42/43、rep4 0.0659。
+- **同一套規則：** 三個模型用同一批 msdev／q12／ali20（43 場、54 段）、同一個評審（Gemini Web Hydrogen，`minor` 計為有依據）、同一個 d3 腳本；軸 1、2、4、5 皆為**三資料集等權平均**。因此 Prime6 v2 的 d3（`d3_correct`）在此為 0.661（三集等權平均；同批 43 場、577 題合併計算為 0.669），與發佈門檻的 0.662（`d3_net`，43 場、577 題合併計算；其三集平均為 0.655）指標與算法皆不同。
+- **差異須留意：** 各模型以自己的產品解碼鏈產出；Prime6 v2 於 2026-12-19 評審，另兩者約於 2026-12-04 評審。Prime6 v2 另有乾淨收尾 42/43、rep4 0.0659。
+- **發佈門檻的限制：** `msdev` 子集的 d3（`d3_net`）為 **0.632**，低於自動發佈規則設定的 0.645，這一項未達標。整體 0.662（最低要求 0.66）只來自一次執行；同一模型改用 128 的預填區塊（prefill block）時為 **0.607**。因此 0.662 對執行設定敏感，不應視為有餘裕的結果。
 - **尺度：** 各軸以三個模型中的最小值→最大值正規化（最差→最佳），只反映相對位置；差距大小請看表中數值。`OOM` 畫在圓心（✕），不是量測值。
 - 完整說明與來源：[reports/radar2_report.md](reports/radar2_report.md)；繪圖腳本：`scripts/radar2.py`。
 
 ### 速度與記憶體
 
-**Galaxy Note 10+（SM-N9750、Snapdragon 855、12 GB、Android 12、4 執行緒、`MFA_PREFILL=128`）— Prime6 v2 RC2：**
+**Galaxy Note 10+（SM-N9750、Snapdragon 855、12 GB、Android 12、4 執行緒、`MFA_PREFILL=128`）— Prime6 v2：**
 
 | 情境 | 預填 | 解碼 | 處理程序記憶體峰值（`VmHWM`） |
 |---|---|---|---|
@@ -77,24 +78,24 @@
 
 | 模型 | 執行器 | 峰值 RAM（`VmHWM`） | 4k 冷預填 | 緊接的第二次執行 | 生成（64 tokens） |
 |---|---|---|---|---|---|
-| Prime6 v2 RC2 | `mfa_host` | 2,147 MB | 30.2 tok/s（約 119 秒） | 30.3 tok/s | 4.50 tok/s |
+| Prime6 v2 | `mfa_host` | 2,147 MB | 30.2 tok/s（約 119 秒） | 30.3 tok/s | 4.50 tok/s |
 | Nvidia Nemotron 3.5 Bolt 4GB | `mfa_engine`（ctx 4096） | 2,597 MB | 32.4 tok/s（約 111 秒） | 35.0 tok/s | 2.45 tok/s |
 | Google Gemma 4 E4B Mobile | stock LiteRT-LM | OOM | OOM | — | — |
 
-RC2 與 Bolt 為同機同日實測（2026-12-22）；Gemma 4 E4B Mobile 沿用先前 A53 4k 測試的 OOM 重開機結果，當日未重跑。**Bolt 4GB 的 4k 預填略快；Prime6 v2 RC2 峰值 RAM 少約 450 MB，生成較快。** Bolt 以 `ctx 32768` 設定跑 4k 冷預填時為 2,634 MB、34.4 tok/s。較早發佈的 Bolt 預填值 27.2 tok/s 本次未重現（記憶體 2,598 MB 則吻合）。
+Prime6 v2 與 Bolt 為同機同日實測（2026-12-22）；Gemma 4 E4B Mobile 沿用先前 A53 4k 測試的 OOM 重開機結果，當日未重跑。**Bolt 4GB 的 4k 預填略快；Prime6 v2 峰值 RAM 少約 450 MB，生成較快。** Bolt 以 `ctx 32768` 設定跑 4k 冷預填時為 2,634 MB、34.4 tok/s。較早發佈的 Bolt 預填值 27.2 tok/s 本次未重現（記憶體 2,598 MB 則吻合）。
 
 Note 10+ 與 A53 的數字不可直接比較。原始紀錄：[reports/rc2/radar2_a53_rc2_bolt.json](reports/rc2/radar2_a53_rc2_bolt.json)。
 
-## 三領域真實會議輸出對照：Teacher vs Prime6 v2 RC2
+## 三領域真實會議輸出對照：Teacher vs Prime6 v2
 
 兩者是**不同的產品型態**，不是同一條賽道上的名次：
 
 - **Teacher（`Gemini 4 Carbon`）**：雲端大模型，僅作 `EVAL_ONLY` 上限參照，**永遠不作訓練目標**。
-- **`Prime6 v2 RC2`（`optC_phaseB_opd80`，現行出貨）**：約 3.0 bpw 裝置端模型，每段 ≤ 2,000 字的密集 `[mm:ss]` 詳盡筆記。
+- **`Prime6 v2`（`optC_phaseB_opd80`，現行出貨）**：約 3.0 bpw 裝置端模型，每段 ≤ 2,000 字的密集 `[mm:ss]` 詳盡筆記。
 
 ### 三領域彙總（樣本與協定不同，不可直接排名）
 
-| 指標 | Teacher（Carbon） | Prime6 v2 RC2（約 3.0 bpw 量化） |
+| 指標 | Teacher（Carbon） | Prime6 v2（約 3.0 bpw 量化） |
 |---|---|---|
 | 樣本 N（msdev／ali20／q12） | 5／9／3 場＝17 場、20 段，235 題 | 10／20／13 場＝43 場、54 段，577 題 |
 | 字數中位數（msdev／ali20／q12；不計時間碼、空白、`#`、`-`） | 1,913／1,904／3,869（逐場） | 1,363／1,070／2,789（逐場） |
@@ -119,9 +120,9 @@ Note 10+ 與 A53 的數字不可直接比較。原始紀錄：[reports/rc2/radar
 
 q12 案例的 Teacher 輸出於 2026-12-27 經 Gemini Web 以相同的 e267 提示詞另行 `EVAL_ONLY` 產生（單次呼叫，取第一個有效回覆），**不計入**上表彙總。
 
-**範例挑選規則：** 取自保留集（held-out、與訓練集 0 重疊）。msdev／ali20 在當次對照的各模型皆有輸出的段落中，取逐字稿長度最接近該領域中位數者（並列取字典序）；q12 無現成 Teacher 輸出，故在當次對照的裝置端模型皆有輸出的 `ivod_11483__p0`／`ivod_14888__p0` 中取最接近 q12 段落長度中位數者，再補跑 Teacher。壓縮比＝輸出字數／該段逐字稿字數。各例「時間跨度」取輸出內文的時間碼（不含「計畫」行）。各例字數為原始字元數（含時間碼與空白），與上表「字數中位數」口徑不同；Teacher 含「計畫」行與「決定／待辦」，RC2 不含計畫行。下列完整輸出逐字照錄，唯一機械改動：行首 `#`／`##` 標題改為 `**粗體**`。
+**範例挑選規則：** 取自保留集（held-out、與訓練集 0 重疊）。msdev／ali20 在當次對照的各模型皆有輸出的段落中，取逐字稿長度最接近該領域中位數者（並列取字典序）；q12 無現成 Teacher 輸出，故在當次對照的裝置端模型皆有輸出的 `ivod_11483__p0`／`ivod_14888__p0` 中取最接近 q12 段落長度中位數者，再補跑 Teacher。壓縮比＝輸出字數／該段逐字稿字數。各例「時間跨度」取輸出內文的時間碼（不含「計畫」行）。各例字數為原始字元數（含時間碼與空白），與上表「字數中位數」口徑不同；Teacher 含「計畫」行與「決定／待辦」，Prime6 v2 不含計畫行。下列完整輸出逐字照錄，唯一機械改動：行首 `#`／`##` 標題改為 `**粗體**`。
 
-**Teacher 輸出的組裝方式（三個案例相同）：** Teacher 原始回覆為 JSON（句子＋來源行號），由腳本組裝成上述筆記：「計畫」行由回覆中的 plan 組成，`[mm:ss]` 由來源行號換算（非模型自行撰寫），文末「決定／待辦：無」為腳本固定附加（提示詞未要求列出決定，原始回覆沒有這兩欄）；回覆另附的 12 條錨點未列出。因此 Teacher 的時間碼正確性不宜與 RC2 自行生成的時間碼直接比較。上表 Teacher 字數中位數同樣是對組裝後的筆記計算。
+**Teacher 輸出的組裝方式（三個案例相同）：** Teacher 原始回覆為 JSON（句子＋來源行號），由腳本組裝成上述筆記：「計畫」行由回覆中的 plan 組成，`[mm:ss]` 由來源行號換算（非模型自行撰寫），文末「決定／待辦：無」為腳本固定附加（提示詞未要求列出決定，原始回覆沒有這兩欄）；回覆另附的 12 條錨點未列出。因此 Teacher 的時間碼正確性不宜與 Prime6 v2 自行生成的時間碼直接比較。上表 Teacher 字數中位數同樣是對組裝後的筆記計算。
 
 ### 1. 財經節目（msdev）：`moneyshow_20260709__p0`
 
@@ -130,11 +131,11 @@ q12 案例的 Teacher 輸出於 2026-12-27 經 Gemini Web 以相同的 e267 提�
 | 模型 | 輸出型態與字數（對逐字稿壓縮比） | 結構／時間跨度 | 事實稽核／d3 表現 |
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,196 字（9.8%） | 5 個主題節；0:20–47:20 | d3 16/18；Hydrogen 未評測（EVAL_ONLY 以 d3 235 題量測） |
-| Prime6 v2 RC2 | 密集時間碼筆記，1,524 字（6.8%） | 6 個小節；1:00–44:20 | d3 7/18；Hydrogen 49 單元：矛盾 2、輕微偏差 3 |
+| Prime6 v2 | 密集時間碼筆記，1,524 字（6.8%） | 6 個小節；1:00–44:20 | d3 7/18；Hydrogen 49 單元：矛盾 2、輕微偏差 3 |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2（出貨詳盡筆記） |
 |---|---|---|
 | [0:20]「中場還是下跌了三百七十九點」（ASR 原文「中場」應為「終場」之誤）<br>[0:40]「來到了九千四百多億」 | ✓ 「日盤終場仍下跌三百七十九點，成交量縮至九千四百多億」 | ⚠ 「盤面量能縮減至九千四百多億」（漏掉下跌 379 點） |
 | [2:00]「七月份本來歷史上的漲率就是八十趴」 | ✓ 「統計過去十年台股七月上漲機率達八十趴」 | ✓ 「七月歷史漲率為八十趴」 |
@@ -171,7 +172,7 @@ q12 案例的 Teacher 輸出於 2026-12-27 經 Gemini Web 以相同的 e267 提�
 </details>
 
 <details>
-<summary>Prime6 v2 RC2 完整輸出：1,524 字；稽核 49 單元（支持 44、輕微偏差 3、矛盾 2）</summary>
+<summary>Prime6 v2 完整輸出：1,524 字；稽核 49 單元（支持 44、輕微偏差 3、矛盾 2）</summary>
 
 **龍醫生伊森**
 下週台積電法說會會有明確方向 [1:20]。被動元件和升堂創歷史新高至四位數 [2:00]。漲價缺料題材會延續 [2:00]。心靜下來確認產業趨勢無大問題 [17:23]。長線可看法人報告，短線跟著大戶走 [18:00]。
@@ -200,11 +201,11 @@ AI題材仍是臺灣的主力 [1:00]。被動元件和升堂創歷史新高至�
 | 模型 | 輸出型態與字數（對逐字稿壓縮比） | 結構／時間跨度 | 事實稽核／d3 表現 |
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,300 字（7.6%） | 5 個主題節；0:46–31:22 | d3 9/9；Hydrogen 未評測（EVAL_ONLY 以 d3 235 題量測） |
-| Prime6 v2 RC2 | 密集時間碼筆記，1,285 字（4.2%） | 6 個小節；0:23–31:13 | d3 7/9；Hydrogen 36 單元：矛盾 1、輕微偏差 4 |
+| Prime6 v2 | 密集時間碼筆記，1,285 字（4.2%） | 6 個小節；0:23–31:13 | d3 7/9；Hydrogen 36 單元：矛盾 1、輕微偏差 4 |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2（出貨詳盡筆記） |
 |---|---|---|
 | [1:21]「公司應該有飯補應該給發票，那個，給飯票」 | ✓ 「S2提議發放每日二十、三十或五十元標準飯票」 | ⚠ 「公司有飯補標準為每人一天五十或三十或二十」（提議被寫成現行標準） |
 | [14:12]「別拿那地溝油呀或者啥的」<br>[14:22]「小作坊還有呢」<br>[14:37]「如果轉基因油便宜，咱們可以向公司提供建議」<br>[15:00]「食堂進進這個油必須得讓他用好的」 | ✓ 「進貨渠道須安全可靠以防範小作坊地溝油」 | ✕ 「避免使用地溝油，改用轉基因油」 |
@@ -241,7 +242,7 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 </details>
 
 <details>
-<summary>Prime6 v2 RC2 完整輸出：1,285 字；稽核 36 單元（支持 31、輕微偏差 4、矛盾 1）</summary>
+<summary>Prime6 v2 完整輸出：1,285 字；稽核 36 單元（支持 31、輕微偏差 4、矛盾 1）</summary>
 
 **就餐方式討論**
 員工就餐方式包括自己帶飯、公司提供食堂，以及公司提供飯補 [0:23]。公司有飯補標準為每人一天五十或三十或二十 [1:21]。建議可採用飯票制度，讓員工按餐點餐 [2:19]。若員工不多，可採買微波爐以便自己帶飯 [2:45]。
@@ -269,16 +270,16 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 
 逐字稿：24,429 字，主要內容 34:33–1:44:10（開頭另有兩行 ASR 雜訊）。
 
-> ASR 用字說明：「付款許可」應為「附款許可」（附條件許可）；RC2 的「司法規定」應為「藥事法規定」；「院版」＝行政院版本。
+> ASR 用字說明：「付款許可」應為「附款許可」（附條件許可）；Prime6 v2 的「司法規定」應為「藥事法規定」；「院版」＝行政院版本。
 
 | 模型 | 輸出型態與字數（對逐字稿壓縮比） | 結構／時間跨度 | 事實稽核／d3 表現 |
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,265 字（9.3%） | 5 個主題節；34:54–1:42:19 | 2026-12-27 補跑，不在 e267 彙總內；d3、Hydrogen 均未評測（EVAL_ONLY）；文末「決定／待辦：無」為組裝腳本固定附加，非模型輸出（提示詞未要求列出決定） |
-| Prime6 v2 RC2 | 密集時間碼筆記，1,553 字（6.4%） | 8 個小節；⚠ [12:26:40]、[2:28:44] 兩個時間碼在本段逐字稿中不存在，屬模型錯誤 | 整場兩段：d3 13/22（答錯 2）；Hydrogen 70 單元：矛盾 3、輕微偏差 3（其中本段：矛盾 1、輕微偏差 2） |
+| Prime6 v2 | 密集時間碼筆記，1,553 字（6.4%） | 8 個小節；⚠ [12:26:40]、[2:28:44] 兩個時間碼在本段逐字稿中不存在，屬模型錯誤 | 整場兩段：d3 13/22（答錯 2）；Hydrogen 70 單元：矛盾 3、輕微偏差 3（其中本段：矛盾 1、輕微偏差 2） |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2（出貨詳盡筆記） |
 |---|---|---|
 | [38:49]「本草案行政院版本只有23個條文」<br>[39:01]「這 3 個題案就不予採納」 | ✓ 「行政院版草案僅23個條文故三個章名提案不予採納」 | ✓ 「因原草案僅 23 個條文」 |
 | [48:21]「含有基因細胞，還有它的衍生物」<br>[50:18]「就是把那個人體細胞放進來」 | ✓ 「修正動議主張依現行規範明定限於人體細胞」 | ⚠ 「應明確包含人體細胞」（委員修正動議被寫成結論，未標明提案者，也未提本條保留） |
@@ -315,10 +316,10 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 
 </details>
 
-> ⚠ 下列 Prime6 v2 RC2 輸出中的 `[12:26:40]` 與 `[2:28:44]` 在本段逐字稿中不存在（對應內容實際位於 [1:26:40] 與 [1:28:44]），屬模型錯誤；為保持逐字照錄，原文未更動。
+> ⚠ 下列 Prime6 v2 輸出中的 `[12:26:40]` 與 `[2:28:44]` 在本段逐字稿中不存在（對應內容實際位於 [1:26:40] 與 [1:28:44]），屬模型錯誤；為保持逐字照錄，原文未更動。
 
 <details>
-<summary>Prime6 v2 RC2 本段完整輸出：1,553 字（分段原始生成；整場 v2nocap 後處理僅合併相鄰小節標題，內文行相同；稽核數字為整場兩段，見上表）</summary>
+<summary>Prime6 v2 本段完整輸出：1,553 字（分段原始生成；整場 v2nocap 後處理僅合併相鄰小節標題，內文行相同；稽核數字為整場兩段，見上表）</summary>
 
 **法案名稱與章節調整**
 建議採用行政院版本，法案名稱為「再生醫療製劑條例」[37:07]。不採納委員提出的增加章名（如總則）的提案，因原草案僅 23 個條文[39:01]。建議將安全、品質、有效性放在最前面，與昨日討論一致[40:17]。
@@ -355,7 +356,7 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 ## 文件與授權
 
 - **App 整合指南：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（Prime6 見 §11–§13）
-- **RC2 報告：** [reports/rc2/](reports/rc2/)
+- **Prime6 v2 報告（發佈時名稱為 RC2）：** [reports/rc2/](reports/rc2/)
 - **雷達圖報告：** [reports/radar2_report.md](reports/radar2_report.md)
 - **Prime6（`0.58.x`）檔案校驗：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
-- **授權：** [Prime Open-Source License (POSL) 1.0](LICENSE)（商業使用有營收門檻，詳見條款）。
+- **授權：** [Prime Open-Source License (POSL) 1.0](LICENSE)（商業使用有營收門檻，詳見條款）。Prime6 v2 模型權重依 OpenMDW-1.1 發佈；直接基礎模型為 [NVIDIA Nemotron 3.5 Bolt E4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16)（OpenMDW-1.1），其上游為 Google Gemma 4 E4B（[Apache-2.0](https://ai.google.dev/gemma/docs/gemma_4_license)）。權重已經修改（微調、量化、縮減輸出詞表並轉為 LiteRT），詳見 Hugging Face 模型卡。
