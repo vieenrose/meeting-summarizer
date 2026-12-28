@@ -4,9 +4,9 @@ This note was written for the [VoxSumDroid](https://github.com/vieenrose/VoxSumD
 
 ## Shipped state (2026-12-26)
 
-- **Summary & Ask model:** [Prime6 v2 RC2](../README.md) (`optC_phaseB_opd80`, about 3.0 bpw, one pass over the whole transcript) is the only on-device LLM in the Prime Minutes apps, Android and iOS. Package index: §13.
+- **Summary & Ask model:** [Prime6 v2](../README.md) (`optC_phaseB_opd80`, about 3.0 bpw, one pass over the whole transcript) is the only on-device LLM in the Prime Minutes apps, Android and iOS. Package index: §13.
 - **Phones:** offered with at least 6 GB of RAM on iOS (the code tests `physicalMemory` ≥ 5 GiB) and 7 GiB on Android (`totalMem`, in practice 8 GB phones). There is no Prime6-2GB fallback: a smaller phone transcribes only.
-- **Ask:** runs directly on **Prime6 v2 RC2** at `ctx = 4096`, sharing the summarizer's weight cache with no separate Ask LLM download (only the ~164 MB semantic search embedding model is fetched on demand). **Prime4** (`E4B mobile-v2`) and **E2B** (`mobile-v1`) are completely retired and deleted on upgrade.
+- **Ask:** runs directly on **Prime6 v2** at `ctx = 4096`, sharing the summarizer's weight cache with no separate Ask LLM download (only the ~164 MB semantic search embedding model is fetched on demand). **Prime4** (`E4B mobile-v2`) and **E2B** (`mobile-v1`) are completely retired and deleted on upgrade.
 - **Prime8:** in development, not shipped.
 
 | sections | status |
@@ -14,7 +14,7 @@ This note was written for the [VoxSumDroid](https://github.com/vieenrose/VoxSumD
 | §1–§10 | history: the **mobile-v2** note reader (live notes, then minutes, title and prose from the notes). The apps no longer summarise this way, and both Prime4 (`E4B mobile-v2`) and E2B (`mobile-v1`) are retired and deleted on upgrade. |
 | §11 | history: per-token int8 KV shipped in the split attention op; `voxsum.i8_attention` itself was not changed. |
 | §12 | history: Prime6-3.5GB, retired. |
-| §13 | current: the Prime6 v2 RC2 package (summaries and Ask). |
+| §13 | current: the Prime6 v2 package (summaries and Ask). |
 
 Earlier releases (mobile-v1, llama.cpp GGUFs): [integration-previous-versions.md](integration-previous-versions.md).
 
@@ -293,7 +293,7 @@ The title and prose calls (§6.5, §6.6) were not re-measured for mobile-v2.
 
 ## 10. Upgrading from mobile-v1
 
-*History: the apps have since moved to Prime6 v2 RC2 for both summaries and Ask (§13), and the snippet below is not the current `ModelStore.swift`. Both E2B `mobile-v1` and Prime4 (`E4B mobile-v2`) are retired and deleted on upgrade.*
+*History: the apps have since moved to Prime6 v2 for both summaries and Ask (§13), and the snippet below is not the current `ModelStore.swift`. Both E2B `mobile-v1` and Prime4 (`E4B mobile-v2`) are retired and deleted on upgrade.*
 
 The engine, file layout, template, protocol and budgets are unchanged; the embedders and tokenizer are byte-identical. Three things change:
 
@@ -330,7 +330,7 @@ The E2B repo was renamed from `Luigi/gemma-4-E2B-meeting-agent-zh-GGUF`; old URL
 Status (2026-12-25): **partly done, the rest dropped.** The text below is the original request (2026-11-19).
 - **Done:** per-token, per-head int8 KV with its scale buffers, in the split-cache attention op `voxsum.split_attn` (`split_attn.cc`; §13). The engine writes the int8 rows and their scales.
 - **Not done:** the change to `voxsum.i8_attention` itself (`i8_attn.cc`, mobile fused layout). It still reads one scale and zero point per tensor.
-- No Bolt 4GB model is in either app's registry; the shipped summary model is Prime6 v2 RC2.
+- No Bolt 4GB model is in either app's registry; the shipped summary model is Prime6 v2.
 
 **Why.** Today `voxsum.i8_attention` reads K and V as int8 with **one scale and zero point per tensor** (`meta_f = [beta, k_scale, k_zero, v_scale, v_zero]`), fixed in the graph. On Bolt this is the largest quantisation loss we measured: KL to the float model 0.395, against 0.167 with a float KV. With **one scale per token and per KV head** the int8 cache is lossless (KL 0.168). Judged summaries agree: the arm with the per-tensor int8 KV contradicts the transcript 4.6 points more than Q4_K_M; the per-token variant removes most of that gap.
 
@@ -347,7 +347,7 @@ Status (2026-12-25): **partly done, the rest dropped.** The text below is the or
 
 ## 12. Prime6-3.5GB in Prime Minutes — answers to the app team (2026-12-04)
 
-*History: Prime6-3.5GB is retired. The apps neither offer nor run it (nor Prime6-2GB), and remove their files once RC2 is installed and has loaded once. RC2 keeps the same embedders, `auxiliary.tflite`, `tokenizer.spiece`, template and prompts, with its own main graph and `.ids`, decodes with SamplerProfile v2.1 (which changes the sampler and length rules below), and still uses `merge6`, now inside its `v2nocap` post-processing (§13).*
+*History: Prime6-3.5GB is retired. The apps neither offer nor run it (nor Prime6-2GB), and remove their files once Prime6 v2 is installed and has loaded once. Prime6 v2 keeps the same embedders, `auxiliary.tflite`, `tokenizer.spiece`, template and prompts, with its own main graph and `.ids`, decodes with SamplerProfile v2.1 (which changes the sampler and length rules below), and still uses `merge6`, now inside its `v2nocap` post-processing (§13).*
 
 Prime6-3.5GB = checkpoint `ltD2S12K8ML07Gm6NL`: split-cache graph D2_S12 (12 `down_proj` int8, 30 GPTQ int4, per-token int8 KV), decoded with the ML07G minimum-length rule, `merge6`, no lists. Reference code: `eval/lt_server.py` (sampler + min-length), `eval/onepass_summary.py` (prompt), `distill/v5_budget_merge.py` (merge6, fusion), `distill/v5_title.py` (title).
 
@@ -427,17 +427,17 @@ Per part, while it has more than 6 `## ` sections: merge the adjacent pair with 
 
 ### Q10. Ask
 
-Superseded (updated 2026-12-26): **Ask now runs directly on Prime6 v2 RC2 at `ctx = 4096`**, sharing the summarizer's weight cache with no separate Ask LLM download (only the ~164 MB semantic search embedding model is fetched on demand). **Prime4** (`E4B mobile-v2`) and **E2B** (`mobile-v1`) are completely retired and deleted on upgrade. Ask uses `prime6-v2-rc2.json`'s `ask` section (`answer_tokens = 320`, `stop_ids = [1, 106]`) with `SamplerProfile v2.1` + `"["` in DRY sequence breakers and **without** the summary-only `<eos>` min-length ban or `# 計畫：` continuation; verified on `CheckB_20` **14/14** strict `[[k]]` citations, **6/6** abstentions (**18/20** audited factual+cite vs E2B 11/20), `zh-Hans` **8/8** citations + **2/2** abstentions, and **6/6** multi-turn KV reuse (0 summary-format contamination). (Earlier note from 2026-12-05: Prime6-3.5GB had not yet been evaluated on RAG and kept Ask on Gemma until validated.)
+Superseded (updated 2026-12-26): **Ask now runs directly on Prime6 v2 at `ctx = 4096`**, sharing the summarizer's weight cache with no separate Ask LLM download (only the ~164 MB semantic search embedding model is fetched on demand). **Prime4** (`E4B mobile-v2`) and **E2B** (`mobile-v1`) are completely retired and deleted on upgrade. Ask uses `prime6-v2-rc2.json`'s `ask` section (`answer_tokens = 320`, `stop_ids = [1, 106]`) with `SamplerProfile v2.1` + `"["` in DRY sequence breakers and **without** the summary-only `<eos>` min-length ban or `# 計畫：` continuation; verified on `CheckB_20` **14/14** strict `[[k]]` citations, **6/6** abstentions (**18/20** audited factual+cite vs E2B 11/20), `zh-Hans` **8/8** citations + **2/2** abstentions, and **6/6** multi-turn KV reuse (0 summary-format contamination). (Earlier note from 2026-12-05: Prime6-3.5GB had not yet been evaluated on RAG and kept Ask on Gemma until validated.)
 
 ### RAM
 
 Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 720 kB at 32k (prefill 14.8 tok/s, decode 1.69 tok/s), 3 311 544 kB at 4k. The **mobile layout** (`prefill_decode_fused` + `voxsum.i8_attention`) is not viable for Prime6: KL 3.53 vs the split graph. The app must load the split graph (port of `mfa5`, #93). Reader ≈ 3.3 GB, plus live ASR. (These are Prime6-3.5GB figures; for the current RAM gates, see the shipped state at the top.)
 
-## 13. Prime Minutes — current package index: Prime6 v2 RC2
+## 13. Prime Minutes — current package index: Prime6 v2
 
-Both apps ship **Prime6 v2 RC2** (`optC_phaseB_opd80`) as their single on-device LLM for both summaries (`ctx = 32768`) and Ask (`ctx = 4096`, sharing the summarizer's weight cache; only the ~164 MB semantic search embedding model is fetched on demand). It replaces Prime6-3.5GB, Prime6-2GB, Prime4 (`E4B mobile-v2`), and E2B (`mobile-v1`), all of which are retired and deleted on upgrade. Prime8 is in development and not shipped.
+Both apps ship **Prime6 v2** (`optC_phaseB_opd80`) as their single on-device LLM for both summaries (`ctx = 32768`) and Ask (`ctx = 4096`, sharing the summarizer's weight cache; only the ~164 MB semantic search embedding model is fetched on demand). It replaces Prime6-3.5GB, Prime6-2GB, Prime4 (`E4B mobile-v2`), and E2B (`mobile-v1`), all of which are retired and deleted on upgrade. Prime8 is in development and not shipped.
 
-**Model.** [`Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2), revision `69436ad573f2ac386afe648ab8ee1032c179c588`, folder `v2-rc2/`. The repo name predates RC2: this is not Prime6-2GB. The apps download these files and pin each by size and SHA-256:
+**Model.** [`Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2), revision `69436ad573f2ac386afe648ab8ee1032c179c588`, folder `v2-rc2/`. The repo name predates Prime6 v2: this is not Prime6-2GB. Prime6 v2 was published as RC2 on 20 December 2026 (same files), so the folder and the app ids keep `rc2`. The apps download these files and pin each by size and SHA-256:
 
 | file in `v2-rc2/` | bytes | SHA-256 |
 |---|---|---|
@@ -459,7 +459,7 @@ The apps run these split files, not the `.litertlm` package. Do not ship a `.wca
 
 **Decoding.** SamplerProfile v2.1, the card's `sampler` section: temperature 0, logit softcap `30·tanh(x/30)`, repeat penalty with its exemption, DRY, top-k, top-p, min-p, script and divider bans, the minimum-length `<eos>` ban and `restart_guard` v2.1. The app engine does the softcap and the sampling itself (`sampler.cc`, `decode_ctl.cc`). Reference copy of the profile: [`reports/rc2/sampler_profile_v2_1.json`](../reports/rc2/sampler_profile_v2_1.json).
 
-**Ask (`ctx = 4096`).** Runs directly on `Prime6 v2 RC2` with `prime6-v2-rc2.json`'s `ask` section (`answer_tokens = 320`, `stop_ids = [1, 106]`), reusing the same `SamplerProfile v2.1` plus `"["` in DRY sequence breakers, and **without** the summary-only `<eos>` min-length ban or `# 計畫：` continuation. Verified on `CheckB_20` **14/14** strict `[[k]]` citations, **6/6** abstentions (**18/20** audited factual+cite vs E2B 11/20), `zh-Hans` **8/8** citations + **2/2** abstentions, and **6/6** multi-turn KV reuse (0 summary-format contamination).
+**Ask (`ctx = 4096`).** Runs directly on `Prime6 v2` with `prime6-v2-rc2.json`'s `ask` section (`answer_tokens = 320`, `stop_ids = [1, 106]`), reusing the same `SamplerProfile v2.1` plus `"["` in DRY sequence breakers, and **without** the summary-only `<eos>` min-length ban or `# 計畫：` continuation. Verified on `CheckB_20` **14/14** strict `[[k]]` citations, **6/6** abstentions (**18/20** audited factual+cite vs E2B 11/20), `zh-Hans` **8/8** citations + **2/2** abstentions, and **6/6** multi-turn KV reuse (0 summary-format contamination).
 
 **Post-processing: `v2nocap`** (the profile's `postproc`; `PostProcV2.kt` and `PostProcV2.swift`):
 - `merge6` on each part: at most 6 `##` sections (§12 Q9).

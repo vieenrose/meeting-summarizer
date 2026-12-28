@@ -1,5 +1,7 @@
 # Prime6 v2 RC2 — release evidence
 
+Prime6 v2 (published as RC2 on 20 December 2026, same files). The reports below keep the name they were written with.
+
 Current Prime Minutes summarizer from 0.59.0 (replaces Prime6-3.5GB and Prime6-2GB).
 
 - Hugging Face: [Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT `v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)
