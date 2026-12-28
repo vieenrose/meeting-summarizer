@@ -7991,8 +7991,8 @@ z
     <use xlink:href="#DroidSansFallback-6eab" transform="translate(6461.765625 0)"/>
     <use xlink:href="#DroidSansFallback-52" transform="translate(6561.765625 0)"/>
    </g>
-   <!-- 尺度為三模型間相對值，差距請看數值（標準 6 實際僅差約 7%）。Prime8 進入 RC 階段後才會加入本圖。 -->
-   <g style="fill: #444444" transform="translate(228.115547 818.064) scale(0.085 -0.085)">
+   <!-- 尺度為三模型間相對值，差距請看數值（標準 6 實際僅差約 7%）。-->
+   <g style="fill: #444444" transform="translate(303.751602 818.064) scale(0.085 -0.085)">
     <defs>
      <path id="DroidSansFallback-632b" d="M 2925 5050 
 L 2925 2750 
@@ -9067,29 +9067,6 @@ z
     <use xlink:href="#DejaVuSans-8" transform="translate(2722.59375 0)"/>
     <use xlink:href="#DroidSansFallback-6eab" transform="translate(2817.609375 0)"/>
     <use xlink:href="#DroidSansFallback-52" transform="translate(2917.609375 0)"/>
-    <use xlink:href="#DejaVuSans-33" transform="translate(3017.609375 0)"/>
-    <use xlink:href="#DejaVuSans-55" transform="translate(3076.15625 0)"/>
-    <use xlink:href="#DejaVuSans-4c" transform="translate(3117.265625 0)"/>
-    <use xlink:href="#DejaVuSans-50" transform="translate(3145.046875 0)"/>
-    <use xlink:href="#DejaVuSans-48" transform="translate(3242.453125 0)"/>
-    <use xlink:href="#DejaVuSans-1b" transform="translate(3303.984375 0)"/>
-    <use xlink:href="#DejaVuSans-3" transform="translate(3367.609375 0)"/>
-    <use xlink:href="#DroidSansFallback-5dca" transform="translate(3399.390625 0)"/>
-    <use xlink:href="#DroidSansFallback-1efd" transform="translate(3499.390625 0)"/>
-    <use xlink:href="#DejaVuSans-3" transform="translate(3599.390625 0)"/>
-    <use xlink:href="#DejaVuSans-35" transform="translate(3631.171875 0)"/>
-    <use xlink:href="#DejaVuSans-26" transform="translate(3695.671875 0)"/>
-    <use xlink:href="#DejaVuSans-3" transform="translate(3765.5 0)"/>
-    <use xlink:href="#DroidSansFallback-6426" transform="translate(3797.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-394d" transform="translate(3897.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-2d24" transform="translate(3997.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-2fe5" transform="translate(4097.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-349b" transform="translate(4197.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-2038" transform="translate(4297.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-1efd" transform="translate(4397.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-34c4" transform="translate(4497.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-24ae" transform="translate(4597.28125 0)"/>
-    <use xlink:href="#DroidSansFallback-52" transform="translate(4697.28125 0)"/>
    </g>
   </g>
  </g>

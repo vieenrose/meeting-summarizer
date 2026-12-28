@@ -1,4 +1,4 @@
-# Prime8 `g2_stage4` — steps 4.4–4.5 (Span-LN-DPO + 7-gate suite)
+# v8 `g2_stage4` — steps 4.4–4.5 (Span-LN-DPO + 7-gate suite)
 
 Not a CI suite: paths point at the AIW training host (`/media/big-disk-2/bolt/tmp/v8_brief_g2_stage4/`). Runtime copies live in `step44_45/`.
 

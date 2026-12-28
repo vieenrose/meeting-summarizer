@@ -1,4 +1,4 @@
-# Prime8 Day 4 official harness (day4e freeze)
+# v8 Day 4 official harness (day4e freeze)
 
 Backed up from scratch (`~/.cache/v8_exp1a/harness`, `v8_exp3/harness`, `v8_day4g`). Not a CI suite; paths inside scripts point at AIW (`/media/big-disk-2`, `~/.cache/v8_*`).
 
