@@ -59,6 +59,7 @@
 
 - **同一套規則：** 三個模型用同一批 msdev／q12／ali20（43 場、54 段）、同一個評審（Gemini Web Hydrogen，`minor` 計為有依據）、同一個 d3 腳本；軸 1、2、4、5 皆為**三資料集等權平均**。因此 Prime6 v2 的 d3（`d3_correct`）在此為 0.661（三集等權平均；同批 43 場、577 題合併計算為 0.669），與發佈門檻的 0.662（`d3_net`，43 場、577 題合併計算；其三集平均為 0.655）指標與算法皆不同。
 - **差異須留意：** 各模型以自己的產品解碼鏈產出；Prime6 v2 於 2026-12-19 評審，另兩者約於 2026-12-04 評審。Prime6 v2 另有乾淨收尾 42/43、rep4 0.0659。
+- **發佈門檻的限制：** `msdev` 子集的 d3（`d3_net`）為 **0.632**，低於自動發佈規則設定的 0.645，這一項未達標。整體 0.662（最低要求 0.66）只來自一次執行；同一模型改用 128 的預填區塊（prefill block）時為 **0.607**。因此 0.662 對執行設定敏感，不應視為有餘裕的結果。
 - **尺度：** 各軸以三個模型中的最小值→最大值正規化（最差→最佳），只反映相對位置；差距大小請看表中數值。`OOM` 畫在圓心（✕），不是量測值。
 - 完整說明與來源：[reports/radar2_report.md](reports/radar2_report.md)；繪圖腳本：`scripts/radar2.py`。
 
@@ -358,4 +359,4 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 - **Prime6 v2 報告（發佈時名稱為 RC2）：** [reports/rc2/](reports/rc2/)
 - **雷達圖報告：** [reports/radar2_report.md](reports/radar2_report.md)
 - **Prime6（`0.58.x`）檔案校驗：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
-- **授權：** [Prime Open-Source License (POSL) 1.0](LICENSE)（商業使用有營收門檻，詳見條款）。模型權重依 OpenMDW-1.1 發佈，見 Hugging Face 模型卡。
+- **授權：** [Prime Open-Source License (POSL) 1.0](LICENSE)（商業使用有營收門檻，詳見條款）。Prime6 v2 模型權重依 OpenMDW-1.1 發佈；直接基礎模型為 [NVIDIA Nemotron 3.5 Bolt E4B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16)（OpenMDW-1.1），其上游為 Google Gemma 4 E4B（[Apache-2.0](https://ai.google.dev/gemma/docs/gemma_4_license)）。權重已經修改（微調、量化、縮減輸出詞表並轉為 LiteRT），詳見 Hugging Face 模型卡。
