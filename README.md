@@ -1,7 +1,7 @@
 # Meeting Summarizer — Prime Minutes 裝置端會議摘要模型
 
 > **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV). This README covers the shipped model only; retired models and older experiment logs are in [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md).
-> - **Shipped: `Prime6 v2`** (published as RC2 on 20 December 2026, same files; `optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on. It is the single on-device LLM with no fallback—handling both one-pass summarization (32k) and **Ask** (at `ctx = 4096`, sharing the summarizer's weight cache, with no separate Ask LLM download; only the ~164 MB semantic search embedding model is fetched on demand)—and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Legacy Ask models **`Prime4`** (`E4B mobile-v2`) and **`E2B`** (`mobile-v1`) are completely retired and reclaimed on update. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
+> - **Shipped: `Prime6 v2`** (published as RC2 on 20 December 2026, same files; `optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on. It is the single on-device LLM with no fallback—handling both one-pass summarization (32k) and **Ask** (at `ctx = 4096`, sharing the summarizer's weight cache, with no separate Ask LLM download; only the ~164 MB semantic search embedding model is fetched on demand)—and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Legacy Ask models **`Prime4`** (`E4B mobile-v2`) and **`E2B`** (`mobile-v1`) are completely retired and reclaimed on update. Model on Hugging Face: [`Luigi/Prime6-v2-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-v2-meeting-summarizer-zh-LiteRT).
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (the `-zh-` in the Hugging Face repo names); English / Simplified Chinese quality is not claimed as measured or passing.
 > - **Known limitation:** some summary sentences may differ from what was actually said; tap the timestamp citations to verify ([PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100), open).
 
@@ -21,7 +21,7 @@
 ### 模型與下載
 
 - **權重：** `optC_phaseB_opd80.litertlm`（3,675,331,796 B；主圖 1.90 GB），SHA-256 `34f4607e85c5c5efbe3758ce9ab0c666bbb50857fc21559a57eba205c6ca2c10`
-- **Hugging Face：** [Prime6 v2（`v2-rc2/` @ `69436ad`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)。倉庫名稱沿用舊網址以相容既有連結；根目錄仍封存已退役的 Prime6-2GB v1 檔案
+- **Hugging Face：** [Prime6 v2](https://huggingface.co/Luigi/Prime6-v2-meeting-summarizer-zh-LiteRT)。原本放在 [Prime6-2GB 倉庫的 `v2-rc2/`（`69436ad`）](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2)，檔案相同；舊倉庫原樣保留，供已安裝的 App 下載，並封存已退役的 Prime6-2GB v1 檔案
 - **引擎：** [mfa 引擎](https://huggingface.co/Luigi/Prime6-mfa-engine)（fork 版 `mfa::Engine`＋`libLiteRt.so`）
 - **校驗與整合：** [RC2_SHA256SUMS](reports/rc2/RC2_SHA256SUMS)、[App 整合指南](docs/voxsumdroid-integration.md)（§11–§13）
 

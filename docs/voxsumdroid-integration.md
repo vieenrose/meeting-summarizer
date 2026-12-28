@@ -437,9 +437,9 @@ Measured on the A53 in the split layout (our host `mfa5` ported): VmHWM 3 326 72
 
 Both apps ship **Prime6 v2** (`optC_phaseB_opd80`) as their single on-device LLM for both summaries (`ctx = 32768`) and Ask (`ctx = 4096`, sharing the summarizer's weight cache; only the ~164 MB semantic search embedding model is fetched on demand). It replaces Prime6-3.5GB, Prime6-2GB, Prime4 (`E4B mobile-v2`), and E2B (`mobile-v1`), all of which are retired and deleted on upgrade. Prime8 is in development and not shipped.
 
-**Model.** [`Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2), revision `69436ad573f2ac386afe648ab8ee1032c179c588`, folder `v2-rc2/`. The repo name predates Prime6 v2: this is not Prime6-2GB. Prime6 v2 was published as RC2 on 20 December 2026 (same files), so the folder and the app ids keep `rc2`. The apps download these files and pin each by size and SHA-256:
+**Model.** [`Luigi/Prime6-v2-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-v2-meeting-summarizer-zh-LiteRT), files at the root. Prime6 v2 was published as RC2 on 20 December 2026 (same files), first in the `v2-rc2/` folder of [`Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2) at revision `69436ad573f2ac386afe648ab8ee1032c179c588`. That copy stays, because installed apps download from it, and the app ids keep `rc2`. The apps pin each file by size and SHA-256:
 
-| file in `v2-rc2/` | bytes | SHA-256 |
+| file | bytes | SHA-256 |
 |---|---|---|
 | `optC_phaseB_opd80_main.tflite` | 1,896,874,508 | `e2e6ae621017bc0e452fbbd1468087eeeb2b681de213f758e230d5c810b9d739` |
 | `optC_phaseB_opd80_main.tflite.ids` | 126,944 | `e8c6a7998b85b5224a38760459ef9cb23edab64297df9fdbb0803c28e0c5b340` |
