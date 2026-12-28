@@ -1,4 +1,4 @@
-# dry_mfa_v3 ↔ `mfa::OutputGuard` parity (Prime8 `SUMMARY_BRIEF_500`)
+# dry_mfa_v3 ↔ `mfa::OutputGuard` parity (v8 `SUMMARY_BRIEF_500`)
 
 Bit-exact C++ port of the Python reference `dry_mfa_v3.py` (AIW `v8_brief_g2_stage4`,
 sha256 `0f3bf817a0802ede43ad38fb0ec741deec62c3a36d46663e7be81ff7f429782a`):

@@ -1,8 +1,7 @@
 # Meeting Summarizer — Prime Minutes 裝置端會議摘要模型
 
-> **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV). This README covers two models only; retired models and older experiment logs are in [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md).
+> **Overview (English).** On-device meeting summarizer for the **Prime Minutes** Android/iOS app (LiteRT + a forked `mfa::Engine`, per-token INT8 KV). This README covers the shipped model only; retired models and older experiment logs are in [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md).
 > - **Shipped: `Prime6 v2 RC2`** (`optC_phaseB_opd80`, sampler profile v2.1) — **Option C, ~3.0 bpw** (2-bit/channel + 4-bit/channel QAT + Phase B OPD, native XNNPACK kernels), shipped from Prime Minutes **`0.59.0`** on. It is the single on-device LLM with no fallback—handling both one-pass summarization (32k) and **Ask** (at `ctx = 4096`, sharing the summarizer's weight cache, with no separate Ask LLM download; only the ~164 MB semantic search embedding model is fetched on demand)—and needs **iOS ≥ 6 GB / Android ≥ 7 GiB** of total memory. Legacy Ask models **`Prime4`** (`E4B mobile-v2`) and **`E2B`** (`mobile-v1`) are completely retired and reclaimed on update. Model on Hugging Face: [`v2-rc2/` @ `69436ad`](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT/tree/69436ad573f2ac386afe648ab8ee1032c179c588/v2-rc2).
-> - **In progress: `Prime8` / v8** — one model, three modes (`TITLE`, `SUMMARY_BRIEF_500`, `RAG_QA`). **In development; it has not passed its release gates.** No release date or quality level is promised. It will be added to the radar comparison once it enters RC stage.
 > - **Languages:** the weights were trained and evaluated on **Traditional Chinese (zh-TW) targets only** (the `-zh-` in the Hugging Face repo names); English / Simplified Chinese quality is not claimed as measured or passing.
 > - **Known limitation:** some summary sentences may differ from what was actually said; tap the timestamp citations to verify ([PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100), open).
 
@@ -11,8 +10,7 @@
 | 項目 | 狀態 | 說明 |
 |---|---|---|
 | **Prime6 v2 RC2** | **現行出貨模型（Prime Minutes 0.59.0 起）** | 取代 Prime6-3.5GB 與 Prime6-2GB，為唯一裝置端 LLM（同時負責摘要與問答），無降級備援。需 **iOS ≥ 6 GB／Android ≥ 7 GiB** 總記憶體；更小的手機（如 iPhone 13 4 GB）只轉錄、不產生摘要 |
-| **Prime8（v8）** | **研發中，尚未通過出貨門檻** | 單一模型、三模式（標題、摘要、問答）。不承諾出貨日期或品質。進入 RC 階段後才加入雷達圖比較 |
-| **Ask（問答）** | **直接由 Prime6 v2 RC2 處理（免另下載問答 LLM）** | Ask 直接在 `Prime6 v2 RC2`（`ctx = 4096`）上執行並共用摘要模型的權重快取，無需另外下載問答 LLM，僅按需下載約 164 MB 的語意檢索嵌入模型；`Prime4`（E4B mobile-v2）與 `E2B`（mobile-v1）已全面退役並在更新時自動回收。`ctx = 4096` `AskEngine` 基準實測：`CheckB_20` 嚴格 `[[k]]` 引用 **14/14**、棄答 **6/6**（人工逐條事實＋引用核對 **18/20**，對照 `E2B` 11/20），`zh-Hans` **8/8** 引用＋**2/2** 棄答，多輪 KV 複用追問 **6/6**（0 摘要格式污染）。**Prime8** 仍持續研發以統一 `TITLE`＋`SUMMARY_BRIEF_500`＋專用跨會議 `RAG_QA` |
+| **Ask（問答）** | **直接由 Prime6 v2 RC2 處理（免另下載問答 LLM）** | Ask 直接在 `Prime6 v2 RC2`（`ctx = 4096`）上執行並共用摘要模型的權重快取，無需另外下載問答 LLM，僅按需下載約 164 MB 的語意檢索嵌入模型；`Prime4`（E4B mobile-v2）與 `E2B`（mobile-v1）已全面退役並在更新時自動回收。`ctx = 4096` `AskEngine` 基準實測：`CheckB_20` 嚴格 `[[k]]` 引用 **14/14**、棄答 **6/6**（人工逐條事實＋引用核對 **18/20**，對照 `E2B` 11/20），`zh-Hans` **8/8** 引用＋**2/2** 棄答，多輪 KV 複用追問 **6/6**（0 摘要格式污染）。|
 | **語言** | **權重僅以繁體中文訓練／評估** | 英文／簡體中文產出品質不宣稱已量測或通過。Prime Minutes 0.58.2 起已出貨語言／繁簡路由（簡中用簡體、繁中用繁體、英文會議的摘要與標題以中文撰寫，[PrimeMinutes #38](https://github.com/vieenrose/PrimeMinutes/pull/38)／[#39](https://github.com/vieenrose/PrimeMinutes/pull/39)）；英文產出仍未交付（[PrimeMinutes #11](https://github.com/vieenrose/PrimeMinutes/issues/11)）。EN／zh-CN／zh-TW 配對 gate harness 見 `eval/v6_multilingual/lang_router.py` |
 | **已知限制** | **摘要可能與原話有出入** | 部分句子可能與實際發言不完全一致，請點時間引用核對（[PrimeMinutes #100](https://github.com/vieenrose/PrimeMinutes/issues/100)，未結案） |
 | **Android** | **以 GitHub Release 發佈** | [最新版下載](https://github.com/vieenrose/PrimeMinutes/releases/latest)。RC2 自 [`v0.59.0 (218)`](https://github.com/vieenrose/PrimeMinutes/releases/tag/v0.59.0)（[PR #60](https://github.com/vieenrose/PrimeMinutes/pull/60)）起出貨 |
@@ -41,8 +39,6 @@
 ### 品質（Radar 2：三模型）
 
 ![Radar 2：Prime6 v2 RC2、Google Gemma 4 E4B Mobile、Nvidia Nemotron 3.5 Bolt 4GB](docs/img/radar2.svg)
-
-**Prime8 進入 RC 階段後，才會加入本雷達圖比較。**
 
 | 軸（皆越高越好） | Prime6 v2 RC2 | Google Gemma 4 E4B Mobile | Nvidia Nemotron 3.5 Bolt 4GB |
 |---|---|---|---|
@@ -89,70 +85,30 @@ RC2 與 Bolt 為同機同日實測（2026-12-22）；Gemma 4 E4B Mobile 沿用�
 
 Note 10+ 與 A53 的數字不可直接比較。原始紀錄：[reports/rc2/radar2_a53_rc2_bolt.json](reports/rc2/radar2_a53_rc2_bolt.json)。
 
-## Prime8（v8）：研發中，尚未出貨
+## 三領域真實會議輸出對照：Teacher vs Prime6 v2 RC2
 
-下一代模型：以**單一模型**統一訓練標題（`TITLE`）、500 字精簡摘要（`SUMMARY_BRIEF_500`）與專用跨會議問答（`RAG_QA`），進一步取代目前以 `Prime6 v2 RC2` 執行長摘要與零樣本 Ask 的架構。**研發中，尚未通過出貨門檻；不承諾出貨日期或品質。進入 RC 階段後才加入上方雷達圖。**
-
-### 產品合約（三模式，單一模型，後綴熱 KV）
-
-`[共用逐字稿 0..N]` 只預填一次，再依後綴範圍順序解碼，不重複佔用逐字稿 KV 記憶體。目前以 split-graph `.tflite`（與 Prime6 相同的 mfa 引擎）評估；最終封裝格式待定。
-
-| # | 模式 | 輸入 | 輸出合約 |
-|---|---|---|---|
-| 1 | `TITLE`（先行解碼，目標 ≤35 toks、< 5 秒） | 逐字稿 ≤ 32k：`[逐字稿]`＋標題後綴；> 32k：去除標題與時間碼的 `[L_final＋Briefs]` 彙整＋標題後綴 | 單行；≤ 20 中文字或 ≤ 10 英文詞（程式已實作，但英文尚未訓練、尚未驗證，見 [#11](https://github.com/vieenrose/PrimeMinutes/issues/11)）；0 個 `##`、0 個時間碼；隨後 `kv_pos → N` 回捲 |
-| 2 | `SUMMARY_BRIEF_500` | `[逐字稿]`（超過 32k 加滾動備忘 `L_k`，≤ 220 tok）＋摘要後綴 | 1–2 個 `##`、每句 30–37 字、去引用後 ≤ 500 字、≤ 6 個 `[mm:ss]`（相鄰間隔 ≥ 60 秒） |
-| 3 | `RAG_QA`（跨會議問答） | `[Query]`＋倒 U 形片段 `[R1,R3,…,R4,R2]`（K ≤ 8、≤ 14k toks、片段標記 `[M1 \| YYYY-MM-DD \| mm:ss]`）＋`[Query＋棄答後綴]` | 每項陳述附來源引用 `[M編號 \| YYYY-MM-DD \| mm:ss]`；片段未提及、資訊不足、無法確認或矛盾時校準棄答；0 個 `##` 污染 |
-
-- 推論守衛按模式隔離：`[446, 488]` 句號 EOS 加成與 ≤ 6 個 `[mm:ss]` 狀態機**只在 `SUMMARY_BRIEF_500` 啟用**；`[`、`]`、`|` 列為 `DRY` 斷詞符以保住引用；Python 與 C++ 兩端鎖定 `enable_thinking=false`。
-- 超過 32k 時以滾動備忘 `L_0 → L_1 → L_2`（≤ 220 tok）延續上下文。
-
-### 程式碼與 harness（已在 `main`）
-
-- **引擎守衛：** `tools/litert_fused/mfa5_v8/`（#10）
-- **Stage-4 訓練／門檻腳本：** [eval/v8_stage4/](eval/v8_stage4/)（#11）
-- **LiteRT parity harness：** [eval/v8_litert_parity/](eval/v8_litert_parity/)；整合藍圖 [docs/prime8-mfa-v3-mobile-integration.md](docs/prime8-mfa-v3-mobile-integration.md)（#13）
-- **Day 4 harness 與凍結紀錄：** [eval/v8_day4/](eval/v8_day4/)
-
-最近一次寫入本儲存庫的凍結候選是 `day4e`（2026-12-06，**owner 仲裁凍結，不是通過出貨門檻**；`dev20` 可答題引用精確 12/14；手機 RAM 與速度未量測；權重未發佈）。Day 4d／4e 的完整紀錄與訓練配方見[歷史檔](docs/archive/legacy-models-and-experiments.md)。
-
-### 出貨門檻（全數達標才出貨，目前尚未通過）
-
-- **摘要：** 封測盲測 Ŵ ≥ 72% 且 LCB₉₅ ≥ 62%（對 v6／Prime4）、E_sev／段 ≤ 0.25、crit2 ≥ 95.4%。
-- **`TITLE`：** 100% 單行且 ≤ 20 字（英文 ≤ 10 詞）、相關度 ≥ 4.3／5.0、0% 無中生有。
-- **`RAG_QA`：** 引用 ≥ 85%、幻覺 ≤ 基礎 Bolt＋1 pt、棄答 F1 ≥ 0.85、0% `##` 污染。
-- **實機穩定度與效能（soak）：** 摘要 ≤ 28 秒、標題 < 5 秒、RSS ≤ 3.418 GB。**這組數字原以 Galaxy A53 訂定，改用 Note 10+ 後須重新標定**（Note 10+ 與 A53 的數字不可直接比較）。
-
-### 即時化路徑（Prime Minutes）
-
-目標：後綴熱 KV（標題先解、回捲、再解摘要）＋增量預填與 KV 複用＋`Partial(reset)` 串流，對接 Prime Minutes 的串流合約（`Utterance` 增量附加、`UtteranceSnapshot` 穩定區分、`Partial`、`SummaryComplete`）與增量串流 ASR。前綴複用先前實測為 `reused 0`（預填 141–342 秒）；Prime6 的 mfa 引擎已含前綴複用修正，Prime8 路徑尚未重新量測。
-
-## 三領域真實會議輸出對照：Teacher vs Prime6 v2 RC2 vs Prime8（研發預覽）
-
-三者是**不同的產品型態**，不是同一條賽道上的名次：
+兩者是**不同的產品型態**，不是同一條賽道上的名次：
 
 - **Teacher（`Gemini 4 Carbon`）**：雲端大模型，僅作 `EVAL_ONLY` 上限參照，**永遠不作訓練目標**。
 - **`Prime6 v2 RC2`（`optC_phaseB_opd80`，現行出貨）**：約 3.0 bpw 裝置端模型，每段 ≤ 2,000 字的密集 `[mm:ss]` 詳盡筆記。
-- **`Prime8（v8 研發預覽：Step-2 r1_step20 BF16 候選；裝置端 .tflite OPD 對齊進行中，尚未通過最終出貨門檻、尚未納入 Radar 2）`**：`TITLE`＋`SUMMARY_BRIEF_500`（去引用後 ≤ 500 字）。本候選只輸出單一主張短句、**0 個行內 `[mm:ss]`**；Step-2／OPD 檢查點先訓練原子主張摘要，`[mm:ss]` 音訊定位屬完整 v8 RC 合約。**Prime8 進入 RC 後才加入 Radar 2。**
 
 ### 三領域彙總（樣本與協定不同，不可直接排名）
 
-| 指標 | Teacher（Carbon） | Prime6 v2 RC2（約 3.0 bpw 量化） | Prime8 r1_step20（BF16 未量化預覽） |
-|---|---|---|---|
-| 樣本 N（msdev／ali20／q12） | 5／9／3 場＝17 場、20 段，235 題 | 10／20／13 場＝43 場、54 段，577 題 | 8／4／4 段＝16 段 |
-| 字數中位數（msdev／ali20／q12；不計時間碼、空白、`#`、`-`） | 1,913／1,904／3,869（逐場） | 1,363／1,070／2,789（逐場） | 190／184／296（逐段） |
-| d3 `correct`：msdev | 60/74（81.1%） | 84/133（63.2%） | 未評測 |
-| d3 `correct`：ali20 | 107/119（89.9%） | 187/268（69.8%） | 未評測 |
-| d3 `correct`：q12 | 39/42（92.9%） | 115/176（65.3%） | 未評測 |
-| d3 三集平均 | 88.0% | 66.1% | 未評測 |
-| Hydrogen 矛盾率：msdev | 未評測（EVAL_ONLY 以 d3 235 題量測） | 45/482（9.34%） | 5/54（9.26%） |
-| Hydrogen 矛盾率：ali20 | 同上 | 51/689（7.40%） | 0/23（0.00%，樣本很小） |
-| Hydrogen 矛盾率：q12 | 同上 | 79/1035（7.63%） | 3/28（10.71%） |
-| Hydrogen 矛盾率：合計（單元加總） | 同上 | 175/2206（7.93%） | 8/105（7.62%） |
-| Hydrogen 矛盾率：三集平均（各集比率平均） | 同上 | 8.12% | 6.66% |
-| Hydrogen 無依據率：合計 | 同上 | 10/2206（0.45%） | 0/105（0.00%） |
-| Hydrogen 無依據率：三集平均 | 同上 | 0.32%（僅 q12 有，10/1035） | 0.00% |
-
-Prime8 各集只有 23～54 單元，一個單元就能讓比率變動約 2～4 個百分點，僅供參考。
+| 指標 | Teacher（Carbon） | Prime6 v2 RC2（約 3.0 bpw 量化） |
+|---|---|---|
+| 樣本 N（msdev／ali20／q12） | 5／9／3 場＝17 場、20 段，235 題 | 10／20／13 場＝43 場、54 段，577 題 |
+| 字數中位數（msdev／ali20／q12；不計時間碼、空白、`#`、`-`） | 1,913／1,904／3,869（逐場） | 1,363／1,070／2,789（逐場） |
+| d3 `correct`：msdev | 60/74（81.1%） | 84/133（63.2%） |
+| d3 `correct`：ali20 | 107/119（89.9%） | 187/268（69.8%） |
+| d3 `correct`：q12 | 39/42（92.9%） | 115/176（65.3%） |
+| d3 三集平均 | 88.0% | 66.1% |
+| Hydrogen 矛盾率：msdev | 未評測（EVAL_ONLY 以 d3 235 題量測） | 45/482（9.34%） |
+| Hydrogen 矛盾率：ali20 | 同上 | 51/689（7.40%） |
+| Hydrogen 矛盾率：q12 | 同上 | 79/1035（7.63%） |
+| Hydrogen 矛盾率：合計（單元加總） | 同上 | 175/2206（7.93%） |
+| Hydrogen 矛盾率：三集平均（各集比率平均） | 同上 | 8.12% |
+| Hydrogen 無依據率：合計 | 同上 | 10/2206（0.45%） |
+| Hydrogen 無依據率：三集平均 | 同上 | 0.32%（僅 q12 有，10/1035） |
 
 **名詞說明：**
 
@@ -163,7 +119,7 @@ Prime8 各集只有 23～54 單元，一個單元就能讓比率變動約 2～4 
 
 q12 案例的 Teacher 輸出於 2026-12-27 經 Gemini Web 以相同的 e267 提示詞另行 `EVAL_ONLY` 產生（單次呼叫，取第一個有效回覆），**不計入**上表彙總。
 
-**範例挑選規則：** 取自保留集（held-out、與訓練集 0 重疊）。msdev／ali20 在三者皆有輸出的段落中，取逐字稿長度最接近該領域中位數者（並列取字典序）；q12 無現成 Teacher 輸出，故在 RC2 與 Prime8 皆有輸出的 `ivod_11483__p0`／`ivod_14888__p0` 中取最接近 q12 段落長度中位數者，再補跑 Teacher。壓縮比＝輸出字數／該段逐字稿字數。各例「時間跨度」取輸出內文的時間碼（不含「計畫」行）。各例字數為原始字元數（含時間碼與空白），與上表「字數中位數」口徑不同；Teacher 含「計畫」行與「決定／待辦」，RC2 不含計畫行，Prime8 不含 TITLE。下列完整輸出逐字照錄，唯一機械改動：行首 `#`／`##` 標題改為 `**粗體**`。
+**範例挑選規則：** 取自保留集（held-out、與訓練集 0 重疊）。msdev／ali20 在當次對照的各模型皆有輸出的段落中，取逐字稿長度最接近該領域中位數者（並列取字典序）；q12 無現成 Teacher 輸出，故在當次對照的裝置端模型皆有輸出的 `ivod_11483__p0`／`ivod_14888__p0` 中取最接近 q12 段落長度中位數者，再補跑 Teacher。壓縮比＝輸出字數／該段逐字稿字數。各例「時間跨度」取輸出內文的時間碼（不含「計畫」行）。各例字數為原始字元數（含時間碼與空白），與上表「字數中位數」口徑不同；Teacher 含「計畫」行與「決定／待辦」，RC2 不含計畫行。下列完整輸出逐字照錄，唯一機械改動：行首 `#`／`##` 標題改為 `**粗體**`。
 
 **Teacher 輸出的組裝方式（三個案例相同）：** Teacher 原始回覆為 JSON（句子＋來源行號），由腳本組裝成上述筆記：「計畫」行由回覆中的 plan 組成，`[mm:ss]` 由來源行號換算（非模型自行撰寫），文末「決定／待辦：無」為腳本固定附加（提示詞未要求列出決定，原始回覆沒有這兩欄）；回覆另附的 12 條錨點未列出。因此 Teacher 的時間碼正確性不宜與 RC2 自行生成的時間碼直接比較。上表 Teacher 字數中位數同樣是對組裝後的筆記計算。
 
@@ -175,15 +131,14 @@ q12 案例的 Teacher 輸出於 2026-12-27 經 Gemini Web 以相同的 e267 提�
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,196 字（9.8%） | 5 個主題節；0:20–47:20 | d3 16/18；Hydrogen 未評測（EVAL_ONLY 以 d3 235 題量測） |
 | Prime6 v2 RC2 | 密集時間碼筆記，1,524 字（6.8%） | 6 個小節；1:00–44:20 | d3 7/18；Hydrogen 49 單元：矛盾 2、輕微偏差 3 |
-| Prime8 預覽 | TITLE＋精簡摘要，230 字（1.0%） | 3 個 `##`、8 句；無時間碼 | d3 未評測；Hydrogen 8 單元：矛盾 1、輕微偏差 2 |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） | Prime8（≤500 字研發預覽） |
-|---|---|---|---|
-| [0:20]「中場還是下跌了三百七十九點」（ASR 原文「中場」應為「終場」之誤）<br>[0:40]「來到了九千四百多億」 | ✓ 「日盤終場仍下跌三百七十九點，成交量縮至九千四百多億」 | ⚠ 「盤面量能縮減至九千四百多億」（漏掉下跌 379 點） | ⚠ 「台股盤中下跌三百七十九點」（原意為收盤） |
-| [2:00]「七月份本來歷史上的漲率就是八十趴」 | ✓ 「統計過去十年台股七月上漲機率達八十趴」 | ✓ 「七月歷史漲率為八十趴」 | ✕ 「七月漲率八十八%未達八十趴」 |
-| [47:20]「募集期間哈，七月十三號到十七號」<br>[48:00]「的募集期八月三號準備掛牌上市」 | ✓ 「七月十三至十七日募集、八月三日掛牌」 | ⚠ 「主動式ETF（零零四一零A）聚焦臺灣科技趨勢」（無募集／掛牌日期） | ⚠ 「永豐臺灣科技趨勢基金鎖定科技趨勢，下週募集期」（僅寫「下週募集期」，無具體日期） |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+|---|---|---|
+| [0:20]「中場還是下跌了三百七十九點」（ASR 原文「中場」應為「終場」之誤）<br>[0:40]「來到了九千四百多億」 | ✓ 「日盤終場仍下跌三百七十九點，成交量縮至九千四百多億」 | ⚠ 「盤面量能縮減至九千四百多億」（漏掉下跌 379 點） |
+| [2:00]「七月份本來歷史上的漲率就是八十趴」 | ✓ 「統計過去十年台股七月上漲機率達八十趴」 | ✓ 「七月歷史漲率為八十趴」 |
+| [47:20]「募集期間哈，七月十三號到十七號」<br>[48:00]「的募集期八月三號準備掛牌上市」 | ✓ 「七月十三至十七日募集、八月三日掛牌」 | ⚠ 「主動式ETF（零零四一零A）聚焦臺灣科技趨勢」（無募集／掛牌日期） |
 
 <details>
 <summary>Teacher（Gemini 4 Carbon）完整輸出：2,196 字（未評測 Hydrogen 稽核）</summary>
@@ -238,25 +193,6 @@ AI題材仍是臺灣的主力 [1:00]。被動元件和升堂創歷史新高至�
 
 </details>
 
-<details open>
-<summary>Prime8 預覽完整輸出：摘要 230 字；稽核 8 單元（支持 5、輕微偏差 2、矛盾 1）</summary>
-
-TITLE：台股量縮震盪：科技股輪動與ETF佈局
-
-**盤勢震盪與族群輪動**
-台股盤中下跌三百七十九點，量能縮減至九千四百多億。
-盤面呈現震盪，被動元件與和升堂創歷史新高。
-記憶體股大反攻，顯示漲價升級題材延續。
-**法人報告與短打策略**
-七月漲率八十八%未達八十趴，法人認為好戲在後頭。
-短線策略建議跟著大戶走，鎖定十億元件與軍工。
-**主動 ETF 佈局**
-六月營收創新高加速百餘家，科技股成長動能強勁。
-建議利用主動科技 ETF 掌握市場，避免一檔一檔操作。
-永豐臺灣科技趨勢基金鎖定科技趨勢，下週募集期。
-
-</details>
-
 ### 2. 多人職場會議（ali20）：`alimeeting_R0014_M0092__p0`
 
 逐字稿：30,310 字，0:01–31:35。
@@ -265,15 +201,14 @@ TITLE：台股量縮震盪：科技股輪動與ETF佈局
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,300 字（7.6%） | 5 個主題節；0:46–31:22 | d3 9/9；Hydrogen 未評測（EVAL_ONLY 以 d3 235 題量測） |
 | Prime6 v2 RC2 | 密集時間碼筆記，1,285 字（4.2%） | 6 個小節；0:23–31:13 | d3 7/9；Hydrogen 36 單元：矛盾 1、輕微偏差 4 |
-| Prime8 預覽 | TITLE＋精簡摘要，202 字（0.7%） | 3 個 `##`、7 句；無時間碼 | d3 未評測；Hydrogen 7 單元：矛盾 0、輕微偏差 2 |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） | Prime8（≤500 字研發預覽） |
-|---|---|---|---|
-| [1:21]「公司應該有飯補應該給發票，那個，給飯票」 | ✓ 「S2提議發放每日二十、三十或五十元標準飯票」 | ⚠ 「公司有飯補標準為每人一天五十或三十或二十」（提議被寫成現行標準） | ⚠ 「公司食堂提供餐食，員工需依標準支付餐費」＋「員工可依需求申請餐補，外勤人員可個別補貼」（有提及餐補，未列 20／30／50 元標準與飯票提議） |
-| [14:12]「別拿那地溝油呀或者啥的」<br>[14:22]「小作坊還有呢」<br>[14:37]「如果轉基因油便宜，咱們可以向公司提供建議」<br>[15:00]「食堂進進這個油必須得讓他用好的」 | ✓ 「進貨渠道須安全可靠以防範小作坊地溝油」 | ✕ 「避免使用地溝油，改用轉基因油」 | ✓ 「確保蔬菜水果與油品安全」（概括） |
-| [30:25]「第一個就是這個這個這個洗碗機這個問題」<br>[30:34]「有人監督機制」<br>[30:42]「專門兒監督這個採購的這個食品的這個安全」<br>[31:22]「咱們就做這三點」 | ✓ 「第三項決議為派專人監督財務採購資金與食品安全」 | ⚠ 「監控機制應由專人監督，並建立舉報監督機制」（三項措施內文均有提及，但未歸納為決議） | ⚠ 「食堂應配備洗碗機與保潔人員」（漏掉防浪費監督決議） |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+|---|---|---|
+| [1:21]「公司應該有飯補應該給發票，那個，給飯票」 | ✓ 「S2提議發放每日二十、三十或五十元標準飯票」 | ⚠ 「公司有飯補標準為每人一天五十或三十或二十」（提議被寫成現行標準） |
+| [14:12]「別拿那地溝油呀或者啥的」<br>[14:22]「小作坊還有呢」<br>[14:37]「如果轉基因油便宜，咱們可以向公司提供建議」<br>[15:00]「食堂進進這個油必須得讓他用好的」 | ✓ 「進貨渠道須安全可靠以防範小作坊地溝油」 | ✕ 「避免使用地溝油，改用轉基因油」 |
+| [30:25]「第一個就是這個這個這個洗碗機這個問題」<br>[30:34]「有人監督機制」<br>[30:42]「專門兒監督這個採購的這個食品的這個安全」<br>[31:22]「咱們就做這三點」 | ✓ 「第三項決議為派專人監督財務採購資金與食品安全」 | ⚠ 「監控機制應由專人監督，並建立舉報監督機制」（三項措施內文均有提及，但未歸納為決議） |
 
 <details>
 <summary>Teacher（Gemini 4 Carbon）完整輸出：2,300 字（未評測 Hydrogen 稽核）</summary>
@@ -330,44 +265,25 @@ S3召集會議討論提高員工午餐就餐水平，盤點自帶飯菜配微波
 
 </details>
 
-<details open>
-<summary>Prime8 預覽完整輸出：摘要 202 字；稽核 7 單元（支持 5、輕微偏差 2、矛盾 0）</summary>
-
-TITLE：公司員工食堂餐飲品質改進方案
-
-**員工就餐方式與餐補**
-員工就餐方式包括自帶飯、公司食堂與點外賣。
-公司食堂提供餐食，員工需依標準支付餐費。
-員工可依需求申請餐補，外勤人員可個別補貼。
-**食堂環境與餐飲品質**
-食堂環境衛生需改善，應裝修店面並改善廚房衛生。
-食堂餐飲品質需提升，應提供多樣化菜色與新鮮食材。
-**採購監督與餐具設備**
-採購食品需嚴格監督，確保蔬菜水果與油品安全。
-食堂應配備洗碗機與保潔人員，確保餐具衛生與循環使用。
-
-</details>
-
 ### 3. 立法院會議（q12）：`ivod_14888__p0`
 
 逐字稿：24,429 字，主要內容 34:33–1:44:10（開頭另有兩行 ASR 雜訊）。
 
-> ASR 用字說明：「付款許可」應為「附款許可」（附條件許可）；RC2 的「司法規定」應為「藥事法規定」；Prime8 首句「審議委員級法民仲黨團領據」為 ASR 雜訊照抄；「院版」＝行政院版本。
+> ASR 用字說明：「付款許可」應為「附款許可」（附條件許可）；RC2 的「司法規定」應為「藥事法規定」；「院版」＝行政院版本。
 
 | 模型 | 輸出型態與字數（對逐字稿壓縮比） | 結構／時間跨度 | 事實稽核／d3 表現 |
 |---|---|---|---|
 | Teacher（Carbon） | 分段詳盡筆記，2,265 字（9.3%） | 5 個主題節；34:54–1:42:19 | 2026-12-27 補跑，不在 e267 彙總內；d3、Hydrogen 均未評測（EVAL_ONLY）；文末「決定／待辦：無」為組裝腳本固定附加，非模型輸出（提示詞未要求列出決定） |
 | Prime6 v2 RC2 | 密集時間碼筆記，1,553 字（6.4%） | 8 個小節；⚠ [12:26:40]、[2:28:44] 兩個時間碼在本段逐字稿中不存在，屬模型錯誤 | 整場兩段：d3 13/22（答錯 2）；Hydrogen 70 單元：矛盾 3、輕微偏差 3（其中本段：矛盾 1、輕微偏差 2） |
-| Prime8 預覽 | TITLE＋精簡摘要，315 字（1.3%） | 3 個 `##`、8 句；無時間碼 | d3 未評測；Hydrogen 8 單元：矛盾 1、輕微偏差 0 |
 
 **關鍵事實與決策對照**（✓ 正確／⚠ 不完整或有偏差／✕ 與原話不符；本欄記號為對照逐字稿的人工判讀）
 
-| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） | Prime8（≤500 字研發預覽） |
-|---|---|---|---|
-| [38:49]「本草案行政院版本只有23個條文」<br>[39:01]「這 3 個題案就不予採納」 | ✓ 「行政院版草案僅23個條文故三個章名提案不予採納」 | ✓ 「因原草案僅 23 個條文」 | ✓ 「行政部門說明行政院版本僅23條文，建議不予採納」 |
-| [48:21]「含有基因細胞，還有它的衍生物」<br>[50:18]「就是把那個人體細胞放進來」 | ✓ 「修正動議主張依現行規範明定限於人體細胞」 | ⚠ 「應明確包含人體細胞」（委員修正動議被寫成結論，未標明提案者，也未提本條保留） | ✕ 「委員提出第3條加入細胞衍生物」（「衍生物」已在院版；提案是加入「人體細胞」；且本條實為保留，並非不予採納） |
-| [1:29:05]「應當向中央主管機關申請查驗登記」<br>[1:36:11]「原則上是要一起保留」 | ✓ 「第六條規定製造輸入須申請查驗登記取得許可證或有附款許可」「主席裁示第六條與再生醫療法第五條聯動保留」 | ⚠ 「藥商需向中央主管機關申請查驗登記」（未提本條保留） | ⚠ 「第6條要求藥商向中央主管機關申請查驗登記，維持行政院版本」（前半正確；本條實為保留） |
-| [47:48]「第 1條就先保留」<br>[1:08:27]「所以我們這條就先保留」（第 3 條）<br>[1:19:13]「就這 1 條先保留」（第 4 條）<br>[1:36:11]「原則上是要一起保留」（第 6 條） | ✓ 四條均記為保留：「會議決定第一條保留」「本條決議保留」「主席仍裁示第四條先予保留」「聯動保留」 | ⚠ 僅寫「建議保留第 1 條」；第 3、4 條寫成「維持行政院版本」「支持行政院版本」，第 6 條未提本條保留 | ✕ 未提任何保留；第 3 條寫成「不予採納委員提案」，第 6 條寫成「維持行政院版本」 |
+| 逐字稿原話錨點 [mm:ss]（ASR 原文） | Teacher（Carbon） | Prime6 v2 RC2（出貨詳盡筆記） |
+|---|---|---|
+| [38:49]「本草案行政院版本只有23個條文」<br>[39:01]「這 3 個題案就不予採納」 | ✓ 「行政院版草案僅23個條文故三個章名提案不予採納」 | ✓ 「因原草案僅 23 個條文」 |
+| [48:21]「含有基因細胞，還有它的衍生物」<br>[50:18]「就是把那個人體細胞放進來」 | ✓ 「修正動議主張依現行規範明定限於人體細胞」 | ⚠ 「應明確包含人體細胞」（委員修正動議被寫成結論，未標明提案者，也未提本條保留） |
+| [1:29:05]「應當向中央主管機關申請查驗登記」<br>[1:36:11]「原則上是要一起保留」 | ✓ 「第六條規定製造輸入須申請查驗登記取得許可證或有附款許可」「主席裁示第六條與再生醫療法第五條聯動保留」 | ⚠ 「藥商需向中央主管機關申請查驗登記」（未提本條保留） |
+| [47:48]「第 1條就先保留」<br>[1:08:27]「所以我們這條就先保留」（第 3 條）<br>[1:19:13]「就這 1 條先保留」（第 4 條）<br>[1:36:11]「原則上是要一起保留」（第 6 條） | ✓ 四條均記為保留：「會議決定第一條保留」「本條決議保留」「主席仍裁示第四條先予保留」「聯動保留」 | ⚠ 僅寫「建議保留第 1 條」；第 3、4 條寫成「維持行政院版本」「支持行政院版本」，第 6 條未提本條保留 |
 
 <details>
 <summary>Teacher（Gemini 4 Carbon）完整輸出：2,265 字（未評測 Hydrogen 稽核）</summary>
@@ -430,34 +346,15 @@ TITLE：公司員工食堂餐飲品質改進方案
 
 </details>
 
-<details open>
-<summary>Prime8 預覽完整輸出：摘要 315 字；稽核 8 單元（支持 7、輕微偏差 0、矛盾 1）</summary>
-
-TITLE：再生醫療製劑條例草案審查會議
-
-**法案名稱與章節**
-委員會審查再生醫療製劑條例草案，審議委員級法民仲黨團領據。
-行政部門說明法案名稱三版本，建議依行政院版本「再生醫療製劑條例」。
-委員提出第1章總則章名，行政部門說明行政院版本僅23條文，建議不予採納。
-**條文內容與委員提案**
-行政院版本第1條說明適用法規，建議維持行政院版增加適用法規明確性。
-委員建議將安全品質有效置於最前，行政部門表示尊重，維持行政院版本。
-委員提出第3條加入細胞衍生物，行政部門建議維持行政院版本，不予採納委員提案。
-**審查機制與付款許可**
-行政院版本將再生醫療製劑分為基因治療、細胞治療、組織工程與複合製劑。
-行政部門說明第6條要求藥商向中央主管機關申請查驗登記，維持行政院版本。
-
-</details>
-
 ## 歷史與已退役模型
 
 - **已退役：** `Prime6-3.5GB`、`Prime6-2GB` v1（原用於 Prime Minutes `0.58.x`），以及原供 Ask 使用的 **`Prime4`（E4B mobile-v2）與 `E2B`（mobile-v1）**——以上模型皆已全面退役，不再提供下載並在 App 更新時自動回收。下載點：[Prime6-3.5GB](https://huggingface.co/Luigi/Prime6-3.5GB-meeting-summarizer-zh-LiteRT)、[Prime6-2GB](https://huggingface.co/Luigi/Prime6-2GB-meeting-summarizer-zh-LiteRT)。
-- **完整紀錄：** [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md) — 舊現況表與下載清單、五模型 Radar 2、`MiniCPM5`／`Olala` llama.cpp 外參基準、舊速度／記憶體表（含 2026-12-01 的 A53 數據）、並排輸出範例、Prime8 Day 4d／4e 紀錄與訓練配方。
+- **完整紀錄：** [docs/archive/legacy-models-and-experiments.md](docs/archive/legacy-models-and-experiments.md) — 舊現況表與下載清單、五模型 Radar 2、`MiniCPM5`／`Olala` llama.cpp 外參基準、舊速度／記憶體表（含 2026-12-01 的 A53 數據）、並排輸出範例。
 - **更早的 v6 實驗：** [docs/v6-legacy-2026-12-04.md](docs/v6-legacy-2026-12-04.md)；其他評估報告見 [reports/](reports/)。
 
 ## 文件與授權
 
-- **App 整合指南：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（Prime6 見 §11–§13；Prime8 部分待補）
+- **App 整合指南：** [docs/voxsumdroid-integration.md](docs/voxsumdroid-integration.md)（Prime6 見 §11–§13）
 - **RC2 報告：** [reports/rc2/](reports/rc2/)
 - **雷達圖報告：** [reports/radar2_report.md](reports/radar2_report.md)
 - **Prime6（`0.58.x`）檔案校驗：** [reports/v6_release_manifest.md](reports/v6_release_manifest.md)
