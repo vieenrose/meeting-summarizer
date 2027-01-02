@@ -30,10 +30,11 @@
 - **量化／訓練：** Option C 約 3.0 bpw：`2-bit/channel + 4-bit/channel` QAT＋Phase B OPD，使用原生 XNNPACK 核心。
 - **取樣設定 v2.1：** [sampler_profile_v2_1.json](reports/rc2/sampler_profile_v2_1.json)；App 端後處理為 `v2nocap`。下列品質分數即以這條出貨解碼鏈產生。
 
-### C++ 手機端 0-diff 對齊
+### C++ 手機端對齊
 
 - **Gate A（logits 重播）：** 7/7 段 0 token、0 字元差異。
 - **Gate B（同 ISA）：** logits bit-identical（Android `x86_64`／`arm64`、iOS `arm64`）。
+- **嚴格 token 一致性：FAIL。** 與 LiteRT Python 參考輸出比對，Note 10+ 上 10 段中 0 段逐 token 相同，最終文字也不同；[C++ 對齊報告](reports/rc2/RC2_CPP_PARITY_REPORT.md)歸因於引擎的數值雜訊（參考引擎只改預填區塊 512→128 也會分歧），而非移植錯誤。上列 Gate A／B 是在固定 logits 或同一 ISA 下的檢查。
 - 報告：[打包與門檻](reports/rc2/RC2_PACK_AND_GATE_REPORT.md)、[C++ 對齊](reports/rc2/RC2_CPP_PARITY_REPORT.md)、[手機品質與 Gate A／B](reports/rc2/RC2_PHONE_QUALITY_REPORT.md)（PrimeMinutes [#60](https://github.com/vieenrose/PrimeMinutes/pull/60)／[#61](https://github.com/vieenrose/PrimeMinutes/pull/61)）
 
 ### 品質（Radar 2：三模型）
@@ -59,7 +60,7 @@
 
 - **同一套規則：** 三個模型用同一批 msdev／q12／ali20（43 場、54 段）、同一個評審（Gemini Web Hydrogen，`minor` 計為有依據）、同一個 d3 腳本；軸 1、2、4、5 皆為**三資料集等權平均**。因此 Prime6 v2 的 d3（`d3_correct`）在此為 0.661（三集等權平均；同批 43 場、577 題合併計算為 0.669），與發佈門檻的 0.662（`d3_net`，43 場、577 題合併計算；其三集平均為 0.655）指標與算法皆不同。
 - **差異須留意：** 各模型以自己的產品解碼鏈產出；Prime6 v2 於 2026-12-19 評審，另兩者約於 2026-12-04 評審。Prime6 v2 另有乾淨收尾 42/43、rep4 0.0659。
-- **發佈門檻的限制：** `msdev` 子集的 d3（`d3_net`）為 **0.632**，低於自動發佈規則設定的 0.645，這一項未達標。整體 0.662（最低要求 0.66）只來自一次執行；同一模型改用 128 的預填區塊（prefill block）時為 **0.607**。因此 0.662 對執行設定敏感，不應視為有餘裕的結果。
+- **發佈門檻的限制：** `msdev` 子集的 d3（`d3_net`）為 **0.632**，低於自動發佈規則設定的 0.645，這一項未達標。整體 0.662（最低要求 0.66）只來自一次執行。發佈時另記錄：同一模型改用 128 的預填區塊（prefill block）為 **0.607**，該次執行的原始輸出已無法取得。事後重現（x86 上重新生成，判分模型跑在 DGX Spark）在預填 128 得到 **0.664**、在 512 得到 **0.665**（皆為合併 `d3_net`），沒有重現 0.607 的落差，原因不明。整體分數仍只略高於 0.66，不宜視為有充足餘裕。
 - **尺度：** 各軸以三個模型中的最小值→最大值正規化（最差→最佳），只反映相對位置；差距大小請看表中數值。`OOM` 畫在圓心（✕），不是量測值。
 - 完整說明與來源：[reports/radar2_report.md](reports/radar2_report.md)；繪圖腳本：`scripts/radar2.py`。
 
@@ -71,6 +72,8 @@
 |---|---|---|---|
 | 4k（3,600 tokens） | 56.6 tok/s（約 64 秒） | 7.35 tok/s | ≤ 2.11 GiB（5 次門檻執行之最大值） |
 | 32k（31,900 tokens） | 26.9 tok/s（冷預填約 20 分鐘） | 3.13 tok/s | 2.11 GiB |
+
+上表 `VmHWM` 取自發佈門檻的執行。[C++ 對齊報告](reports/rc2/RC2_CPP_PARITY_REPORT.md)在同款 Note 10+ 的 10 段一致性測試中量到較高的 `VmHWM` **2.79–3.17 GB**（含映射的權重）；兩者差異尚未釐清。
 
 32k 冷預填約需 20 分鐘，長會議必須靠增量預填與前綴 KV 複用，不能整段重算。
 
